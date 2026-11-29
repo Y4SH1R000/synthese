@@ -145,7 +145,7 @@ export function ecrireData(id, meta, tableaux, forcer) {
   return fichier;
 }
 
-export function ecrireIndex(id, { titrePage, corps }, forcer) {
+export function ecrireIndex(id, { titrePage, corps, scripts = [] }, forcer) {
   const fichier = join(RACINE, 'syntheses', id, 'index.html');
   verifierEcrasement(fichier, forcer);
   const html = `<!doctype html>
@@ -157,7 +157,7 @@ export function ecrireIndex(id, { titrePage, corps }, forcer) {
 <title>${titrePage}</title>
 <link rel="stylesheet" href="../../assets/css/synthese.css">
 <script src="data.js"></script>
-<script src="../../assets/js/engine.js"></script>
+${scripts.map((s) => `<script src="${s}"></script>\n`).join('')}<script src="../../assets/js/engine.js"></script>
 </head>
 <body data-page="synthese">
 <main id="contenu">

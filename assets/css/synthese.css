@@ -172,7 +172,7 @@ h5{font-size:1rem;margin:0 0 .3em}
 p{margin:.65em 0}
 a{color:var(--lien);text-underline-offset:.15em}
 strong,b{font-weight:650;color:var(--texte-fort)}
-code,kbd,pre,.mono{font-family:var(--font-mono)}
+code,kbd,pre,.mono,.trace,.qcode{font-family:var(--font-mono);font-variant-ligatures:none} /* pas de ligatures : « == » doit rester lisible */
 code{font-size:.88em;background:var(--surface-2);padding:.08em .35em;border-radius:5px;color:var(--texte-fort)}
 img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
@@ -285,8 +285,8 @@ input[type="checkbox"]{accent-color:var(--c-plein,var(--accent-plein));width:1.0
 .partie-banniere+.chapitre{margin-top:var(--esp-5)}
 .small,p.small{font-size:.9rem;color:var(--texte-doux)}
 .chapitre>.lead:first-of-type{margin-top:0}
-h3{font-size:1.32rem;margin:2.1em 0 .55em;display:flex;gap:.55em;align-items:baseline}
-.sn{flex:none;font-family:var(--font-mono);font-size:.78em;font-weight:600;color:var(--c-encre)}
+h3{font-size:1.32rem;margin:2.1em 0 .55em}
+.sn{display:inline-block;margin-right:.55em;font-family:var(--font-mono);font-size:.78em;font-weight:600;color:var(--c-encre)}
 ul,ol{padding-left:1.4em}
 li{margin:.25em 0}
 li::marker{color:var(--c-encre)}
@@ -385,6 +385,14 @@ tr.mark td{background:var(--c-voile)!important;font-weight:700}
 .pipe td:first-child{font-family:var(--font-texte)}
 .i1{background:var(--p-indigo-200)!important}.i2{background:var(--p-sky-200)!important}.i3{background:var(--p-purple-200)!important}
 .i4{background:var(--p-pink-200)!important}.i5{background:var(--p-orange-200)!important}
+
+/* INFO-F101 : étiquettes de sous-sujet, déroulés pas à pas, pile d'appels */
+h3 .tag{font-family:var(--font-texte);font-size:.68rem;font-weight:650;letter-spacing:.02em;color:var(--c-encre);background:var(--c-voile);
+  padding:2px 9px;border-radius:var(--rayon-pilule);vertical-align:middle;white-space:nowrap;margin-left:.3em}
+.trace{font-family:var(--font-mono);font-size:.86rem;line-height:1.55;background:var(--surface-2);border:1px solid var(--bordure);border-radius:var(--rayon-petit);
+  padding:10px 14px;white-space:pre;overflow-x:auto;margin:10px 0}
+.stack{display:flex;flex-direction:column-reverse;gap:4px;max-width:360px;margin:10px 0}
+.stack>div{background:var(--c-voile);border:1px solid color-mix(in oklab,var(--c) 40%,var(--bordure));border-radius:6px;padding:4px 10px;font-family:var(--font-mono);font-size:.84rem}
 
 /* ENVI-F-1001 : chiffres clés */
 .keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}

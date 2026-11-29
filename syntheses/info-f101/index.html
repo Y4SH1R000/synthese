@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>INFO-F101 · Programmation (Python) — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="../../assets/js/python-highlight.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">INFO-F101 · ULB</span>
+<h1>Synthèse de Programmation en Python</h1>
+<p class="lead">Résumé du cours INFO-F101 (ULB), expliqué pas à pas pour quelqu'un qui débute. Chaque chapitre est découpé en sous-sujets, avec des exemples de code commentés. À la fin : des mini-quiz par chapitre et un QCM de 10 à 50 questions tirées au hasard.</p>
+</header>
+
+<section class="chapitre" id="c1">
+<h2>Bases</h2>
+<p class="chapitre-sous-titre">Valeurs, types, opérateurs, variables, entrées/sorties</p>
+<h3 id="c1-1"><span class="sn">1.1</span>Qu'est-ce qu'un programme ?</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Un <b>programme</b> est une suite d'<b>instructions</b> qui dit à l'ordinateur comment réaliser une tâche. Il est écrit dans un <b>langage de programmation</b> (ici Python).</div>
+<p>Python est un langage <b>interprété</b> : un programme appelé <i>interpréteur</i> lit et exécute ton code ligne par ligne (contrairement au C, qui est <i>compilé</i> d'abord en entier). On peut l'utiliser de deux façons :</p>
+<ul>
+  <li><b>Mode interactif</b> (la console, avec <code>&gt;&gt;&gt;</code>) : tu tapes une instruction, elle s'exécute tout de suite. Pratique pour tester.</li>
+  <li><b>Mode script</b> : tu écris tout dans un fichier <code>.py</code> et tu le lances (dans Thonny, ou avec <code>python mon_fichier.py</code>).</li>
+</ul>
+
+<h3 id="c1-2"><span class="sn">1.2</span>Valeurs et types</h3>
+<p>Chaque valeur a un <b>type</b>, qui dit « quel genre de donnée » c'est :</p>
+<div class="tableau"><table>
+<tr><th>Type</th><th>Signification</th><th>Exemples</th></tr>
+<tr><td><code>int</code></td><td>nombre entier</td><td><code>4</code>, <code>-32</code>, <code>123</code></td></tr>
+<tr><td><code>float</code></td><td>nombre à virgule (« virgule flottante »)</td><td><code>4.5</code>, <code>0.333</code>, <code>8.0</code></td></tr>
+<tr><td><code>str</code></td><td>chaîne de caractères (du texte)</td><td><code>'bonjour'</code>, <code>"hello"</code></td></tr>
+<tr><td><code>bool</code></td><td>booléen (vrai/faux) – voir chapitre 2</td><td><code>True</code>, <code>False</code></td></tr>
+</table></div>
+<pre class="py" data-titre="Console">&gt;&gt;&gt; type("hello world")   # quel est le type de cette valeur ?
+&lt;class 'str'&gt;
+&gt;&gt;&gt; type(34)
+&lt;class 'int'&gt;
+&gt;&gt;&gt; type(8.0)              # 8.0 a une virgule, donc c'est un float
+&lt;class 'float'&gt;</pre>
+<div class="encadre attention"><span class="encadre-titre">Attention</span>En Python, la virgule décimale s'écrit avec un <b>point</b> : <code>3.14</code> et pas <code>3,14</code> (la virgule sert à séparer des valeurs).</div>
+
+<h3 id="c1-3"><span class="sn">1.3</span>Opérateurs arithmétiques</h3>
+<div class="tableau"><table>
+<tr><th>Opérateur</th><th>Nom</th><th>Exemple</th><th>Résultat</th></tr>
+<tr><td><code>+</code></td><td>Addition</td><td><code>3 + 2</code></td><td>5</td></tr>
+<tr><td><code>-</code></td><td>Soustraction</td><td><code>5 - 3</code></td><td>2</td></tr>
+<tr><td><code>*</code></td><td>Multiplication</td><td><code>4 * 2</code></td><td>8</td></tr>
+<tr><td><code>/</code></td><td>Division « normale » (flottante)</td><td><code>7 / 2</code></td><td>3.5 (<code>float</code>)</td></tr>
+<tr><td><code>//</code></td><td>Division entière (on garde le quotient)</td><td><code>7 // 2</code></td><td>3 (<code>int</code>)</td></tr>
+<tr><td><code>%</code></td><td>Modulo = <b>reste</b> de la division</td><td><code>7 % 2</code></td><td>1</td></tr>
+<tr><td><code>**</code></td><td>Puissance</td><td><code>2 ** 3</code></td><td>8</td></tr>
+</table></div>
+<div class="encadre astuce"><span class="encadre-titre">Astuce : à quoi sert le modulo ?</span><code>n % 2 == 0</code> teste si <code>n</code> est <b>pair</b> (reste 0 quand on divise par 2). Plus généralement, <code>a % b == 0</code> veut dire « <code>a</code> est un multiple de <code>b</code> ».</div>
+<h4>Priorité des opérateurs (du plus fort au plus faible)</h4>
+<p><code>()</code> → <code>**</code> → <code>+x, -x</code> (signe) → <code>* / // %</code> → <code>+ -</code>. Comme en maths ! En cas de doute, mets des parenthèses.</p>
+<pre class="py">print(2 + 3 * 4)     # 14 : la multiplication passe avant l'addition
+print((2 + 3) * 4)   # 20 : les parenthèses forcent l'ordre
+print(-2 ** 2)       # -4 : ** passe avant le signe moins !</pre>
+
+<h3 id="c1-4"><span class="sn">1.4</span>Opérations sur les chaînes</h3>
+<pre class="py">print("bonjour " + "tout le monde")   # + colle (concatène) deux chaînes → 'bonjour tout le monde'
+print("ha" * 3)                         # * répète la chaîne → 'hahaha'
+# print("ha" * 2.5)                     # ERREUR : on ne multiplie une chaîne que par un ENTIER
+# print("age : " + 18)                  # ERREUR : on ne peut pas additionner str et int
+print("age : " + str(18))               # OK : on convertit d'abord 18 en chaîne</pre>
+<h4>Caractères d'échappement</h4>
+<p>Certains caractères spéciaux s'écrivent avec un antislash <code>\</code> :</p>
+<div class="tableau"><table>
+<tr><th>Code</th><th>Effet</th></tr>
+<tr><td><code>\n</code></td><td>retour à la ligne</td></tr>
+<tr><td><code>\t</code></td><td>tabulation</td></tr>
+<tr><td><code>\"</code></td><td>guillemet double dans une chaîne entre guillemets doubles</td></tr>
+<tr><td><code>\\</code></td><td>un antislash</td></tr>
+</table></div>
+<pre class="py">print("Bonjour\nComment ça va ?")    # s'affiche sur DEUX lignes
+print("Il a dit : \"Salut !\"")      # Il a dit : "Salut !"</pre>
+
+<h3 id="c1-5"><span class="sn">1.5</span>Variables et assignation</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>variable</b> est un <b>nom</b> qui désigne une valeur stockée en mémoire. Image utile : une <i>étiquette</i> collée sur une boîte. Le signe <code>=</code> veut dire « <b>range la valeur de droite dans la variable de gauche</b> » (ce n'est PAS une égalité mathématique).</div>
+<pre class="py">x = 3           # x vaut 3
+y = 4 * 3       # on calcule d'abord 4*3 = 12, puis y vaut 12
+z = x + 5       # z vaut 8
+y = y + 1       # on lit l'ancien y (12), on ajoute 1, on range 13 dans y
+r = 8 / 3       # r vaut 2.666...
+mon_message = 'bonjour'</pre>
+<div class="encadre astuce"><span class="encadre-titre">Raccourcis</span><code>y += 1</code> est équivalent à <code>y = y + 1</code>. Pareil pour <code>-=</code>, <code>*=</code>, <code>//=</code>…</div>
+<h4>Règles de nommage</h4>
+<ul>
+  <li>Commence par une <b>lettre</b> ou <code>_</code>, jamais par un chiffre.</li>
+  <li>Contient uniquement lettres, chiffres et <code>_</code> (pas d'espace, pas de <code>-</code>, pas de <code>é</code> conseillé).</li>
+  <li>Ne peut pas être un <b>mot-clé</b> réservé : <code>if</code>, <code>for</code>, <code>class</code>, <code>def</code>…</li>
+  <li>Sensible à la casse : <code>Nom</code> ≠ <code>nom</code>.</li>
+  <li>Bonne pratique : des noms explicites en minuscules avec underscores : <code>prix_total</code>.</li>
+</ul>
+<h4>Copie de variables simples</h4>
+<pre class="py">a = 5
+b = a       # b reçoit la valeur de a, donc 5
+a = 6       # on change a...
+print(b)    # ...mais b vaut toujours 5 !</pre>
+<div class="encadre attention"><span class="encadre-titre">Piège à retenir pour plus tard</span>Avec des <b>listes</b>, ce comportement change (voir <a href="#c4">chapitre 4 – références</a>).</div>
+<h4>Assignation multiple et échange</h4>
+<pre class="py">x, y = 3, 7     # x vaut 3, y vaut 7
+a, b = 1, 2
+a, b = b, a     # ÉCHANGE : maintenant a vaut 2 et b vaut 1 (pas besoin de variable temporaire)</pre>
+
+<h3 id="c1-6"><span class="sn">1.6</span>Commentaires</h3>
+<p>Un commentaire est du texte <b>ignoré</b> par Python, destiné aux humains qui lisent le code.</p>
+<pre class="py"># Ceci est un commentaire sur une ligne
+x = 5  # On peut aussi en mettre en fin de ligne
+
+"""
+Ceci est un commentaire sur plusieurs lignes
+(une chaîne entre triples guillemets).
+Souvent utilisé en début de programme :
+Auteur, date, entrées, sorties...
+"""</pre>
+
+<h3 id="c1-7"><span class="sn">1.7</span>Conversions de types</h3>
+<div class="tableau"><table>
+<tr><th>Fonction</th><th>Rôle</th><th>Exemple</th><th>Résultat</th></tr>
+<tr><td><code>int(x)</code></td><td>convertit en entier</td><td><code>int("42")</code></td><td><code>42</code></td></tr>
+<tr><td><code>float(x)</code></td><td>convertit en flottant</td><td><code>float("3.14")</code></td><td><code>3.14</code></td></tr>
+<tr><td><code>str(x)</code></td><td>convertit en chaîne</td><td><code>str(42)</code></td><td><code>"42"</code></td></tr>
+</table></div>
+<pre class="py">print(int(3.99))      # 3 : int() COUPE la partie décimale (il n'arrondit pas)
+# int("bonjour")      # ERREUR (ValueError) : ce texte n'est pas un nombre</pre>
+
+<h3 id="c1-8"><span class="sn">1.8</span>Entrées et sorties : <code>input()</code> et <code>print()</code></h3>
+<ul>
+<li><code>print(a, b, ...)</code> <b>affiche</b> des valeurs, séparées par des espaces.</li>
+<li><code>input(message)</code> affiche le message, attend que l'utilisateur tape quelque chose, et <b>renvoie toujours une chaîne (<code>str</code>)</b>.</li>
+</ul>
+<pre class="py">nom = input("Entrez votre nom : ")          # nom est une chaîne
+age = int(input("Entrez votre âge : "))     # on convertit en int pour pouvoir calculer
+print("Bonjour", nom, "! L'an prochain tu auras", age + 1, "ans.")</pre>
+<div class="encadre attention"><span class="encadre-titre">Erreur classique</span>Oublier le <code>int(...)</code> autour de <code>input()</code> : <code>"18" + 1</code> provoque une erreur, car <code>"18"</code> est du texte.</div>
+
+<h3 id="c1-9"><span class="sn">1.9</span>Le module <code>math</code></h3>
+<p>Un <b>module</b> est une boîte à outils qu'on importe avec <code>import</code>.</p>
+<div class="tableau"><table>
+<tr><th>Fonction</th><th>Rôle</th></tr>
+<tr><td><code>math.sqrt(x)</code></td><td>racine carrée</td></tr>
+<tr><td><code>math.pow(x, y)</code></td><td>x à la puissance y</td></tr>
+<tr><td><code>math.exp(x)</code>, <code>math.log(x)</code>, <code>math.log(x, base)</code></td><td>exponentielle, logarithme (népérien ou dans une base)</td></tr>
+<tr><td><code>math.sin</code>, <code>math.cos</code>, <code>math.tan</code></td><td>trigonométrie (angles en <b>radians</b>)</td></tr>
+<tr><td><code>math.pi</code>, <code>math.e</code></td><td>constantes π et e</td></tr>
+</table></div>
+<pre class="py" data-titre="Exemple complet : cercle">import math                                        # on importe le module
+
+rayon = float(input("Veuillez donner le rayon : "))  # lecture du rayon
+circ = 2 * math.pi * rayon                         # circonférence = 2πr
+aire = math.pi * rayon ** 2                        # aire = πr²
+
+print("Circonférence :", circ)
+print("Aire          :", aire)</pre>
+
+<h3 id="c1-10" data-court="Le module turtle"><span class="sn">1.10</span>Le module <code>turtle</code> <span class="tag">dessin</span></h3>
+<p>Une « tortue » se déplace à l'écran et dessine en avançant. Commandes : <code>forward(x)</code>, <code>backward(x)</code>, <code>left(angle)</code>, <code>right(angle)</code>, <code>up()</code>/<code>down()</code> (lever/baisser le stylo), <code>goto(x, y)</code>, <code>color("...")</code>, <code>circle(r)</code>, <code>begin_fill()</code>/<code>end_fill()</code>.</p>
+<pre class="py">import turtle
+
+turtle.color("blue")
+turtle.begin_fill()          # on commence une forme à remplir
+for _ in range(4):           # on répète 4 fois (voir chapitre 2) :
+    turtle.forward(100)      #   avancer de 100 pixels
+    turtle.left(90)          #   tourner de 90° à gauche
+turtle.end_fill()            # on remplit le carré
+turtle.done()                # garde la fenêtre ouverte</pre>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Instructions</h2>
+<p class="chapitre-sous-titre">Conditions, booléens, logique, boucles while et for</p>
+<h3 id="c2-1"><span class="sn">2.1</span>Le type booléen</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Le type <code>bool</code> n'a que deux valeurs : <code>True</code> (vrai) et <code>False</code> (faux). Nommé d'après le logicien George Boole. Les conditions des <code>if</code> et des boucles sont des booléens.</div>
+<h4>Opérateurs de comparaison (relationnels)</h4>
+<div class="tableau"><table>
+<tr><th>Opérateur</th><th>Signification</th><th>Exemple (x = 4)</th></tr>
+<tr><td><code>==</code></td><td>égal à</td><td><code>x == 4</code> → True</td></tr>
+<tr><td><code>!=</code></td><td>différent de</td><td><code>x != 3</code> → True</td></tr>
+<tr><td><code>&lt;</code>, <code>&lt;=</code></td><td>inférieur (ou égal)</td><td><code>x &lt; 4</code> → False</td></tr>
+<tr><td><code>&gt;</code>, <code>&gt;=</code></td><td>supérieur (ou égal)</td><td><code>x &gt;= 5</code> → False</td></tr>
+</table></div>
+<div class="encadre attention"><span class="encadre-titre">Le piège n°1 du débutant</span><code>=</code> sert à <b>assigner</b> (ranger une valeur). <code>==</code> sert à <b>comparer</b>. <code>if x = 4:</code> est une erreur de syntaxe.</div>
+
+<h3 id="c2-2"><span class="sn">2.2</span>Les instructions conditionnelles <code>if / elif / else</code></h3>
+<p>Elles permettent d'exécuter du code <b>seulement si</b> une condition est vraie.</p>
+<pre class="py">age = 18
+
+if age &lt; 18:                    # on teste la 1re condition
+    print("Mineur")             # exécuté seulement si age &lt; 18
+elif age == 18:                 # sinon, on teste celle-ci ("elif" = "else if")
+    print("Tout juste majeur")
+else:                           # si aucune condition n'était vraie
+    print("Majeur")</pre>
+<ul>
+<li><code>if</code> : obligatoire, une seule fois au début.</li>
+<li><code>elif</code> : facultatif, autant qu'on veut. Testé seulement si les précédents étaient faux.</li>
+<li><code>else</code> : facultatif, à la fin, « dans tous les autres cas ».</li>
+<li>Un seul bloc au maximum est exécuté : le <b>premier</b> dont la condition est vraie.</li>
+</ul>
+
+<h3 id="c2-3"><span class="sn">2.3</span>L'indentation</h3>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>En Python, les <b>blocs</b> sont définis par l'<b>indentation</b> (les espaces en début de ligne), là où C/Java utilisent des accolades <code>{ }</code>. Convention : <b>4 espaces</b> par niveau. N'oublie pas les <b>deux-points <code>:</code></b> à la fin de la ligne <code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>…</div>
+<pre class="py">if True:
+    print("Bloc d'instructions")        # dans le if (indenté)
+    print("Suite du bloc")              # toujours dans le if
+print("Fin")                            # hors du if (pas indenté)</pre>
+<pre class="py" data-titre="Exemple : équation du second degré ax² + bx + c = 0">a = float(input('a : '))
+b = float(input('b : '))
+c = float(input('c : '))
+
+delta = b ** 2 - 4 * a * c          # discriminant Δ = b² - 4ac
+
+if delta &lt; 0:
+    print("pas de racines réelles")
+elif delta == 0:
+    print("une racine : x =", -b / (2 * a))
+else:
+    racine = delta ** 0.5            # ** 0.5 = racine carrée
+    print("x1 =", (-b + racine) / (2 * a))
+    print("x2 =", (-b - racine) / (2 * a))</pre>
+
+<h3 id="c2-4"><span class="sn">2.4</span>Opérateurs logiques <code>and</code>, <code>or</code>, <code>not</code></h3>
+<ul>
+<li><code>A and B</code> : vrai si <b>les deux</b> sont vraies (∧).</li>
+<li><code>A or B</code> : vrai si <b>au moins une</b> est vraie (∨).</li>
+<li><code>not A</code> : l'inverse de A (¬).</li>
+</ul>
+<table style="max-width:420px">
+<tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+</table>
+<pre class="py">x = 5
+print(x &gt; 0 and x &lt; 10)   # True : les deux conditions sont vraies
+print(0 &lt; x &lt; 10)         # True : Python accepte aussi cette écriture "mathématique"
+print(not (x &lt; 0))        # True</pre>
+<h4>Lois de De Morgan</h4>
+<div class="encadre definition"><span class="encadre-titre">Proposition</span>
+<code>not (A and B)</code> ⇔ <code>(not A) or (not B)</code><br>
+<code>not (A or B)</code> ⇔ <code>(not A) and (not B)</code><br>
+En mots : « nier un ET donne un OU des négations », et inversement.</div>
+<pre class="py">a, b = 3, 7
+print(not (a &gt; 0 and b &lt; 10))   # False
+print((a &lt;= 0) or (b &gt;= 10))    # False : même résultat (c'est la même condition !)</pre>
+
+<h3 id="c2-5" data-court="La boucle while"><span class="sn">2.5</span>La boucle <code>while</code> <span class="tag">tant que</span></h3>
+<p>Répète un bloc <b>tant que</b> la condition est vraie. On l'utilise quand on ne sait pas à l'avance combien de tours il faudra.</p>
+<pre class="py">i = 0
+while i &lt; 5:        # tant que i est plus petit que 5...
+    print(i)        # ...on affiche i (0, 1, 2, 3, 4)
+    i += 1          # ...et on augmente i (SINON : boucle infinie !)</pre>
+<div class="encadre attention"><span class="encadre-titre">Boucle infinie</span>Si rien dans la boucle ne finit par rendre la condition fausse, le programme tourne pour toujours.</div>
+<pre class="py" data-titre="Exemple : PGCD avec l'algorithme d'Euclide (~300 av. J.-C.)">x = int(input("x = "))
+y = int(input("y = "))
+while y &gt; 0:            # tant que y ≠ 0 :
+    x, y = y, x % y     #   x prend la valeur de y, y prend le reste de x ÷ y
+print("pgcd =", x)      # à la fin, le pgcd est dans x
+# ex : (112, 30) → (30, 22) → (22, 8) → (8, 6) → (6, 2) → (2, 0) → pgcd = 2</pre>
+<pre class="py" data-titre="Exemple : suite de Syracuse (Collatz)">n = int(input('entier strictement positif : '))
+while n != 1:
+    print(n)
+    if n % 2 == 0:      # si n est pair
+        n = n // 2      #   on divise par 2
+    else:               # sinon
+        n = n * 3 + 1   #   on fait 3n + 1
+print(n)                # affiche 1 (on conjecture qu'on y arrive toujours)</pre>
+
+<h3 id="c2-6"><span class="sn">2.6</span>La boucle <code>for</code> et <code>range</code></h3>
+<p>La boucle <code>for</code> fait prendre à une variable <b>chaque valeur d'une séquence</b>, l'une après l'autre. On l'utilise quand on sait combien de fois répéter.</p>
+<div class="tableau"><table>
+<tr><th>Appel</th><th>Valeurs générées</th></tr>
+<tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4 (de 0 à n-1)</td></tr>
+<tr><td><code>range(2, 6)</code></td><td>2, 3, 4, 5 (début inclus, fin <b>exclue</b>)</td></tr>
+<tr><td><code>range(0, 10, 3)</code></td><td>0, 3, 6, 9 (pas de 3)</td></tr>
+<tr><td><code>range(4, -1, -1)</code></td><td>4, 3, 2, 1, 0 (à rebours)</td></tr>
+</table></div>
+<pre class="py">for i in range(3):
+    print(i)            # 0, puis 1, puis 2
+
+total = 0
+for i in range(1, 11):  # i va de 1 à 10
+    total += i          # on additionne
+print(total)            # 55
+
+for _ in range(3):      # "_" = on n'a pas besoin de la variable
+    print("Hip hip hip hourra !")</pre>
+<pre class="py" data-titre="Exemple : suite de Fibonacci (0, 1, 1, 2, 3, 5, 8...)">n = int(input('nombre de termes : '))
+prec, succ = 0, 1               # F0 = 0 et F1 = 1
+print(prec)
+print(succ)
+for i in range(n - 2):          # il reste n-2 termes à calculer
+    prec, succ = succ, prec + succ   # chaque terme = somme des deux précédents
+    print(succ)</pre>
+<div class="encadre astuce"><span class="encadre-titre">while ou for ?</span><b>for</b> : nombre de répétitions connu (ou parcours d'une séquence). <b>while</b> : on répète jusqu'à ce qu'une condition change (nombre de tours inconnu).</div>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Fonctions</h2>
+<p class="chapitre-sous-titre">Définir, appeler, paramètres, return, portée des variables</p>
+<h3 id="c3-1"><span class="sn">3.1</span>Fonctions prédéfinies</h3>
+<p>Python fournit déjà beaucoup de fonctions : <code>print()</code>, <code>input()</code>, <code>abs()</code> (valeur absolue), <code>max()</code>, <code>min()</code>, <code>len()</code>, <code>float()</code>, <code>int()</code>, <code>type()</code>… et d'autres dans les modules (<code>math.sin</code>, <code>math.log</code>…).</p>
+
+<h3 id="c3-2"><span class="sn">3.2</span>Définir sa propre fonction</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>fonction</b> est un bloc de code <b>réutilisable</b> auquel on donne un nom. On la <b>définit</b> une seule fois avec <code>def</code>, puis on peut l'<b>appeler</b> autant de fois qu'on veut.</div>
+<pre class="py">def saluer(nom):                     # définition : "def", nom, paramètres, ":"
+    print(f"Bonjour, {nom} !")       # corps de la fonction (indenté)
+
+saluer("Mickael")                    # appel → Bonjour, Mickael !
+saluer("Alice")                      # 2e appel → Bonjour, Alice !</pre>
+<div class="encadre astuce"><span class="encadre-titre">Les f-strings</span><code>f"Bonjour, {nom} !"</code> : le <code>f</code> devant la chaîne permet d'y insérer la valeur d'une variable entre accolades.</div>
+<div class="encadre attention"><span class="encadre-titre">Ordre</span>Une fonction doit être <b>définie avant</b> d'être appelée dans le programme.</div>
+
+<h3 id="c3-3"><span class="sn">3.3</span>Séquence d'exécution</h3>
+<p>Le programme s'exécute ligne par ligne. Quand il rencontre un appel de fonction, il <b>saute</b> dans la fonction, exécute son corps, puis <b>revient</b> juste après l'appel.</p>
+<pre class="py">def dire_hello():
+    print("Hello")
+
+print("Avant")      # 1) affiche Avant
+dire_hello()        # 2) saute dans la fonction → affiche Hello
+print("Après")      # 3) revient ici → affiche Après</pre>
+
+<h3 id="c3-4"><span class="sn">3.4</span>Paramètres</h3>
+<ul>
+<li>Les <b>paramètres formels</b> sont les noms dans la définition (<code>x</code>, <code>y</code> ci-dessous).</li>
+<li>Les <b>paramètres effectifs</b> (ou arguments) sont les valeurs données lors de l'appel.</li>
+<li>L'appel doit respecter <b>l'ordre et le nombre</b> des paramètres. C'est comme une assignation : <code>x = 3</code>, <code>y = 4</code>.</li>
+</ul>
+<pre class="py">def multiplier(x, y):      # x et y : paramètres formels
+    print(x * y)
+
+multiplier(3, 4)           # x = 3, y = 4 → affiche 12
+a, b = 6, 4
+multiplier(a + b, a - b)   # les expressions sont d'abord calculées : x = 10, y = 2 → 20</pre>
+
+<h3 id="c3-5"><span class="sn">3.5</span>L'instruction <code>return</code></h3>
+<ul>
+<li><code>return valeur</code> <b>renvoie</b> un résultat à celui qui a appelé la fonction.</li>
+<li>Dès qu'un <code>return</code> est exécuté, la fonction <b>s'arrête</b> immédiatement.</li>
+<li>Sans <code>return</code>, la fonction renvoie la valeur spéciale <code>None</code> (« rien »).</li>
+</ul>
+<pre class="py">def carre(n):
+    return n * n        # renvoie n² à l'appelant
+
+res = carre(5)          # carre(5) est "remplacé" par 25
+print(res)              # 25
+print(carre(3) + 1)     # 10 : on peut utiliser le résultat dans un calcul</pre>
+<p>C'est l'équivalent d'une <b>fonction mathématique</b> f : ℝ → ℝ : x ↦ x² : la valeur renvoyée est « l'image » du paramètre.</p>
+
+<h3 id="c3-6"><span class="sn">3.6</span>Ne pas confondre <code>print</code> et <code>return</code></h3>
+<div class="grid2">
+<div class="encadre attention"><span class="encadre-titre">❌ print</span>Affiche à l'écran, c'est tout. La valeur est <b>perdue</b> pour le reste du programme.
+<pre class="py">def carre_print(n):
+    print(n * n)
+
+x = carre_print(4)  # affiche 16
+print(x)            # None !</pre></div>
+<div class="encadre astuce"><span class="encadre-titre">✅ return</span>Renvoie la valeur : on peut la <b>réutiliser</b> dans une expression.
+<pre class="py">def carre(n):
+    return n * n
+
+x = carre(4)        # n'affiche rien
+print(x + 1)        # 17</pre></div>
+</div>
+
+<h3 id="c3-7"><span class="sn">3.7</span>Exemples classiques</h3>
+<pre class="py" data-titre="PGCD">def pgcd(x, y):
+    """Calcule le pgcd de 2 entiers x et y positifs"""   # docstring : décrit la fonction
+    while y &gt; 0:
+        x, y = y, x % y
+    return x
+
+print('le pgcd de 112 et de 30 vaut :', pgcd(112, 30))   # 2</pre>
+<pre class="py" data-titre="Fibonacci">def fibo(n):
+    """Renvoie le n-ième nombre de Fibonacci (fibo(0) = 0, fibo(1) = 1)."""
+    if n &lt; 0:
+        return None                       # pas défini pour n négatif
+    res, suivant = 0, 1
+    for _ in range(n):                    # on avance n fois dans la suite
+        res, suivant = suivant, res + suivant
+    return res
+
+print(pgcd(fibo(4), fibo(6)))   # les fonctions se combinent : pgcd(3, 8) = 1</pre>
+<pre class="py" data-titre="Fonction booléenne et fonction sans paramètre">def est_pair(n):
+    return n % 2 == 0     # renvoie directement True ou False
+
+if est_pair(6):           # s'utilise naturellement dans un if
+    print("6 est pair")
+
+def afficher_titre():     # pas de paramètre : parenthèses vides
+    print("=== MON PROGRAMME ===")
+
+afficher_titre()</pre>
+
+<h3 id="c3-8" data-court="Annotations de type"><span class="sn">3.8</span>Annotations de type <span class="tag">facultatif</span></h3>
+<pre class="py">def aire_rectangle(longueur: float, largeur: float) -&gt; float:
+    return longueur * largeur
+# ": float" indique le type attendu des paramètres, "-&gt; float" le type renvoyé.
+# C'est une aide à la lecture : Python NE vérifie PAS ces types à l'exécution.</pre>
+
+<h3 id="c3-9"><span class="sn">3.9</span>Variables locales et globales, portée</h3>
+<div class="encadre definition"><span class="encadre-titre">Définitions</span>
+<ul>
+<li><b>Variable locale</b> : créée dans une fonction, elle n'existe <b>que dans cette fonction</b> (pendant son exécution).</li>
+<li><b>Variable globale</b> : créée en dehors des fonctions, visible partout (sauf si une locale du même nom la « masque »).</li>
+<li><b>Portée</b> : la zone du code où une variable est visible.</li>
+</ul></div>
+<pre class="py">x = 10              # x globale
+
+def f():
+    x = 5           # nouvelle x LOCALE (masque la globale)
+    print(x)        # 5
+
+f()
+print(x)            # 10 : la globale n'a pas été modifiée</pre>
+<h4>La règle LEGB</h4>
+<p>Quand Python cherche un nom, il regarde dans cet ordre : <b>L</b>ocal (la fonction) → <b>E</b>nclosing (fonction englobante) → <b>G</b>lobal (le module) → <b>B</b>uilt-in (fonctions intégrées comme <code>print</code>).</p>
+<pre class="py">def outer():
+    x = "enclosing"
+    def inner():        # fonction définie dans une fonction
+        print(x)        # pas de x local → Python le trouve dans outer (E)
+    inner()
+
+outer()                 # affiche enclosing</pre>
+</section>
+
+<section class="chapitre" id="c4">
+<h2>Séquences</h2>
+<p class="chapitre-sous-titre">Chaînes, listes, tuples, indices, tranches, références, compréhensions</p>
+<h3 id="c4-1"><span class="sn">4.1</span>Les trois séquences : <code>str</code>, <code>list</code>, <code>tuple</code></h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>séquence</b> est une suite <b>ordonnée</b> d'éléments, numérotés à partir de 0.</div>
+<div class="tableau"><table>
+<tr><th>Type</th><th>Syntaxe</th><th>Contenu</th><th>Modifiable ?</th></tr>
+<tr><td><code>str</code></td><td><code>"Python"</code></td><td>des caractères</td><td>❌ <b>immuable</b></td></tr>
+<tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>n'importe quoi</td><td>✅ <b>muable</b></td></tr>
+<tr><td><code>tuple</code></td><td><code>(10, 20, 30)</code></td><td>n'importe quoi</td><td>❌ <b>immuable</b></td></tr>
+</table></div>
+<div class="encadre retenir"><span class="encadre-titre">Muable / immuable</span><b>Muable</b> = on peut modifier l'objet après sa création (ajouter, changer un élément). <b>Immuable</b> = impossible ; on doit créer un nouvel objet. On utilise un tuple pour des données fixes, une liste pour des données qui évoluent.</div>
+<pre class="py">L = [1, 2, 3]
+L.append(4)          # ajoute 4 à la fin → [1, 2, 3, 4]
+L[0] = -1            # remplace le 1er élément → [-1, 2, 3, 4]
+
+T = (10, 20, 30)
+# T[0] = 100         # ERREUR : un tuple ne se modifie pas
+print(len(T))        # 3 : len() donne la longueur
+
+s = "Python"
+# s[0] = "J"         # ERREUR : une chaîne non plus
+s = "J" + s[1:]      # mais on peut créer une NOUVELLE chaîne → "Jython"</pre>
+<p>Listes et tuples sont <b>hétérogènes</b> : ils peuvent mélanger les types, et même contenir d'autres listes/tuples : <code>['bonjour', 14, 3.14, True]</code>, <code>[(1, 2), (3, 4)]</code>.</p>
+
+<h3 id="c4-2"><span class="sn">4.2</span>Indices (positions)</h3>
+<p>On accède à un élément avec <code>sequence[indice]</code>. Les indices vont de <b>0</b> à <b>n − 1</b> (n = longueur). Les indices <b>négatifs</b> comptent depuis la fin.</p>
+<table style="text-align:center;max-width:520px">
+<tr><th>caractère</th><td>P</td><td>y</td><td>t</td><td>h</td><td>o</td><td>n</td></tr>
+<tr><th>indice positif</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>indice négatif</th><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+</table>
+<pre class="py">s = "Python"
+print(s[0])      # 'P' : premier élément
+print(s[-1])     # 'n' : dernier élément
+print(len(s))    # 6
+# print(s[6])    # ERREUR IndexError : le dernier indice est 5 !</pre>
+
+<h3 id="c4-3"><span class="sn">4.3</span>Tranches (slicing)</h3>
+<p>Syntaxe : <code>sequence[début:fin:pas]</code>. Le <b>début est inclus, la fin est exclue</b>. Une tranche crée une <b>nouvelle</b> séquence.</p>
+<pre class="py">s = [0, 1, 2, 3, 4, 5]
+print(s[1:4])     # [1, 2, 3]       : indices 1, 2, 3 (4 exclu)
+print(s[:3])      # [0, 1, 2]       : début omis = depuis le début
+print(s[3:])      # [3, 4, 5]       : fin omise = jusqu'à la fin
+print(s[::2])     # [0, 2, 4]       : un élément sur deux
+print(s[::-1])    # [5, 4, 3, 2, 1, 0] : astuce pour INVERSER
+print("Bonjour"[1:4])   # 'onj' : marche aussi sur les chaînes</pre>
+
+<h3 id="c4-4"><span class="sn">4.4</span>Parcours et opérateur <code>in</code></h3>
+<pre class="py"># Usage 1 : parcourir une séquence avec for
+for lettre in "Python":
+    print(lettre)                      # P, y, t, h, o, n
+
+# Usage 2 : tester l'appartenance
+voyelles = ['a', 'e', 'i', 'o', 'u', 'y']
+print('e' in voyelles)                 # True
+print('z' not in voyelles)             # True
+
+# Parcourir avec les indices quand on en a besoin
+L = [10, 20, 30]
+for i in range(len(L)):
+    print("indice", i, "valeur", L[i])</pre>
+
+<h3 id="c4-5" data-court="Listes et références"><span class="sn">4.5</span>Listes et références <span class="tag">très important</span></h3>
+<div class="encadre attention"><span class="encadre-titre">Le piège des listes partagées</span>Une variable de liste contient une <b>référence</b> (une adresse, un « pointeur ») vers la liste en mémoire. <code>B = A</code> copie la <b>référence</b>, pas le contenu : A et B sont <b>la même liste</b> !</div>
+<pre class="py">A = [1, 2, 3, 4]
+B = A            # B et A désignent LA MÊME liste
+B[0] = -1
+print(A)         # [-1, 2, 3, 4]  ← A a changé aussi !
+
+C = A.copy()     # vraie copie (ou A[:])
+C[0] = 99
+print(A)         # [-1, 2, 3, 4]  ← A n'a pas changé</pre>
+<h4>Égalité <code>==</code> ou identité <code>is</code> ?</h4>
+<pre class="py">a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+print(a == b)    # True  : même CONTENU
+print(a is b)    # False : deux objets DIFFÉRENTS en mémoire
+print(a is c)    # True  : le MÊME objet</pre>
+<h4>Listes passées en paramètre</h4>
+<pre class="py">def modifie(liste):
+    liste.append(4)      # modifie la liste d'origine (la fonction reçoit la référence)
+
+a = [1, 2, 3]
+modifie(a)
+print(a)                 # [1, 2, 3, 4] : la liste a été modifiée par la fonction
+
+def change(n):
+    n = n + 1            # un int est immuable : seule la variable locale change
+
+x = 5
+change(x)
+print(x)                 # 5 : inchangé</pre>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Objets <b>muables</b> (listes, dict, set) : une fonction <b>peut</b> les modifier (passage « par référence »). Objets <b>immuables</b> (int, float, str, tuple) : une fonction ne peut pas modifier l'original (passage « par valeur »). Astuce : visualise ça sur <a href="https://pythontutor.com" target="_blank">Python Tutor</a>.</div>
+
+<h3 id="c4-6"><span class="sn">4.6</span>Méthodes utiles</h3>
+<h4>Sur les chaînes (elles renvoient une NOUVELLE chaîne)</h4>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Rôle</th><th>Exemple</th></tr>
+<tr><td><code>s.lower()</code> / <code>s.upper()</code></td><td>minuscules / majuscules</td><td><code>"Abc".upper()</code> → <code>"ABC"</code></td></tr>
+<tr><td><code>s.strip()</code></td><td>enlève les espaces (et <code>\n</code>) autour</td><td><code>"  hi \n".strip()</code> → <code>"hi"</code></td></tr>
+<tr><td><code>s.replace(a, b)</code></td><td>remplace a par b</td><td><code>"papa".replace("p","t")</code> → <code>"tata"</code></td></tr>
+<tr><td><code>s.find(x)</code></td><td>indice de la 1re occurrence (-1 si absent)</td><td><code>"hello".find("l")</code> → <code>2</code></td></tr>
+<tr><td><code>s.split(sep)</code></td><td>découpe en liste</td><td><code>"a,b,c".split(",")</code> → <code>['a','b','c']</code></td></tr>
+<tr><td><code>sep.join(L)</code></td><td>colle les éléments de L avec sep</td><td><code>"-".join(['a','b'])</code> → <code>"a-b"</code></td></tr>
+<tr><td><code>s.startswith(x)</code> / <code>s.endswith(x)</code></td><td>commence / finit par x ?</td><td><code>"test.py".endswith(".py")</code> → <code>True</code></td></tr>
+</table></div>
+<h4>Sur les listes (elles modifient la liste <b>en place</b>)</h4>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Rôle</th></tr>
+<tr><td><code>L.append(x)</code></td><td>ajoute x à la fin</td></tr>
+<tr><td><code>L.insert(i, x)</code></td><td>insère x à l'indice i</td></tr>
+<tr><td><code>L.remove(x)</code></td><td>supprime la 1re occurrence de x</td></tr>
+<tr><td><code>L.pop(i)</code></td><td>retire <b>et renvoie</b> l'élément d'indice i (le dernier par défaut)</td></tr>
+<tr><td><code>L.index(x)</code> / <code>L.count(x)</code></td><td>indice de x / nombre d'occurrences de x</td></tr>
+<tr><td><code>L.sort()</code> / <code>L.reverse()</code></td><td>trie / inverse la liste</td></tr>
+<tr><td><code>L.copy()</code> / <code>L.clear()</code></td><td>renvoie une copie / vide la liste</td></tr>
+</table></div>
+<pre class="py">L = [3, 1, 2]
+L.sort()
+print(L)               # [1, 2, 3]
+# ATTENTION : L = L.sort() met None dans L, car sort() ne renvoie rien !
+dernier = L.pop()      # retire 3 et le renvoie
+print(dernier, L)      # 3 [1, 2]</pre>
+
+<h3 id="c4-7"><span class="sn">4.7</span>Compréhensions de listes</h3>
+<p>Une manière <b>courte</b> de construire une liste à partir d'une boucle :</p>
+<div class="encadre definition"><span class="encadre-titre">Syntaxe</span><code>[expression for variable in iterable if condition]</code> &nbsp;(le <code>if</code> est facultatif)</div>
+<div class="grid2">
+<pre class="py" data-titre="Version boucle classique">carres = []
+for x in range(10):
+    carres.append(x ** 2)</pre>
+<pre class="py" data-titre="Version compréhension">carres = [x ** 2 for x in range(10)]
+# [0, 1, 4, 9, ..., 81]</pre>
+</div>
+<pre class="py">pairs = [x for x in range(20) if x % 2 == 0]        # [0, 2, 4, ..., 18]
+majuscules = [mot.upper() for mot in ["a", "b"]]   # ['A', 'B']</pre>
+</section>
+
+<section class="chapitre" id="c5">
+<h2>Tris</h2>
+<p class="chapitre-sous-titre">Le problème du tri, tri à bulles, tri par insertion</p>
+<h3 id="c5-1"><span class="sn">5.1</span>Le problème du tri</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span><b>Trier</b> une collection, c'est réorganiser ses éléments selon un ordre (par exemple croissant).</div>
+<p><b>Pourquoi c'est important ?</b> Une liste triée permet de chercher beaucoup plus vite (recherche dichotomique), facilite d'autres algorithmes (supprimer les doublons, fusionner) et le tri est partout : bases de données, affichage, moteurs de recherche… Historiquement : tri de cartes perforées dans les années 1950, puis invention de nombreux algorithmes dans les années 60-70 (dont le <i>quicksort</i> de Tony Hoare en 1960).</p>
+<pre class="py" data-titre="Les outils intégrés de Python">L = [5, 2, 9, 1]
+L.sort()                 # trie L EN PLACE (modifie L) → [1, 2, 5, 9]
+L.sort(reverse=True)     # ordre décroissant → [9, 5, 2, 1]
+M = sorted([3, 1, 2])    # (bonus) sorted() renvoie une NOUVELLE liste triée</pre>
+<p>Mais au cours, on veut surtout <b>comprendre comment</b> trier, en écrivant les algorithmes nous-mêmes.</p>
+
+<h3 id="c5-2"><span class="sn">5.2</span>Tri à bulles (bubble sort)</h3>
+<div class="encadre retenir"><span class="encadre-titre">Principe</span>On compare chaque paire d'éléments <b>voisins</b> et on les <b>échange</b> s'ils sont dans le mauvais ordre. Après le 1er passage, le plus grand élément est « remonté » à la fin (comme une bulle). On recommence sur le reste.</div>
+<pre class="py">def tri_bulle(tab):
+    n = len(tab)
+    for i in range(n):                  # on fait n passages
+        for j in range(0, n - i - 1):   # les i derniers sont déjà à leur place
+            if tab[j] &gt; tab[j + 1]:     # deux voisins dans le mauvais ordre ?
+                tab[j], tab[j + 1] = tab[j + 1], tab[j]   # on les échange
+
+L = [5, 1, 4, 2]
+tri_bulle(L)        # la fonction modifie la liste (pas de return)
+print(L)            # [1, 2, 4, 5]</pre>
+<div class="trace">Liste de départ : [5, 1, 4, 2]
+Passage i=0 : [<span class="hl">1, 5</span>, 4, 2] → [1, <span class="hl">4, 5</span>, 2] → [1, 4, <span class="hl">2, 5</span>]   (5 est à sa place)
+Passage i=1 : [1, 4, 2, 5] → [1, <span class="hl">2, 4</span>, 5]                  (4 est à sa place)
+Passage i=2 : [1, 2, 4, 5]  (rien à échanger)                → trié !</div>
+
+<h3 id="c5-3"><span class="sn">5.3</span>Tri par insertion</h3>
+<div class="encadre retenir"><span class="encadre-titre">Principe</span>Comme quand on trie des <b>cartes à jouer</b> dans sa main : on prend les éléments un par un et on <b>insère</b> chacun à sa place dans la partie <b>déjà triée</b> (à gauche), en décalant les plus grands vers la droite.</div>
+<pre class="py">def tri_insertion(tab):
+    for i in range(1, len(tab)):        # tab[0:i] est déjà trié
+        cle = tab[i]                    # l'élément à insérer
+        j = i - 1
+        while j &gt;= 0 and tab[j] &gt; cle:  # tant que l'élément à gauche est plus grand...
+            tab[j + 1] = tab[j]         # ...on le décale d'une case vers la droite
+            j -= 1
+        tab[j + 1] = cle                # on dépose la clé dans le trou libéré</pre>
+<div class="trace">Départ    : [5 | 1, 4, 2]       partie triée = [5]
+Insérer 1 : [1, 5 | 4, 2]       1 passe devant 5
+Insérer 4 : [1, 4, 5 | 2]       4 se glisse entre 1 et 5
+Insérer 2 : [1, 2, 4, 5]        2 se glisse entre 1 et 4 → trié !</div>
+
+<h3 id="c5-4"><span class="sn">5.4</span>Comparaison et aperçu des tris plus rapides</h3>
+<div class="tableau"><table>
+<tr><th>Tri</th><th>Idée</th><th>Complexité (pire cas)</th></tr>
+<tr><td>À bulles</td><td>échanges de voisins</td><td>O(n²)</td></tr>
+<tr><td>Par insertion</td><td>insérer dans la partie triée</td><td>O(n²) – mais rapide sur des listes presque triées</td></tr>
+<tr><td>Rapide (quicksort)</td><td>pivot + récursivité (voir <a href="#c8">ch. 8</a>)</td><td>O(n log n) en moyenne, O(n²) au pire</td></tr>
+<tr><td>Fusion (merge sort)</td><td>couper en deux, trier, fusionner</td><td>O(n log n)</td></tr>
+</table></div>
+<div class="encadre astuce"><span class="encadre-titre">Lire O(n²)</span>« Le temps grandit comme le carré de la taille » : doubler la liste ≈ quatre fois plus de travail. Ces notions sont détaillées dans le chapitre Complexité du cours.</div>
+</section>
+
+<section class="chapitre" id="c6">
+<h2>Fichiers et matrices</h2>
+<p class="chapitre-sous-titre">Lire et écrire des fichiers texte, listes de listes</p>
+<h3 id="c6-1"><span class="sn">6.1</span>Ouvrir un fichier : <code>open()</code></h3>
+<p><code>open(nom, mode)</code> ouvre un fichier et renvoie un objet fichier. Les modes principaux :</p>
+<div class="tableau"><table>
+<tr><th>Mode</th><th>Signification</th></tr>
+<tr><td><code>"r"</code></td><td><b>lecture</b> (read) – mode par défaut. Erreur si le fichier n'existe pas.</td></tr>
+<tr><td><code>"w"</code></td><td><b>écriture</b> (write) – crée le fichier, ou <b>efface</b> son contenu s'il existe déjà !</td></tr>
+<tr><td><code>"a"</code> (bonus)</td><td>ajout (append) – écrit à la fin sans effacer.</td></tr>
+</table></div>
+
+<h3 id="c6-2"><span class="sn">6.2</span>Écrire dans un fichier</h3>
+<pre class="py">f = open("notes.txt", "w", encoding="utf-8")   # encoding : pour bien gérer les accents
+f.write("Bonjour\n")             # write n'ajoute PAS de retour à la ligne tout seul
+f.write("Ligne suivante\n")      # d'où le \n à la fin
+f.close()                        # on FERME le fichier (sinon les données peuvent être perdues)</pre>
+<div class="encadre attention"><span class="encadre-titre">write n'accepte que du texte</span><code>f.write(42)</code> donne une erreur. Il faut écrire <code>f.write(str(42) + "\n")</code>.</div>
+
+<h3 id="c6-3"><span class="sn">6.3</span>Lire un fichier</h3>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Renvoie</th></tr>
+<tr><td><code>f.read()</code></td><td>tout le contenu en <b>une seule chaîne</b></td></tr>
+<tr><td><code>f.readline()</code></td><td>la <b>ligne suivante</b> (une chaîne)</td></tr>
+<tr><td><code>f.readlines()</code></td><td>une <b>liste</b> de toutes les lignes</td></tr>
+<tr><td><code>for ligne in f:</code></td><td>parcourt les lignes une par une (le plus courant)</td></tr>
+</table></div>
+<pre class="py">f = open("notes.txt", "r")
+for ligne in f:
+    print(ligne.strip())     # strip() enlève le "\n" à la fin de chaque ligne
+f.close()
+
+f = open("notes.txt", "r")
+lignes = f.readlines()       # ['Bonjour\n', 'Ligne suivante\n']
+for l in lignes:
+    print(l.upper())
+f.close()</pre>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Chaque ligne lue se termine par le caractère <code>\n</code>. Pense à <code>.strip()</code> ! Et pour obtenir des nombres : <code>int(ligne)</code> ou <code>float(ligne)</code>.</div>
+
+<h3 id="c6-4" data-court="La syntaxe with ... as"><span class="sn">6.4</span>La syntaxe <code>with ... as</code> <span class="tag">recommandée</span></h3>
+<p>Elle <b>ferme automatiquement</b> le fichier à la fin du bloc, même en cas d'erreur. Plus sûr et plus lisible.</p>
+<pre class="py">with open("notes.txt", "r") as f:      # f est le fichier ouvert
+    for ligne in f:
+        print(ligne.strip())
+# ici, le fichier est déjà fermé automatiquement
+
+with open("log.txt", "w") as f:
+    f.write("Début du programme\n")</pre>
+<pre class="py" data-titre="Exemple : somme des nombres d'un fichier (un nombre par ligne)">total = 0
+with open("nombres.txt") as f:
+    for ligne in f:
+        total += int(ligne)      # int() tolère le \n final
+print("Somme :", total)</pre>
+
+<h3 id="c6-5"><span class="sn">6.5</span>Représenter une matrice</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>matrice</b> (tableau à 2 dimensions) se représente par une <b>liste de listes</b> : chaque sous-liste est une <b>ligne</b>. On accède à un élément avec <b>deux indices</b> : <code>matrice[ligne][colonne]</code>.</div>
+<pre class="py">matrice = [
+    [1, 2, 3],     # ligne 0
+    [4, 5, 6],     # ligne 1
+    [7, 8, 9]      # ligne 2
+]
+print(matrice[1][2])     # 6 : ligne 1, colonne 2
+print(matrice[0])        # [1, 2, 3] : toute la ligne 0
+print(len(matrice))      # 3 lignes ; len(matrice[0]) = 3 colonnes
+
+# Parcours complet : deux boucles imbriquées
+for ligne in matrice:
+    for val in ligne:
+        print(val, end=" ")   # end=" " : pas de retour à la ligne entre les valeurs
+    print()                   # retour à la ligne après chaque ligne
+
+# Parcours avec indices
+for i in range(len(matrice)):
+    for j in range(len(matrice[i])):
+        print(f"[{i}][{j}] = {matrice[i][j]}")</pre>
+<div class="encadre attention"><span class="encadre-titre">Créer une matrice de zéros (lien avec les références)</span>
+<pre class="py">bonne = [[0] * 3 for _ in range(3)]   # ✅ 3 lignes DIFFÉRENTES
+piege = [[0] * 3] * 3                  # ❌ 3 fois la MÊME ligne (même référence)
+piege[0][0] = 1
+print(piege)    # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]  ← les 3 lignes ont changé !</pre></div>
+
+<h3 id="c6-6"><span class="sn">6.6</span>Exemples : carré magique, rotation, symétrie</h3>
+<div class="encadre definition"><span class="encadre-titre">Carré magique</span>Matrice d'entiers positifs où les sommes de chaque <b>ligne</b>, chaque <b>colonne</b> et des deux <b>diagonales</b> sont toutes égales. Exemple : <code>[[2,7,6],[9,5,1],[4,3,8]]</code> (somme 15 partout).</div>
+<pre class="py" data-titre="Vérifier qu'un carré est magique">def est_magique(carre):
+    n = len(carre)
+    cible = sum(carre[0])                                   # somme de la 1re ligne
+    for i in range(n):
+        if sum(carre[i]) != cible:                          # somme de la ligne i
+            return False
+        if sum(carre[k][i] for k in range(n)) != cible:     # somme de la colonne i
+            return False
+    diag1 = sum(carre[i][i] for i in range(n))              # diagonale ↘
+    diag2 = sum(carre[i][n - 1 - i] for i in range(n))      # diagonale ↙
+    return diag1 == cible and diag2 == cible
+
+print(est_magique([[2, 7, 6], [9, 5, 1], [4, 3, 8]]))       # True</pre>
+<pre class="py" data-titre="Rotation de 90° vers la droite (solution du cours)">def rotation(carre):
+    """renvoie l'image de la matrice carre par rotation de 90 degrés à droite"""
+    n = len(carre)
+    # la nouvelle ligne j = la colonne j de l'ancienne, lue de BAS en HAUT
+    return [[carre[i][j] for i in range(n - 1, -1, -1)] for j in range(n)]
+
+# [[2,7,6],[9,5,1],[4,3,8]]  devient  [[4,9,2],[3,5,7],[8,1,6]]</pre>
+<pre class="py" data-titre="Symétrie verticale (effet miroir gauche ↔ droite)">def symetrie_verticale(carre):
+    n = len(carre)
+    # chaque ligne i est lue de DROITE à GAUCHE
+    return [[carre[i][j] for j in range(n - 1, -1, -1)] for i in range(n)]
+
+# [[2,7,6],[9,5,1],[4,3,8]]  devient  [[6,7,2],[1,5,9],[8,3,4]]</pre>
+</section>
+
+<section class="chapitre" id="c7">
+<h2>Ensembles et dictionnaires</h2>
+<p class="chapitre-sous-titre">set, dict, opérations, parcours, exemples classiques</p>
+<h3 id="c7-1"><span class="sn">7.1</span>Les ensembles (<code>set</code>)</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Un <b>ensemble</b> stocke des éléments <b>uniques</b> (pas de doublons) et <b>non ordonnés</b> (pas d'indices !). Comme les ensembles en maths.</div>
+<pre class="py">a = set([1, 2, 3, 2, 1])     # à partir d'une liste : les doublons disparaissent
+print(a)                     # {1, 2, 3}
+b = {'a', 'b', 'c'}          # écriture directe avec des accolades
+vide = set()                 # ⚠️ ensemble vide : set(), PAS {} (ça, c'est un dict vide)
+
+a.add(4)                     # ajoute un élément → {1, 2, 3, 4}
+a.add(2)                     # déjà présent : aucun effet
+a.remove(1)                  # retire un élément (erreur s'il est absent)
+if 2 in a:                   # test d'appartenance (très rapide)
+    print("2 est présent")
+print(len(a))                # 3
+# print(a[0])                # ERREUR : pas d'indice dans un set</pre>
+
+<h3 id="c7-2"><span class="sn">7.2</span>Opérations ensemblistes</h3>
+<div class="tableau"><table>
+<tr><th>Opération</th><th>Python</th><th>Avec A={1,2,3}, B={3,4,5}</th></tr>
+<tr><td>Union (A ∪ B)</td><td><code>A | B</code></td><td>{1, 2, 3, 4, 5}</td></tr>
+<tr><td>Intersection (A ∩ B)</td><td><code>A &amp; B</code></td><td>{3}</td></tr>
+<tr><td>Différence (A \ B)</td><td><code>A - B</code></td><td>{1, 2}</td></tr>
+</table></div>
+<pre class="py" data-titre="Exemple : lettres communes à deux mots">def lettres_communes(mot1, mot2):
+    return list(set(mot1) &amp; set(mot2))    # intersection des ensembles de lettres
+
+print(lettres_communes("pomme", "banane"))   # ['e']</pre>
+<pre class="py" data-titre="Exemple : mots distincts d'un fichier, triés">with open('exemple.txt') as f:
+    mots_valides = set(f.read().split())   # split() découpe en mots, set() enlève les doublons
+liste_mots = list(mots_valides)            # un set n'est pas ordonné → on passe par une liste
+liste_mots.sort()                          # pour pouvoir trier</pre>
+
+<h3 id="c7-3"><span class="sn">7.3</span>Les dictionnaires (<code>dict</code>)</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Un <b>dictionnaire</b> associe des <b>clés</b> à des <b>valeurs</b> (comme un vrai dictionnaire : mot → définition). Chaque clé est <b>unique</b>. On accède aux valeurs par la clé, pas par un indice.</div>
+<pre class="py">personne = {
+    "nom": "Alice",          # clé "nom"  → valeur "Alice"
+    "age": 30,
+    "ville": "Paris"
+}
+print(personne["nom"])       # Alice : accès par la clé
+personne["age"] = 31         # MODIFIE la valeur (la clé existe déjà)
+personne["email"] = "alice@mail.com"   # AJOUTE une nouvelle paire (clé absente)
+# print(personne["tel"])     # ERREUR KeyError : clé inexistante
+d = {}                       # dictionnaire vide</pre>
+
+<h3 id="c7-4"><span class="sn">7.4</span>Méthodes et parcours</h3>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Renvoie</th></tr>
+<tr><td><code>d.keys()</code></td><td>toutes les clés</td></tr>
+<tr><td><code>d.values()</code></td><td>toutes les valeurs</td></tr>
+<tr><td><code>d.items()</code></td><td>toutes les paires <code>(clé, valeur)</code></td></tr>
+</table></div>
+<pre class="py">for cle in personne:                     # parcourir un dict = parcourir ses CLÉS
+    print(cle)
+
+for cle, valeur in personne.items():     # parcourir les paires
+    print(cle, ":", valeur)
+
+if "nom" in personne:                    # in teste la présence d'une CLÉ
+    print("Nom trouvé")</pre>
+
+<h3 id="c7-5"><span class="sn">7.5</span>Règles sur les types</h3>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>
+<ul>
+<li><code>set</code> et <code>dict</code> sont <b>muables</b> et <b>hétérogènes</b> (valeurs de types variés, y compris des listes, des dict…).</li>
+<li>Mais les <b>clés</b> d'un dict (et les éléments d'un set) doivent être <b>immuables</b> : <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>. Une liste ne peut pas être une clé.</li>
+</ul></div>
+<pre class="py">ang2fr = {'one': 'un', 'two': 'deux', 'three': 'trois'}
+d = {'ent': 1, 'liste': [1, 2, 3], (1, 2): 3.14, 'dic': ang2fr}   # OK : (1, 2) est un tuple
+# d[[1, 2]] = 0     # ERREUR : une liste ne peut pas être une clé</pre>
+<div class="encadre attention"><span class="encadre-titre">Ne pas modifier pendant qu'on parcourt</span>Dans une boucle <code>for</code> sur un set ou un dict, on ne peut <b>pas ajouter ni supprimer</b> d'éléments de cette même collection → erreur à l'exécution.
+<pre class="py">s = {'a', 'b', 'c', 'd', 'e'}
+# for i in s:
+#     if i in 'aeiouy': s.remove(i)        # ERREUR
+s = {i for i in s if i not in 'aeiouy'}    # ✅ on construit un nouvel ensemble</pre></div>
+
+<h3 id="c7-6"><span class="sn">7.6</span>Exemples classiques</h3>
+<pre class="py" data-titre="Histogramme : compter les lettres">def histogramme(s):
+    """Renvoie le dictionnaire des lettres de s avec leur fréquence."""
+    d = {}                   # dictionnaire vide
+    for c in s:              # pour chaque caractère
+        if c not in d:       # 1re fois qu'on le voit :
+            d[c] = 1         #   on le compte 1 fois
+        else:                # déjà vu :
+            d[c] += 1        #   on augmente son compteur
+    return d
+
+print(histogramme("banane"))   # {'b': 1, 'a': 2, 'n': 2, 'e': 1}</pre>
+<pre class="py" data-titre="Listes d'amis : dictionnaire de sets">def construction_dict_amis(liste_amis):
+    """liste_amis : liste de couples (p1, p2) : p1 déclare p2 comme ami"""
+    amis = {}
+    for prenom1, prenom2 in liste_amis:      # on "déballe" chaque tuple
+        if prenom1 not in amis:
+            amis[prenom1] = {prenom2}        # nouvel ensemble d'amis
+        else:
+            amis[prenom1].add(prenom2)       # sans effet si déjà présent
+        if prenom2 not in amis:
+            amis[prenom2] = set()            # prenom2 existe aussi, même sans ami déclaré
+    return amis
+
+print(construction_dict_amis([("Bob", "Ana"), ("Bob", "Léo"), ("Ana", "Léo")]))
+# {'Bob': {'Ana', 'Léo'}, 'Ana': {'Léo'}, 'Léo': set()}</pre>
+<pre class="py" data-titre="Inverser un dictionnaire (index inversé)">def inverse_dict(d):
+    """Pour chaque valeur de d, la liste des clés qui y mènent."""
+    inv = {}
+    for k in d:
+        val = d[k]
+        if val not in inv:
+            inv[val] = [k]        # 1re clé pour cette valeur
+        else:
+            inv[val].append(k)    # on ajoute la clé à la liste
+    return inv
+
+print(inverse_dict({'m': 1, 'n': 2, 'e': 4, 't': 1, 'v': 1}))
+# {1: ['m', 't', 'v'], 2: ['n'], 4: ['e']}</pre>
+</section>
+
+<section class="chapitre" id="c8">
+<h2>Récursivité</h2>
+<p class="chapitre-sous-titre">Fonctions qui s'appellent elles-mêmes, induction, exemples célèbres</p>
+<h3 id="c8-1"><span class="sn">8.1</span>L'idée de la récursivité</h3>
+<p>Une définition est <b>récursive</b> quand elle fait référence à elle-même. Exemples de la vie courante :</p>
+<ul>
+<li>« Mes ancêtres sont mes parents, ainsi que tous <b>leurs ancêtres</b>. »</li>
+<li>« Monter un escalier de n marches = monter une marche, puis monter <b>un escalier de n − 1 marches</b>. »</li>
+<li>« Un dossier contient des fichiers ou <b>d'autres dossiers</b>. »</li>
+</ul>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>fonction récursive</b> est une fonction qui <b>s'appelle elle-même</b> sur un problème plus petit. Elle contient toujours :
+<ul><li>un (ou plusieurs) <b>cas de base</b> : la condition d'arrêt, résolue directement ;</li>
+<li>un (ou plusieurs) <b>appels récursifs</b> sur un problème plus petit, qui se rapproche du cas de base.</li></ul></div>
+<div class="encadre attention"><span class="encadre-titre">Sans cas de base</span>La fonction s'appelle à l'infini → Python s'arrête avec une erreur <code>RecursionError</code>.</div>
+
+<h3 id="c8-2"><span class="sn">8.2</span>Premier exemple : multiplier avec des additions</h3>
+<p>On veut calculer a × b sans utiliser <code>*</code>. Idée : <b>a × b = a + a × (b − 1)</b>, et a × 0 = 0.</p>
+<div class="grid2">
+<pre class="py" data-titre="Version itérative (boucle)">def multiplication_iterative(a, b):
+    result = 0
+    for _ in range(b):      # on ajoute a, b fois
+        result += a
+    return result</pre>
+<pre class="py" data-titre="Version récursive">def multiplication_recursive(a, b):
+    if b == 0:              # cas de base
+        return 0
+    else:                   # appel récursif (b plus petit)
+        return a + multiplication_recursive(a, b - 1)</pre>
+</div>
+
+<h3 id="c8-3"><span class="sn">8.3</span>La factorielle et la pile d'appels</h3>
+<p>n! = 1 × 2 × … × n (nombre de façons d'ordonner n objets). Définition récursive : <b>0! = 1</b> et <b>n! = n × (n − 1)!</b> si n &gt; 0.</p>
+<pre class="py">def factorielle(n):
+    if n == 0:                          # cas de base
+        return 1
+    else:
+        return n * factorielle(n - 1)   # appel récursif
+
+print(factorielle(4))   # 24</pre>
+<p>Chaque appel garde <b>son propre</b> <code>n</code>. Les appels s'<b>empilent</b> jusqu'au cas de base, puis se <b>dépilent</b> en calculant les résultats :</p>
+<div class="grid2">
+<div><b>Descente (empilement)</b>
+<div class="stack"><div>factorielle(4) → 4 * factorielle(3)</div><div>factorielle(3) → 3 * factorielle(2)</div><div>factorielle(2) → 2 * factorielle(1)</div><div>factorielle(1) → 1 * factorielle(0)</div><div>factorielle(0) → 1  ✔ cas de base</div></div></div>
+<div><b>Remontée (dépilement)</b>
+<div class="trace">factorielle(0) = 1
+factorielle(1) = 1 * 1 = 1
+factorielle(2) = 2 * 1 = 2
+factorielle(3) = 3 * 2 = 6
+factorielle(4) = 4 * 6 = 24</div></div>
+</div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>La taille de la pile d'appels est proportionnelle à n : chaque appel reste « en attente » du résultat du suivant.</div>
+<h4>Ordre d'exécution : qu'affiche cette fonction ?</h4>
+<pre class="py">def rec(n):
+    if n &gt; 0:
+        print('a')     # avant l'appel récursif → à la descente
+        rec(n - 1)
+        print('b')     # après l'appel récursif → à la remontée
+
+rec(3)    # affiche a a a b b b (n fois 'a', puis n fois 'b')</pre>
+
+<h3 id="c8-4"><span class="sn">8.4</span>Récursivité terminale</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une récursion est <b>terminale</b> si l'appel récursif est la <b>toute dernière opération</b> avant de renvoyer le résultat (rien à calculer « au retour »). On utilise souvent un <b>accumulateur</b>.</div>
+<pre class="py">def fact(n, acc=1):              # acc=1 : valeur par défaut si on ne la donne pas
+    if n == 0:
+        return acc               # le résultat est déjà accumulé
+    return fact(n - 1, acc * n)  # récursion terminale : on calcule AVANT d'appeler
+
+print(fact(4))   # fact(4,1) → fact(3,4) → fact(2,12) → fact(1,24) → fact(0,24) → 24</pre>
+
+<h3 id="c8-5"><span class="sn">8.5</span>Récursivité et induction mathématique</h3>
+<p>La récursivité est l'équivalent en programmation du <b>raisonnement par récurrence (induction)</b> pour prouver « ∀n, P(n) » :</p>
+<div class="grid2">
+<div class="encadre definition"><span class="encadre-titre">Induction (maths)</span><b>Initialisation</b> : P(0) est vrai.<br><b>Hérédité</b> : si P(n) est vrai, alors P(n+1) est vrai.</div>
+<div class="encadre astuce"><span class="encadre-titre">Récursivité (code)</span><b>Cas de base</b> : on sait résoudre n = 0.<br><b>Appel récursif</b> : on résout n grâce à la solution pour n − 1.</div>
+</div>
+<p><i>Exemple</i> : on prouve que la définition récursive de n! donne bien 1×2×…×n. Initialisation : 0! = 1 (produit vide). Hérédité : (n+1)! = (n+1) × n! = (n+1) × (1×…×n) = 1×…×(n+1). ✔</p>
+
+<h3 id="c8-6"><span class="sn">8.6</span>Palindromes</h3>
+<p>Un <b>palindrome</b> se lit pareil dans les deux sens : « radar », « kayak ». Idée récursive : si la première et la dernière lettre sont égales, on vérifie le mot <b>sans ses extrémités</b>.</p>
+<pre class="py">def est_palindrome(s):
+    if len(s) &lt;= 1:                  # cas de base : mot vide ou d'une lettre
+        return True
+    if s[0] != s[-1]:                # extrémités différentes → ce n'en est pas un
+        return False
+    return est_palindrome(s[1:-1])   # on retire la 1re et la dernière lettre
+
+print(est_palindrome("kayak"))    # kayak → aya → y → True
+print(est_palindrome("python"))   # False</pre>
+
+<h3 id="c8-7"><span class="sn">8.7</span>Les tours de Hanoï</h3>
+<p>On a 3 piquets et n disques de tailles différentes, empilés sur le 1er piquet. But : tout déplacer sur un autre piquet. Règles : <b>un seul disque à la fois</b>, et <b>jamais un grand disque sur un plus petit</b>.</p>
+<div class="encadre retenir"><span class="encadre-titre">Solution récursive (en 3 étapes)</span>
+<ol style="margin:4px 0"><li>Déplacer les n − 1 disques du dessus vers le piquet <b>auxiliaire</b> (récursivement).</li>
+<li>Déplacer le plus grand disque vers la <b>cible</b>.</li>
+<li>Déplacer les n − 1 disques de l'auxiliaire vers la <b>cible</b> (récursivement).</li></ol>
+Cas de base : un seul disque, on le déplace directement.</div>
+<pre class="py">def hanoi(n, source, cible, auxiliaire):
+    if n == 1:
+        print(f"Déplacer disque 1 de {source} à {cible}")
+    else:
+        hanoi(n - 1, source, auxiliaire, cible)     # étape 1
+        print(f"Déplacer disque {n} de {source} à {cible}")   # étape 2
+        hanoi(n - 1, auxiliaire, cible, source)     # étape 3
+
+hanoi(3, 'a', 'b', 'c')   # 7 déplacements</pre>
+<p>Nombre de déplacements : t(n) = 2·t(n−1) + 1, ce qui donne <b>2ⁿ − 1</b> (exponentiel : 64 disques ≈ 18 milliards de milliards de coups !).</p>
+
+<h3 id="c8-8"><span class="sn">8.8</span>Fibonacci récursif</h3>
+<pre class="py">def fibonacci(n):
+    if n == 0:                     # 1er cas de base
+        return 0
+    elif n == 1:                   # 2e cas de base
+        return 1
+    else:                          # DEUX appels récursifs
+        return fibonacci(n - 1) + fibonacci(n - 2)</pre>
+<div class="encadre attention"><span class="encadre-titre">Élégant mais lent</span>fibonacci(5) appelle fibonacci(3) deux fois, fibonacci(2) trois fois… le nombre d'appels explose (exponentiel). La version avec une boucle (chapitre 3) est bien plus rapide.</div>
+
+<h3 id="c8-9"><span class="sn">8.9</span>Diviser pour régner : le tri rapide (quicksort)</h3>
+<div class="encadre retenir"><span class="encadre-titre">Principe</span>
+1) Choisir un <b>pivot</b> (ex. le 1er élément). 2) Séparer le reste en deux listes : les éléments <b>≤ pivot</b> et ceux <b>&gt; pivot</b>. 3) Trier <b>récursivement</b> les deux listes, puis les recoller autour du pivot.</div>
+<pre class="py">def quicksort(tab):
+    '''Renvoie un nouveau tableau trié'''
+    if len(tab) &lt;= 1:                               # cas de base : déjà trié
+        return tab[:]
+    pivot = tab[0]
+    gauche = [x for x in tab[1:] if x &lt;= pivot]     # les plus petits
+    droite = [x for x in tab[1:] if x &gt; pivot]      # les plus grands
+    return quicksort(gauche) + [pivot] + quicksort(droite)
+
+print(quicksort([5, 3, 8, 1, 9, 2]))   # [1, 2, 3, 5, 8, 9]</pre>
+<div class="trace">quicksort([5, 3, 8, 1, 9, 2])   pivot 5
+  gauche = [3, 1, 2]  → quicksort → [1, 2, 3]
+  droite = [8, 9]     → quicksort → [8, 9]
+  résultat = [1, 2, 3] + [5] + [8, 9] = [1, 2, 3, 5, 8, 9]</div>
+</section>
+
+<section class="chapitre" id="c9">
+<h2>Exceptions et assertions</h2>
+<p class="chapitre-sous-titre">Tester, déboguer, gérer les erreurs, vérifier ses hypothèses</p>
+<h3 id="c9-1"><span class="sn">9.1</span>Trois approches contre les bugs</h3>
+<p>L'analogie de la soupe 🍲 :</p>
+<div class="tableau"><table>
+<tr><th>Approche</th><th>Dans la cuisine</th><th>En programmation</th></tr>
+<tr><td><b>Programmation défensive</b></td><td>garder le couvercle fermé</td><td>découper en fonctions, vérifier les entrées</td></tr>
+<tr><td><b>Test</b></td><td>regarder s'il y a des insectes</td><td>comparer les sorties obtenues aux sorties attendues</td></tr>
+<tr><td><b>Débogage</b></td><td>nettoyer la cuisine</td><td>comprendre ce qui a causé l'erreur et la corriger</td></tr>
+</table></div>
+
+<h3 id="c9-2"><span class="sn">9.2</span>Tester un programme</h3>
+<p>On teste <b>une fois les erreurs de syntaxe éliminées</b>, en préparant à l'avance des entrées et les sorties attendues.</p>
+<ul>
+<li><b>Test unitaire</b> : chaque fonction séparément. <b>Test d'intégration</b> : le programme complet.</li>
+<li><b>Boîte noire</b> : on teste à partir de la <i>spécification</i> (ce que la fonction doit faire), sans regarder le code. Ex. pour <code>sqrt(x, eps)</code> : tester x = 0, x = 25, x = 0.05, des valeurs très petites ou très grandes.</li>
+<li><b>Boîte blanche</b> : on regarde le code et on teste <b>tous les chemins</b> (chaque branche du if…).</li>
+<li><b>Tests aléatoires</b> : quand il n'y a pas de découpage naturel des cas.</li>
+</ul>
+<pre class="py" data-titre="Boîte blanche : les cas limites trouvent les bugs">def abs(x):
+    if x &lt; -1:          # BUG volontaire : devrait être x &lt; 0
+        return -x
+    else:
+        return x
+
+# Tests couvrant tous les chemins : abs(2), abs(-2)... ET le cas limite abs(-1)
+print(abs(-1))         # renvoie -1 au lieu de 1 → le bug est découvert !</pre>
+<div class="encadre astuce"><span class="encadre-titre">Déboguer efficacement</span>
+<ul><li>Afficher (<code>print</code>) les valeurs des variables à différents endroits.</li>
+<li>Procéder par <b>dichotomie</b> : couper le code en deux pour localiser la zone fautive.</li>
+<li>Se demander : comment cette erreur a-t-elle pu se produire ?</li></ul></div>
+
+<h3 id="c9-3"><span class="sn">9.3</span>Qu'est-ce qu'une exception ?</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Une <b>exception</b> est une erreur détectée <b>pendant l'exécution</b>. Si on ne la gère pas, le programme s'arrête et affiche un message (« Traceback… »).</div>
+<div class="tableau"><table>
+<tr><th>Exception</th><th>Cause</th><th>Exemple</th></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>division par zéro</td><td><code>5 / 0</code></td></tr>
+<tr><td><code>IndexError</code></td><td>indice hors de la séquence</td><td><code>[1, 2][5]</code></td></tr>
+<tr><td><code>ValueError</code></td><td>bon type mais valeur inadéquate</td><td><code>int("abc")</code>, <code>math.sqrt(-1)</code></td></tr>
+<tr><td><code>TypeError</code></td><td>type inadéquat</td><td><code>abs('a')</code>, <code>"a" + 1</code></td></tr>
+<tr><td><code>NameError</code></td><td>nom (variable) inexistant</td><td><code>print(variabl)</code></td></tr>
+<tr><td><code>KeyError</code></td><td>clé absente d'un dictionnaire</td><td><code>{}["x"]</code></td></tr>
+<tr><td><code>IOError</code> / <code>FileNotFoundError</code></td><td>problème d'entrée-sortie, fichier inexistant</td><td><code>open("absent.txt")</code></td></tr>
+<tr><td><code>AttributeError</code></td><td>attribut/méthode inexistant</td><td><code>[1].upper()</code></td></tr>
+</table></div>
+
+<h3 id="c9-4"><span class="sn">9.4</span>Gérer une exception : <code>try / except</code></h3>
+<p>On place le code « risqué » dans <code>try</code>. Si une erreur survient, Python saute dans <code>except</code> au lieu de planter.</p>
+<pre class="py">try:
+    a = int(input("Donner un nombre : "))
+    b = int(input("Donner un autre nombre : "))
+    print(a / b)
+except:                                    # attrape N'IMPORTE QUELLE erreur
+    print("Erreur dans l'entrée utilisateur.")</pre>
+<h4>Attraper des exceptions précises (meilleure pratique)</h4>
+<pre class="py">try:
+    a = int(input("a : "))
+    b = int(input("b : "))
+    print(a / b)
+except ValueError:                 # si l'utilisateur tape "abc"
+    print("Entrée non valide.")
+except ZeroDivisionError:          # si b vaut 0
+    print("Division par zéro.")</pre>
+<div class="encadre astuce"><span class="encadre-titre">Exemple utile : redemander tant que l'entrée est invalide</span>
+<pre class="py">while True:                                   # boucle "infinie" volontaire...
+    try:
+        age = int(input("Âge : "))
+        break                                 # ...dont on sort si la conversion a réussi
+    except ValueError:
+        print("Ce n'est pas un nombre, recommence.")</pre></div>
+
+<h3 id="c9-5"><span class="sn">9.5</span>Les blocs <code>else</code> et <code>finally</code></h3>
+<ul>
+<li><code>else</code> : exécuté <b>seulement si aucune</b> exception n'a eu lieu dans le <code>try</code>.</li>
+<li><code>finally</code> : exécuté <b>dans tous les cas</b> (erreur ou pas) → utile pour « nettoyer » (fermer un fichier…).</li>
+</ul>
+<pre class="py">def lire_fichier(nom_fichier):
+    f = None
+    try:
+        f = open(nom_fichier, 'r')
+        contenu = f.read()
+    except FileNotFoundError:          # 1) si le fichier n'existe pas
+        print("Le fichier n'existe pas.")
+    else:                              # 2) si tout s'est bien passé
+        print("Contenu du fichier :")
+        print(contenu)
+    finally:                           # 3) dans TOUS les cas
+        if f is not None:
+            f.close()
+
+lire_fichier("exemple.txt")</pre>
+<div class="trace">Ordre :  try ──(erreur ?)──► oui ──► except ──► finally
+                        └──► non ──► else   ──► finally</div>
+
+<h3 id="c9-6"><span class="sn">9.6</span>Lever une exception soi-même : <code>raise</code></h3>
+<pre class="py">def racine(x):
+    if x &lt; 0:
+        raise ValueError("x doit être positif.")   # on signale volontairement l'erreur
+    return x ** 0.5
+
+try:
+    racine(-4)
+except ValueError as e:        # "as e" récupère l'exception (et son message)
+    print("Problème :", e)     # Problème : x doit être positif.</pre>
+
+<h3 id="c9-7"><span class="sn">9.7</span>Les assertions : <code>assert</code></h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span><code>assert condition, "message"</code> vérifie qu'une condition est vraie. Si elle est fausse, Python lève une <code>AssertionError</code> avec le message. C'est un outil de <b>programmation défensive</b> : on vérifie ses <b>hypothèses</b> pendant l'exécution.</div>
+<pre class="py">def moyenne(tableau):
+    assert len(tableau) != 0, "Le tableau ne doit pas être vide"   # précondition
+    return sum(tableau) / len(tableau)
+
+moyenne([10, 20])   # 15.0
+moyenne([])         # AssertionError: Le tableau ne doit pas être vide</pre>
+<p><b>Où en mettre ?</b> Pour vérifier les types attendus des paramètres, les invariants des structures de données, les contraintes sur les valeurs de retour, ou des conditions requises (ex. pas de doublons dans une liste).</p>
+<div class="encadre retenir"><span class="encadre-titre">Exception ou assertion ?</span><b>Exception (try/except, raise)</b> : erreur prévisible venant de l'extérieur (utilisateur, fichier) qu'on veut gérer. <b>Assertion</b> : vérifier qu'il n'y a pas de bug de logique dans <i>son propre</i> code.</div>
+
+<h3 id="c9-8"><span class="sn">9.8</span>Quantificateurs ∀ / ∃ : <code>all</code> et <code>any</code></h3>
+<div class="tableau"><table>
+<tr><th>Logique</th><th>Lecture</th><th>Python</th></tr>
+<tr><td>∀x ∈ L, P(x)</td><td>« pour <b>tout</b> x de L, P(x) est vrai » (un grand ET)</td><td><code>all(P(x) for x in L)</code></td></tr>
+<tr><td>∃x ∈ L, P(x)</td><td>« il <b>existe</b> un x de L tel que P(x) » (un grand OU)</td><td><code>any(P(x) for x in L)</code></td></tr>
+</table></div>
+<pre class="py">L = [2, 4, 6, 7]
+print(all(x % 2 == 0 for x in L))   # False : 7 n'est pas pair
+print(any(x % 2 == 0 for x in L))   # True  : au moins un est pair
+
+def est_trie(L):
+    # ∀ j ∈ {0, ..., n-2}, L[j] &lt;= L[j+1]
+    return all(L[j] &lt;= L[j + 1] for j in range(len(L) - 1))
+
+assert est_trie([1, 2, 3]), "L n'est pas triée !"   # OK, rien ne se passe</pre>
+
+<h3 id="c9-9"><span class="sn">9.9</span>Invariants de boucle</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Un <b>invariant de boucle</b> est une propriété qui est <b>vraie avant la boucle</b>, qui <b>reste vraie à chaque tour</b>, et qui permet de <b>conclure</b> que le résultat est correct à la fin. On peut le vérifier avec <code>assert</code>.</div>
+<pre class="py" data-titre="Recherche linéaire">def recherche(L, e):
+    for i in range(len(L)):
+        # invariant : aucun des éléments d'indice 0 à i-1 n'est égal à e
+        assert all(L[j] != e for j in range(i))
+        if L[i] == e:
+            return i</pre>
+<pre class="py" data-titre="Tri par insertion">def tri_insertion(tab):
+    for i in range(1, len(tab)):
+        assert est_trie(tab[:i])      # invariant : les i premiers éléments sont triés
+        cle = tab[i]
+        j = i - 1
+        while j &gt;= 0 and tab[j] &gt; cle:
+            tab[j + 1] = tab[j]
+            j -= 1
+        tab[j + 1] = cle</pre>
+</section>
+
+<section class="chapitre" id="c10">
+<h2>Classes</h2>
+<p class="chapitre-sous-titre">Programmation orientée objet : classes, objets, méthodes, surcharge</p>
+<h3 id="c10-1"><span class="sn">10.1</span>Tout est objet</h3>
+<p>En Python, toutes les valeurs (<code>1234</code>, <code>"Hello"</code>, <code>[1, 5, 7]</code>…) sont des <b>objets</b>. Chaque objet a :</p>
+<ul>
+<li>un <b>type</b> (sa classe) ;</li>
+<li>une <b>représentation interne</b> : ses données, appelées <b>attributs</b> ;</li>
+<li>des <b>méthodes</b> : les fonctions pour interagir avec lui (ex. <code>L.append()</code>) ;</li>
+<li>un <b>constructeur</b> : la méthode qui le crée.</li>
+</ul>
+<div class="encadre definition"><span class="encadre-titre">Classe et instance</span>Une <b>classe</b> est un <b>plan de fabrication</b> (le moule). Un <b>objet</b> (ou <b>instance</b>) est un exemplaire fabriqué à partir de ce plan. Ex. : la classe <code>Chien</code>, et les objets <code>rex</code> et <code>médor</code>.</div>
+<div class="encadre retenir"><span class="encadre-titre">Encapsulation</span>On sépare la <b>représentation interne</b> (attributs, cachés) de l'<b>interface</b> (méthodes, visibles). Ex. : une <code>list</code> est stockée en interne comme un tableau dynamique, mais on l'utilise seulement via <code>L[i]</code>, <code>L[i:j]</code>, <code>append()</code>, <code>sort()</code>…</div>
+<p><b>Avantages de la POO</b> : code modulaire, données et fonctions regroupées, réutilisation, pas de collisions de noms, et l'<b>héritage</b> (spécialiser une classe). Historique : Simula (1967), Smalltalk (1980), C++, puis Java et Python.</p>
+
+<h3 id="c10-2"><span class="sn">10.2</span>Créer une classe : <code>class</code> et <code>__init__</code></h3>
+<p>On veut une classe <code>Point</code> pour représenter des points du plan (x, y).</p>
+<pre class="py">class Point:                       # mot-clé class + nom (avec Majuscule par convention)
+    def __init__(self, x, y):      # le CONSTRUCTEUR : appelé à la création d'un objet
+        self.x = x                 # attribut x de CET objet
+        self.y = y                 # attribut y de CET objet</pre>
+<div class="encadre definition"><span class="encadre-titre">Que signifie <code>self</code> ?</span><code>self</code> désigne <b>l'objet lui-même</b> (celui qu'on est en train de créer ou d'utiliser). <code>self.x</code> = « l'attribut x de cet objet-ci ». C'est toujours le <b>premier paramètre</b> des méthodes, et Python le remplit <b>automatiquement</b>.</div>
+
+<h3 id="c10-3"><span class="sn">10.3</span>Construire et utiliser des objets</h3>
+<pre class="py">c = Point(3, 4)       # appelle __init__(c, 3, 4) : self = c, x = 3, y = 4
+print(c.x)            # 3 : on accède à un attribut avec le point "."
+d = Point(0, 0)       # un autre objet, avec ses propres attributs
+c.x = 10              # on peut modifier un attribut
+print(c.x, d.x)       # 10 0 : chaque objet a ses propres valeurs</pre>
+
+<h3 id="c10-4"><span class="sn">10.4</span>Définir des méthodes</h3>
+<p>Une <b>méthode</b> est une fonction définie <b>dans</b> la classe. Premier paramètre : <code>self</code>.</p>
+<pre class="py">class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def distance(self, other):           # distance entre self et un autre point
+        dx = (self.x - other.x) ** 2
+        dy = (self.y - other.y) ** 2
+        return (dx + dy) ** 0.5
+
+a = Point(0, 0)
+b = Point(3, 4)
+print(a.distance(b))    # 5.0  ← Python fait automatiquement : distance(self=a, other=b)</pre>
+
+<h3 id="c10-5"><span class="sn">10.5</span>L'affichage avec <code>__str__</code></h3>
+<p>Par défaut, <code>print(c)</code> affiche quelque chose d'illisible comme <code>&lt;__main__.Point object at 0x7f...&gt;</code>. La méthode spéciale <code>__str__</code> définit le texte affiché.</p>
+<pre class="py">    def __str__(self):                                   # à mettre DANS la classe
+        return "&lt;" + str(self.x) + ", " + str(self.y) + "&gt;"   # doit RENVOYER une chaîne
+
+c = Point(3, 4)
+print(c)        # &lt;3, 4&gt;</pre>
+
+<h3 id="c10-6"><span class="sn">10.6</span>Surcharge d'opérateurs</h3>
+<p>On peut définir ce que font <code>+</code>, <code>-</code>, <code>==</code>, <code>len()</code>… sur nos objets grâce à des <b>méthodes spéciales</b> (entourées de doubles underscores) :</p>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Opérateur</th></tr>
+<tr><td><code>__add__(self, other)</code></td><td><code>a + b</code></td></tr>
+<tr><td><code>__sub__(self, other)</code></td><td><code>a - b</code></td></tr>
+<tr><td><code>__eq__(self, other)</code></td><td><code>a == b</code></td></tr>
+<tr><td><code>__len__(self)</code></td><td><code>len(a)</code></td></tr>
+<tr><td><code>__str__(self)</code></td><td><code>print(a)</code>, <code>str(a)</code></td></tr>
+</table></div>
+<pre class="py" data-titre="Classe Point complète">class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def distance(self, other):
+        return ((self.x - other.x) ** 2 + (self.y - other.y) ** 2) ** 0.5
+
+    def __str__(self):
+        return "&lt;" + str(self.x) + ", " + str(self.y) + "&gt;"
+
+    def __add__(self, other):                    # définit a + b
+        if isinstance(other, Point):             # other est-il bien un Point ?
+            return Point(self.x + other.x, self.y + other.y)   # nouveau Point
+        return NotImplemented                    # sinon : "je ne sais pas faire"
+
+    def __sub__(self, other):                    # définit a - b
+        if isinstance(other, Point):
+            return Point(self.x - other.x, self.y - other.y)
+        return NotImplemented
+
+    def __eq__(self, other):                     # définit a == b
+        return isinstance(other, Point) and self.x == other.x and self.y == other.y
+
+a = Point(2, 3)
+b = Point(4, 5)
+print(a + b)              # &lt;6, 8&gt;  (Python appelle a.__add__(b))
+print(b - a)              # &lt;2, 2&gt;
+print(a == Point(2, 3))   # True</pre>
+<div class="encadre astuce"><span class="encadre-titre"><code>isinstance</code> et <code>NotImplemented</code></span><code>isinstance(obj, Classe)</code> teste si obj est une instance de Classe. <code>NotImplemented</code> n'est <b>pas</b> une exception : c'est une valeur spéciale qui dit à Python « essaie autre chose » (et s'il ne trouve rien, il lève une <code>TypeError</code>).</div>
+
+<h3 id="c10-7"><span class="sn">10.7</span>Exemple : une classe <code>Fraction</code></h3>
+<p>Le cours propose de représenter une fraction par son <b>numérateur</b> et son <b>dénominateur</b> (représentation interne), avec comme interface : opérations arithmétiques, inversion, conversion en float. Voici une version possible :</p>
+<pre class="py">import math
+
+class Fraction:
+    def __init__(self, num, den):
+        assert den != 0, "Le dénominateur ne peut pas être nul"
+        g = math.gcd(num, den)           # on simplifie avec le pgcd
+        self.num = num // g
+        self.den = den // g
+
+    def __str__(self):
+        return str(self.num) + "/" + str(self.den)
+
+    def __add__(self, other):            # a/b + c/d = (ad + cb) / bd
+        return Fraction(self.num * other.den + other.num * self.den,
+                        self.den * other.den)
+
+    def __mul__(self, other):            # a/b × c/d = ac / bd
+        return Fraction(self.num * other.num, self.den * other.den)
+
+    def inverse(self):                   # a/b → b/a
+        return Fraction(self.den, self.num)
+
+    def __float__(self):                 # permet float(f)
+        return self.num / self.den
+
+f = Fraction(1, 2)
+g = Fraction(1, 3)
+print(f + g)              # 5/6
+print(f * g)              # 1/6
+print(Fraction(2, 4))     # 1/2 (simplifiée automatiquement)
+print(g.inverse())        # 3/1
+print(float(f))           # 0.5</pre>
+</section>
+
+<section class="chapitre" id="c11">
+<h2>Complexité</h2>
+<p class="chapitre-sous-titre">Mesurer l'efficacité d'un algorithme : notation O, classes de complexité, exemples</p>
+<h3 id="c11-1"><span class="sn">11.1</span>Pourquoi s'intéresser à l'efficacité ?</h3>
+<p>Les ordinateurs sont de plus en plus rapides… mais les <b>données</b> sont parfois gigantesques (en 2014, Google servait 30 000 milliards de pages, soit 100 000 To). Une solution simple qui marche sur 10 éléments peut devenir <b>inutilisable</b> sur 10 millions : elle ne « passe pas à l'échelle ».</p>
+<p>On distingue l'efficacité en <b>temps</b> (combien de temps ça prend) et en <b>espace</b> (combien de mémoire ça utilise). Le cours se concentre sur le <b>temps</b>.</p>
+
+<h3 id="c11-2"><span class="sn">11.2</span>Trois façons d'évaluer le temps</h3>
+<div class="tableau"><table>
+<tr><th>Méthode</th><th>Avantage</th><th>Problème</th></tr>
+<tr><td>1. Chronométrer</td><td>concret</td><td>dépend de la machine, de l'implémentation, des données ; pas de lien clair avec la taille de l'entrée</td></tr>
+<tr><td>2. Compter les opérations</td><td>indépendant de la machine</td><td>compte exact fastidieux, dépend de ce qu'on appelle « une opération »</td></tr>
+<tr><td>3. <b>Ordre de croissance</b> (notation O)</td><td>simple, indépendant de la machine, décrit le comportement pour les grandes entrées</td><td>donne un ordre de grandeur, pas une valeur précise</td></tr>
+</table></div>
+<h4>1. Chronométrer</h4>
+<pre class="py">import time
+
+def c_to_f(c):
+    return c * 9 / 5 + 32
+
+t0 = time.perf_counter()        # on note l'heure de départ
+c_to_f(100000)
+t1 = time.perf_counter() - t0   # durée écoulée
+print("t =", t1, "s")</pre>
+<div class="encadre attention"><span class="encadre-titre">Note</span>Les slides utilisent <code>time.clock()</code>, qui a été <b>supprimée</b> depuis Python 3.8 (elle provoque une erreur). Utilise <code>time.perf_counter()</code> à la place.</div>
+<h4>2. Compter les opérations élémentaires</h4>
+<p>On suppose que certaines opérations prennent un <b>temps constant</b> : calculs arithmétiques, comparaisons, assignations.</p>
+<pre class="py">def mysum(x):
+    total = 0                # 1 assignation
+    for i in range(x + 1):   # x+1 tours (on compte ~x)
+        total += i           # par tour : assignation de i + addition + assignation de total
+    return total
+# Nombre d'opérations ≈ 1 + 3x  → proportionnel à x</pre>
+<p>Ce nombre dépend de l'<b>algorithme</b>, pas de la machine, et relie la <b>taille de l'entrée</b> au travail effectué.</p>
+
+<h3 id="c11-3"><span class="sn">11.3</span>Meilleur cas, pire cas, cas moyen</h3>
+<p>Le temps dépend aussi des <b>données</b> elles-mêmes, pas seulement de leur taille :</p>
+<pre class="py">def recherche(L, e):
+    for x in L:
+        if x == e:
+            return True      # trouvé : on s'arrête tout de suite
+    return False</pre>
+<div class="tableau"><table>
+<tr><th>Cas</th><th>Situation</th><th>Temps</th></tr>
+<tr><td>Meilleur cas</td><td><code>e</code> est le 1er élément</td><td>constant</td></tr>
+<tr><td>Cas moyen</td><td><code>e</code> est vers le milieu</td><td>≈ n / 2</td></tr>
+<tr><td><b>Pire cas</b></td><td><code>e</code> est absent</td><td>≈ n (on parcourt tout)</td></tr>
+</table></div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>En informatique, on analyse le plus souvent le <b>pire cas</b> : il donne une <b>garantie</b> valable pour toutes les entrées.</div>
+
+<h3 id="c11-4"><span class="sn">11.4</span>La notation grand O</h3>
+<div class="encadre definition"><span class="encadre-titre">Définition</span>Soient f et g deux fonctions de ℕ dans ℕ. On écrit <b>f(n) = O(g(n))</b> s'il existe un naturel N &gt; 0 et un réel c &gt; 0 tels que pour tout n &gt; N : <b>f(n) &lt; c · g(n)</b>.<br>
+En mots : <i>à partir d'un certain moment, f est plus petite que g multipliée par une constante</i>. f « ne grandit pas plus vite » que g.</div>
+<p>Ici, f(n) est le nombre d'opérations effectuées pour une entrée de taille n. La notation O :</p>
+<ul>
+<li>décrit une <b>borne supérieure</b> (pire cas) pour les <b>grandes</b> entrées ;</li>
+<li><b>ignore les constantes</b> additives et multiplicatives ;</li>
+<li>décrit la <b>croissance</b> en fonction de la taille de l'entrée.</li>
+</ul>
+<h4>Règles de simplification : on ne garde que le terme dominant</h4>
+<div class="tableau"><table>
+<tr><th>Expression</th><th>Se simplifie en</th><th>Pourquoi</th></tr>
+<tr><td>O(n² + 2n + 2)</td><td><b>O(n²)</b></td><td>n² l'emporte sur n</td></tr>
+<tr><td>O(n² + 100000n + 31000)</td><td><b>O(n²)</b></td><td>même avec une grosse constante, n² finit par dominer</td></tr>
+<tr><td>O(log n + n + 4)</td><td><b>O(n)</b></td><td>n grandit plus vite que log n</td></tr>
+<tr><td>O(0.0001 n log n + 300n)</td><td><b>O(n log n)</b></td><td>les constantes ne comptent pas</td></tr>
+<tr><td>O(2n³ + 3n)</td><td><b>O(n³)</b></td><td>on supprime le facteur 2</td></tr>
+<tr><td>1 + 3x (mysum)</td><td><b>O(x)</b></td><td>linéaire</td></tr>
+</table></div>
+
+<h3 id="c11-5"><span class="sn">11.5</span>Lois de composition</h3>
+<p>Pour trouver la complexité d'un code, on combine celle de ses morceaux :</p>
+<div class="grid2">
+<div><h4>Séquence → on <b>additionne</b></h4>
+<pre class="py">for i in range(N):     # O(N)
+    print('a')
+for j in range(M):     # puis O(M)
+    print('b')
+# Total : O(N + M)</pre></div>
+<div><h4>Imbrication → on <b>multiplie</b></h4>
+<pre class="py">for i in range(N):         # N tours...
+    for j in range(M):     # ...de M tours chacun
+        print('ab')
+# Total : O(N × M)</pre></div>
+</div>
+<h4>Branchement (if/else) → on prend le <b>maximum</b></h4>
+<pre class="py">if condition:
+    for i in range(N):    # O(N)
+        print('a')
+else:
+    for j in range(M):    # O(M)
+        print('b')
+# Pire cas : O(max(N, M))</pre>
+<pre class="py" data-titre="Exemple : deux boucles imbriquées sur n">for i in range(n):
+    for j in range(n):
+        print('a')
+# n = 1, 2, 3, 4 → 1, 4, 9, 16 affichages : O(n) × O(n) = O(n²)</pre>
+
+<h3 id="c11-6"><span class="sn">11.6</span>Les classes de complexité</h3>
+<div class="tableau"><table>
+<tr><th>Notation</th><th>Nom</th><th>Exemple typique</th></tr>
+<tr><td><b>O(1)</b></td><td>constante</td><td>accès <code>L[i]</code>, opération arithmétique</td></tr>
+<tr><td><b>O(log n)</b></td><td>logarithmique</td><td>recherche dichotomique</td></tr>
+<tr><td><b>O(n)</b></td><td>linéaire</td><td>une boucle simple, recherche séquentielle</td></tr>
+<tr><td><b>O(n log n)</b></td><td>log-linéaire</td><td>« diviser pour régner » : tri fusion, quicksort (en moyenne)</td></tr>
+<tr><td><b>O(n<sup>c</sup>)</b></td><td>polynomiale</td><td>boucles imbriquées (tri à bulles O(n²), produit de matrices O(n³))</td></tr>
+<tr><td><b>O(c<sup>n</sup>)</b></td><td>exponentielle</td><td>sous-ensembles, tours de Hanoï</td></tr>
+</table></div>
+<p>Ordre de grandeur du nombre d'opérations :</p>
+<div class="tableau"><table>
+<tr><th>Fonction</th><th>n = 10</th><th>n = 100</th><th>n = 1 000</th><th>n = 1 000 000</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>log₁₀ n</td><td>1</td><td>2</td><td>3</td><td>6</td></tr>
+<tr><td>n</td><td>10</td><td>100</td><td>1 000</td><td>1 000 000</td></tr>
+<tr><td>n log₁₀ n</td><td>10</td><td>200</td><td>3 000</td><td>6 000 000</td></tr>
+<tr><td>n²</td><td>100</td><td>10 000</td><td>1 000 000</td><td>10¹²</td></tr>
+<tr><td>2ⁿ</td><td>1 024</td><td>1,27 × 10³⁰</td><td>1,07 × 10³⁰¹</td><td style="color:var(--c9);font-weight:700">Bonne chance ! 😅</td></tr>
+</table></div>
+<div class="encadre astuce"><span class="encadre-titre">Intuition</span>Si on <b>double</b> la taille n : O(1) → même temps ; O(log n) → +1 étape ; O(n) → 2× plus long ; O(n²) → 4× plus long ; O(2ⁿ) → le temps est mis <b>au carré</b>.</div>
+
+<h3 id="c11-7"><span class="sn">11.7</span>Complexité constante et linéaire</h3>
+<p><b>O(1)</b> : le temps ne dépend pas de la taille de l'entrée. Il peut y avoir des boucles, à condition que leur nombre de tours ne dépende pas de n.</p>
+<p><b>O(n)</b> : une boucle simple, ou une récursion qui diminue n de 1 à chaque appel.</p>
+<pre class="py">def fact_iter(n):
+    answer = 1
+    while n &gt; 1:        # n - 1 tours
+        answer *= n
+        n -= 1
+    return answer       # Complexité : O(n)</pre>
+
+<h3 id="c11-8"><span class="sn">11.8</span>Complexité logarithmique : la recherche dichotomique</h3>
+<div class="encadre definition"><span class="encadre-titre">Le logarithme en informatique</span>log₂(n) ≈ le nombre de fois qu'on peut <b>diviser n par 2</b> avant d'arriver à 1 (c'est aussi environ le nombre de bits pour écrire n en binaire). Exemple : 1 000 000 → environ 20 divisions.</div>
+<pre class="py">while n &gt; 1:
+    n = n // 2      # nombre de tours : ⌊log₂(n)⌋ = O(log n)</pre>
+<p>Pour chercher <code>e</code> dans une liste <b>triée</b>, au lieu de tout parcourir (O(n)), on regarde l'élément du <b>milieu</b> et on élimine la moitié inutile, comme dans un dictionnaire papier ou au jeu « plus grand / plus petit ».</p>
+<ol>
+<li>Prendre l'indice du milieu <code>i = n // 2</code>.</li>
+<li>Si <code>L[i]</code> est plus grand que <code>e</code>, chercher dans la moitié gauche ; sinon dans la moitié droite.</li>
+<li>Recommencer jusqu'à ce qu'il reste 0 ou 1 élément.</li>
+</ol>
+<pre class="py" data-titre="Version 1 (simple, mais recopie la liste)">def recherche_dichotomique(L, e):
+    if L == []:
+        return False
+    elif len(L) == 1:
+        return L[0] == e
+    else:
+        moitie = len(L) // 2
+        if L[moitie] &gt; e:
+            return recherche_dichotomique(L[:moitie], e)   # moitié gauche
+        else:
+            return recherche_dichotomique(L[moitie:], e)   # moitié droite</pre>
+<div class="encadre attention"><span class="encadre-titre">Le piège caché des tranches</span>Il y a bien O(log n) appels, MAIS <code>L[:moitie]</code> et <code>L[moitie:]</code> <b>recopient</b> la liste, ce qui coûte O(n) à chaque appel. Résultat : cette version n'est pas en O(log n) !</div>
+<pre class="py" data-titre="Version 2 (efficace : on passe des indices au lieu de copier)">def recherche_indice(L, e, bas, haut):
+    # on cherche e dans la portion L[bas:haut], sans la copier
+    if haut == bas:                  # portion vide
+        return False
+    if haut == bas + 1:              # un seul élément
+        return L[bas] == e
+    moitie = (bas + haut) // 2
+    if L[moitie] &gt; e:
+        return recherche_indice(L, e, bas, moitie)    # moitié gauche
+    else:
+        return recherche_indice(L, e, moitie, haut)   # moitié droite
+
+def recherche_dichotomique(L, e):
+    return recherche_indice(L, e, 0, len(L))
+
+print(recherche_dichotomique([1, 3, 5, 7, 9, 11], 7))   # True</pre>
+<p>Ici : O(log n) appels, chacun en O(1) (pas de copie) → <b>O(log n)</b> au total.</p>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Une instruction Python sur une seule ligne n'est <b>pas forcément</b> en O(1) ! <code>L[a:b]</code>, <code>x in L</code>, <code>L.copy()</code>, <code>sum(L)</code>… prennent un temps proportionnel à la taille. Référence : <a href="https://wiki.python.org/moin/TimeComplexity" target="_blank">wiki.python.org/moin/TimeComplexity</a>.</div>
+
+<h3 id="c11-9"><span class="sn">11.9</span>Complexité des tris</h3>
+<div class="tableau"><table>
+<tr><th>Tri</th><th>Complexité</th><th>Pourquoi</th></tr>
+<tr><td>À bulles</td><td>O(n²)</td><td>deux boucles imbriquées</td></tr>
+<tr><td>Par insertion</td><td>O(n²)</td><td>deux boucles imbriquées (mais rapide si la liste est presque triée)</td></tr>
+<tr><td>Rapide (quicksort)</td><td>O(n log n) en moyenne, <b>O(n²) au pire</b></td><td>le pire cas arrive si le pivot est toujours le plus petit/grand (ex. liste déjà triée)</td></tr>
+<tr><td>Fusion (merge sort)</td><td><b>O(n log n)</b> toujours</td><td>log n niveaux de découpage × O(n) de fusion par niveau</td></tr>
+</table></div>
+<h4>Le tri fusion (merge sort)</h4>
+<p><b>Étape clé</b> : fusionner deux listes <b>déjà triées</b> en une seule liste triée, en O(n), en comparant à chaque fois les deux « têtes ».</p>
+<pre class="py">def fusion(g, d):
+    resultat = []
+    i = j = 0                        # i parcourt g, j parcourt d
+    while i &lt; len(g) and j &lt; len(d):
+        if g[i] &lt; d[j]:              # on prend le plus petit des deux
+            resultat.append(g[i])
+            i += 1
+        else:
+            resultat.append(d[j])
+            j += 1
+    return resultat + g[i:] + d[j:]  # on ajoute ce qui reste    → O(n)
+
+def merge_sort(tab):
+    if len(tab) &lt;= 1:                # cas de base
+        return tab
+    milieu = len(tab) // 2
+    gauche = merge_sort(tab[:milieu])    # trier la moitié gauche
+    droite = merge_sort(tab[milieu:])    # trier la moitié droite
+    return fusion(gauche, droite)        # fusionner           → O(n log n)
+
+print(merge_sort([5, 2, 9, 1, 7, 3]))   # [1, 2, 3, 5, 7, 9]</pre>
+<div class="trace">[5, 2, 9, 1, 7, 3]
+   ↙ diviser ↘
+[5, 2, 9]        [1, 7, 3]
+ ↓ trier            ↓ trier
+[2, 5, 9]        [1, 3, 7]
+   ↘ fusionner ↙
+[1, 2, 3, 5, 7, 9]</div>
+
+<h3 id="c11-10"><span class="sn">11.10</span>Complexité polynomiale : produit de matrices</h3>
+<pre class="py">def produit_matrices(A, B):
+    n = len(A)
+    C = [[0 for _ in range(n)] for _ in range(n)]   # matrice résultat remplie de zéros
+    for i in range(n):              # n
+        for j in range(n):          # × n
+            for k in range(n):      # × n
+                C[i][j] += A[i][k] * B[k][j]
+    return C                        # 3 boucles imbriquées → O(n³)</pre>
+
+<h3 id="c11-11"><span class="sn">11.11</span>Complexité exponentielle</h3>
+<h4>Générer tous les sous-ensembles</h4>
+<p>Un ensemble B de taille n a <b>2ⁿ</b> sous-ensembles (chaque élément est soit dedans, soit pas). Ex. : {1, 2, 3, 4} en a 2⁴ = 16. Idée récursive : les sous-ensembles de {1,…,n} sont ceux de {1,…,n−1}, plus ces mêmes sous-ensembles <b>auxquels on ajoute n</b>.</p>
+<pre class="py">def sous_ensembles(L):
+    if len(L) == 0:
+        return [[]]                       # un seul sous-ensemble : l'ensemble vide
+    petits = sous_ensembles(L[:-1])       # sous-ensembles sans le dernier élément
+    extra = L[-1:]                        # [dernier élément]
+    nouveaux = []
+    for petit in petits:
+        nouveaux.append(petit + extra)    # les mêmes, avec le dernier élément en plus
+    return petits + nouveaux              # 2 × plus de sous-ensembles à chaque étape
+
+print(sous_ensembles([1, 2, 3]))
+# [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]  → 2³ = 8</pre>
+<h4>Les tours de Hanoï</h4>
+<p>Le nombre de déplacements t(n) vérifie <b>t(n) = 2·t(n−1) + 1</b> (deux fois n−1 disques, plus le grand disque). En déroulant :</p>
+<div class="trace">t(n) = 2·t(n−1) + 1
+     = 4·t(n−2) + 2 + 1
+     = ...
+     = 2ⁿ·t(0) + 2ⁿ⁻¹ + ... + 2 + 1
+     = 2ⁿ − 1          → O(2ⁿ) : exponentiel</div>
+<div class="encadre attention"><span class="encadre-titre">Exponentiel = inutilisable pour les grands n</span>Avec n = 64 disques et un déplacement par seconde, il faudrait environ 585 milliards d'années.</div>
+
+<h3 id="c11-12"><span class="sn">11.12</span>Résumé : reconnaître une complexité</h3>
+<div class="encadre retenir"><span class="encadre-titre">Les familles à retenir</span>
+<ul>
+<li><b>O(1)</b> : ne dépend pas de la taille du problème.</li>
+<li><b>O(log n)</b> : on divise le problème par 2 à chaque étape (dichotomie).</li>
+<li><b>O(n)</b> : une boucle simple ou une récursion simple (n → n−1).</li>
+<li><b>O(n log n)</b> : diviser pour régner (couper en deux + travail linéaire).</li>
+<li><b>O(n<sup>c</sup>)</b> : c boucles imbriquées.</li>
+<li><b>O(cⁿ)</b> : plusieurs appels récursifs sur n−1 (sous-ensembles, Hanoï, Fibonacci récursif naïf).</li>
+</ul></div>
+<pre class="py" data-titre="Exercice du cours : complexité au pire cas ?">def sous_ensemble(L1, L2):
+    """Teste si tous les éléments de L1 sont dans L2."""
+    for e1 in L1:                # len(L1) tours
+        matched = False
+        for e2 in L2:            # jusqu'à len(L2) tours
+            if e1 == e2:
+                matched = True
+                break            # trouvé : on sort de la boucle intérieure
+        if not matched:
+            return False
+    return True</pre>
+</section>
+
+<section class="chapitre quiz" id="quiz">
+<h2>Mini-quiz par chapitre</h2>
+<p class="chapitre-sous-titre">Vrai ou Faux ? La correction s'affiche tout de suite</p>
+<p>Un mini-quiz par chapitre. Choisis un chapitre, puis clique sur <b>Vrai</b> ou <b>Faux</b> : la correction et l'explication s'affichent aussitôt.</p>
+<div data-mini-quiz data-type="vf" data-titre="Vrai ou faux ? — onglets par chapitre"></div>
+</section>
+
+<section class="chapitre quiz" id="qcm">
+<h2>QCM d'entraînement</h2>
+<p class="chapitre-sous-titre">De 10 à 50 questions tirées au hasard parmi une banque de 200, sur les 11 chapitres</p>
+<p>Choisis le <b>nombre de questions</b> (de 10 à 50). Chaque fois que tu lances un QCM, elles sont tirées au hasard dans une banque de <b>200</b>, et l'ordre des réponses est mélangé. Une seule bonne réponse par question. Quand tu as fini, clique sur <b>« Corriger »</b> : tu verras ton score, ton résultat par chapitre et une explication pour chaque question.</p>
+<div data-qcm></div>
+</section>
+
+<footer class="pied-synthese">Synthèse réalisée à partir des slides du cours « Programmation (INFO-F101) » – J. Cardinal, ULB, 2026. Les éléments marqués « bonus » vont un peu au-delà des slides.</footer>
+</main>
+</body>
+</html>

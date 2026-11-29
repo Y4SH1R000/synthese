@@ -34,7 +34,9 @@ function verifierQuestion(id, q, ou, chapitres, chObligatoire = true) {
   if (!q.bonne || !String(q.bonne).trim()) err(id, `${ou} : bonne réponse vide`);
   if (!Array.isArray(q.mauvaises) || !q.mauvaises.length) err(id, `${ou} : aucune mauvaise réponse`);
   else {
-    const opts = [q.bonne, ...q.mauvaises].map((o) => norm(o));
+    // texte brut (sauf questions marquées html) : « `<class 'int'>` » n'est pas une balise
+    const brut = (o) => (q.html ? norm(o) : String(o).toLowerCase().replace(/\s+/g, ' ').trim());
+    const opts = [q.bonne, ...q.mauvaises].map(brut);
     if (new Set(opts).size !== opts.length) err(id, `${ou} : options en double (${opts.join(' | ')})`);
     if (q.mauvaises.some((m) => !String(m).trim())) err(id, `${ou} : mauvaise réponse vide`);
   }
@@ -67,7 +69,7 @@ function verifierSynthese(id) {
     if (!chapitres.has(c.ch)) err(id, `cartes[${i}] : chapitre inconnu « ${c.ch} »`);
     if (!c.question || !c.reponse) err(id, `cartes[${i}] : question ou réponse vide`);
   });
-  const doublons = qcm.map((q) => norm(q.q) + '§' + norm(q.bonne));
+  const doublons = qcm.map((q) => q.q + '§' + q.bonne);
   const vus = new Set();
   doublons.forEach((d, i) => { if (vus.has(d)) avert(id, `qcm[${i}] : question en double`); vus.add(d); });
 
