@@ -174,6 +174,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-titre);color:var(--texte-fort);line-height
 h4{font-size:1.1rem;margin:1.6em 0 .4em;color:var(--c-encre)}
 h5{font-size:1rem;margin:0 0 .3em}
 p{margin:.65em 0}
+sup,sub{line-height:0}
 a{color:var(--lien);text-underline-offset:.15em}
 strong,b{font-weight:650;color:var(--texte-fort)}
 code,kbd,pre,.mono,.trace,.qcode{font-family:var(--font-mono);font-variant-ligatures:none} /* pas de ligatures : « == » doit rester lisible */
@@ -447,6 +448,45 @@ td.f{white-space:normal}
 .keys>div{border-radius:var(--rayon-petit);padding:12px 14px}
 .k-or{background:var(--p-orange-50);border:2px solid var(--p-orange-300)}.k-gr{background:var(--p-green-50);border:2px solid var(--p-green-300)}
 
+/* PHYS-F-105 : formules étiquetées, fiches des formules roses, mini-labo, chaînes, vecteurs */
+.encadre.formule.rose{--k:var(--p-pink-600);border-top-width:3px;border-bottom-width:3px}
+.encadre.formule .note{display:block;font-size:.88rem;color:var(--texte-doux);margin-top:4px}
+.lvl{display:inline-block;font-family:var(--font-texte);font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:var(--rayon-pilule);white-space:nowrap;margin:2px 4px 2px 0}
+.lvl.apply{background:var(--p-green-100);color:var(--p-green-800)}
+.lvl.understand{background:var(--p-blue-100);color:var(--p-blue-800)}
+.lvl.pink{background:var(--p-pink-100);color:var(--p-pink-800)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px;margin:14px 0}
+.howto .encadre{margin:6px 0}
+.fiches-formules .group{margin:22px 0 8px;font-family:var(--font-texte);font-size:.74rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--p-pink-700)}
+.fgrid{display:grid;gap:10px}
+.fcard{background:var(--surface);border:1px solid var(--bordure);border-left:4px solid var(--p-pink-600);border-radius:0 var(--rayon-petit) var(--rayon-petit) 0;padding:12px 14px;break-inside:avoid}
+.fhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.fname{font-weight:650;color:var(--texte-fort)}
+.fcard .src{font-family:var(--font-mono);font-size:.74rem;color:var(--texte-doux)}
+.feq{display:inline-block;font-family:var(--font-mono);font-size:1.1rem;font-weight:600;color:var(--p-pink-800);background:var(--p-pink-50);
+  border:2px solid var(--p-pink-600);border-radius:6px;padding:6px 12px;margin:8px 0;transition:filter .2s}
+.fcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:.9rem}
+.fcard dt{font-family:var(--font-mono);color:var(--texte-fort)}
+.fcard dd{margin:0;color:var(--texte-doux)}
+.fcard .ex{font-size:.9rem;margin-top:6px}
+.recall .fcard .feq{filter:blur(7px);cursor:pointer;user-select:none}
+.recall .fcard.shown .feq{filter:none}
+@media (prefers-reduced-motion:reduce){.feq{transition:none}}
+.revision-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.revision-compte{font-family:var(--font-mono);font-size:.88rem;color:var(--texte-doux)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.tool{background:var(--surface);border:1px solid var(--bordure);border-top:3px solid var(--c);border-radius:var(--rayon-petit);padding:12px 14px}
+.tool h4{margin:0 0 6px;color:var(--texte-fort)}
+.tool label{display:block;font-size:.84rem;color:var(--texte-doux);margin-top:8px}
+.tool input,.tool select{width:100%;font:inherit;font-size:.95rem;padding:6px 8px;border:1.5px solid var(--bordure-forte);border-radius:6px;background:var(--fond);color:var(--texte-fort)}
+.tool .out{margin-top:10px;font-family:var(--font-mono);font-size:.9rem;background:var(--c-voile);border-radius:6px;padding:7px 9px;color:var(--texte-fort)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--surface);border:1px solid var(--bordure);border-radius:6px;padding:4px 9px;font-size:.9rem}
+.flow b{color:var(--texte-doux);font-weight:400}
+.figure{margin:20px 0;padding:14px;background:var(--surface);border:1px solid var(--bordure);border-radius:var(--rayon);overflow-x:auto}
+.vec{display:inline-block;position:relative;padding-top:.2em}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.35em;text-align:center;font-size:.7em;line-height:1;font-family:var(--font-texte)}
+
 /* ENVI-F-1001 : chiffres clés */
 .keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .keynums>div{padding:10px 12px;border-radius:var(--rayon-petit);background:var(--c-voile);font-size:.85rem;color:var(--texte);line-height:1.35}
@@ -585,7 +625,8 @@ td.f{white-space:normal}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{--fs:10.5pt}
   body{background:#fff}
-  .barre,.toc,.voile-toc,.mini-quiz,.quiz-bloc,[data-qcm],.qcm,.exercices,.chapitre.quiz,.lien-evitement,.btn{display:none!important}
+  .barre,.toc,.voile-toc,.mini-quiz,.quiz-bloc,[data-qcm],.qcm,.exercices,.chapitre.quiz,.lien-evitement,.btn,.revision-barre{display:none!important}
+  .recall .fcard .feq{filter:none}
   .mise-en-page{display:block;padding:0;max-width:none}
   .contenu{max-width:none}
   .sommaire-impression{display:block;break-after:page}

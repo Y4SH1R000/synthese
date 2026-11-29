@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PHYS-F-105 · La structure de l'Univers — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="labo.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">PHYS-F-105 · ULB · option pour la filière informatique</span>
+<h1>La structure de l'Univers : synthèse de cours</h1>
+<p class="lead">Synthèse de l'introduction, des chapitres 1, 2.1 à 2.4, des cours 3.1 et 3.2, 4a et 4b, et des chapitres 5.1 à 5.3 (T. Merle, R. Alvarez).</p>
+<p class="meta">Examen : QCM · Visite du Planétarium : mercredi 16 décembre 2026, 10 h–13 h · Livre de référence : Séguin &amp; Villeneuve, <i>Astronomie &amp; Astrophysique</i></p>
+</header>
+
+<section class="chapitre" id="mode-emploi">
+<h2>Mode d'emploi</h2>
+<h3 id="mode-emploi-intro">Ce que l'introduction dit pour toi (filière non-physique)</h3>
+  <ul>
+    <li>C'est un cours d'<b>astronomie descriptive</b>, de culture générale : savoir <b>quels objets peuplent l'Univers</b> et <b>comment il est structuré</b>, et illustrer la <b>méthode scientifique</b> (rasoir d'Occam, réfutabilité de Popper, changements de paradigme de Kuhn, universalité des lois physiques, principe cosmologique).</li>
+    <li>Le <b>projet de 12 h</b> (lois de Kepler et forces de marée approfondies) est <b>réservé aux physiciens</b>. Pour toi, le projet est une <b>sélection de médias</b> (podcasts, vidéos, articles) à comprendre pour répondre à des questions sur leur contenu.</li>
+    <li>Les démonstrations mathématiques ne sont donc pas ta priorité. Comprends le <b>sens physique</b> et sache appliquer les <b>quelques formules simples</b> marquées « à savoir appliquer » ci-dessous.</li>
+  </ul>
+
+  <div class="howto">
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>L'essentiel pour le QCM.</div>
+    <div class="encadre attention"><span class="encadre-titre">Piège QCM</span>Les confusions classiques.</div>
+    <div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>Analogies avec ta filière.</div>
+    <div class="encadre complement"><span class="encadre-titre">Complément</span>Bases ajoutées hors slides.</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--texte-doux)">Étiquettes des formules : <span class="lvl apply" style="padding:1px 8px;border-radius:99px">à savoir appliquer</span> = calcul simple qui peut tomber au QCM ; <span class="lvl understand" style="padding:1px 8px;border-radius:99px">à comprendre</span> = retiens ce que la formule dit, pas le calcul. Ce classement est ma suggestion d'après l'intro. <span class="lvl pink" style="padding:1px 8px;border-radius:99px">encadrée en rose</span> = formule encadrée en rose dans les slides du cours, donc <b>à connaître par cœur</b> : elles sont toutes rassemblées dans la section ★ juste en dessous.</p>
+</section>
+
+<section class="chapitre" id="formules">
+<h2>Les formules encadrées en rose</h2>
+<p class="chapitre-meta">★ À connaître par cœur</p>
+<p>Ce sont les 21 formules que le cours encadre en rose. Chaque fiche donne la formule, le sens de chaque symbole, un exemple chiffré et la slide d'origine. Elles se trouvent toutes dans les chapitres 2.1 à 2.4, 5.1 et 5.3 ; les slides des cours 1, 3, 4 et 5.2 n'ont pas d'encadré rose.</p>
+<div class="encadre retenir"><span class="encadre-titre">Comment réviser</span>Clique sur « Cacher les formules » : elles sont floutées, essaie de les réécrire de tête à partir du nom et des symboles, puis clique sur la formule pour vérifier.</div>
+<div id="fiches" class="fiches-formules" data-revision-formules>
+<div class="group">2.1 · Rotation diurne</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">Hauteur du pôle céleste</span><span class="src">ch. 2.1 · slide 36</span></div>
+<div class="feq" title="Clique pour afficher">h<sub>pôle</sub> = λ</div>
+<dl><dt>h</dt><dd>hauteur du pôle Nord céleste (≈ étoile Polaire) au-dessus de l'horizon</dd><dt>λ</dt><dd>latitude du lieu</dd></dl>
+<div class="ex"><b>Exemple :</b> à Bruxelles (λ ≈ 51° N), la Polaire est à ~51° de hauteur. Au pôle Nord elle est au zénith (90°), à l'équateur sur l'horizon (0°).</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Rotation du pendule de Foucault</span><span class="src">ch. 2.1 · slide 47</span></div>
+<div class="feq" title="Clique pour afficher">ω = − Ω sin λ</div>
+<dl><dt>ω</dt><dd>vitesse de rotation du plan d'oscillation du pendule</dd><dt>Ω</dt><dd>vitesse de rotation de la Terre (360°/24 h = 15°/h)</dd><dt>−</dt><dd>rotation horaire dans l'hémisphère Nord, antihoraire au Sud</dd></dl>
+<div class="ex"><b>Exemple :</b> à Bruxelles, |ω| = 15 × sin 51° ≈ 11,7°/h. À l'équateur, sin 0° = 0 : le plan ne tourne pas.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Période du pendule de Foucault</span><span class="src">ch. 2.1 · slide 47</span></div>
+<div class="feq" title="Clique pour afficher">T = T<sub>0</sub> / sin λ</div>
+<dl><dt>T</dt><dd>temps pour que le plan du pendule fasse un tour complet</dd><dt>T<sub>0</sub></dt><dd>période de rotation de la Terre (~24 h)</dd></dl>
+<div class="ex"><b>Exemple :</b> au pôle T = 24 h ; à Bruxelles T ≈ 24 / 0,78 ≈ 31 h ; à l'équateur T est infini.</div></div>
+</div>
+<div class="group">2.2 · Révolution annuelle</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">Hauteur maximale d'un astre</span><span class="src">ch. 2.2 · slide 25</span></div>
+<div class="feq" title="Clique pour afficher">h = 90° − λ + δ</div>
+<dl><dt>h</dt><dd>hauteur maximale au-dessus de l'horizon (au méridien)</dd><dt>λ</dt><dd>latitude du lieu</dd><dt>δ</dt><dd>déclinaison de l'astre (Soleil : de −23,5° à +23,5°)</dd></dl>
+<div class="ex"><b>Exemple :</b> à Bruxelles : solstice d'été 90 − 51 + 23,5 = 62,5° ; équinoxes 39° ; solstice d'hiver 15,5°. Astuce : aux équinoxes (δ = 0), λ = 90° − h.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Surface éclairée selon la hauteur du Soleil</span><span class="src">ch. 2.2 · slide 34</span></div>
+<div class="feq" title="Clique pour afficher">S = S<sub>0</sub> / sin h</div>
+<dl><dt>S<sub>0</sub></dt><dd>section du faisceau solaire (perpendiculaire aux rayons)</dd><dt>S</dt><dd>surface au sol qui reçoit ce faisceau (S ≥ S<sub>0</sub>)</dd><dt>h</dt><dd>hauteur du Soleil</dd></dl>
+<div class="ex"><b>Exemple :</b> à Bruxelles en hiver (h = 15,5°), S = S<sub>0</sub>/0,27 ≈ 3,7 S<sub>0</sub> : la même énergie s'étale sur une surface 3,7× plus grande. En été (h = 62,5°), S ≈ 1,1 S<sub>0</sub>. C'est une des deux causes des saisons.</div></div>
+</div>
+<div class="group">2.3 · Planètes, Lune, éclipses</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">Distance d'une planète inférieure</span><span class="src">ch. 2.3 · slide 11</span></div>
+<div class="feq" title="Clique pour afficher">d = sin θ   (en ua)</div>
+<dl><dt>d</dt><dd>distance Soleil–planète inférieure (Mercure, Vénus)</dd><dt>θ</dt><dd>élongation maximale (écart angulaire max avec le Soleil)</dd></dl>
+<div class="ex"><b>Exemple :</b> Mercure θ = 23° donne d = 0,39 ua ; Vénus θ = 46° donne d = 0,72 ua.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Période orbitale d'une planète inférieure</span><span class="src">ch. 2.3 · slide 21</span></div>
+<div class="feq" title="Clique pour afficher">1/P<sub>o</sub>(P) = 1/P<sub>o</sub>(⊕) + 1/P<sub>s</sub>(P)</div>
+<dl><dt>P<sub>o</sub>(P)</dt><dd>période orbitale (sidérale) de la planète</dd><dt>P<sub>o</sub>(⊕)</dt><dd>période orbitale de la Terre (365,25 j)</dd><dt>P<sub>s</sub>(P)</dt><dd>période synodique de la planète</dd></dl>
+<div class="ex"><b>Exemple :</b> Vénus, P<sub>s</sub> = 583,9 j : 1/P<sub>o</sub> = 1/365,25 + 1/583,9 donne P<sub>o</sub> ≈ 225 j.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Période orbitale d'une planète supérieure</span><span class="src">ch. 2.3 · slide 21</span></div>
+<div class="feq" title="Clique pour afficher">1/P<sub>o</sub>(P) = 1/P<sub>o</sub>(⊕) − 1/P<sub>s</sub>(P)</div>
+<dl><dt>signe −</dt><dd>la seule différence avec la formule précédente : planète plus lente que la Terre</dd></dl>
+<div class="ex"><b>Exemple :</b> Jupiter, P<sub>s</sub> = 398,8 j : P<sub>o</sub> = 365,25 × 398,8 / (398,8 − 365,25) ≈ 4342 j ≈ 11,9 ans. Moyen de retenir : planète inférieure = plus rapide = on <b>additionne</b>.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Coïncidence des tailles angulaires</span><span class="src">ch. 2.3 · slide 42</span></div>
+<div class="feq" title="Clique pour afficher">R<sub>☉</sub> / d<sub>☉</sub> = R<sub>☽</sub> / d<sub>☽</sub></div>
+<dl><dt>R<sub>☉</sub>, d<sub>☉</sub></dt><dd>rayon du Soleil (700 000 km) et sa distance (150 × 10⁶ km)</dd><dt>R<sub>☽</sub>, d<sub>☽</sub></dt><dd>rayon de la Lune (1740 km) et sa distance (384 000 km)</dd></dl>
+<div class="ex"><b>Exemple :</b> 700 000 / 150 × 10⁶ ≈ 0,0047 et 1740 / 384 000 ≈ 0,0045 : même taille apparente (~0,5°), d'où les éclipses totales. Le Soleil est ~400× plus grand et ~400× plus loin.</div></div>
+</div>
+<div class="group">2.4 · Les modèles du monde (Newton, Kepler, parallaxe)</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">1<sup>re</sup> loi de Newton : principe d'inertie</span><span class="src">ch. 2.4 · slide 33</span></div>
+<div class="feq" title="Clique pour afficher">Σ <span class="vec">F</span> = <span class="vec">0</span> <span style="font-family:var(--font-texte);font-size:1.25em">↔</span> <span class="vec">v</span> = constante</div>
+<dl><dt>Σ <span class="vec">F</span></dt><dd>somme (résultante) des forces</dd><dt><span class="vec">v</span></dt><dd>vitesse (vecteur)</dd></dl>
+<div class="ex"><b>Exemple :</b> Voyager 1, moteurs éteints, continue en ligne droite à vitesse constante dans le vide interstellaire.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">2<sup>e</sup> loi de Newton : loi fondamentale</span><span class="src">ch. 2.4 · slide 34</span></div>
+<div class="feq" title="Clique pour afficher">Σ <span class="vec">F</span> = m <span class="vec">a</span></div>
+<dl><dt>m</dt><dd>masse du corps</dd><dt><span class="vec">a</span></dt><dd>accélération</dd></dl>
+<div class="ex"><b>Exemple :</b> la seule force sur la Lune est la gravité terrestre ; elle lui donne une accélération vers la Terre qui courbe sa trajectoire : la Lune « tombe » en permanence autour de la Terre.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">3<sup>e</sup> loi de Newton : actions réciproques</span><span class="src">ch. 2.4 · slide 35</span></div>
+<div class="feq" title="Clique pour afficher"><span class="vec">F</span><sub>A/B</sub> = − <span class="vec">F</span><sub>B/A</sub></div>
+<dl><dt><span class="vec">F</span><sub>A/B</sub></dt><dd>force exercée par A sur B</dd><dt>−</dt><dd>même intensité, même direction, sens opposé</dd></dl>
+<div class="ex"><b>Exemple :</b> tu attires la Terre avec une force égale à celle avec laquelle elle t'attire.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">3<sup>e</sup> loi de Kepler démontrée par Newton (SI)</span><span class="src">ch. 2.4 · slides 38–39</span></div>
+<div class="feq" title="Clique pour afficher">P² / a³ = 4π² / (G M)</div>
+<dl><dt>P</dt><dd>période orbitale (s)</dd><dt>a</dt><dd>demi-grand axe (m)</dd><dt>G</dt><dd>6,67 × 10⁻¹¹ m³ kg⁻¹ s⁻²</dd><dt>M</dt><dd>masse de l'astre central (kg)</dd></dl>
+<div class="ex"><b>Exemple :</b> avec P = 1 an = 3,16 × 10⁷ s et a = 1 ua = 1,5 × 10¹¹ m, on trouve la masse du Soleil M = 4π²a³/(G P²) ≈ 2 × 10³⁰ kg.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">3<sup>e</sup> loi de Kepler en unités adaptées</span><span class="src">ch. 2.4 · slides 39–40</span></div>
+<div class="feq" title="Clique pour afficher">P² / a³ = 1 / M</div>
+<dl><dt>P</dt><dd>période en <b>années</b></dd><dt>a</dt><dd>demi-grand axe en <b>ua</b></dd><dt>M</dt><dd>masse centrale en <b>masses solaires</b></dd></dl>
+<div class="ex"><b>Exemple :</b> Mars, P = 1,88 an, M = 1 : a = M<sup>1/3</sup> P<sup>2/3</sup> = 1,88<sup>2/3</sup> ≈ 1,52 ua. C'est la version à utiliser à l'examen (pas de puissances de 10).</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Parallaxe annuelle</span><span class="src">ch. 2.4 · slide 44</span></div>
+<div class="feq" title="Clique pour afficher">ϖ = 1 / d</div>
+<dl><dt>ϖ</dt><dd>parallaxe en secondes d'arc (″)</dd><dt>d</dt><dd>distance en parsecs (pc) ; 1 pc = 3,26 al</dd></dl>
+<div class="ex"><b>Exemple :</b> Proxima, ϖ = 0,768″ donne d = 1,30 pc = 4,24 al. Toutes les étoiles ont ϖ ≤ 0,77″ (donc d ≥ 1,3 pc).</div></div>
+</div>
+<div class="group">5.1 · Formation du Système solaire</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">Vitesse angulaire</span><span class="src">ch. 5.1 · slide 25</span></div>
+<div class="feq" title="Clique pour afficher">ω = v / r   (rad/s)</div>
+<dl><dt>ω</dt><dd>vitesse angulaire (combien d'angle par seconde)</dd><dt>v</dt><dd>vitesse sur l'orbite</dd><dt>r</dt><dd>distance à l'axe de rotation</dd></dl>
+<div class="ex"><b>Sens :</b> relie la vitesse « linéaire » d'un morceau de nuage à sa vitesse de rotation autour de l'axe.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Force centrifuge</span><span class="src">ch. 5.1 · slide 25</span></div>
+<div class="feq" title="Clique pour afficher">F<sub>c</sub> ∝ v² / r ∝ r ω²</div>
+<dl><dt>F<sub>c</sub></dt><dd>force centrifuge, qui tire vers l'extérieur, perpendiculairement à l'axe</dd><dt>∝</dt><dd>« proportionnel à »</dd></dl>
+<div class="ex"><b>Sens :</b> quand le nuage se contracte (r diminue), il tourne plus vite (conservation du moment cinétique) et l'effet centrifuge grandit plus vite que la gravité, mais seulement dans le plan équatorial. Aux pôles (r ≈ 0) il est nul : le nuage s'aplatit en disque.</div></div>
+</div>
+<div class="group">5.3 · Le système Terre-Lune</div>
+<div class="fgrid">
+<div class="fcard"><div class="fhead"><span class="fname">Kelvin et degrés Celsius</span><span class="src">ch. 5.3 · slide 31</span></div>
+<div class="feq" title="Clique pour afficher">T [K] = T [°C] + 273</div>
+<dl><dt>K</dt><dd>kelvin, unité SI de température, toujours ≥ 0</dd><dt>°C</dt><dd>degré Celsius</dd></dl>
+<div class="ex"><b>Exemple :</b> 15 °C = 288 K ; 0 °C = 273,15 K ; 0 K = −273,15 °C (zéro absolu).</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Température d'équilibre d'une planète</span><span class="src">ch. 5.3 · slide 40</span></div>
+<div class="feq" title="Clique pour afficher">T = 280 [(1 − A) L / d²]<sup>1/4</sup>   (en K)</div>
+<dl><dt>A</dt><dd>albédo (fraction de lumière réfléchie, 0 à 1)</dd><dt>L</dt><dd>luminosité de l'étoile en L<sub>☉</sub></dd><dt>d</dt><dd>distance étoile–planète en ua</dd></dl>
+<div class="ex"><b>Exemple :</b> Terre, A = 0,35, L = 1, d = 1 : T = 280 × 0,65<sup>1/4</sup> ≈ 250 K = −25 °C. La vraie moyenne (~15 °C) est plus haute grâce à l'effet de serre.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Vitesse d'agitation des molécules</span><span class="src">ch. 5.3 · slide 56</span></div>
+<div class="feq" title="Clique pour afficher">&lt;v&gt; ∝ √(T / m)</div>
+<dl><dt>&lt;v&gt;</dt><dd>vitesse moyenne d'agitation thermique</dd><dt>T</dt><dd>température (K)</dd><dt>m</dt><dd>masse de la molécule</dd></dl>
+<div class="ex"><b>Sens :</b> plus le gaz est chaud et plus ses molécules sont légères, plus elles vont vite. Formule chiffrée du cours : &lt;v&gt; = 146 √(T/m) m/s, avec m en masses de proton.</div></div>
+<div class="fcard"><div class="fhead"><span class="fname">Condition d'échappement d'un gaz</span><span class="src">ch. 5.3 · slide 57</span></div>
+<div class="feq" title="Clique pour afficher">un gaz s'échappe si &lt;v&gt; > v<sub>lib</sub> / 10</div>
+<dl><dt>v<sub>lib</sub></dt><dd>vitesse de libération de la planète (Terre : 11 km/s)</dd></dl>
+<div class="ex"><b>Exemple :</b> H<sub>2</sub> à 300 K : &lt;v&gt; ≈ 146 √(300/2) ≈ 1,8 km/s > 1,1 km/s, il s'échappe. N<sub>2</sub> : 146 √(300/28) ≈ 0,48 km/s < 1,1 km/s, il reste. D'où une Terre sans H<sub>2</sub> ni He.</div></div>
+</div>
+</div>
+<div class="encadre attention"><span class="encadre-titre">Pièges sur ces formules</span>
+Inférieure = <b>+</b>, supérieure = <b>−</b> dans la relation synodique. La version P²/a³ = 1/M ne marche qu'en années, ua et masses solaires. ϖ en secondes d'arc donne d en <b>parsecs</b>, pas en années-lumière. Dans h = 90° − λ + δ, une déclinaison négative (hiver) se <b>soustrait</b>.</div>
+</section>
+
+<section class="chapitre" id="c1">
+<h2>Notre place dans l'Univers hiérarchisé</h2>
+<p class="chapitre-meta">Chapitre 1</p>
+<p><b>Astronomie</b> = science de l'observation des astres. Trois mots-clés :</p>
+<ul>
+  <li><b>Science</b> : expliquer le monde rationnellement par la méthode scientifique (hypothèses → prédictions → observations → confrontation → validation du modèle).</li>
+  <li><b>Observation</b> : contrairement au reste de la physique, on ne peut presque pas faire d'expériences. On dépend des télescopes.</li>
+  <li><b>Astres</b> : planètes, astéroïdes, comètes, étoiles, galaxies… mais aussi des composants peu visibles (gaz, poussières, rayonnement hors du visible, trous noirs, matière sombre). L'étude des processus physiques qui les produisent, c'est l'<b>astrophysique</b>.</li>
+</ul>
+<p>Principe fondamental : l'<b>universalité des lois de la physique</b>. Ce qu'on mesure au labo (ex. couleur d'une flamme selon sa température) s'applique aux étoiles (couleur des étoiles d'Orion).</p>
+
+<h3 id="c1-echelles" data-court="Les puissances de 10"><span class="sn">1.1</span>Le voyage en puissances de 10</h3>
+<p>Les objets de l'Univers sont <b>structurés</b> : planètes &lt; étoiles &lt; galaxies &lt; amas &lt; superamas. Chaque échelle est dominée par une interaction différente.</p>
+
+<div class="tableau"><table>
+<thead><tr><th>Échelle</th><th>Objet</th><th>Ce qu'il faut savoir</th></tr></thead>
+<tbody>
+<tr><td>10<sup>−15</sup> m</td><td>Noyau atomique</td><td>Z protons + N neutrons = A nucléons. Z fixe l'<b>élément</b>, A l'<b>isotope</b> (<sup>12</sup>C, <sup>14</sup>C). <b>Interaction forte</b> (cohésion) et <b>faible</b> (radioactivité). Densité ≈ 10<sup>15</sup> g/cm³ : un Soleil à cette densité ferait ~6,6 km de rayon, c'est une <b>étoile à neutrons</b> (pulsar du Crabe, SN 1054 ; pulsar de Vela).</td></tr>
+<tr><td>10<sup>−10</sup> m</td><td>Atome</td><td>Noyau + Z électrons. Ion : il manque x électrons. Notation spectroscopique : He I = neutre, He II = He<sup>+</sup>. <b>Interaction électromagnétique</b>. Milieu interstellaire : ~1 atome/cm³ en moyenne ; nuages d'H neutre = <b>régions HI</b> (raie radio à 21 cm).</td></tr>
+<tr><td>10<sup>−9</sup> m</td><td>Molécule</td><td>Nuages denses (10³–10⁵ particules/cm³) : H<sub>2</sub> se forme, c'est un <b>nuage moléculaire</b>. Les géants (10³–10⁷ masses solaires) bloquent la lumière : <b>nébuleuse sombre</b> (Barnard 68).</td></tr>
+<tr><td>10<sup>−7</sup> m</td><td>Virus ≈ poussière cosmique</td><td>La poussière = 1 % de la matière interstellaire ; elle <b>rougit et atténue</b> la lumière (bandes sombres de la Voie lactée).</td></tr>
+<tr><td>10<sup>−2</sup>–10<sup>2</sup> m</td><td>Météores, astéroïdes géocroiseurs</td><td>Étoile filante = grain de poussière. Tcheliabinsk (2013) ≈ 16 m. Échelle humaine : électromagnétisme + <b>gravitation</b>, mécanique classique.</td></tr>
+<tr><td>10<sup>5</sup> m</td><td>Astéroïdes</td><td>Lutétia ≈ 100 km (sonde Rosetta).</td></tr>
+<tr><td>10<sup>7</sup>–10<sup>8</sup> m</td><td>Planètes</td><td>4 <b>telluriques</b> (roches + métaux, Terre 5,5 g/cm³) et 4 <b>géantes</b> (Jupiter 1,3 g/cm³). Une planète n'émet pas de lumière visible propre, orbite autour d'une étoile, est sphérique (<b>équilibre hydrostatique</b> : la gravité l'emporte sur la rigidité).</td></tr>
+<tr><td>10<sup>9</sup> m</td><td>Terre-Lune</td><td>384 000 km = 1,3 seconde-lumière. ISS à 400 km ; limite de l'espace (ligne de Kármán) à 100 km.</td></tr>
+<tr><td>10<sup>13</sup> m</td><td>Système solaire</td><td>Soleil + 8 planètes + <b>ceinture principale</b> (entre Mars et Jupiter, Cérès) + <b>ceinture de Kuiper</b> (au-delà de Neptune : Pluton, Makémaké, Hauméa) + objets épars et <b>nuage de Oort</b> (Éris, Sedna, noyaux de comètes).</td></tr>
+<tr><td>10<sup>17</sup> m</td><td>Étoiles proches</td><td><b>Proxima du Centaure</b> à 4,2 al (système α Centauri, 3 étoiles). ~70 étoiles dans 16,3 al (5 pc), dont 8 visibles à l'œil nu.</td></tr>
+<tr><td>10<sup>21</sup> m</td><td>Voie lactée</td><td>~10<sup>11</sup> étoiles, <b>spirale barrée</b>, rayon ~50 000 al. Sa rotation exige &gt; 80 % de <b>matière non lumineuse</b> (ou une gravité modifiée, MOND).</td></tr>
+<tr><td>10<sup>22</sup>–10<sup>24</sup> m</td><td>Amas et superamas</td><td><b>Groupe local</b> ≈ 30 galaxies (Voie lactée, Nuages de Magellan, <b>Andromède à 2,5 millions d'al</b>). Superamas (amas de la Vierge, ~2000 galaxies) ≈ 100 millions d'al. À cette échelle, l'<b>expansion cosmologique</b> domine.</td></tr>
+<tr><td>10<sup>25</sup>–10<sup>26</sup> m</td><td>Grandes structures</td><td><b>Filaments</b> de galaxies (150–250 Mal) autour de grands <b>vides</b> (vide du Bouvier). Univers observable : rayon ~<b>45 milliards d'al</b>, plus que l'âge (13,8 Ga) à cause de l'expansion.</td></tr>
+</tbody></table></div>
+
+<div class="encadre retenir"><span class="encadre-titre">À retenir : les distances depuis la Terre</span>
+Lune 1,3 s-lumière · Soleil 8 min-lumière · Pluton 6,7 h-lumière · α Centauri 4,2 al · centre de la Voie lactée 26 000 al · Andromède 2,5 Mal · horizon observable ~45 Gal.</div>
+
+<div class="encadre complement"><span class="encadre-titre">Complément : les unités de distance</span>
+<b>Unité astronomique (ua)</b> = distance moyenne Terre-Soleil ≈ 150 millions de km.<br>
+<b>Année-lumière (al)</b> = distance parcourue par la lumière en un an ≈ 9,46 × 10<sup>12</sup> km. C'est une <b>distance</b>, pas une durée.<br>
+<b>Parsec (pc)</b> = 3,26 al ≈ 206 265 ua (défini au chapitre 2.4).<br>
+Regarder loin, c'est regarder dans le passé : on voit le Soleil tel qu'il était il y a 8 minutes.</div>
+
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Le tableau ressemble à une hiérarchie d'ordres de grandeur, comme registres → cache → RAM → disque → réseau. L'intuition humaine ne fonctionne qu'autour de 10<sup>0</sup> m, il faut raisonner en <b>exposants</b> (en log). Et la vitesse de la lumière se comporte comme une <b>latence</b> : 1,3 s de « ping » vers la Lune, 8 min vers le Soleil.</div>
+
+<h4>Les 4 interactions fondamentales selon l'échelle</h4>
+<div class="tableau"><table>
+<thead><tr><th>Interaction</th><th>Rôle</th><th>Échelle dominante</th></tr></thead>
+<tbody>
+<tr><td>Forte</td><td>Cohésion du noyau malgré la répulsion des protons</td><td>Noyau (10<sup>−15</sup> m)</td></tr>
+<tr><td>Faible</td><td>Désintégrations, radioactivité</td><td>Noyau</td></tr>
+<tr><td>Électromagnétique</td><td>Électrons liés au noyau, chimie, lumière</td><td>Atome → échelle humaine</td></tr>
+<tr><td>Gravitationnelle</td><td>Attraction des masses</td><td>Planètes → Univers</td></tr>
+</tbody></table></div>
+
+<h3 id="c1-histoire" data-court="Le grand décentrement"><span class="sn">1.2</span>Petit historique : le grand décentrement</h3>
+<div class="tableau"><table>
+<thead><tr><th>Date</th><th>Qui</th><th>Idée</th></tr></thead>
+<tbody>
+<tr><td>−350</td><td>Aristote</td><td><b>Géocentrisme</b> : la Terre au centre</td></tr>
+<tr><td>1543</td><td>Copernic</td><td><b>Héliocentrisme</b> : le Soleil au centre</td></tr>
+<tr><td>1785</td><td>W. Herschel</td><td>Carte de la Voie lactée par comptage d'étoiles (Soleil encore près du centre)</td></tr>
+<tr><td>1917</td><td>H. Shapley</td><td>Les amas globulaires montrent que le Soleil est en <b>banlieue</b> galactique</td></tr>
+<tr><td>1917</td><td>Einstein</td><td><b>Principe cosmologique</b> : à grande échelle l'Univers est homogène et isotrope</td></tr>
+<tr><td>1922</td><td>Friedmann</td><td>L'espace lui-même peut varier dans le temps (expansion possible)</td></tr>
+<tr><td>1925</td><td>E. Hubble</td><td>Andromède est une <b>autre galaxie</b> (les « univers-îles »)</td></tr>
+<tr><td>1929</td><td>E. Hubble</td><td><b>Fuite des galaxies</b> (décalage vers le rouge) : l'Univers est en expansion</td></tr>
+<tr><td>1998</td><td>Supernovae Ia</td><td><b>Accélération</b> de l'expansion, d'où l'énergie noire et le modèle ΛCDM (fin en « Big Freeze »)</td></tr>
+<tr><td>2016</td><td>LIGO</td><td>Première détection d'<b>ondes gravitationnelles</b></td></tr>
+<tr><td>2020+</td><td>JWST</td><td>Galaxies très anciennes déjà structurées : modèles de formation à revoir. Au moins une exoplanète par étoile en moyenne.</td></tr>
+</tbody></table></div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir : les 4 décentrements</span>
+1. La Terre n'est pas le centre de l'Univers. 2. Le Soleil non plus. 3. La Voie lactée non plus. 4. La vie sur Terre ne serait peut-être pas unique.</div>
+<div class="encadre complement"><span class="encadre-titre">Complément : redshift et loi de Hubble</span>
+Quand une source s'éloigne, sa lumière est décalée vers les grandes longueurs d'onde (vers le rouge, effet Doppler-Fizeau). Hubble a trouvé que la vitesse d'éloignement est proportionnelle à la distance : <span class="mono">v = H<sub>0</sub> × d</span>, avec H<sub>0</sub> ≈ 70 km/s/Mpc. Plus une galaxie est loin, plus elle s'éloigne vite.</div>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Les apparences sont trompeuses</h2>
+<p class="chapitre-meta">Chapitre 2</p>
+<h3 id="c2-1" data-court="Rotation diurne"><span class="sn">2.1</span>Le mouvement du Soleil et des étoiles : la rotation diurne</h3>
+<h4>Constellations</h4>
+<ul>
+  <li>Au départ : regroupement conventionnel d'étoiles brillantes formant une figure (Grande Ourse = Grande Casserole). Une figure non officielle comme la Casserole est un <b>astérisme</b>.</li>
+  <li>Définition de l'<b>UAI</b> : une <b>région délimitée</b> de la sphère céleste. Il y en a <b>88</b>, et chaque objet appartient à une seule.</li>
+  <li>Ne pas confondre avec un <b>amas d'étoiles</b> (Pléiades, Hyades) dont les étoiles sont réellement proches entre elles. Les étoiles d'une constellation sont à des distances très différentes : c'est un <b>effet de perspective</b>.</li>
+</ul>
+
+<h4>Deux systèmes de coordonnées</h4>
+<div class="tableau"><table>
+<thead><tr><th></th><th>Repère local (horizontal)</th><th>Repère équatorial</th></tr></thead>
+<tbody>
+<tr><td>Référence</td><td>Horizon, zénith (au-dessus), nadir (en dessous), méridien local (N-Z-S)</td><td>Axe des pôles célestes, équateur céleste, <b>point vernal γ</b></td></tr>
+<tr><td>Coordonnée « horizontale »</td><td><b>Azimut</b>, compté depuis le Sud (0°) vers l'Ouest (90°)</td><td><b>Ascension droite α</b>, de 0 h à 24 h vers l'Est depuis γ</td></tr>
+<tr><td>Coordonnée « verticale »</td><td><b>Hauteur h</b> : 0° (horizon) à 90° (zénith)</td><td><b>Déclinaison δ</b> : −90° à +90°</td></tr>
+<tr><td>Dépend de l'observateur ?</td><td>Oui (lieu et heure)</td><td>Non : coordonnées fixes de l'étoile</td></tr>
+</tbody></table></div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Le repère local, ce sont des <b>coordonnées écran</b> (relatives à la caméra/observateur) ; le repère équatorial, ce sont des <b>coordonnées monde</b>. Passer de l'un à l'autre, c'est une matrice de rotation qui dépend de ta latitude et de l'heure, comme une view matrix en moteur 3D.</div>
+
+<h4>Jour solaire et jour sidéral</h4>
+<ul>
+  <li>Apparence : la voûte céleste tourne d'Est en Ouest autour d'une Terre fixe. Réalité : la <b>Terre tourne d'Ouest en Est</b> sur elle-même. C'est un effet de <b>référentiel</b>.</li>
+  <li><b>Jour solaire</b> = 24 h (retour du Soleil au méridien). <b>Jour sidéral</b> = <b>23 h 56 min 4 s</b> (retour d'une étoile au méridien). La différence (~4 min) vient du fait que la Terre a avancé d'environ 1° sur son orbite pendant la journée.</li>
+</ul>
+
+<h4>Étoiles circumpolaires et étoile Polaire</h4>
+<p>Une étoile est <b>circumpolaire</b> si elle ne se couche jamais. Cela dépend du lieu.</p>
+<div class="encadre formule"><span class="eq">circumpolaire ↔ δ &gt; 90° − λ</span><span class="lvl apply">à savoir appliquer</span><span class="note">λ = latitude du lieu. À Bruxelles (λ ≈ 51°) : toute étoile de déclinaison supérieure à 39° est circumpolaire.</span></div>
+<div class="encadre formule rose"><span class="eq">hauteur du pôle Nord céleste = λ</span><span class="lvl pink">encadrée en rose</span><span class="lvl apply">à savoir appliquer</span><span class="note">La Polaire (à moins de 1° du pôle) indique le Nord et donne ta latitude. Dans l'hémisphère Sud il n'y a pas d'étoile polaire : on utilise la Croix du Sud.</span></div>
+
+<h4>Le pendule de Foucault (1851)</h4>
+<p>Un pendule oscille dans un plan fixe par rapport aux étoiles pendant que la Terre tourne sous lui : preuve <b>locale</b> de la rotation terrestre (Panthéon de Paris). Au pôle, le plan fait un tour en un jour sidéral ; à l'équateur, il ne tourne pas.</p>
+<div class="encadre formule rose"><span class="eq">T = T<sub>0</sub> / sin λ</span><span class="lvl pink">encadrée en rose</span><span class="note">À Bruxelles (sin 51° ≈ 0,78) : environ 31 h. La rotation est horaire dans l'hémisphère Nord (force de Coriolis). Le gyroscope généralise l'idée (centrales inertielles des avions et satellites).</span></div>
+<div class="encadre attention"><span class="encadre-titre">Piège QCM</span>
+Idée fausse 1 : les étoiles d'une constellation sont proches les unes des autres. Idée fausse 2 : le ciel tourne autour de la Terre. Le jour sidéral est <b>plus court</b> que le jour solaire, pas plus long.</div>
+
+<h3 id="c2-2" data-court="Révolution annuelle"><span class="sn">2.2</span>Le mouvement du Soleil parmi les étoiles : la révolution annuelle</h3>
+<h4>Écliptique et zodiaque</h4>
+<ul>
+  <li><b>Écliptique</b> : vu de la Terre, chemin annuel du Soleil parmi les étoiles ; vu du Soleil, plan de l'orbite terrestre (plan de référence du Système solaire).</li>
+  <li>Le Soleil traverse les <b>12 constellations du zodiaque</b> (~30° chacune), plus le <b>Serpentaire</b> (Ophiuchus), 13<sup>e</sup>, entre Scorpion et Sagittaire.</li>
+  <li><b>Préférence zodiacale</b> : le Soleil passe plus de temps dans Taureau, Gémeaux, Cancer, Lion. Il va moins vite en été boréal parce que la Terre est alors à l'aphélie (orbite elliptique, voir Kepler).</li>
+</ul>
+
+<h4>Solstices, équinoxes et parallèles</h4>
+<p>L'écliptique est incliné de <b>23,5°</b> sur l'équateur céleste (<b>obliquité</b>). La déclinaison du Soleil varie donc de −23,5° à +23,5°.</p>
+<div class="tableau"><table>
+<thead><tr><th>Date</th><th>Événement</th><th>δ du Soleil</th></tr></thead>
+<tbody>
+<tr><td>~21 mars</td><td>Équinoxe de printemps (Soleil au point vernal γ, α = 0 h)</td><td>0°</td></tr>
+<tr><td>~21 juin</td><td>Solstice d'été (Soleil le plus haut)</td><td>+23,5°</td></tr>
+<tr><td>~21 septembre</td><td>Équinoxe d'automne (α = 12 h)</td><td>0°</td></tr>
+<tr><td>~21 décembre</td><td>Solstice d'hiver (Soleil le plus bas)</td><td>−23,5°</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Tropiques</b> (23,5° N et S) : limites où le Soleil peut passer au zénith. Entre eux, il y passe 1 ou 2 fois par an.</li>
+  <li><b>Cercles polaires</b> (66,5°) : au-delà, le Soleil devient circumpolaire au solstice d'été (<b>soleil de minuit</b>) et ne se lève pas au solstice d'hiver (<b>nuit polaire</b>).</li>
+</ul>
+<div class="encadre formule rose"><span class="eq">h<sub>max</sub> = 90° − λ + δ</span><span class="lvl pink">encadrée en rose</span><span class="lvl apply">à savoir appliquer</span><span class="note">Hauteur maximale (au méridien) d'un astre de déclinaison δ vu d'une latitude λ. À Bruxelles (λ ≈ 51°) : 62,5° en été, 39° aux équinoxes, 15,5° en hiver. Inversement, aux équinoxes : λ = 90° − h.</span></div>
+
+<h4>Les saisons</h4>
+<div class="encadre attention"><span class="encadre-titre">Piège QCM</span>
+Les saisons <b>ne sont pas dues à la distance Terre-Soleil</b>. Preuves : les deux hémisphères ont des saisons inversées, et la Terre est au plus près du Soleil début janvier. La distance ne fait varier l'éclairement que de ±3 %.</div>
+<p>La vraie cause est l'<b>obliquité de 23,5°</b> de l'axe terrestre, qui garde une direction fixe au cours de l'année. Deux effets :</p>
+<ol>
+  <li><b>Angle d'incidence</b> : un Soleil bas étale le même flux sur une plus grande surface, S = S<sub>0</sub>/sin h. À Bruxelles, S/S<sub>0</sub> va de 1,1 (été) à 3,7 (hiver).</li>
+  <li><b>Durée du jour</b> : à Bruxelles, 16,5 h au solstice d'été, 8 h au solstice d'hiver, ~12 h aux équinoxes.</li>
+</ol>
+<p><b>Analemme</b> : en photographiant le Soleil tous les jours à la même heure, on obtient un « 8 », dû à l'obliquité et à l'excentricité de l'orbite.</p>
+
+<h4>La précession des équinoxes</h4>
+<ul>
+  <li>L'axe terrestre garde son inclinaison mais décrit un cône comme une toupie, en <b>~26 000 ans</b>.</li>
+  <li>Conséquences : la Polaire n'a pas toujours été l'étoile polaire (dans ~12 000 ans ce sera <b>Véga</b>) ; le point vernal recule d'environ 50″/an.</li>
+  <li>Il y a 3000 ans le point vernal était dans le <b>Bélier</b> ; il est aujourd'hui dans les <b>Poissons</b> et entrera dans le Verseau dans ~600 ans. Les signes astrologiques sont donc décalés d'environ une constellation.</li>
+</ul>
+<h4>Théorie de Milankovitch (paléoclimats)</h4>
+<p>Trois cycles orbitaux modulent l'ensoleillement (insolation à 65° N en été) et expliquent au premier ordre l'alternance des <b>périodes glaciaires et interglaciaires</b> :</p>
+<div class="tableau"><table>
+<thead><tr><th>Cycle</th><th>Période</th></tr></thead>
+<tbody><tr><td>Précession</td><td>~26 000 ans</td></tr><tr><td>Variation de l'obliquité</td><td>~41 000 ans</td></tr><tr><td>Excentricité de l'orbite</td><td>~100 000 à 400 000 ans</td></tr></tbody></table></div>
+
+<h3 id="c2-3" data-court="Planètes, Lune, éclipses"><span class="sn">2.3</span>Le mouvement des planètes, de la Lune, et les éclipses</h3>
+<h4>L'astrologie n'est pas une science</h4>
+<p>Ancêtre de l'astronomie (il fallait prédire la position des planètes), mais elle échoue : précession des équinoxes ignorée, aucun mécanisme physique, échec aux tests en double aveugle, biais de confirmation (<b>effet Barnum</b>), incohérences internes.</p>
+
+<h4>Planètes inférieures et supérieures</h4>
+<ul>
+  <li><b>Inférieures</b> (entre Terre et Soleil) : Mercure, Vénus. Elles ne s'éloignent jamais beaucoup du Soleil : <b>élongation maximale</b> de 23° (Mercure) et 46° (Vénus). On ne les voit qu'au crépuscule ou à l'aube (Vénus = « étoile du Berger »).</li>
+  <li><b>Supérieures</b> : Mars, Jupiter, Saturne… Configurations remarquables : <b>conjonction</b> (derrière le Soleil), <b>opposition</b> (à l'opposé du Soleil, meilleure visibilité), <b>quadratures</b>.</li>
+</ul>
+<div class="encadre formule rose"><span class="eq">d(Soleil–planète inférieure) = sin θ<sub>max</sub> (en ua)</span><span class="lvl pink">encadrée en rose</span><span class="lvl apply">à savoir appliquer</span><span class="note">Mercure : sin 23° ≈ 0,39 ua ; Vénus : sin 46° ≈ 0,72 ua.</span></div>
+
+<h4>Périodes synodique et sidérale</h4>
+<ul>
+  <li><b>Période synodique</b> : retour à la même configuration Terre–astre–Soleil (ce qu'on observe depuis la Terre). Pour la Lune, c'est la <b>lunaison</b> = 29,5 j.</li>
+  <li><b>Période sidérale</b> : un tour complet par rapport aux étoiles (la « vraie » période orbitale). Pour la Lune : <b>mois sidéral</b> = 27,3 j.</li>
+  <li>Lunaison &gt; mois sidéral car la Terre a avancé de ~1/12 d'orbite pendant ce temps, dans le même sens.</li>
+</ul>
+<div class="encadre formule rose"><span class="eq">inférieure : 1/P<sub>orb</sub> = 1/P<sub>⊕</sub> + 1/P<sub>syn</sub>   ·   supérieure : 1/P<sub>orb</sub> = 1/P<sub>⊕</sub> − 1/P<sub>syn</sub></span><span class="lvl pink">encadrée en rose</span><span class="note">Ex. Jupiter : P<sub>syn</sub> = 398,8 j donne P<sub>orb</sub> = 11,9 ans. Les périodes synodiques (Mercure 116 j, Saturne 378 j, Jupiter 399 j, Vénus 584 j, Mars 780 j) ne suivent pas l'ordre des distances au Soleil.</span></div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+C'est un problème de <b>fréquences qui battent</b> : deux horloges de fréquences f<sub>1</sub> et f<sub>2</sub> se réalignent à la fréquence |f<sub>1</sub> − f<sub>2</sub>|, comme deux coureurs sur une piste ou l'aliasing temporel d'une roue filmée.</div>
+
+<h4>Le mouvement rétrograde</h4>
+<p>Une planète supérieure semble parfois reculer sur le fond d'étoiles en dessinant une boucle (Mars 1992-1993). C'est un pur <b>effet de parallaxe</b> : autour de l'<b>opposition</b>, la Terre, plus rapide, <b>dépasse</b> la planète, comme une voiture lente semble reculer quand tu la doubles sur l'autoroute. La boucle (ou le S) vient du fait que les plans des orbites ne coïncident pas tout à fait.</p>
+
+<h4>Phases de la Lune</h4>
+<ul>
+  <li>Cause purement <b>géométrique</b> : position relative Soleil–Lune vue de la Terre. 8 phases : nouvelle lune, premier croissant, premier quartier, gibbeuse croissante, pleine lune, gibbeuse décroissante, dernier quartier, dernier croissant.</li>
+  <li>On voit toujours la même face : <b>rotation synchrone</b> (rotation = révolution = 27,3 j).</li>
+  <li>Super Lune = Lune près du périgée ; Lune bleue = 2<sup>e</sup> pleine lune d'un mois civil ; Lune rousse = diffusion Rayleigh (lever, coucher, éclipse).</li>
+</ul>
+
+<h4>Les éclipses</h4>
+<ul>
+  <li><b>Coïncidence des tailles angulaires</b> : Soleil et Lune font ~0,5° dans le ciel, car le Soleil est ~400 fois plus grand et ~400 fois plus loin.</li>
+  <li>Éclipse de Soleil totale dans l'ombre, partielle dans la pénombre ; annulaire si la Lune est loin (orbites elliptiques).</li>
+  <li>Éclipses de Lune plus souvent vues : visibles de toute la moitié nocturne de la Terre, l'ombre terrestre fait ~3 fois la Lune, durée de plusieurs heures.</li>
+  <li>L'orbite lunaire est inclinée (~5°) : il faut que la Lune soit à un <b>nœud</b> quand la ligne des nœuds pointe vers le Soleil, ce qui arrive 2 fois par an. En moyenne 2 éclipses de Soleil et 2 de Lune par an, souvent par paires à ~2 semaines d'écart.</li>
+  <li><b>Saros</b> ≈ 6585,3 j ≈ <b>18 ans</b> : les éclipses se répètent. Il faut ~54 ans (3 Saros) pour revoir une éclipse de Soleil au même endroit. Éclipse totale du <b>12 août 2026</b> vue d'Espagne.</li>
+</ul>
+
+<h3 id="c2-4" data-court="Les modèles du monde"><span class="sn">2.4</span>Les modèles du monde : comment « sauver les apparences »</h3>
+<h4>La Terre est sphérique (connu depuis l'Antiquité)</h4>
+<p>Trois preuves : la courbure de l'horizon marin, l'ombre <b>circulaire</b> de la Terre sur la Lune lors des éclipses, la hauteur des étoiles qui change avec la latitude.</p>
+
+<h4>Du géocentrisme à l'héliocentrisme</h4>
+<div class="tableau"><table>
+<thead><tr><th>Modèle</th><th>Idées</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td><b>Aristote</b> (−350)</td><td>Terre fixe au centre, Univers sphérique, fini, statique. Monde <b>sublunaire</b> imparfait (4 éléments), monde <b>supralunaire</b> parfait (éther/quintessence), mouvements circulaires.</td><td>N'explique pas le mouvement rétrograde.</td></tr>
+<tr><td><b>Ptolémée</b> (II<sup>e</sup> s.)</td><td>Combinaisons de mouvements circulaires uniformes : <b>déférent + épicycle</b> (rétrogradations), <b>excentrique + équant</b> (préférence zodiacale).</td><td>Coïncidences inexpliquées : les mouvements des planètes sont tous liés à celui du Soleil. Domine 14 siècles.</td></tr>
+<tr><td><b>Copernic</b> (1543)</td><td>Soleil au centre, seule la Lune tourne autour de la Terre. Simplicité : rétrogradations expliquées sans épicycles, leur taille suit la distance.</td><td>Orbites encore circulaires, pas plus précis que Ptolémée, <b>aucune preuve observationnelle</b>.</td></tr>
+</tbody></table></div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Les épicycles de Ptolémée, c'est de l'<b>overfitting</b> : on ajoute des paramètres jusqu'à coller aux données, sans modèle explicatif. Copernic puis Kepler, c'est un refactoring vers un modèle plus simple et plus général (rasoir d'Occam). Fun fact : une somme d'épicycles est mathématiquement une série de Fourier.</div>
+
+<h4>Galilée (1564–1642) et la lunette astronomique</h4>
+<ol>
+  <li><b>Taches solaires</b> : le Soleil tourne et n'est pas « parfait ».</li>
+  <li><b>Relief lunaire</b> (montagnes, cratères, <i>Sidereus Nuncius</i>, 1610) : la Lune est un corps rocheux comme la Terre.</li>
+  <li><b>Phases complètes de Vénus</b> : impossibles dans le modèle de Ptolémée.</li>
+  <li><b>Satellites de Jupiter</b> (janvier 1610) : des astres qui ne tournent pas autour de la Terre.</li>
+</ol>
+
+<h4>Tycho Brahe et Kepler : les lois cinématiques</h4>
+<p>Tycho Brahe, dernier astronome sans télescope, mesure les positions à 1′ près. Kepler en tire trois lois empiriques :</p>
+<ol>
+  <li><b>Loi des orbites</b> : les planètes décrivent des <b>ellipses</b> dont le Soleil occupe un <b>foyer</b>. Excentricité 0 ≤ e &lt; 1. Point le plus proche : <b>périhélie</b> ; le plus éloigné : <b>aphélie</b>.</li>
+  <li><b>Loi des aires</b> : la droite Soleil-planète balaie des aires égales en des temps égaux, donc la planète va <b>plus vite au périhélie</b>.</li>
+  <li><b>Loi des périodes</b> : a³/P² = constante pour toutes les planètes.</li>
+</ol>
+<div class="encadre formule rose"><span class="eq">a³ = M × P²</span><span class="lvl pink">encadrée en rose</span><span class="lvl apply">à savoir appliquer</span><span class="note">Avec a en ua, P en années, M en masses solaires. Autour du Soleil (M = 1) : Mars, P = 1,88 an, donne a = 1,88<sup>2/3</sup> ≈ 1,52 ua.</span></div>
+
+<h4>Newton (1687) : les lois dynamiques</h4>
+<ul>
+  <li><b>Gravitation universelle</b> : F = G m<sub>1</sub>m<sub>2</sub>/r², toujours attractive. G = 6,67 × 10<sup>−11</sup> SI. À la surface de la Terre, g = 9,8 m/s².</li>
+  <li>3 lois du mouvement : <b>inertie</b> (Voyager 1 file en ligne droite moteurs éteints), <b>F = m a</b> (la Lune « tombe » en permanence autour de la Terre), <b>actions réciproques</b> (tu attires la Terre autant qu'elle t'attire).</li>
+  <li>Newton <b>démontre</b> la 3<sup>e</sup> loi de Kepler : P²/a³ = 4π²/(GM). Elle permet de <b>peser</b> le Soleil : M<sub>☉</sub> ≈ 2 × 10<sup>30</sup> kg.</li>
+</ul>
+
+<h4>La preuve que la Terre tourne autour du Soleil : la parallaxe (Bessel, 1838)</h4>
+<p>Au cours de l'année, une étoile proche décrit une petite ellipse sur le fond d'étoiles lointaines. Bessel mesure la parallaxe de <b>61 Cygni</b> (~10 al) : première distance stellaire et première <b>preuve observationnelle</b> de l'héliocentrisme, trois siècles après Copernic.</p>
+<div class="encadre formule rose"><span class="eq">d (pc) = 1 / ϖ (″)</span><span class="lvl pink">encadrée en rose</span><span class="lvl apply">à savoir appliquer</span><span class="note">Le parsec est la distance à laquelle 1 ua est vue sous un angle de 1″ (seconde d'arc). 1 pc = 3,26 al. Proxima : ϖ = 0,768″ donc d = 1,30 pc = 4,24 al (mesure Gaia). Plus l'étoile est loin, plus sa parallaxe est petite.</span></div>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Le monde des étoiles</h2>
+<p class="chapitre-meta">Cours 3</p>
+<h3 id="c3-1"><span class="sn">3.1</span>Classer les étoiles</h3>
+<h4>Éclat : magnitudes</h4>
+<ul>
+  <li><b>Magnitude apparente m</b> : échelle <b>logarithmique et inversée</b>. Une étoile 100 fois moins brillante a 5 magnitudes de plus. Soleil −26,7 ; Lune −12,6 ; Vénus −4,6 ; Sirius −1,5 ; Véga 0 ; limite à l'œil nu ≈ +6.</li>
+  <li>L'éclat reçu décroît en <b>1/d²</b>. Une étoile 9 fois plus lumineuse mais 3 fois plus loin a le même éclat apparent. Il faut donc connaître la distance (parallaxe) pour obtenir la <b>luminosité intrinsèque</b> (en L<sub>☉</sub> = 3,8 × 10<sup>26</sup> W). Gamme : 10<sup>−5</sup> à 10<sup>5</sup> L<sub>☉</sub>.</li>
+</ul>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Comme les décibels : une échelle log pour comprimer une énorme dynamique. 5 magnitudes = facteur 100, donc 1 magnitude ≈ facteur 2,512. Seule bizarrerie : l'échelle est inversée (plus petit = plus brillant), héritage d'Hipparque.</div>
+
+<h4>Couleur : indice de couleur</h4>
+<p>On mesure l'éclat dans des filtres (U, B, V, R, I). Une étoile bleue est plus brillante en B qu'en V, donc sa magnitude B est plus petite. <b>B − V</b> va de −0,2 (bleue) à +1,7 (rouge).</p>
+
+<h4>Le diagramme de Hertzsprung-Russell (H-R)</h4>
+<p>Luminosité en ordonnée, couleur (donc température) en abscisse. Les étoiles ne sont pas réparties au hasard : elles forment des <b>séquences</b>, preuve d'une physique sous-jacente. Le Soleil (L = 1 L<sub>☉</sub>, B−V = 0,66) est au milieu de la séquence la plus peuplée, la <b>séquence principale</b> : c'est une <b>étoile banale</b>.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 560 360" width="100%" role="img" aria-label="Schéma du diagramme H-R : séquence principale en diagonale, géantes et supergéantes en haut à droite, naines blanches en bas à gauche, Soleil au milieu">
+  <defs>
+    <linearGradient id="tempgrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" style="stop-color:#7aa2ff"/><stop offset=".35" style="stop-color:#e8eeff"/><stop offset=".55" style="stop-color:#ffe08a"/><stop offset=".8" style="stop-color:#ff9a4d"/><stop offset="1" style="stop-color:#ff5a3c"/>
+    </linearGradient>
+  </defs>
+  <rect x="70" y="20" width="460" height="290" fill="none" stroke="var(--bordure)"/>
+  <rect x="70" y="318" width="460" height="8" fill="url(#tempgrad)" rx="2"/>
+  <g fill="var(--texte-doux)" font-size="11">
+    <text x="70" y="342">40 000 K</text><text x="200" y="342">10 000 K</text><text x="330" y="342">6 000 K</text><text x="470" y="342">3 000 K</text>
+    <text x="300" y="357" text-anchor="middle">Température de surface (décroît vers la droite) · classes O B A F G K M</text>
+    <text x="62" y="34" text-anchor="end">10⁶</text><text x="62" y="100" text-anchor="end">10⁴</text><text x="62" y="166" text-anchor="end">10²</text><text x="62" y="210" text-anchor="end">1</text><text x="62" y="276" text-anchor="end">10⁻²</text><text x="62" y="306" text-anchor="end">10⁻⁴</text>
+    <text x="16" y="170" transform="rotate(-90 16 170)" text-anchor="middle">Luminosité (L☉)</text>
+  </g>
+  <path d="M90 45 C 200 110, 300 190, 510 285" stroke="var(--p-blue-700)" stroke-width="22" stroke-linecap="round" fill="none" opacity=".18"/>
+  <path d="M90 45 C 200 110, 300 190, 510 285" stroke="var(--p-blue-700)" stroke-width="2" fill="none"/>
+  <text x="250" y="182" fill="var(--p-blue-700)" font-size="12" transform="rotate(35 250 182)">séquence principale (V)</text>
+  <ellipse cx="420" cy="140" rx="70" ry="26" fill="var(--p-amber-700)" opacity=".2"/>
+  <text x="420" y="144" fill="var(--p-amber-700)" font-size="12" text-anchor="middle">géantes (III)</text>
+  <ellipse cx="330" cy="50" rx="160" ry="16" fill="var(--p-red-700)" opacity=".15"/>
+  <text x="330" y="54" fill="var(--p-red-700)" font-size="12" text-anchor="middle">supergéantes (I)</text>
+  <ellipse cx="160" cy="270" rx="60" ry="16" fill="var(--p-teal-700)" opacity=".18"/>
+  <text x="160" y="274" fill="var(--p-teal-700)" font-size="12" text-anchor="middle">naines blanches</text>
+  <circle cx="335" cy="206" r="6" stroke="var(--texte)" style="fill:#ffd34d"/>
+  <text x="346" y="210" fill="var(--texte)" font-size="12">Soleil</text>
+  <g font-size="11" fill="var(--texte-doux)">
+    <text x="96" y="140">chaudes, massives :</text><text x="96" y="153">géantes bleues</text>
+    <text x="290" y="302">froides, peu massives : naines rouges</text>
+  </g>
+</svg>
+<figcaption>Schéma simplifié du diagramme H-R (axes en échelle log). Une étoile ne se déplace dans ce diagramme qu'en évoluant (chapitre 4).</figcaption>
+</figure>
+
+<div class="encadre complement"><span class="encadre-titre">Complément : classes spectrales</span>
+Les astronomes classent aussi les étoiles par type spectral, de la plus chaude à la plus froide : <b>O B A F G K M</b> (moyen mnémotechnique : « Oh Be A Fine Girl/Guy, Kiss Me »). O : &gt; 30 000 K, bleues ; G : ~5800 K, jaunes (le Soleil est <b>G2 V</b>) ; M : &lt; 3500 K, rouges. Le chiffre romain final est la classe de luminosité.</div>
+
+<h4>La lumière : de quoi parle l'indice de couleur ?</h4>
+<ul>
+  <li>La lumière est une <b>onde électromagnétique</b> : λ = c × P, c = 3 × 10<sup>8</sup> m/s. Visible : violet ~400 nm → rouge ~700 nm. Spectre complet : gamma, X, UV, visible, IR, submillimétrique, micro-ondes, radio.</li>
+  <li>C'est aussi un flux de <b>photons</b> d'énergie <span class="mono">E = h f</span> (Planck 1900, Einstein 1905). Haute fréquence = petite longueur d'onde = grande énergie.</li>
+  <li><b>Spectroscopie</b> : on décompose la lumière avec un prisme ou un réseau.</li>
+</ul>
+<div class="tableau"><table>
+<thead><tr><th>Type de spectre</th><th>Produit par</th><th>Aspect</th></tr></thead>
+<tbody>
+<tr><td>D'<b>émission</b></td><td>Gaz ténu <b>chaud</b> : les électrons excités retombent et émettent des photons de longueur d'onde précise</td><td>Raies brillantes sur fond noir</td></tr>
+<tr><td>D'<b>absorption</b></td><td>Lumière continue traversant un gaz ténu <b>froid</b></td><td>Raies sombres sur fond continu (« négatif » de l'émission)</td></tr>
+<tr><td><b>Continu</b> (thermique)</td><td>Corps <b>dense</b> chauffé (photons redistribués par de multiples interactions)</td><td>Courbe lisse qui ne dépend que de T (corps noir)</td></tr>
+</tbody></table></div>
+<p>Raies de l'hydrogène : séries de Lyman (UV), <b>Balmer</b> (visible : Hα = 656,3 nm, rouge), Paschen, Brackett, Pfund (IR). Chaque élément a sa signature : c'est un <b>code-barres chimique</b>.</p>
+
+<h4>Le corps noir</h4>
+<p>Un corps noir idéal absorbe toute la lumière qu'il reçoit ; il n'émet donc que son rayonnement thermique, qui ne dépend <b>que de sa température</b> (loi de Planck). Un corps noir n'est pas forcément noir : le Soleil en est un bon exemple, car ses photons mettent ~1 million d'années à sortir. Spectre solaire ≈ corps noir à <b>5800 K</b>.</p>
+<div class="encadre formule"><span class="eq">λ<sub>max</sub> = 2,9 × 10<sup>−3</sup> / T</span><span class="lvl understand">à comprendre</span><span class="note">Loi de Wien : plus un corps est chaud, plus son pic d'émission est à courte longueur d'onde (plus bleu). Ton corps (310 K) émet vers 10 µm (IR) ; le Soleil vers 500 nm. Donc l'indice de couleur mesure la température de surface.</span></div>
+<div class="encadre formule"><span class="eq">L = 4πR² σ T⁴</span><span class="lvl understand">à comprendre</span><span class="note">Loi de Stefan-Boltzmann pour une sphère. À température égale, une étoile plus grande est plus lumineuse : c'est ce que codent les <b>classes de luminosité</b> (Ia/Ib supergéantes, II géantes lumineuses, III géantes, IV sous-géantes, <b>V naines = séquence principale</b>, VI sous-naines, VII naines blanches). Doubler T multiplie L par 16.</span></div>
+
+<h4>La masse des étoiles</h4>
+<p>La masse n'émet pas de photon : on ne la mesure pas directement. On la déduit de la gravitation (3<sup>e</sup> loi de Kepler) dans des <b>systèmes doubles</b>. Exemple : le système Soleil-Terre donne M<sub>☉</sub> = 1,99 × 10<sup>30</sup> kg ; le système Terre-Lune donne la masse de la Terre (330 000 fois moins que le Soleil).</p>
+
+<h3 id="c3-2" data-court="Le Soleil"><span class="sn">3.2</span>Le Soleil, une étoile banale</h3>
+<div class="tableau"><table>
+<thead><tr><th>Couche</th><th>Épaisseur / altitude</th><th>Température</th><th>Phénomènes</th></tr></thead>
+<tbody>
+<tr><td><b>Photosphère</b> (surface visible)</td><td>~500 km, bord net</td><td>5800 K</td><td><b>Granulation</b> (cellules de convection de ~1500 km, 5–10 min) ; <b>taches solaires</b></td></tr>
+<tr><td><b>Chromosphère</b></td><td>500–2400 km</td><td>~10 000 K</td><td>Liseré rouge (Hα) visible lors des éclipses totales ; <b>protubérances</b> le long des boucles magnétiques</td></tr>
+<tr><td><b>Couronne</b></td><td>jusqu'à des millions de km</td><td>1–3 millions K</td><td>Plasma très ténu, visible en éclipse ou au coronographe ; <b>éruptions</b> (reconnexion magnétique), <b>éjections de masse coronale</b> (jusqu'à 2000 km/s)</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Taches solaires</b> : zones plus <b>froides</b> (~4000 K), sombres seulement par contraste, où un champ magnétique intense freine la convection. Elles vont par <b>paires</b> (pôles d'un aimant).</li>
+  <li><b>Cycle solaire de 11 ans</b>, dû à la <b>rotation différentielle</b> (l'équateur tourne plus vite que les pôles) qui tord le champ magnétique. Dernier maximum : vers 2024.</li>
+  <li><b>Vent solaire</b> : plasma (ions + électrons) à ~450 km/s, visible grâce à la 2<sup>e</sup> queue (ionique) des comètes.</li>
+  <li><b>Magnétosphère</b> : le noyau de fer liquide en rotation crée le champ magnétique terrestre (<b>effet dynamo</b>), qui dévie le vent solaire et protège la vie.</li>
+  <li><b>Ceintures de Van Allen</b> : particules piégées (intérieure : protons ; extérieure : électrons).</li>
+  <li><b>Aurores polaires</b> : particules qui frappent la haute atmosphère (~100 km) près des pôles magnétiques (65–75° de latitude). Vert = oxygène (557,7 nm), rouge/bleu/violet = azote. Les <b>orages magnétiques</b> peuvent causer des pannes (Québec 1989).</li>
+</ul>
+<div class="encadre attention"><span class="encadre-titre">Piège QCM</span>
+La couronne (millions de K) est <b>bien plus chaude</b> que la photosphère (5800 K), alors qu'elle est plus éloignée du cœur. Et les taches sont plus <b>froides</b>, pas plus chaudes.</div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Les éjections de masse coronale sont la vraie « météo spatiale » qui menace l'informatique : satellites, GPS, réseaux électriques, voire bit-flips dans la mémoire (raison d'être de la RAM ECC dans les serveurs et le spatial).</div>
+
+<h3 id="c3-3" data-court="Énergie et nucléosynthèse"><span class="sn">3.3</span>La source d'énergie des étoiles et la nucléosynthèse</h3>
+<h4>Trois hypothèses testées</h4>
+<div class="tableau"><table>
+<thead><tr><th>Hypothèse</th><th>Rendement</th><th>Durée de vie du Soleil</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Combustion chimique (charbon)</td><td>3 × 10<sup>7</sup> J/kg</td><td>~5000 ans</td><td>Impossible</td></tr>
+<tr><td>Contraction gravitationnelle (Kelvin-Helmholtz, 1860)</td><td>2 × 10<sup>11</sup> J/kg</td><td>~30 millions d'années</td><td>Trop court (la géologie exige &gt; 700 Ma)</td></tr>
+<tr><td>Nucléaire : <b>E = mc²</b> (fusion de H)</td><td>6 × 10<sup>14</sup> J/kg</td><td>~10 milliards d'années (avec 1/10 de la masse)</td><td>Compatible</td></tr>
+</tbody></table></div>
+<p>Le Soleil n'a pas de combustible fissile (uranium rare) : son élément le plus abondant est l'hydrogène. D'où la <b>fusion</b> (Eddington, 1920) :</p>
+<div class="encadre formule"><span class="eq">4 ¹H → ⁴He + énergie</span><span class="lvl understand">à comprendre</span><span class="note">Le noyau d'hélium pèse 3,9726 masses de proton au lieu de 4 : le <b>défaut de masse</b> (~0,7 %) est converti en énergie selon E = Δm c². C'est une équation-bilan ; en réalité la réaction passe par des étapes.</span></div>
+<ul>
+  <li><b>Cycle p-p</b> (proton-proton) : démarre vers 10 millions K, ~90 % de l'énergie du Soleil.</li>
+  <li><b>Cycle CNO</b> : C, N, O servent de catalyseurs, démarre vers 15 millions K, ~10 % dans le Soleil (dominant dans les étoiles plus massives).</li>
+  <li>Il faut une température et une densité énormes pour vaincre la <b>répulsion électrique</b> entre noyaux positifs avant que l'interaction forte (courte portée) ne prenne le relais.</li>
+</ul>
+<div class="encadre retenir"><span class="encadre-titre">À retenir : l'autorégulation</span>
+Une étoile est un réacteur de fusion <b>autorégulé par la gravité</b>. La pression thermique du cœur équilibre la gravité (<b>équilibre hydrostatique</b>). Si la production d'énergie baisse, le cœur se contracte, chauffe, et la fusion repart.</div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+C'est une <b>boucle de rétroaction négative</b>, comme un régulateur PID ou un thermostat : l'écart (pression trop faible) déclenche une correction (contraction → chauffage) qui ramène le système à l'équilibre.</div>
+
+<h4>La nucléosynthèse : fabriquer le tableau périodique</h4>
+<p>Quand un combustible s'épuise, le cœur se contracte, chauffe, et une nouvelle fusion démarre, à des températures toujours plus hautes (noyaux de plus en plus chargés, donc plus de répulsion) :</p>
+<div class="tableau"><table>
+<thead><tr><th>Combustion</th><th>Réaction (bilan)</th><th>Température</th></tr></thead>
+<tbody>
+<tr><td>Hydrogène</td><td>4 ¹H → ⁴He</td><td>&gt; 10–15 × 10<sup>6</sup> K</td></tr>
+<tr><td>Hélium (réaction triple-α)</td><td>3 ⁴He → ¹²C ; ¹²C + ⁴He → ¹⁶O</td><td>&gt; 100 × 10<sup>6</sup> K</td></tr>
+<tr><td>Carbone</td><td>¹²C + ¹²C → ²⁰Ne, ²³Na…</td><td>&gt; 600 × 10<sup>6</sup> K</td></tr>
+<tr><td>Oxygène</td><td>¹⁶O + ¹⁶O → ²⁸Si, ³²S, ³¹P…</td><td>&gt; 1,5 × 10<sup>9</sup> K</td></tr>
+<tr><td>Silicium</td><td>²⁸Si + ⁴He + … → ⁵⁶Fe</td><td>&gt; 3 × 10<sup>9</sup> K</td></tr>
+</tbody></table></div>
+<p>Dans chaque réaction se conservent le nombre de protons Z et le nombre de nucléons A (ex. ¹²C + ⁴He → ¹⁶O : 6 + 2 = 8 et 12 + 4 = 16).</p>
+
+<h4>Le pic du fer</h4>
+<p>La <b>masse par nucléon</b> est minimale pour le <b>fer</b> (son énergie de liaison par nucléon est maximale). Conséquences :</p>
+<ul>
+  <li>Avant le fer, la <b>fusion</b> libère de l'énergie (exothermique). Après le fer, c'est la <b>fission</b> qui en libère (centrales nucléaires à uranium).</li>
+  <li>La nucléosynthèse thermonucléaire <b>s'arrête au fer</b>.</li>
+  <li>Les éléments <b>plus lourds que le fer</b> (or, plomb, uranium…) viennent de <b>captures successives de neutrons</b> (le neutron, neutre, n'est pas repoussé) dans les phases évoluées des étoiles et les explosions.</li>
+</ul>
+
+<h4>Abondances et cycle de la matière</h4>
+<ul>
+  <li>La spectroscopie montre une <b>courbe d'abondance quasi universelle</b> des éléments (mêmes processus dans toutes les étoiles).</li>
+  <li>Les météorites primitives (<b>chondrites carbonées</b>, 4,6 % des météorites) ont les mêmes proportions que le Soleil : elles gardent la composition de la <b>nébuleuse protosolaire</b>.</li>
+  <li>Les étoiles en fin de vie rejettent leurs produits (vents stellaires, nébuleuses planétaires, supernovae) dans le milieu interstellaire, où naissent de nouvelles étoiles : <b>évolution chimique de la Galaxie</b>.</li>
+</ul>
+<div class="flow" aria-label="Cycle de la matière"><span>milieu interstellaire</span><b>→</b><span>formation d'étoiles</span><b>→</b><span>fusion, nouveaux éléments</span><b>→</b><span>éjection en fin de vie</span><b>→</b><span>milieu enrichi</span><b>↺</b></div>
+<div class="encadre complement"><span class="encadre-titre">Complément</span>
+« Nous sommes des poussières d'étoiles » au sens littéral : le carbone de ton ADN, l'oxygène que tu respires et le fer de ton sang ont été fabriqués dans des étoiles mortes avant la naissance du Soleil. Seuls l'hydrogène et l'essentiel de l'hélium viennent du Big Bang.</div>
+</section>
+
+<section class="chapitre" id="c4">
+<h2>Évolution et formation des étoiles</h2>
+<p class="chapitre-meta">Cours 4a et 4b</p>
+<h3 id="c4-1" data-court="Évolution stellaire"><span class="sn">4.1</span>L'évolution stellaire</h3>
+<h4>La masse décide de tout</h4>
+<ul>
+  <li>Toutes les étoiles commencent par fusionner l'hydrogène (70 % de leur masse, réaction la plus facile).</li>
+  <li>En dessous de <b>0,07 M<sub>☉</sub></b>, le cœur n'atteint pas 10 millions K : pas de fusion de H, c'est une <b>naine brune</b> (objet substellaire, ex. compagnon d'ε Indi, 45 masses de Jupiter, 1000 K).</li>
+  <li>Plus la masse est grande, plus le cœur est chaud et dense, plus la fusion est rapide : <b>relation masse-luminosité</b> L ∝ M<sup>3,9</sup> (M &gt; 1 M<sub>☉</sub>) et L ∝ M<sup>3,2</sup> (M &lt; 1 M<sub>☉</sub>). Combinée à Stefan-Boltzmann, elle explique que la séquence principale soit une ligne dans le diagramme H-R.</li>
+</ul>
+<div class="encadre formule"><span class="eq">Δt<sub>SP</sub> (ans) = 10<sup>10</sup> × (M/M<sub>☉</sub>) / (L/L<sub>☉</sub>)</span><span class="lvl apply">à savoir appliquer</span><span class="note">Durée de vie sur la séquence principale = carburant / vitesse de consommation. Une étoile de 3 M<sub>☉</sub> et 60 L<sub>☉</sub> vit 10<sup>10</sup> × 3/60 = 500 millions d'années.</span></div>
+<div class="tableau"><table>
+<thead><tr><th>Masse (M<sub>☉</sub>)</th><th>Luminosité (L<sub>☉</sub>)</th><th>Durée sur la séquence principale</th></tr></thead>
+<tbody>
+<tr><td>25</td><td>90 000</td><td>3 millions d'années</td></tr>
+<tr><td>15</td><td>10 000</td><td>15 millions d'années</td></tr>
+<tr><td>3</td><td>60</td><td>500 millions d'années</td></tr>
+<tr><td>1 (Soleil)</td><td>1</td><td>10 milliards d'années</td></tr>
+<tr><td>0,4</td><td>0,02</td><td>200 milliards d'années</td></tr>
+</tbody></table></div>
+<div class="encadre attention"><span class="encadre-titre">Piège QCM</span>
+Les étoiles massives ont plus de carburant mais vivent <b>beaucoup moins longtemps</b> : elles le brûlent bien plus vite. Les naines rouges vivent plus longtemps que l'âge actuel de l'Univers.</div>
+
+<h4>Vie d'une étoile comme le Soleil (0,8 à 8 M<sub>☉</sub>)</h4>
+<div class="tableau"><table>
+<thead><tr><th>Âge (Soleil)</th><th>Phase</th><th>Ce qui se passe</th></tr></thead>
+<tbody>
+<tr><td>0 → 10 Ga</td><td><b>Séquence principale</b> (naine)</td><td>Fusion centrale de H en He</td></tr>
+<tr><td>10,2 Ga</td><td><b>Géante rouge</b></td><td>Le cœur d'hélium se contracte, H fusionne en couche autour. L'enveloppe gonfle (rayon ≈ orbite de Vénus) et refroidit (4000 K, rouge) ; la luminosité monte (~100 L<sub>☉</sub>)</td></tr>
+<tr><td>10,5 Ga</td><td><b>Flash de l'hélium</b></td><td>Démarrage brutal de la fusion He → C, O</td></tr>
+<tr><td>11,5 Ga</td><td><b>Branche horizontale</b></td><td>Fusion centrale de He</td></tr>
+<tr><td>11,8 Ga</td><td><b>Branche asymptotique des géantes</b></td><td>Fusion de He et H en couches autour d'un cœur C-O inerte. Forts vents stellaires (faible gravité de surface, poussières, pulsations)</td></tr>
+<tr><td>11,801 Ga</td><td><b>Nébuleuse planétaire</b></td><td>L'enveloppe est expulsée et ionisée par le cœur chaud (Ring Nebula). <b>Aucun rapport avec les planètes</b> : le nom vient de leur aspect dans les vieilles lunettes</td></tr>
+<tr><td>→ 100 Ga</td><td><b>Naine blanche</b> puis naine noire</td><td>Cœur C-O nu : ~0,6 M<sub>☉</sub> dans la taille de la Terre (10<sup>6</sup> g/cm³), sans fusion, qui refroidit lentement pendant ~10<sup>11</sup> ans</td></tr>
+</tbody></table></div>
+<p>Pourquoi le cœur C-O ne s'effondre-t-il pas ? Grâce à la <b>pression de dégénérescence des électrons</b> : le <b>principe d'exclusion de Pauli</b> interdit à deux électrons d'occuper le même état quantique. Comprimés, ils doivent occuper des niveaux d'énergie élevés, donc aller très vite, ce qui crée une pression qui ne dépend pas de la température. Sous 8 M<sub>☉</sub>, elle suffit à arrêter la gravité.</p>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Pauli, c'est une contrainte d'<b>unicité</b> : chaque électron doit avoir une « clé » (état quantique) distincte, comme une clé primaire. Quand toutes les clés basses sont prises, les nouveaux doivent prendre des états de haute énergie, et cette « table pleine » résiste à la compression.</div>
+
+<h4>Vie d'une étoile massive (&gt; 8 M<sub>☉</sub>)</h4>
+<ul>
+  <li>La gravité est assez forte pour franchir tous les seuils : structure en <b>pelures d'oignon</b> (couches H, He, C, O, Si autour d'un cœur de <b>fer</b>). L'étoile passe de géante bleue à <b>supergéante rouge</b> (Bételgeuse : 600 R<sub>☉</sub> ≈ 3 ua).</li>
+  <li>Le fer ne peut plus fusionner en produisant de l'énergie : plus de pression thermique, le cœur <b>s'effondre</b>.</li>
+  <li>Les noyaux se disloquent ; protons + électrons → neutrons + <b>neutrinos</b> (qui s'échappent). Il reste un cœur de neutrons incompressible (dégénérescence des neutrons).</li>
+  <li>L'enveloppe rebondit sur ce cœur : une <b>onde de choc</b> l'éjecte, c'est une <b>supernova</b>. Énergie ~6 × 10<sup>50</sup> J, éclat comparable à une galaxie entière (~10<sup>9</sup> L<sub>☉</sub>).</li>
+  <li>Supernovae historiques : 1006, <b>1054</b> (nébuleuse du Crabe), 1572 (Tycho), 1604 (Kepler), <b>SN 1987A</b> (Grand Nuage de Magellan). Candidates futures : η Carinae, Bételgeuse.</li>
+</ul>
+
+<h4>Les cadavres stellaires</h4>
+<ul>
+  <li><b>Étoile à neutrons</b> : ~1,4 M<sub>☉</sub> dans quelques km, densité nucléaire.</li>
+  <li><b>Pulsar</b> : étoile à neutrons en rotation rapide dont l'axe magnétique diffère de l'axe de rotation ; son faisceau balaie la Terre comme un <b>phare</b>. Découvert en 1967 par <b>Jocelyn Bell</b> (surnom « LGM-1 », Little Green Men). Argument de taille : une variation de période T implique une source de taille &lt; c × T ; T = 1 ms donne &lt; 300 km, donc un objet de densité nucléaire. Toutes les étoiles à neutrons ne sont pas vues comme pulsars (il faut que le faisceau nous balaie). Durée de vie ~10<sup>7</sup> ans ; « recyclés » par accrétion, ils peuvent atteindre 1–10 ms.</li>
+  <li><b>Trou noir</b> : au-delà d'une certaine masse, aucune force ne stoppe l'effondrement. Quand la vitesse de libération dépasse c, même la lumière ne s'échappe plus. On les détecte par les rayons X de la matière qui spirale autour (disque d'accrétion) et par l'étoile compagnon.</li>
+</ul>
+<div class="encadre formule"><span class="eq">v<sub>lib</sub> = √(2GM/R)   ·   R<sub>S</sub> (km) ≈ 3 × M (M<sub>☉</sub>)</span><span class="lvl understand">à comprendre</span><span class="note">Vitesse de libération : Terre 11,2 km/s, Soleil 616 km/s. Le rayon de Schwarzschild (horizon des événements) d'un trou noir d'1 masse solaire fait ~3 km.</span></div>
+
+<figure class="figure">
+<div class="tableau" style="margin:0;border:none"><table>
+<thead><tr><th>Masse initiale</th><th>Fin de vie</th><th>Résidu</th></tr></thead>
+<tbody>
+<tr><td>&lt; 0,07 M<sub>☉</sub></td><td>jamais d'étoile</td><td>naine brune</td></tr>
+<tr><td>0,07 – 0,8 M<sub>☉</sub></td><td>vie plus longue que l'âge de l'Univers</td><td>(naine blanche à terme)</td></tr>
+<tr><td>0,8 – 8 M<sub>☉</sub></td><td>géante rouge → nébuleuse planétaire</td><td><b>naine blanche</b> (C-O)</td></tr>
+<tr><td>8 – 30 M<sub>☉</sub></td><td>supergéante → supernova</td><td><b>étoile à neutrons</b> / pulsar</td></tr>
+<tr><td>&gt; 30 M<sub>☉</sub></td><td>supernova (hypernova)</td><td><b>trou noir</b></td></tr>
+</tbody></table></div>
+<figcaption>Destin d'une étoile selon sa masse initiale (seuils du cours ; les limites exactes restent débattues).</figcaption>
+</figure>
+
+<h3 id="c4-2" data-court="Formation stellaire"><span class="sn">4.2</span>La formation des étoiles</h3>
+<h4>Le milieu interstellaire (MIS)</h4>
+<p>L'espace entre étoiles est presque vide (~1 atome/cm³), mais 10–15 % de la masse de la Galaxie est du MIS, enrichi par les étoiles mortes. Il forme plusieurs types de nuages :</p>
+<div class="tableau"><table>
+<thead><tr><th>Nuage</th><th>Conditions</th><th>Comment on le voit</th></tr></thead>
+<tbody>
+<tr><td><b>Région HI</b> (H neutre)</td><td>5–20 atomes/cm³, 10–100 K</td><td>Raie radio à <b>21 cm</b> (1420 MHz), due au retournement du spin de l'électron</td></tr>
+<tr><td><b>Région HII</b> (H ionisé)</td><td>Gaz ionisé par les UV d'étoiles chaudes O ou B</td><td>Brille en visible (raie Hα rouge) : nébuleuses colorées</td></tr>
+<tr><td><b>Nuage moléculaire</b></td><td>Jusqu'à 10⁵ particules/cm³, ~−240 °C ; 99 % gaz, 1 % poussières ; 123+ molécules (H<sub>2</sub>, CO, H<sub>2</sub>O, NH<sub>3</sub>, alcools…)</td><td>Ondes radio (rotations, vibrations des molécules) ; infrarouge</td></tr>
+<tr><td><b>Nébuleuse obscure</b></td><td>Nuage si dense que la poussière bloque la lumière visible</td><td>Silhouette sombre (Barnard 68) ; l'<b>infrarouge</b> la traverse</td></tr>
+</tbody></table></div>
+<p>La poussière <b>rougit</b> la lumière des étoiles : le bleu est plus diffusé que le rouge, comme pour le ciel bleu et le Soleil rouge au couchant (diffusion Rayleigh).</p>
+
+<h4>De nuage à étoile</h4>
+<p>Déclencheurs d'effondrement : <b>onde de choc d'une supernova</b>, passage dans un <b>bras spiral</b> (onde de densité), <b>collision de galaxies</b>. Le nuage s'effondre et se <b>fragmente</b>.</p>
+<div class="flow"><span>nuage moléculaire</span><b>→</b><span>fragmentation</span><b>→</b><span>globule sombre (~10⁵ ans pour 1 M☉)</span><b>→</b><span>proto-étoile dans un cocon de poussière</span><b>→</b><span>disque + jets (objets de Herbig-Haro)</span><b>→</b><span>étoile pré-séquence principale (~3 Ma)</span><b>→</b><span>amas ouvert</span></div>
+<ul>
+  <li>L'énergie gravitationnelle est convertie en chaleur ; la poussière piège le rayonnement, la température grimpe jusqu'à amorcer la fusion (si la masse suffit).</li>
+  <li>La rotation aplatit le cocon en <b>disque</b> : futur réservoir de planètes. Le proto-Soleil a brillé à ~500 L<sub>☉</sub> pendant quelques milliers d'années.</li>
+  <li>Des <b>jets</b> perpendiculaires au disque frappent le nuage : <b>objets de Herbig-Haro</b>.</li>
+  <li>La <b>pression de radiation</b> (les photons transportent une impulsion p = E/c) finit par dissiper le disque et sculpte le nuage : cavités, colonnes, <b>Piliers de la Création</b> (érosion lumineuse).</li>
+  <li>Les étoiles naissent <b>en groupe</b> puis se dispersent : <b>amas ouverts</b> (Pléiades). Dans une même région cohabitent proto-étoiles, amas jeunes et supergéantes en fin de vie (ρ Ophiuchi vu par JWST).</li>
+</ul>
+</section>
+
+<section class="chapitre" id="c5">
+<h2>Le Système solaire</h2>
+<p class="chapitre-meta">Chapitre 5</p>
+<h3 id="c5-1" data-court="Formation"><span class="sn">5.1</span>La formation du Système solaire</h3>
+<h4>Effondrement de la nébuleuse</h4>
+<p>Point de départ : un <b>globule de Bok</b> (0,1–1 pc, ~10 K, H<sub>2</sub> + He + poussières). Une perturbation (supernova, bras spiral, collision de galaxies) crée une surdensité qui dépasse la <b>masse de Jeans</b> (masse critique d'effondrement).</p>
+
+<h4>Pourquoi un disque ? Quatre raisons</h4>
+<ol>
+  <li><b>Conservation du moment cinétique</b> : le nuage tourne un peu ; en se contractant, il tourne de plus en plus vite (patineuse qui ramène les bras).</li>
+  <li><b>Anisotropie de la force centrifuge</b> : elle n'agit que perpendiculairement à l'axe. Aux pôles, rien ne freine la chute.</li>
+  <li><b>Équilibre centrifuge équatorial</b> : dans le plan équatorial, la matière se met en orbite stable (képlérienne) au lieu de tomber.</li>
+  <li><b>Dissipation par collisions</b> : le gaz est visqueux, les mouvements verticaux s'annulent en chaleur rayonnée (IR).</li>
+</ol>
+<p>Conséquences : orbites des planètes <b>quasi coplanaires</b>, toutes dans le <b>même sens</b> (anti-horaire vu du Nord). Le disque garde la composition interstellaire : <b>98 % gaz</b> (H<sub>2</sub>, He), <b>2 % poussières</b> (métaux, silicates, glaces). Image emblématique : HL Tauri (ALMA).</p>
+
+<h4>La ligne des glaces</h4>
+<div class="figure">
+<svg viewBox="0 0 560 120" width="100%" role="img" aria-label="Disque protoplanétaire : chaud près du Soleil (1500 K), ligne des glaces à 5 ua à 160 K, froid au-delà">
+  <defs><linearGradient id="disk" x1="0" x2="1"><stop offset="0" style="stop-color:#ff7a3c"/><stop offset=".4" style="stop-color:#ffc56b"/><stop offset=".45" style="stop-color:#bcd4ff"/><stop offset="1" style="stop-color:#4c6fd6"/></linearGradient></defs>
+  <circle cx="24" cy="50" r="18" style="fill:#ffd34d"/>
+  <rect x="46" y="42" width="500" height="16" rx="8" fill="url(#disk)"/>
+  <line x1="250" y1="28" x2="250" y2="74" stroke="var(--texte)" stroke-dasharray="4 3"/>
+  <text x="250" y="22" text-anchor="middle" font-size="12" fill="var(--texte)">ligne des glaces · ~5 ua · 160 K</text>
+  <text x="60" y="90" font-size="12" fill="var(--texte-doux)">~1500 K : seuls métaux et silicates solides</text>
+  <text x="60" y="106" font-size="12" fill="var(--texte-doux)">→ planètes rocheuses, lentes (~100 Ma)</text>
+  <text x="270" y="90" font-size="12" fill="var(--texte-doux)">glaces (H₂O, CH₄, NH₃, CO) en grains</text>
+  <text x="270" y="106" font-size="12" fill="var(--texte-doux)">→ gros cœurs → géantes rapides (&lt;10 Ma)</text>
+</svg>
+</div>
+<p>La ceinture d'astéroïdes chevauche cette ligne.</p>
+
+<h4>Accrétion : du grain à la planète</h4>
+<div class="flow"><span>grains (μm)</span><b>→ cohésion, van der Waals →</b><span>planétésimaux (~km)</span><b>→ gravité →</b><span>protoplanètes (~1000 km)</span><b>→</b><span>planètes</span></div>
+<ul>
+  <li><b>Telluriques</b> (r &lt; 5 ua) : seulement roches + métaux, petites, trop légères pour capturer H<sub>2</sub>/He. Denses (3–6 g/cm³), sans atmosphère primordiale.</li>
+  <li><b>Joviennes</b> (r &gt; 5 ua) : glace abondante, cœurs de ~10 M<sub>⊕</sub> qui capturent ensuite par effondrement le gaz ambiant. Peu denses (1–2 g/cm³).</li>
+  <li>Le Soleil contient &gt; 99 % de la <b>masse</b>, mais les planètes ~98 % du <b>moment cinétique</b>.</li>
+</ul>
+<h4>Fin de la formation</h4>
+<ul>
+  <li><b>Dispersion du gaz</b> par le vent solaire et le rayonnement : la course contre la montre est terminée.</li>
+  <li><b>Différenciation</b> : impacts + radioactivité font fondre les jeunes planètes ; le fer et le nickel coulent au centre (noyau), les silicates flottent (manteau, croûte).</li>
+  <li><b>Bombardement tardif</b> (~500 Ma) : les protoplanètes nettoient leur orbite (Jupiter perturbe). Les telluriques acquièrent une <b>atmosphère secondaire</b> (dégazage volcanique + comètes).</li>
+</ul>
+<div class="encadre retenir"><span class="encadre-titre">À retenir : la chronologie</span>
+~1 Ma : le globule devient disque · ~10 Ma : géantes gazeuses formées · ~100 Ma : planètes rocheuses formées · ~500 Ma : grand bombardement tardif.</div>
+
+<h4>Le recensement et la définition de planète (UAI, 2006)</h4>
+<p>Une <b>planète</b> est un corps qui : (1) orbite autour du Soleil, (2) est assez massif pour être en <b>équilibre hydrostatique</b> (sphérique), (3) a <b>nettoyé le voisinage de son orbite</b>. S'il ne remplit pas le 3<sup>e</sup> critère et n'est pas un satellite : <b>planète naine</b>. Le reste : <b>petits corps</b>.</p>
+<ul>
+  <li><b>8 planètes</b> : 4 telluriques (Mercure, Vénus, Terre, Mars) et 4 géantes (Jupiter, Saturne, Uranus, Neptune).</li>
+  <li><b>5 planètes naines</b> reconnues : Cérès, Pluton, Hauméa, Makémaké, Éris. Pluton, découverte en 1930, a été déclassée en 2006 (orbite inclinée de 17°, croise celle de Neptune).</li>
+  <li><b>Ceinture principale</b> (2–3,5 ua) : centaines de milliers d'astéroïdes. <b>Ceinture de Kuiper</b> (&gt; 30 ua) : source des comètes à <b>courte période</b>. <b>Nuage de Oort</b> (sphérique, milliers d'ua) : comètes à <b>longue période</b>. Les comètes sont des fossiles de la formation.</li>
+</ul>
+
+<h3 id="c5-2" data-court="Les planètes"><span class="sn">5.2</span>Structure et composition des planètes</h3>
+<p>Ordre depuis le Soleil : « <b>Me V</b>oici <b>T</b>oute <b>M</b>ignonne, <b>J</b>e <b>S</b>uis <b>U</b>ne <b>N</b>ébuleuse » (Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune).</p>
+<div class="tableau"><table>
+<thead><tr><th>Planète</th><th>Distance</th><th>Révolution</th><th>Signes distinctifs</th></tr></thead>
+<tbody>
+<tr><td><b>Mercure</b></td><td>0,39 ua</td><td>88 j</td><td>La plus petite, la plus métallique (noyau = 75 % du rayon). Très cratérisée. Rotation 59 j : <b>résonance 3:2</b>. Se contracte en refroidissant (escarpements).</td></tr>
+<tr><td><b>Vénus</b></td><td>0,72 ua</td><td>225 j</td><td>« Sœur » de la Terre en taille. La plus <b>chaude</b> (480 °C), 90 bars, 96 % CO<sub>2</sub>, nuages d'acide sulfurique, effet de serre emballé. Albédo 0,65. Surface jeune (500 Ma), volcans. <b>Rotation rétrograde</b> de 243 j, plus longue que son année.</td></tr>
+<tr><td><b>Terre</b></td><td>1 ua</td><td>365,25 j</td><td>Seule avec de l'eau liquide en surface et la vie. Noyau Fe-Ni (interne solide, externe liquide → champ magnétique), manteau d'olivine, croûte.</td></tr>
+<tr><td><b>Mars</b></td><td>1,52 ua</td><td>1,88 an</td><td>Rouge (oxyde de fer). 95 % CO<sub>2</sub>, ~0,006–0,01 bar, −140 à 20 °C. Calottes de glace d'eau et de CO<sub>2</sub>. Valles Marineris, grands volcans. Lunes Phobos et Deimos.</td></tr>
+<tr><td><b>Jupiter</b></td><td>5,2 ua</td><td>12 ans</td><td>La plus grosse (2,5× toutes les autres réunies), rotation 10 h. Bandes, <b>Grande Tache Rouge</b>. Émet 2× plus d'énergie qu'elle n'en reçoit. ~115 satellites dont <b>Ganymède</b> (le plus gros du Système solaire, océan possible). « Étoile ratée » : 10× plus massive, ce serait une naine brune.</td></tr>
+<tr><td><b>Saturne</b></td><td>10 ua</td><td>30 ans</td><td><b>Densité inférieure à l'eau</b>, aplatie de 10 %. Anneaux de glace de 400 000 km de diamètre pour ~1 km d'épaisseur ; division de Cassini (résonance avec Mimas). ~290 satellites dont <b>Titan</b> (atmosphère N<sub>2</sub> + CH<sub>4</sub>, cycle du méthane).</td></tr>
+<tr><td><b>Uranus</b></td><td>19 ua</td><td>84 ans</td><td>Géante de glace découverte par Herschel (1781). <b>Couchée</b> : axe incliné de 98°, pôles éclairés 42 ans d'affilée. La plus froide. Bleue (méthane). Lune Miranda (falaise de 20 km).</td></tr>
+<tr><td><b>Neptune</b></td><td>30 ua</td><td>165 ans</td><td><b>Prédite par le calcul</b> puis découverte en 1846. Plus petite mais plus massive qu'Uranus, atmosphère plus active (Grande Tache Sombre). <b>Triton</b> : orbite rétrograde, geysers d'azote, se rapproche de Neptune.</td></tr>
+</tbody></table></div>
+
+<h4>Planètes naines</h4>
+<div class="tableau"><table>
+<thead><tr><th>Nom</th><th>Où</th><th>Détail</th></tr></thead>
+<tbody>
+<tr><td>Cérès</td><td>Ceinture principale (~3 ua)</td><td>1/3 de la masse de la ceinture, sphérique, rayon ~500 km</td></tr>
+<tr><td>Pluton</td><td>Kuiper (30–50 ua)</td><td>Rayon 1150 km, système double avec Charon, résonance 3:2 avec Neptune, croise l'orbite de Neptune</td></tr>
+<tr><td>Hauméa</td><td>Kuiper</td><td>En forme de ballon de rugby, rotation en 4 h</td></tr>
+<tr><td>Makémaké</td><td>Kuiper</td><td>Rayon ~700 km, un satellite</td></tr>
+<tr><td>Éris</td><td>Disque épars (38–97 ua)</td><td>La plus <b>massive</b> des planètes naines (Pluton est la plus grande)</td></tr>
+</tbody></table></div>
+
+<h4>Comparaisons</h4>
+<div class="tableau"><table>
+<thead><tr><th>Matériau</th><th>Exemples</th><th>Densité typique</th></tr></thead>
+<tbody>
+<tr><td>Métaux</td><td>Fe, Ni</td><td>8</td></tr><tr><td>Roches</td><td>SiO<sub>2</sub></td><td>3</td></tr><tr><td>Glaces</td><td>H<sub>2</sub>O, NH<sub>3</sub>, CH<sub>4</sub></td><td>1</td></tr><tr><td>Éléments légers</td><td>H, He</td><td>0,1</td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Atmosphères</b> : telluriques lourdes en CO<sub>2</sub> (Vénus, Mars) ou N<sub>2</sub>/O<sub>2</sub> (Terre), Mercure quasi sans. Géantes : H<sub>2</sub> + He primordiaux. Seule la Terre a de l'<b>O<sub>2</sub> libre</b> (21 %).</li>
+  <li><b>Toutes les géantes</b> ont des anneaux et de nombreux satellites. ~890 satellites naturels connus (2025). Satellite <b>régulier</b> (formé sur place, prograde, équatorial) ou <b>irrégulier</b> (capturé, orbite inclinée, parfois rétrograde).</li>
+  <li>Cinq familles : rocheuses, <b>lunes glacées</b> (Ganymède, Titan, océans sous la glace), géantes gazeuses (hydrogène métallique), géantes glacées (Uranus, Neptune), planètes naines.</li>
+</ul>
+
+<h3 id="c5-3"><span class="sn">5.3</span>Le système Terre-Lune</h3>
+<h4>Mesurer la Terre : Ératosthène (III<sup>e</sup> s. av. J.-C.)</h4>
+<p>À Syène, le Soleil éclaire le fond d'un puits (au zénith) ; à Alexandrie, au même moment, un obélisque projette une ombre de 7°. Avec 820 km entre les deux villes : C = 360/7 × 820 ≈ 42 000 km (réel : 40 000 km, 5 % d'erreur), soit R ≈ 6400 km.</p>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+Une simple règle de trois, mais aussi un bel exemple de <b>mesure distribuée</b> : deux capteurs synchronisés (même jour, midi) et une hypothèse simplificatrice (rayons solaires parallèles).</div>
+
+<h4>Structure interne et sismologie</h4>
+<ul>
+  <li>Masse volumique moyenne 5,3 g/cm³ (bien plus que les roches de surface) : il y a du lourd au centre.</li>
+  <li>Couches : <b>croûte</b> (continentale granitique 30–70 km, océanique basaltique 5–10 km), <b>manteau</b> (olivine, convection lente), <b>noyau</b> Fe (80 %) + Ni (20 %) : externe liquide, interne solide. Rayon du noyau ~3400 km. La densité double à la <b>discontinuité de Gutenberg</b> (manteau-noyau).</li>
+  <li>Ondes sismiques : <b>P</b> (pression, longitudinales, rapides, passent partout) et <b>S</b> (cisaillement, transversales, <b>solides uniquement</b>). Les ondes S ne traversent pas le noyau externe (« zone d'ombre »), donc il est <b>liquide</b>.</li>
+</ul>
+
+<h4>Chaleur interne et âge de la Terre</h4>
+<ul>
+  <li>Volcans (~1500 actifs), geysers, gradient géothermique (~10 °C/km dans les forages profonds).</li>
+  <li>Origine : chaleur de l'<b>accrétion</b> + surtout <b>radioactivité</b> (⁴⁰K, ²³⁸U, ²³²Th) qui maintient ~4000 K au centre depuis des milliards d'années.</li>
+</ul>
+<div class="encadre formule"><span class="eq">N = N<sub>0</sub> e<sup>−λt</sup>   ·   t<sub>1/2</sub> = ln 2 / λ   ·   t = t<sub>1/2</sub> × ln(1 + N<sub>F</sub>/N<sub>P</sub>) / ln 2</span><span class="lvl understand">à comprendre</span><span class="note">Datation radioactive : le rapport noyaux fils/parents est une horloge. Zircons de Jack Hills (Australie) : 49 ²⁰⁶Pb pour 50 ²³⁸U (t<sub>1/2</sub> = 4,5 Ga) donne 4,4 Ga. La Terre a donc plus de 4,4 Ga (âge du Système solaire ~4,6 Ga).</span></div>
+<div class="encadre informaticien"><span class="encadre-titre">Vu par un informaticien</span>
+La demi-vie, c'est une décroissance exponentielle comme la <b>politique de rétention</b> d'un cache ou l'oubli d'une moyenne mobile exponentielle : après n demi-vies il reste 1/2<sup>n</sup>. Après 10 demi-vies, il reste ~0,1 %.</div>
+
+<h4>Atmosphère et température</h4>
+<ul>
+  <li>Composition : <b>78 % N<sub>2</sub>, 21 % O<sub>2</sub></b>, 1 % autres. Très peu de CO<sub>2</sub> (dissous dans les océans, consommé par la photosynthèse), contrairement à Vénus et Mars.</li>
+  <li>Couches : troposphère (¾ de la masse), stratosphère (ozone qui absorbe les UV, la température y remonte), ionosphère (arrête les X, réfléchit la radio). Pression au sol ~1013 hPa ≈ 1 bar. Température en <b>kelvin</b> : T(K) = T(°C) + 273.</li>
+  <li><b>Albédo</b> A = fraction réfléchie (Terre 0,35, Lune 0,07 comme l'asphalte).</li>
+</ul>
+<div class="encadre formule rose"><span class="eq">T<sub>éq</sub> = 280 × [(1 − A) L / d²]<sup>1/4</sup> K</span><span class="lvl pink">encadrée en rose</span><span class="note">Équilibre radiatif : puissance absorbée = puissance émise (L en L<sub>☉</sub>, d en ua). Pour la Terre : ~250 K = −25 °C. Or on mesure ~15 °C : la différence vient de l'atmosphère.</span></div>
+<p><b>Effet de serre</b> : l'atmosphère laisse passer le visible, le sol chauffe et réémet en <b>infrarouge</b>, que CO<sub>2</sub> et H<sub>2</sub>O absorbent et renvoient dans toutes les directions. Effet naturel : <b>+30 à +40 °C</b>. Vénus : emballement (+500 °C). Mars : atmosphère trop ténue (+20 °C seulement). Effet anthropique : le CO<sub>2</sub> est passé de 280 ppm (avant l'ère industrielle) à plus de 370 ppm fin XX<sup>e</sup> siècle.</p>
+<div class="encadre complement"><span class="encadre-titre">Complément</span>
+Aujourd'hui le CO<sub>2</sub> atmosphérique dépasse 420 ppm (mesures de Mauna Loa).</div>
+
+<h4>Pourquoi certaines planètes gardent leur atmosphère</h4>
+<p>C'est un duel entre l'agitation thermique des molécules, &lt;v&gt; ∝ √(T/m), et la vitesse de libération. Règle : un gaz s'échappe si &lt;v&gt; &gt; v<sub>lib</sub>/10. La Terre (v<sub>lib</sub> = 11 km/s) a perdu H<sub>2</sub> et He (légers, rapides) mais garde N<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub>. Les géantes gardent tout ; Mercure et les petits corps presque rien.</p>
+
+<h4>La Lune</h4>
+<ul>
+  <li>Rayon 1700 km, masse = M<sub>⊕</sub>/81, densité 3,4 seulement, noyau minuscule (&lt; 2 % de la masse), pas d'atmosphère donc pas d'érosion. Gravité = 1/6 de la Terre.</li>
+  <li>Missions Apollo : roches très proches de celles de la Terre, ancien océan de magma, surface couverte de <b>régolithe</b> (roche pulvérisée), mers = coulées de lave.</li>
+</ul>
+<div class="tableau"><table>
+<thead><tr><th>Théorie de formation</th><th>Idée</th><th>Problème</th></tr></thead>
+<tbody>
+<tr><td>Fission</td><td>La Terre en rotation rapide éjecte un morceau</td><td>Rotation impossible</td></tr>
+<tr><td>Co-accrétion</td><td>Formées ensemble</td><td>La Lune aurait autant de fer</td></tr>
+<tr><td>Capture</td><td>Formée ailleurs puis capturée</td><td>Freinage invraisemblable, composition trop semblable</td></tr>
+<tr><td><b>Collision (acceptée)</b></td><td>Impact de <b>Théia</b> (taille de Mars) ; les noyaux fusionnent, les débris des manteaux forment la Lune</td><td>Explique le manque de fer et la faible densité</td></tr>
+</tbody></table></div>
+<p><b>Eau sur la Lune</b> : glace dans les cratères polaires toujours à l'ombre (~40 K), eau adsorbée dans le régolithe, OH. Indices (Clementine 1996, Lunar Prospector 1998) puis confirmation (Chandrayaan-1 2008, LCROSS 2009-2010 dans le cratère Cabeus). Origines : comètes et astéroïdes, <b>vent solaire</b> (protons + oxygène des roches), dégazage volcanique.</p>
+
+<h4>Les marées</h4>
+<ul>
+  <li>Effet <b>différentiel</b> de la gravité lunaire : deux bourrelets, l'un face à la Lune (attraction plus forte), l'autre à l'opposé (effet d'inertie lié à la rotation autour du centre de masse Terre-Lune, situé à 4600 km du centre de la Terre), donc ~2 marées hautes par jour.</li>
+  <li>Le Soleil produit un effet moitié moindre. Alignés (nouvelle et pleine lune) : <b>vives eaux</b> ; en quadrature : <b>mortes eaux</b>.</li>
+  <li>Les marées freinent la rotation terrestre (~2 s par million d'années) et <b>éloignent la Lune (~4 cm/an)</b>. Elles ont déjà synchronisé la Lune avec la Terre.</li>
+</ul>
+</section>
+
+<section class="chapitre" id="memo">
+<h2>Aide-mémoire : chiffres et formules</h2>
+<p class="chapitre-meta">Révision express</p>
+<div class="tableau"><table>
+<thead><tr><th>Grandeur</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Vitesse de la lumière c</td><td>≈ 300 000 km/s</td></tr>
+<tr><td>1 ua / 1 al / 1 pc</td><td>150 Mkm / 9,46 × 10<sup>12</sup> km / 3,26 al</td></tr>
+<tr><td>Terre : rayon, masse, densité</td><td>6400 km · 5,97 × 10<sup>24</sup> kg · 5,5</td></tr>
+<tr><td>Soleil : masse, luminosité, T surface</td><td>2 × 10<sup>30</sup> kg · 3,8 × 10<sup>26</sup> W · 5800 K</td></tr>
+<tr><td>Terre-Lune / Terre-Soleil</td><td>384 000 km (1,3 s-l) / 150 Mkm (8 min-l)</td></tr>
+<tr><td>Jour sidéral / lunaison / mois sidéral</td><td>23 h 56 min / 29,5 j / 27,3 j</td></tr>
+<tr><td>Obliquité / précession / Saros</td><td>23,5° / 26 000 ans / 18 ans</td></tr>
+<tr><td>Âge Univers / Système solaire / roches terrestres</td><td>13,8 Ga / 4,6 Ga / &gt; 4,4 Ga</td></tr>
+<tr><td>Seuils de masse stellaires</td><td>0,07 · 8 · ~30 M<sub>☉</sub></td></tr>
+<tr><td>Ligne des glaces</td><td>~5 ua, 160 K</td></tr>
+</tbody></table></div>
+<div class="tableau"><table>
+<thead><tr><th>Formule</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td class="mono">h = 90° − λ + δ</td><td>Hauteur max d'un astre</td></tr>
+<tr><td class="mono">δ &gt; 90° − λ</td><td>Étoile circumpolaire</td></tr>
+<tr><td class="mono">d = sin θ<sub>max</sub> (ua)</td><td>Distance d'une planète inférieure</td></tr>
+<tr><td class="mono">a³ = M P²</td><td>3<sup>e</sup> loi de Kepler (ua, an, M<sub>☉</sub>)</td></tr>
+<tr><td class="mono">d(pc) = 1/ϖ(″)</td><td>Parallaxe</td></tr>
+<tr><td class="mono">Δm = 5 ↔ ×100</td><td>Magnitudes</td></tr>
+<tr><td class="mono">λ<sub>max</sub> T = 2,9 × 10<sup>−3</sup> m·K</td><td>Loi de Wien</td></tr>
+<tr><td class="mono">L = 4πR²σT⁴</td><td>Stefan-Boltzmann</td></tr>
+<tr><td class="mono">E = Δm c²</td><td>Énergie nucléaire</td></tr>
+<tr><td class="mono">t = 10<sup>10</sup> × M/L ans</td><td>Durée sur la séquence principale</td></tr>
+</tbody></table></div>
+<div class="encadre attention"><span class="encadre-titre">Coquilles repérées dans les slides</span>
+Masse de la Terre : 5,97 × 10<sup>24</sup> kg (la slide du chapitre 1 indique « 53,98 »). Néon : Z = 10 (la liste du chapitre 1 lui donne 9). « Saturne 2× – volumineuse et 3× – massive que Jupiter » se lit « moins volumineuse, moins massive ». En cas de doute à l'examen, fie-toi au livre ou demande au titulaire.</div>
+<div class="encadre complement"><span class="encadre-titre">Complément : la suite du cours</span>
+Le plan prévoit encore : petits corps et effets de marée, <b>exoplanètes</b> (détection par transit et vitesses radiales) et recherche de la vie, <b>galaxies</b> (spirales, elliptiques, irrégulières ; notre Galaxie), et <b>cosmologie</b> (expansion, fond diffus cosmologique à 2,7 K, Big Bang il y a 13,8 Ga). Ces chapitres n'étaient pas dans les documents envoyés.</div>
+</section>
+
+<section class="chapitre" id="labo">
+<h2>Mini-labo : vérifie tes calculs</h2>
+<p class="chapitre-meta">Interactif</p>
+<p>Les formules « à savoir appliquer », en version calculateur. Fais le calcul à la main d'abord, puis vérifie.</p>
+<div class="lab">
+  <div class="tool">
+    <h4>Hauteur max d'un astre</h4>
+    <label for="h-lat">Latitude λ (°)</label><input id="h-lat" type="number" value="51" step="0.1">
+    <label for="h-dec">Déclinaison δ (°)</label>
+    <select id="h-preset"><option value="23.5">Soleil, solstice d'été (+23,5°)</option><option value="0">Soleil, équinoxe (0°)</option><option value="-23.5">Soleil, solstice d'hiver (−23,5°)</option><option value="custom">Autre valeur…</option></select>
+    <input id="h-dec" type="number" value="23.5" step="0.1" aria-label="Déclinaison personnalisée">
+    <div class="out" aria-live="polite" id="h-out"></div>
+  </div>
+  <div class="tool">
+    <h4>3<sup>e</sup> loi de Kepler</h4>
+    <label for="k-p">Période P (années)</label><input id="k-p" type="number" value="1.88" step="0.01">
+    <label for="k-m">Masse centrale M (M<sub>☉</sub>)</label><input id="k-m" type="number" value="1" step="0.1">
+    <div class="out" aria-live="polite" id="k-out"></div>
+  </div>
+  <div class="tool">
+    <h4>Durée de vie d'une étoile</h4>
+    <label for="l-preset">Exemple du cours</label>
+    <select id="l-preset"><option value="1,1">Soleil (1 M☉, 1 L☉)</option><option value="3,60" selected>3 M☉, 60 L☉</option><option value="15,10000">15 M☉, 10 000 L☉</option><option value="0.4,0.02">0,4 M☉, 0,02 L☉</option></select>
+    <label for="l-m">Masse M (M<sub>☉</sub>)</label><input id="l-m" type="number" value="3" step="0.1">
+    <label for="l-l">Luminosité L (L<sub>☉</sub>)</label><input id="l-l" type="number" value="60" step="0.01">
+    <div class="out" aria-live="polite" id="l-out"></div>
+  </div>
+  <div class="tool">
+    <h4>Parallaxe → distance</h4>
+    <label for="p-p">Parallaxe ϖ (secondes d'arc)</label><input id="p-p" type="number" value="0.768" step="0.001">
+    <div class="out" aria-live="polite" id="p-out"></div>
+  </div>
+  <div class="tool">
+    <h4>Période synodique → orbitale</h4>
+    <label for="s-type">Type de planète</label>
+    <select id="s-type"><option value="sup">Supérieure (Mars, Jupiter…)</option><option value="inf">Inférieure (Mercure, Vénus)</option></select>
+    <label for="s-p">Période synodique (jours)</label><input id="s-p" type="number" value="398.8" step="0.1">
+    <div class="out" aria-live="polite" id="s-out"></div>
+  </div>
+  <div class="tool">
+    <h4>Magnitudes → rapport d'éclat</h4>
+    <label for="m-a">Magnitude de A</label><input id="m-a" type="number" value="1" step="0.1">
+    <label for="m-b">Magnitude de B</label><input id="m-b" type="number" value="6" step="0.1">
+    <div class="out" aria-live="polite" id="m-out"></div>
+  </div>
+</div>
+</section>
+
+<section class="chapitre quiz" id="mini-quiz">
+<h2>Mini-quiz vrai ou faux</h2>
+<p class="chapitre-meta">Auto-évaluation rapide</p>
+<p>Un mini-quiz par chapitre. Clique sur Vrai ou Faux : la correction s'affiche tout de suite.</p>
+<div data-mini-quiz data-type="vf" data-titre="Vrai ou faux ? — onglets par chapitre"></div>
+</section>
+
+<section class="chapitre quiz" id="qcm">
+<h2>QCM d'entraînement</h2>
+<p class="chapitre-meta">Simulation d'examen</p>
+<p>Une seule bonne réponse par question. Choisis le nombre de questions et les chapitres (★ Formules roses comprises). Coche « Correction immédiate » pour voir l'explication après chaque choix ; sinon, tout est corrigé à la fin, et tu peux refaire seulement tes erreurs.</p>
+<div data-qcm></div>
+</section>
+</main>
+</body>
+</html>

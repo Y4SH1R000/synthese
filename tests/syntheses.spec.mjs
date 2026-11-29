@@ -84,6 +84,38 @@ for (const c of catalogue()) {
       expect(suivi.erreurs).toEqual([]);
     });
 
+    test('composants propres au cours (formules, mini-labo, exercices)', async ({ page }) => {
+      const suivi = await surveiller(page);
+      await page.goto(url(c.chemin));
+      const fiches = page.locator('[data-revision-formules]');
+      const labo = page.locator('.tool .out');
+      const exos = page.locator('.exercices');
+      test.skip(!(await fiches.count()) && !(await labo.count()) && !(await exos.count()), 'aucun composant spécifique');
+      if (await fiches.count()) {
+        await page.locator('.revision-barre .btn').first().click();
+        await expect(fiches.first()).toHaveClass(/recall/);
+        const eq = fiches.first().locator('.feq').first();
+        await eq.click();
+        await expect(fiches.first().locator('.fcard').first()).toHaveClass(/shown/);
+        await expect(page.locator('.revision-compte')).toContainText('1 /');
+      }
+      if (await labo.count()) {
+        // chaque calculateur affiche un résultat dès le chargement, et recalcule à la saisie
+        for (const o of await labo.all()) await expect(o).not.toBeEmpty();
+        await page.locator('#p-p').fill('0.1');
+        await expect(page.locator('#p-out')).toContainText('10 pc');
+      }
+      if (await exos.count()) {
+        const bloc = exos.first();
+        await bloc.locator('button').click();
+        const img = bloc.locator('img').first();
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+        expect(await page.locator('.exercices img').count()).toBeGreaterThan(0);
+      }
+      expect(suivi.erreurs).toEqual([]);
+    });
+
     test('mobile 390 px : pas de débordement, tiroir du sommaire', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await surveiller(page);

@@ -55,7 +55,9 @@ export function texte(html) {
 const rapportCouleurs = new Map();
 function versVar(hex) {
   if (/^#(fff|ffffff)$/i.test(hex)) return '#fff'; // le blanc reste blanc (texte sur fond coloré)
-  const r = nomPalette(hex);
+  // seules les couleurs EXACTEMENT dans la palette sont converties : les autres (dégradés de température,
+  // Soleil…) gardent leur valeur d'origine, identique en clair et en sombre
+  const r = nomPalette(hex, 0);
   if (!r) { rapportCouleurs.set(hex, (rapportCouleurs.get(hex) || 0) + 1); return hex; }
   if (!r.exact) rapportCouleurs.set(`${hex}≈${r.nom}`, (rapportCouleurs.get(`${hex}≈${r.nom}`) || 0) + 1);
   return `var(--p-${r.nom})`;

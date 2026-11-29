@@ -641,6 +641,46 @@
   }
 
   /* ==========================================================================
+     RÉVISION DE FORMULES (<div data-revision-formules> contenant des .fcard > .feq)
+     « Cacher les formules » les floute ; un clic (ou Entrée / Espace) en révèle une.
+     ========================================================================== */
+  function revisionFormules(conteneur) {
+    var cartes = conteneur.querySelectorAll('.fcard');
+    if (!cartes.length) return;
+    var barre = el('div', { class: 'revision-barre' });
+    barre.innerHTML = '<button type="button" class="btn btn-principal" aria-pressed="false">Cacher les formules</button>' +
+      '<button type="button" class="btn">Tout révéler</button><span class="revision-compte" aria-live="polite"></span>';
+    conteneur.parentNode.insertBefore(barre, conteneur);
+    var bCacher = barre.children[0], bTout = barre.children[1], compteur = barre.children[2];
+    function compter() {
+      compteur.textContent = conteneur.classList.contains('recall')
+        ? conteneur.querySelectorAll('.fcard.shown').length + ' / ' + cartes.length + ' révélées'
+        : cartes.length + ' formules';
+    }
+    bCacher.addEventListener('click', function () {
+      var cacher = !conteneur.classList.contains('recall');
+      conteneur.classList.toggle('recall', cacher);
+      cartes.forEach(function (c) { c.classList.remove('shown'); });
+      bCacher.textContent = cacher ? 'Afficher les formules' : 'Cacher les formules';
+      bCacher.setAttribute('aria-pressed', String(cacher));
+      compter();
+    });
+    bTout.addEventListener('click', function () { cartes.forEach(function (c) { c.classList.add('shown'); }); compter(); });
+    cartes.forEach(function (c) {
+      var eq = c.querySelector('.feq');
+      if (!eq) return;
+      var nom = c.querySelector('.fname');
+      eq.setAttribute('tabindex', '0');
+      eq.setAttribute('role', 'button');
+      eq.setAttribute('aria-label', 'Formule « ' + (nom ? nom.textContent : '') + ' » : clique pour la révéler ou la cacher');
+      var basculer = function () { if (conteneur.classList.contains('recall')) { c.classList.toggle('shown'); compter(); } };
+      eq.addEventListener('click', basculer);
+      eq.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+    compter();
+  }
+
+  /* ==========================================================================
      PAGE DE SYNTHÈSE : en-tête, sommaire « Tu es ici », scrollspy
      ========================================================================== */
   function construireSynthese() {
@@ -798,6 +838,7 @@
     main.querySelectorAll('[data-mini-quiz]').forEach(miniQuiz);
     main.querySelectorAll('[data-qcm]').forEach(qcm);
     main.querySelectorAll('[data-exercices]').forEach(exercices);
+    main.querySelectorAll('[data-revision-formules]').forEach(revisionFormules);
     if (window.colorerPython) window.colorerPython(main);
     if (typeof window.initialiserLabo === 'function') window.initialiserLabo();
 
