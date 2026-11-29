@@ -1,0 +1,22 @@
+# Pages d'origine (référence locale uniquement, non publiées)
+/sources/
+
+# Dépendances et sorties de test
+node_modules/
+/test-results/
+/playwright-report/
+/tests/captures/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+.claude/launch.json
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Captures des prototypes de design (régénérables)
+/docs/design/captures/
+
+# Prompt de travail (contient des liens privés vers les artifacts d'origine)
+/PROMPT_CLAUDE_CODE_site-syntheses.md

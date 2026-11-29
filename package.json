@@ -1,0 +1,23 @@
+{
+  "name": "syntheses-ulb",
+  "private": true,
+  "description": "Site statique de synthèses de cours (BA1 Informatique, ULB). Le site publié n'a besoin d'aucun de ces outils.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node tools/copier-vendor.mjs",
+    "catalogue": "node tools/catalogue.mjs",
+    "verifier": "node tools/verifier.mjs",
+    "test": "playwright test",
+    "check": "node tools/catalogue.mjs --verifier && node tools/verifier.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/caveat": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@playwright/test": "^1.50.0",
+    "mathjax": "^3.2.2",
+    "node-html-parser": "^7.0.1"
+  }
+}

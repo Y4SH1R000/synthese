@@ -1,0 +1,35 @@
+# Synthèses ULB — règles du projet
+
+Site statique (GitHub Pages, dépôt public) qui regroupe des synthèses de cours de BA1 Informatique (ULB).
+
+## Règles
+
+- **Toujours répondre et commenter le code en français.**
+- **HTML + CSS + JavaScript vanilla**, sans framework ni bundler. Le site doit marcher tel quel sur GitHub Pages **et** en `file://` : pas de `fetch()`, les données sont des fichiers `.js` qui définissent une variable globale.
+- **Ne jamais réécrire le contenu pédagogique** (texte, schémas, questions) sans demande explicite. Les erreurs des slides signalées dans le texte sont volontaires : ne pas les « corriger ».
+- Pas de `alert` / `confirm` / `prompt`. Pas de gestionnaire `onclick="…"` dans le HTML.
+- `localStorage` : seulement `syntheses.theme` et `syntheses.derniere`, toujours dans un `try/catch`.
+- Design sobre : encadrés à 2 niveaux (pleins : définition, propriété, attention, à retenir, formule ; tous les autres sont des notes légères). Ne pas alourdir sans montrer une capture.
+- **Avant chaque commit** : `npm run check` (catalogue à jour + `tools/verifier.mjs` + tests Playwright). Tout doit passer.
+
+## Organisation
+
+- `index.html` + `catalogue.js` (généré par `node tools/catalogue.mjs`) : accueil.
+- `assets/css/synthese.css` : seul CSS. `assets/js/engine.js` : seul moteur (sommaire, quiz, QCM, thème, impression).
+  `assets/js/python-highlight.js` : coloration Python (pages avec `python: true`). `assets/vendor/mathjax/` : MathJax 3 (pages avec `math: true`).
+- `syntheses/<id>/index.html` (contenu + marqueurs `data-mini-quiz`, `data-qcm`, `data-exercices`) et `data.js` (`window.SYNTHESE`).
+- `tools/` : migration (`tools/migration/`, usage unique), vérification, catalogue, palette. `tools/reference/*.json` : comptes et titres figés des pages d'origine.
+- `sources/` : pages d'origine, **non versionnées** (`.gitignore`), référence locale uniquement.
+- `tests/` : Playwright (Edge installé, `channel: 'msedge'`), captures dans `tests/captures/` (non versionnées).
+- Couleurs des schémas : variables `--p-<teinte>-<nuance>` (palette Tailwind, inversée en mode sombre) — `node tools/palette-css.mjs` régénère le bloc dans le CSS.
+
+## Commandes
+
+```
+npm install            # outils de dev (le site publié n'en dépend pas)
+npm run vendor         # recopie polices + MathJax depuis node_modules vers assets/
+npm run catalogue      # régénère catalogue.js
+npm run verifier       # vérifications de contenu
+npm test               # tests Playwright
+npm run check          # tout ce qu'il faut avant un commit
+```

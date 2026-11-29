@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>INFO-F102 · Fonctionnement des ordinateurs — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">INFO-F102 · ULB · 2026–2027</span>
+<h1>Fonctionnement des ordinateurs — La synthèse complète</h1>
+<p class="lead">Tout le cours du 16 septembre au 12 novembre (chapitres 1 à 5 du syllabus et début du chapitre 6 : la notion d'architecture), expliqué pas à pas, avec des exemples, des schémas et des quiz pour t'entraîner.</p>
+</header>
+
+<section class="chapitre" id="c1">
+<h2>Qu'est-ce qu'un ordinateur ?</h2>
+<p class="chapitre-meta">Partie 1 · cours du 16/09 · syllabus ch. 1</p>
+<p class="lead">Un ordinateur est une machine qui exécute des <span class="hl">programmes</span>. Un programme = un <span class="hl">ensemble d'instructions</span>, comme une recette de cuisine étape par étape. Le programme ET les données sont représentés et manipulés de <span class="hl">façon numérique</span> (au final, des 0 et des 1).</p>
+
+    <h3 id="c1-idees"><span class="sn">1.1</span>Les 4 idées clés</h3>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-indigo-500)"><h5>① Traiter de l'information</h5><p>C'est son métier : calculer, comparer, trier, afficher…</p></div>
+      <div class="card" style="--k:var(--p-sky-500)"><h5>② Exécuter un programme</h5><p>Le programme lui dit <em>comment</em> traiter cette information.</p></div>
+      <div class="card" style="--k:var(--p-orange-500)"><h5>③ Le programme peut changer</h5><p>On peut charger un autre programme : c'est ce qui rend l'ordinateur universel (contrairement à une calculatrice).</p></div>
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>④ Tout est numérique</h5><p>Information et programme sont représentés avec des nombres.</p></div>
+    </div>
+
+    <h3 id="c1-exemple" data-court="Exemple : ax² + bx + c"><span class="sn">1.2</span>Exemple : résoudre ax² + bx + c = 0</h3>
+    <p>Un humain calcule <strong>Δ = b² − 4ac</strong> puis distingue 3 cas : Δ &lt; 0 → pas de solution ; Δ = 0 → une solution −b/2a ; Δ &gt; 0 → deux solutions (−b ± √Δ)/2a. Écrit en Python, ce raisonnement montre ce dont un ordinateur a <strong>besoin</strong> :</p>
+    <div class="tableau"><table>
+      <tr><th>Besoin</th><th>Dans le programme</th><th>Composant</th></tr>
+      <tr><td>1. Entrer des données</td><td><code>a = float(input(...))</code></td><td>Entrées (clavier)</td></tr>
+      <tr><td>2. Stocker données et résultats</td><td><code>delta = ...</code></td><td>Mémoire</td></tr>
+      <tr><td>3. Afficher les résultats</td><td><code>print(...)</code></td><td>Sorties (écran)</td></tr>
+      <tr><td>4. Faire des opérations de base</td><td><code>b**2 - 4*a*c</code></td><td>ALU (dans le CPU)</td></tr>
+      <tr><td>5. Stocker le programme lui-même</td><td>tout le fichier</td><td>Mémoire</td></tr>
+    </table></div>
+
+    <h3 id="c1-vn" data-court="Modèle de Von Neumann"><span class="sn">1.3</span>Le modèle de Von Neumann</h3>
+    <figure>
+      <svg viewBox="0 0 760 324" role="img" aria-label="Architecture de Von Neumann" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-600)"/></marker></defs>
+        <text x="24" y="32" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">Le processeur va chercher le programme et les données en mémoire</text>
+        <rect x="24" y="56" width="376" height="240" rx="14" stroke-width="2.5" style="fill:var(--p-indigo-50);stroke:var(--p-indigo-500)"/>
+        <text x="212" y="84" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--p-indigo-700)">Processeur (CPU)</text>
+        <rect x="40" y="96" width="344" height="54" rx="10" stroke-width="2" style="fill:var(--p-blanc);stroke:var(--p-indigo-300)"/>
+        <text x="56" y="118" font-weight="800" style="fill:var(--p-slate-800)">Unité de contrôle</text><text x="56" y="138" font-size="12" style="fill:var(--p-slate-500)">le chef d'orchestre : dit à chaque partie quoi faire</text>
+        <rect x="40" y="160" width="344" height="54" rx="10" stroke-width="2" style="fill:var(--p-blanc);stroke:var(--p-indigo-300)"/>
+        <text x="56" y="182" font-weight="800" style="fill:var(--p-slate-800)">ALU (unité arithmético-logique)</text><text x="56" y="202" font-size="12" style="fill:var(--p-slate-500)">la calculatrice : +, −, ET, OU, comparaisons</text>
+        <rect x="40" y="224" width="344" height="54" rx="10" stroke-width="2" style="fill:var(--p-blanc);stroke:var(--p-indigo-300)"/>
+        <text x="56" y="246" font-weight="800" style="fill:var(--p-slate-800)">Registres</text><text x="56" y="266" font-size="12" style="fill:var(--p-slate-500)">quelques octets ultra-rapides pour l'instruction en cours</text>
+        <path d="M402 132H478" stroke-width="2" marker-start="url(#a1)" marker-end="url(#a1)" style="stroke:var(--p-slate-600)"/>
+        <path d="M402 248H478" stroke-width="2" marker-start="url(#a1)" marker-end="url(#a1)" style="stroke:var(--p-slate-600)"/>
+        <rect x="480" y="92" width="256" height="80" rx="14" stroke-width="2.5" style="fill:var(--p-orange-50);stroke:var(--p-orange-500)"/>
+        <text x="496" y="116" font-weight="800" style="fill:var(--p-orange-700)">Mémoire vive (RAM)</text><text x="496" y="137" font-size="12.5" style="fill:var(--p-slate-800)">contient le programme ET les données</text><text x="496" y="157" font-size="12" style="fill:var(--p-slate-500)">ex. 8 à 16 Go</text>
+        <rect x="480" y="208" width="256" height="80" rx="14" stroke-width="2.5" style="fill:var(--p-emerald-50);stroke:var(--p-emerald-500)"/>
+        <text x="496" y="232" font-weight="800" style="fill:var(--p-emerald-700)">Entrées / Sorties</text><text x="496" y="253" font-size="12.5" style="fill:var(--p-slate-800)">clavier, souris → entrée</text><text x="496" y="273" font-size="12.5" style="fill:var(--p-slate-800)">écran, réseau → sortie</text>
+      </svg>
+      <figcaption>Architecture de Von Neumann : 3 grands blocs</figcaption>
+    </figure>
+    <ul>
+      <li><strong style="color:var(--p-indigo-700)">Processeur (CPU)</strong> : exécute les programmes (ex. Intel Core i5, AMD Ryzen). <strong>ALU</strong> = fait les calculs (ex. « fais la somme de 2 nombres ») ; <strong>registres</strong> = petites mémoires <em>dans</em> le CPU (ex. les 2 nombres à additionner) ; <strong>unité de contrôle</strong> = coordonne le tout.</li>
+      <li><strong style="color:var(--p-orange-700)">Mémoire (RAM, primaire)</strong> : stocke <strong>les données ET le programme</strong>. C'est l'idée géniale de Von Neumann : le programme est rangé au même endroit que les données.</li>
+      <li><strong style="color:var(--p-emerald-700)">Entrées/Sorties</strong> : communiquent avec le monde extérieur.</li>
+    </ul>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Le CPU <strong>calcule</strong>, la mémoire <strong>retient</strong>, les entrées/sorties <strong>communiquent</strong>.</div>
+
+    <h3 id="c1-couches" data-court="Vision en couches"><span class="sn">1.4</span>Une vision en couches</h3>
+    <p>Chaque niveau est un langage, traduit ou interprété par le niveau du dessous. Le cours remonte cette pile <strong>par le bas</strong>.</p>
+    <svg viewBox="0 0 760 250" role="img" aria-label="Les couches d'un ordinateur" font-family="Nunito, Inter, system-ui, sans-serif" style="width:100%;height:auto;margin:8px 0">
+      <rect x="200" y="10" width="360" height="34" rx="10" stroke-width="2" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/><text x="380" y="32" text-anchor="middle" font-weight="800" style="fill:var(--p-pink-800)">Langages de haut niveau (Python, C)</text>
+      <rect x="176" y="50" width="408" height="34" rx="10" stroke-width="2" style="fill:var(--p-purple-100);stroke:var(--p-purple-500)"/><text x="380" y="72" text-anchor="middle" font-weight="800" style="fill:var(--p-purple-800)">Assembleur / système d'exploitation</text>
+      <rect x="152" y="90" width="456" height="34" rx="10" stroke-width="3" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/><text x="380" y="112" text-anchor="middle" font-weight="900" style="fill:var(--p-indigo-800)">Langage machine — partie 8 (IJVM : partie 7)</text>
+      <rect x="128" y="130" width="504" height="34" rx="10" stroke-width="3" style="fill:var(--p-emerald-100);stroke:var(--p-emerald-500)"/><text x="380" y="152" text-anchor="middle" font-weight="900" style="fill:var(--p-emerald-800)">Micro-architecture (micro-code du Mic-1) — partie 7</text>
+      <rect x="104" y="170" width="552" height="34" rx="10" stroke-width="3" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/><text x="380" y="192" text-anchor="middle" font-weight="900" style="fill:var(--p-orange-800)">Portes logiques et circuits — parties 5 et 6</text>
+      <rect x="80" y="210" width="600" height="34" rx="10" stroke-width="2" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/><text x="380" y="232" text-anchor="middle" font-weight="800" style="fill:var(--p-sky-800)">Transistors (5 V = 1, 0 V = 0)</text>
+    </svg>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Représenter l'information : bits et bases</h2>
+<p class="chapitre-meta">Partie 2 · cours du 21/09 au 28/09 · syllabus §2.1–2.2</p>
+<p class="lead">Un ordinateur ne connaît que deux symboles, <span class="hl">0 et 1</span> : tout (nombres, textes, images, programmes) doit être écrit avec eux. C'est la <span class="hl">base 2</span> (le binaire).</p>
+
+    <h3 id="c2-info"><span class="sn">2.1</span>Information vs représentation</h3>
+    <p>L'<strong>information</strong> est l'idée abstraite ; la <strong>représentation</strong> est la façon de l'écrire. Le nombre dix-sept est <em>une seule</em> information, mais il a plein de représentations :</p>
+    <div class="chips" style="margin:6px 0 14px">
+      <span class="card" style="--k:var(--p-indigo-500);padding:6px 12px"><strong>17</strong> décimal</span>
+      <span class="card" style="--k:var(--p-sky-500);padding:6px 12px"><strong>10001</strong> binaire</span>
+      <span class="card" style="--k:var(--p-purple-500);padding:6px 12px"><strong>11</strong> hexadécimal</span>
+      <span class="card" style="--k:var(--p-orange-500);padding:6px 12px"><strong>XVII</strong> romain</span>
+      <span class="card" style="--k:var(--p-emerald-500);padding:6px 12px"><strong>34 − 17</strong></span>
+    </div>
+
+    <h3 id="c2-unites"><span class="sn">2.2</span>Les unités</h3>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-sky-500)"><h5>Bit</h5><p><em>binary digit</em> = un chiffre binaire : 0 ou 1.</p></div>
+      <div class="card" style="--k:var(--p-purple-500)"><h5>Octet (byte)</h5><p>= 8 bits. Ex. <span class="bits"><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span></span></p></div>
+    </div>
+    <div class="tableau"><table>
+      <tr><th>Préfixe décimal</th><th>Valeur</th><th>Préfixe binaire</th><th>Valeur</th></tr>
+      <tr><td>kilooctet (ko)</td><td>10³ = 1 000 octets</td><td>kibioctet (Kio)</td><td>2¹⁰ = 1 024 octets</td></tr>
+      <tr><td>mégaoctet (Mo)</td><td>10⁶ octets</td><td>mébioctet (Mio)</td><td>2²⁰ = 1 048 576 octets</td></tr>
+      <tr><td>gigaoctet (Go)</td><td>10⁹ octets</td><td>gibioctet (Gio)</td><td>2³⁰ ≈ 1,07 × 10⁹ octets</td></tr>
+      <tr><td>téraoctet (To)</td><td>10¹² octets</td><td>tébioctet (Tio)</td><td>2⁴⁰ ≈ 1,1 × 10¹² octets</td></tr>
+    </table></div>
+    <div class="encadre attention"><span class="encadre-titre">Piège classique</span>1 ko = 1 000 octets, mais 1 Kio = 1 024 octets. Le « i » signale une puissance de 2.</div>
+
+    <h3 id="c2-base" data-court="Notation positionnelle"><span class="sn">2.3</span>Comment fonctionne une base ? (notation positionnelle)</h3>
+    <p>Chaque chiffre a un <strong>poids</strong> qui dépend de sa <strong>position</strong>. En base 10, les poids sont des puissances de 10 :</p>
+    <div class="encadre formule">1234,56 = 1·10³ + 2·10² + 3·10¹ + 4·10⁰ + 5·10⁻¹ + 6·10⁻²</div>
+    <p>En base 2, c'est exactement pareil avec des puissances de 2 (on note la base en indice) :</p>
+    <div class="encadre formule">1001,101₂ = 1·2³ + 0·2² + 0·2¹ + 1·2⁰ + 1·2⁻¹ + 0·2⁻² + 1·2⁻³ = 8 + 1 + 0,5 + 0,125 = <span style="color:var(--p-sky-600)">9,625₁₀</span></div>
+    <p>Le chiffre le plus à gauche est le <strong>bit de poids fort</strong>, le plus à droite le <strong>bit de poids faible</strong>.</p>
+    <p><strong>Les poids à connaître par cœur :</strong></p>
+    <div class="tableau"><table>
+      <tr><th class="c">2⁷</th><th class="c">2⁶</th><th class="c">2⁵</th><th class="c">2⁴</th><th class="c">2³</th><th class="c">2²</th><th class="c">2¹</th><th class="c">2⁰</th><th class="c">,</th><th class="c">2⁻¹</th><th class="c">2⁻²</th><th class="c">2⁻³</th></tr>
+      <tr><td class="c">128</td><td class="c">64</td><td class="c">32</td><td class="c">16</td><td class="c">8</td><td class="c">4</td><td class="c">2</td><td class="c">1</td><td class="c">,</td><td class="c">0,5</td><td class="c">0,25</td><td class="c">0,125</td></tr>
+    </table></div>
+
+    <h3 id="c2-210"><span class="sn">2.4</span>Base 2 → base 10</h3>
+    <p>On additionne les poids des bits qui valent 1 :</p>
+    <div class="bitrow"><span class="bits"><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="gap"></span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span></span> = 128 + 32 + 8 + 4 + 2 + 1 = <strong style="color:var(--p-sky-600);font-size:20px">175</strong></div>
+
+    <h3 id="c2-102" data-court="Base 10 → base 2"><span class="sn">2.5</span>Base 10 → base 2 : divisions successives</h3>
+    <p>On divise par 2 encore et encore, on note les <strong>restes</strong>, puis on les lit <strong>de bas en haut</strong>.</p>
+    <div class="grid2">
+      <div class="tableau"><table>
+        <tr><th>Division</th><th>Quotient</th><th>Reste</th></tr>
+        <tr><td>175 / 2</td><td>87</td><td class="one">1 ← poids faible</td></tr>
+        <tr><td>87 / 2</td><td>43</td><td class="one">1</td></tr>
+        <tr><td>43 / 2</td><td>21</td><td class="one">1</td></tr>
+        <tr><td>21 / 2</td><td>10</td><td class="one">1</td></tr>
+        <tr><td>10 / 2</td><td>5</td><td class="zero">0</td></tr>
+        <tr><td>5 / 2</td><td>2</td><td class="one">1</td></tr>
+        <tr><td>2 / 2</td><td>1</td><td class="zero">0</td></tr>
+        <tr><td>1 / 2</td><td>0</td><td class="one">1 ← poids fort</td></tr>
+      </table></div>
+      <div>
+        <div class="encadre astuce"><span class="encadre-titre">Lecture de bas en haut ↑</span>175₁₀ = <strong>1010 1111₂</strong><br>Vérification : 128 + 32 + 8 + 4 + 2 + 1 = 175 ✓</div>
+        <div class="encadre exemple"><span class="encadre-titre">Autre exemple</span>13 → 13/2 = 6 r <b>1</b>, 6/2 = 3 r <b>0</b>, 3/2 = 1 r <b>1</b>, 1/2 = 0 r <b>1</b> → <strong>1101₂</strong></div>
+      </div>
+    </div>
+
+    <h3 id="c2-virg" data-court="Après la virgule"><span class="sn">2.6</span>La partie après la virgule : multiplications successives</h3>
+    <p>On multiplie la partie décimale par 2. Si on dépasse 1, on écrit <strong>1</strong> (et on enlève ce 1) ; sinon <strong>0</strong>. On lit <strong>de haut en bas</strong>.</p>
+    <div class="tableau"><table>
+      <tr><th>Calcul</th><th>Résultat</th><th>Bit</th></tr>
+      <tr><td>0,625 × 2</td><td>1,25</td><td class="one">1 (vaut 1/2)</td></tr>
+      <tr><td>0,25 × 2</td><td>0,5</td><td class="zero">0 (vaut 1/4)</td></tr>
+      <tr><td>0,5 × 2</td><td>1,0</td><td class="one">1 (vaut 1/8) → reste 0 : stop</td></tr>
+    </table></div>
+    <p>Donc <strong>0,625₁₀ = 0,101₂</strong> (= 1/2 + 1/8). Et 5,25₁₀ = 101,01₂.</p>
+    <div class="encadre attention"><span class="encadre-titre">Attention : nombres infinis</span>Certains nombres « simples » en base 10 sont <strong>infinis</strong> en base 2. Ex. 0,42₁₀ = 0,0110 1011 1000 0101 0001 1…₂ : en multipliant, on retombe sur 0,84 et ça se répète. C'est comme 1/3 = 0,333… en base 10 (qui s'écrit pourtant 0,1 en base 3).</div>
+
+    <h3 id="c2-hex" data-court="L'hexadécimal"><span class="sn">2.7</span>La base 16 (hexadécimal)</h3>
+    <p>Chiffres : 0 à 9 puis <strong style="color:var(--p-violet-600)">A=10, B=11, C=12, D=13, E=14, F=15</strong>. Exemples : 41₁₆ = 4×16 + 1 = 65 ; 5C₁₆ = 5×16 + 12 = 92.</p>
+    <div class="encadre astuce"><span class="encadre-titre">Astuce binaire ↔ hexa</span>16 = 2⁴, donc <strong>1 chiffre hexa = exactement 4 bits</strong>. On découpe en paquets de 4 depuis la droite :
+      <div class="bitrow" style="margin-top:8px"><span class="bits"><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b0">0</span></span> = <b>4</b> &nbsp; <span class="bits"><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span></span> = <b>1</b> &nbsp;→ <strong>41₁₆</strong></div>
+      (même astuce en base 8 avec des paquets de 3 bits)</div>
+
+    <h3 id="c2-rem"><span class="sn">2.8</span>Remarques importantes</h3>
+    <ul>
+      <li><strong>Zéros inutiles :</strong> à gauche du poids fort ou à droite du poids faible, ils ne changent rien (000101,110000₂ = 101,11₂). Mais <em>au milieu</em>, ils comptent !</li>
+      <li><strong>Déplacer la virgule = multiplier/diviser par la base.</strong> 101₂ × 2 = 1010₂ ; 101,1₂ = 5,5 et 10,11₂ = 2,75 (divisé par 2).</li>
+      <li><strong>Division entière par 2ᵏ :</strong> les n−k bits de gauche = le <strong>quotient</strong>, les k bits de droite = le <strong>reste</strong>. Ex. 1011₂ / 2 → quotient 101₂ (5), reste 1.</li>
+    </ul>
+
+    <h3 id="c2-nbits" data-court="Valeurs sur n bits"><span class="sn">2.9</span>Combien de valeurs sur n bits ?</h3>
+    <p>1 case : 2 possibilités ; 2 cases : 4 ; 3 cases : 8…</p>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Sur <strong>n bits</strong> → <strong>2ⁿ valeurs</strong>. Sur 8 bits : 2⁸ = <strong>256 valeurs</strong>, de 0 (0000 0000) à 255 (1111 1111).</div>
+
+    <h3 id="c2-add" data-court="Addition binaire"><span class="sn">2.10</span>Additionner en binaire</h3>
+    <p>Comme à l'école, avec des retenues. Règles : 0+0=0, 0+1=1, <strong>1+1=10</strong> (j'écris 0, je retiens 1), <strong>1+1+1=11</strong> (j'écris 1, je retiens 1).</p>
+<pre><span class="cm">  retenues :  1 1 1 1</span>
+               1 0 1 1    <span class="cm">(11)</span>
+           +   0 1 1 1    <span class="cm">( 7)</span>
+           -----------
+             <span class="nb">1 0 0 1 0</span>    <span class="cm">(18 = 16 + 2)</span></pre>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Nombres négatifs, à virgule, texte et images</h2>
+<p class="chapitre-meta">Partie 3 · cours du 28/09 au 05/10 · syllabus §2.2–2.6</p>
+<p class="lead">En mémoire, il n'y a que des 0 et des 1 : <span class="hl">pas de signe « − », pas de virgule</span>. On invente donc des conventions, toujours sur une <span class="hl">taille fixe</span> (ici n = 8 bits).</p>
+
+    <h3 id="c3-signes" data-court="4 codages des entiers signés"><span class="sn">3.1</span>Les 4 façons de coder un entier signé</h3>
+    <h4>① Bit de signe</h4>
+    <p>Le bit de poids fort = le signe (0 = +, 1 = −), les 7 autres = la valeur absolue.</p>
+    <div class="bitrow"><span class="lab">+5</span><span class="bits"><span class="bit bs">0</span><span class="gap"></span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span></span></div>
+    <div class="bitrow"><span class="lab">−5</span><span class="bits"><span class="bit bs">1</span><span class="gap"></span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span></span></div>
+    <div class="encadre attention"><span class="encadre-titre">Deux problèmes</span>① <strong>Zéro a deux représentations</strong> (0000 0000 = +0 et 1000 0000 = −0). ② <strong>L'addition ne marche pas</strong> : 5 + (−5) = 0000 0101 + 1000 0101 = 1000 1010 = −10 ≠ 0 !</div>
+
+    <h4>② Complément à 1</h4>
+    <p>Positif : normal. Négatif : on <strong>inverse tous les bits</strong> de la valeur absolue. −5 : 0000 0101 → <strong>1111 1010</strong>. Encore deux zéros (1111 1111 = « −0 »).</p>
+
+    <h4>③ Complément à 2 — celui utilisé en pratique !</h4>
+    <div class="encadre formule">complément à 2 = complément à 1 <span style="color:var(--p-violet-600)">+ 1</span></div>
+    <div class="bitrow"><span class="lab">5</span><span class="bits"><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="gap"></span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span></span></div>
+    <div class="bitrow"><span class="lab">① inverser</span><span class="bits"><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="gap"></span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span></span></div>
+    <div class="bitrow"><span class="lab">② +1 → −5</span><span class="bits"><span class="bit be">1</span><span class="bit be">1</span><span class="bit be">1</span><span class="bit be">1</span><span class="gap"></span><span class="bit be">1</span><span class="bit be">0</span><span class="bit be">1</span><span class="bit be">1</span></span></div>
+    <p>Pour décoder un nombre qui commence par 1 : on fait l'inverse (−1 puis inverser). 1111 1111 → 1111 1110 → 0000 0001 : c'est <strong>−1</strong>. 1000 0000 = <strong>−128</strong>.</p>
+    <p>Un seul zéro, et <strong>l'addition marche directement</strong> (on oublie la retenue qui sort à gauche) :</p>
+<pre><span class="cm">  retenues : 1 1 1 1 1   1      ← la dernière retenue sort : on l'oublie</span>
+    -2  =      1111 1110
+  + +5  =      0000 0101
+  -----------------------
+    +3  =      <span class="nb">0000 0011</span>  ✔</pre>
+
+    <h4>④ Excès à K</h4>
+    <p>On <strong>ajoute K</strong> à la valeur pour la rendre positive, puis on code normalement. K = 128 : 5 → 133 → <strong>1000 0101</strong> ; −5 → 123 → <strong>0111 1011</strong>.</p>
+
+    <h3 id="c3-tab" data-court="Tableau comparatif"><span class="sn">3.2</span>Le grand tableau comparatif (8 bits)</h3>
+    <div class="tableau"><table>
+      <tr><th>Bits</th><th>Non signé</th><th>Bit de signe</th><th>Compl. à 1</th><th style="background:var(--p-violet-600)">Compl. à 2</th><th>Excès 128</th></tr>
+      <tr><td class="mono">0000 0000</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td><td>−128</td></tr>
+      <tr><td class="mono">0000 0001</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td><td>−127</td></tr>
+      <tr><td class="mono">0111 1111</td><td>127</td><td>127</td><td>127</td><td><b>127</b></td><td>−1</td></tr>
+      <tr><td class="mono">1000 0000</td><td>128</td><td>−0</td><td>−127</td><td><b>−128</b></td><td>0</td></tr>
+      <tr><td class="mono">1000 0001</td><td>129</td><td>−1</td><td>−126</td><td><b>−127</b></td><td>1</td></tr>
+      <tr><td class="mono">1111 1110</td><td>254</td><td>−126</td><td>−1</td><td><b>−2</b></td><td>126</td></tr>
+      <tr><td class="mono">1111 1111</td><td>255</td><td>−127</td><td>−0</td><td><b>−1</b></td><td>127</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>La <em>même</em> suite de bits veut dire des choses différentes selon la convention. En complément à 2 sur n bits : de <strong>−2ⁿ⁻¹ à 2ⁿ⁻¹ − 1</strong> (8 bits : −128 à 127).</div>
+
+    <h3 id="c3-flot" data-court="Virgule fixe et flottante"><span class="sn">3.3</span>Les nombres à virgule</h3>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-orange-500)"><h5>① Virgule fixe</h5><p>On décide où est la virgule : sur 32 bits, 16 bits avant, 16 après. Inconvénients : impossible d'écrire un nombre très petit (2⁻¹⁷) ou très grand (2¹⁶), et on gaspille des bits.</p></div>
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>② Virgule flottante (IEEE 754)</h5><p>L'idée de la <strong>notation scientifique</strong> : 42,625 = 0,42625 × 10². En base 2 on écrit toujours <strong>1,… × 2^exposant</strong>.</p></div>
+    </div>
+    <p>Exemples de normalisation : 1100,101 = 1,100101 × 2³ ; 0,0011 = 1,1 × 2⁻³.</p>
+    <p><strong>Méthode pas à pas (42,625) :</strong></p>
+    <ol class="steps">
+      <li>Convertir en binaire : 42,625 = 101010,101₂</li>
+      <li>Normaliser : 1,01010101 × 2⁵</li>
+      <li>Signe : positif → <span class="bits"><span class="bit bs">0</span></span></li>
+      <li>Exposant : 5 + 127 = 132 = <span class="bits"><span class="bit be">1</span><span class="bit be">0</span><span class="bit be">0</span><span class="bit be">0</span><span class="bit be">0</span><span class="bit be">1</span><span class="bit be">0</span><span class="bit be">0</span></span></li>
+      <li>Mantisse : les chiffres après « 1, », complétés de 0 jusqu'à 23 bits : <span class="bits"><span class="bit bm">0</span><span class="bit bm">1</span><span class="bit bm">0</span><span class="bit bm">1</span><span class="bit bm">0</span><span class="bit bm">1</span><span class="bit bm">0</span><span class="bit bm">1</span><span class="bit bm">0</span><span class="bit bm">…</span></span></li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 760 232" role="img" aria-label="42,625 en IEEE 754" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <text x="24" y="30" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">42,625 en IEEE 754 (32 bits) = 3 champs</text>
+        <text x="52" y="62" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">1 bit</text><text x="52" y="78" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--p-sky-700)">signe</text>
+        <rect x="24" y="88" width="56" height="50" rx="10" stroke-width="2.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/><text x="52" y="119" text-anchor="middle" font-size="16" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" style="fill:var(--p-sky-800)">0</text>
+        <text x="52" y="162" text-anchor="middle" font-size="12" style="fill:var(--p-slate-800)">+ (positif)</text>
+        <text x="204" y="62" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">8 bits, en excès à 127</text><text x="204" y="78" text-anchor="middle" font-weight="800" style="fill:var(--p-orange-700)">exposant</text>
+        <rect x="88" y="88" width="232" height="50" rx="10" stroke-width="2.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/><text x="204" y="119" text-anchor="middle" font-size="16" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" style="fill:var(--p-orange-800)">1000 0100</text>
+        <text x="204" y="162" text-anchor="middle" font-size="12" style="fill:var(--p-slate-800)">132 − 127 = 5</text>
+        <text x="532" y="62" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">23 bits : les chiffres après la virgule de 1,…</text><text x="532" y="78" text-anchor="middle" font-weight="800" style="fill:var(--p-emerald-700)">mantisse</text>
+        <rect x="328" y="88" width="408" height="50" rx="10" stroke-width="2.5" style="fill:var(--p-emerald-100);stroke:var(--p-emerald-500)"/><text x="532" y="119" text-anchor="middle" font-size="16" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" style="fill:var(--p-emerald-800)">0101 0101 0000 0000 0000 000</text>
+        <text x="532" y="162" text-anchor="middle" font-size="12" style="fill:var(--p-slate-800)">1,01010101 (le « 1, » n'est pas stocké)</text>
+        <rect x="24" y="184" width="712" height="34" rx="10" stroke-dasharray="5 4" style="fill:var(--p-purple-50);stroke:var(--p-violet-300)"/>
+        <text x="380" y="206" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--p-violet-800)">valeur = (−1)^signe × 1,mantisse × 2^(exposant − 127) = +1,01010101₂ × 2⁵ = 42,625</text>
+      </svg>
+      <figcaption>Le format IEEE 754 simple précision : 1 + 8 + 23 bits</figcaption>
+    </figure>
+    <div class="encadre attention"><span class="encadre-titre">Cas spécial : zéro</span>Zéro ne peut pas s'écrire « 1,… » ! Il a une représentation spéciale : tous les bits à 0 (00…0 = +0 et 10…0 = −0).</div>
+
+    <h3 id="c3-car" data-court="Caractères"><span class="sn">3.4</span>Représenter des caractères</h3>
+    <p><strong>Idée : associer un nombre entier à chaque caractère</strong>, puis écrire ce nombre en binaire.</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-purple-500)"><h5>ASCII (7 bits, 128 caractères)</h5><p>Dans la table : ligne = chiffre hexa de poids fort, colonne = poids faible.<br><strong>A</strong> = 41₁₆ = 65₁₀ = <span class="mono">0100 0001</span><br><strong>\</strong> = 5C₁₆ = 92₁₀</p></div>
+      <div class="card" style="--k:var(--p-pink-500)"><h5>Extensions et Unicode</h5><p>ASCII étendu sur 8 bits (256 caractères : accents, grec… ex. Code Page 737). Puis <strong>Unicode</strong>, qui veut coder <em>tous</em> les caractères de toutes les langues.</p></div>
+    </div>
+
+    <h3 id="c3-img" data-court="Images"><span class="sn">3.5</span>Représenter des images (bitmap)</h3>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <svg viewBox="0 0 120 120" width="120" height="120" aria-label="Une image en pixels"><g>
+        <rect x="0" y="0" width="30" height="30" style="fill:var(--p-red-500)"/><rect x="30" y="0" width="30" height="30" style="fill:var(--p-orange-500)"/><rect x="60" y="0" width="30" height="30" style="fill:var(--p-yellow-400)"/><rect x="90" y="0" width="30" height="30" style="fill:var(--p-green-500)"/>
+        <rect x="0" y="30" width="30" height="30" style="fill:var(--p-orange-500)"/><rect x="30" y="30" width="30" height="30" style="fill:var(--p-yellow-400)"/><rect x="60" y="30" width="30" height="30" style="fill:var(--p-green-500)"/><rect x="90" y="30" width="30" height="30" style="fill:var(--p-sky-500)"/>
+        <rect x="0" y="60" width="30" height="30" style="fill:var(--p-yellow-400)"/><rect x="30" y="60" width="30" height="30" style="fill:var(--p-green-500)"/><rect x="60" y="60" width="30" height="30" style="fill:var(--p-sky-500)"/><rect x="90" y="60" width="30" height="30" style="fill:var(--p-indigo-500)"/>
+        <rect x="0" y="90" width="30" height="30" style="fill:var(--p-green-500)"/><rect x="30" y="90" width="30" height="30" style="fill:var(--p-sky-500)"/><rect x="60" y="90" width="30" height="30" style="fill:var(--p-indigo-500)"/><rect x="90" y="90" width="30" height="30" style="fill:var(--p-purple-500)"/>
+        <path d="M30 0V120M60 0V120M90 0V120M0 30H120M0 60H120M0 90H120" stroke-width="2" style="stroke:#fff"/></g></svg>
+      <ul style="flex:1;min-width:260px;margin:0">
+        <li>Une image = un <strong>tableau 2D de pixels</strong> (<em>picture element</em>). Une photo de 5000 × 3000 = 15 millions de pixels.</li>
+        <li>En mémoire, les pixels sont rangés <strong>l'un après l'autre</strong>.</li>
+        <li>1 pixel = 3 nombres <strong style="color:var(--p-red-600)">R</strong> <strong style="color:var(--p-green-600)">V</strong> <strong style="color:var(--p-blue-600)">B</strong>, de 0 à 255 chacun (<strong>1 octet</strong>). Ex. rouge pur = (255, 0, 0).</li>
+      </ul>
+    </div>
+
+    <h3 id="c3-err" data-court="Détection / correction d'erreurs"><span class="sn">3.6</span>Détecter et corriger les erreurs</h3>
+    <p>Lors d'une transmission, des bits peuvent être <strong>inversés</strong> : on envoie 0110 1010, on reçoit 0110 <span style="color:var(--p-red-600);font-weight:900">0</span>010. Solution : ajouter de la <strong>redondance</strong>.</p>
+    <p><strong>Outil : le OU exclusif (XOR)</strong> = 1 si <em>exactement un</em> des deux bits vaut 1. Sur plusieurs bits : 1 si le <strong>nombre de 1 est impair</strong>.</p>
+    <div class="tableau" style="max-width:300px"><table><tr><th class="c">a</th><th class="c">b</th><th class="c">a XOR b</th></tr><tr><td class="c">0</td><td class="c">0</td><td class="c zero">0</td></tr><tr><td class="c">0</td><td class="c">1</td><td class="c one">1</td></tr><tr><td class="c">1</td><td class="c">0</td><td class="c one">1</td></tr><tr><td class="c">1</td><td class="c">1</td><td class="c zero">0</td></tr></table></div>
+
+    <h4>① Détection : le bit de parité</h4>
+    <p>Pour 7 bits d'info, on ajoute un 8ᵉ bit (en tête) pour que le nombre total de 1 soit toujours <strong>pair</strong>.</p>
+    <div class="bitrow"><span class="lab">010 1011 (quatre 1)</span><span class="bits"><span class="bit be">0</span><span class="gap"></span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b1">1</span></span></div>
+    <div class="bitrow"><span class="lab">011 1000 (trois 1)</span><span class="bits"><span class="bit be">1</span><span class="gap"></span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span></span></div>
+    <div class="encadre attention"><span class="encadre-titre">Limite</span>Si on reçoit un nombre <strong>impair</strong> de 1 → erreur ! Mais on ne détecte qu'un <strong>nombre impair d'erreurs</strong> (avec 2 erreurs, la parité redevient paire), et on ne sait pas <em>quel</em> bit est faux.</div>
+
+    <h4>② Correction : le code de Hamming (4 bits de données → 7 bits)</h4>
+    <p>Les <strong>bits de contrôle</strong> sont aux positions <strong>puissances de 2</strong> (1, 2, 4), les données aux autres (3, 5, 6, 7).</p>
+    <div class="tableau"><table>
+      <tr><th>Position</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th></tr>
+      <tr><td>Rôle</td><td class="c" style="color:var(--p-orange-700);font-weight:900">C₁</td><td class="c" style="color:var(--p-orange-700);font-weight:900">C₂</td><td class="c">D₃</td><td class="c" style="color:var(--p-orange-700);font-weight:900">C₄</td><td class="c">D₅</td><td class="c">D₆</td><td class="c">D₇</td></tr>
+      <tr><td>Exemple</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">1</td></tr>
+    </table></div>
+    <p>On décompose : 3 = 2+1, 5 = 4+1, 6 = 4+2, 7 = 4+2+1. Chaque contrôle surveille les données dont la décomposition le contient :</p>
+    <ul>
+      <li><strong>C₁</strong> = D₃ XOR D₅ XOR D₇ = 1 XOR 0 XOR 1 = <strong>0</strong></li>
+      <li><strong>C₂</strong> = D₃ XOR D₆ XOR D₇ = 1 XOR 1 XOR 1 = <strong>1</strong></li>
+      <li><strong>C₄</strong> = D₅ XOR D₆ XOR D₇ = 0 XOR 1 XOR 1 = <strong>0</strong></li>
+    </ul>
+    <div class="encadre retenir"><span class="encadre-titre">À la réception</span>On recalcule les contrôles. <strong>La somme des numéros des contrôles faux = la position du bit erroné !</strong><br>Si D₃ est inversé : C₁ et C₂ faux → 1 + 2 = <strong>3</strong> → on corrige D₃. Si seul C₂ est faux → position 2 → c'est le contrôle lui-même.</div>
+</section>
+
+<section class="chapitre" id="c4">
+<h2>Organisation : mémoire et processeur</h2>
+<p class="chapitre-meta">Partie 4 · cours du 05/10 au 08/10 · syllabus ch. 3</p>
+<p class="lead">Un ordinateur = un <span class="hl">CPU</span>, une <span class="hl">mémoire primaire</span> et des <span class="hl">périphériques</span>, reliés par un <span class="hl">bus</span> (un « câble partagé » où circulent les données).</p>
+
+    <h3 id="c4-ram" data-court="La RAM"><span class="sn">4.1</span>La mémoire primaire (RAM)</h3>
+    <p>Mémoire <strong>temporaire</strong> de travail (quelques Go), découpée en <strong>cases d'1 octet</strong>. Chaque case a un numéro : son <strong>adresse</strong> (comme les maisons d'une rue).</p>
+    <div class="mem"><div><b>0</b><span>…</span></div><div><b>1</b><span>…</span></div><div><b>2</b><span>…</span></div><div style="border-color:var(--p-teal-500)"><b style="background:var(--p-teal-500)">3</b><span>12</span></div><div><b>4</b><span>…</span></div><div><b>5</b><span>…</span></div></div>
+    <p>Deux opérations : <code>écriture(12, 3)</code> range 12 dans la case 3 ; <code>lecture(3)</code> renvoie 12.</p>
+
+    <h3 id="c4-cache" data-court="Le cache"><span class="sn">4.2</span>La mémoire cache</h3>
+    <p>Passer par le bus vers la RAM, c'est <strong>lent</strong>. Le <strong>cache</strong>, dans le CPU, garde une <strong>copie d'une partie</strong> de la RAM : plus rapide, mais plus petit.</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>Cache hit ✓</h5><p>La donnée est déjà dans le cache : rapide !</p></div>
+      <div class="card" style="--k:var(--p-red-500)"><h5>Cache miss ✗</h5><p>Pas dans le cache : il faut passer par le bus (lent). D'où l'intérêt de bien <strong>prédire</strong> les données utiles.</p></div>
+    </div>
+    <svg viewBox="0 0 760 210" role="img" aria-label="Hiérarchie mémoire" font-family="Nunito, Inter, system-ui, sans-serif" style="width:100%;height:auto;margin:12px 0">
+      <polygon points="330,10 430,10 470,52 290,52" stroke-width="2" style="fill:var(--p-red-200);stroke:var(--p-red-500)"/><text x="380" y="38" text-anchor="middle" font-weight="900" style="fill:var(--p-red-800)">Registres</text>
+      <polygon points="285,57 475,57 515,99 245,99" stroke-width="2" style="fill:var(--p-orange-200);stroke:var(--p-orange-500)"/><text x="380" y="84" text-anchor="middle" font-weight="900" style="fill:var(--p-orange-800)">Cache L1 (quelques ko)</text>
+      <polygon points="240,104 520,104 560,146 200,146" stroke-width="2" style="fill:var(--p-yellow-200);stroke:var(--p-yellow-500)"/><text x="380" y="131" text-anchor="middle" font-weight="900" style="fill:var(--p-yellow-800)">Cache L2 (quelques Mo)</text>
+      <polygon points="195,151 565,151 605,193 155,193" stroke-width="2" style="fill:var(--p-green-200);stroke:var(--p-green-500)"/><text x="380" y="178" text-anchor="middle" font-weight="900" style="fill:var(--p-green-800)">Mémoire centrale (quelques Go)</text>
+      <text x="40" y="30" font-size="13" font-weight="800" style="fill:var(--p-red-500)">▲ plus rapide</text><text x="40" y="50" font-size="13" style="fill:var(--p-slate-500)">plus petit, plus cher</text>
+      <text x="620" y="170" font-size="13" font-weight="800" style="fill:var(--p-green-600)">▼ plus lent</text><text x="620" y="190" font-size="13" style="fill:var(--p-slate-500)">plus grand</text>
+    </svg>
+
+    <h3 id="c4-endian" data-court="Endianness"><span class="sn">4.3</span>L'ordre des octets (endianness)</h3>
+    <p>Un entier de 32 bits = 4 octets O₃ (poids fort) … O₀ (poids faible). Dans quel ordre les ranger aux adresses a … a+3 ?</p>
+    <div class="tableau"><table>
+      <tr><th>Adresse</th><th class="c">a</th><th class="c">a+1</th><th class="c">a+2</th><th class="c">a+3</th></tr>
+      <tr><td><strong>Gros-boutiste</strong> (big endian)</td><td class="c" style="background:var(--p-red-200)">O₃ fort</td><td class="c">O₂</td><td class="c">O₁</td><td class="c" style="background:var(--p-blue-200)">O₀ faible</td></tr>
+      <tr><td><strong>Petit-boutiste</strong> (little endian)</td><td class="c" style="background:var(--p-blue-200)">O₀ faible</td><td class="c">O₁</td><td class="c">O₂</td><td class="c" style="background:var(--p-red-200)">O₃ fort</td></tr>
+    </table></div>
+    <div class="encadre astuce"><span class="encadre-titre">Moyen mnémotechnique</span>Comme pour casser un œuf : on commence par le <strong>gros bout</strong> ou par le <strong>petit bout</strong>. Les processeurs Intel sont petit-boutistes.</div>
+
+    <h3 id="c4-cpu" data-court="Le CPU et le datapath"><span class="sn">4.4</span>Le processeur et le chemin des données</h3>
+    <p>Le CPU exécute le <strong>langage machine</strong>. Exemple Intel :</p>
+<pre><span class="kw">mov</span> eax, <span class="nb">42</span>    <span class="cm">; place 42 dans eax</span>
+<span class="kw">mov</span> ecx, <span class="nb">7</span>     <span class="cm">; place 7 dans ecx</span>
+<span class="kw">add</span> eax, ecx   <span class="cm">; eax = eax + ecx = 49</span></pre>
+    <p>Il contient des <strong>registres</strong> (eax, ebx, ecx, edx…) et une <strong>ALU</strong>. Le <strong>chemin des données (datapath) = registres + ALU</strong>. En <strong>un cycle</strong> : deux registres → entrées A et B de l'ALU → calcul (ex. A+B) → résultat dans un registre (R1 ← R3 + R4).</p>
+
+    <h3 id="c4-fde" data-court="Fetch – decode – execute"><span class="sn">4.5</span>Exécuter les instructions : fetch – decode – execute</h3>
+    <p>Le programme est <strong>en mémoire</strong> : le CPU doit d'abord <strong>lire</strong> chaque instruction. Deux registres spéciaux :</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-indigo-500)"><h5>PC (Program Counter)</h5><p>L'<strong>adresse</strong> de la prochaine instruction (un « pointeur »).</p></div>
+      <div class="card" style="--k:var(--p-orange-500)"><h5>IR (Instruction Register)</h5><p>L'<strong>instruction</strong> elle-même, une fois lue.</p></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 760 216" role="img" aria-label="Boucle fetch decode execute" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-600)"/></marker></defs>
+        <text x="24" y="32" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">Le CPU répète sans fin : lire, avancer, décoder, exécuter</text>
+        <path d="M184 96H206M368 96H390M552 96H574" stroke-width="2" marker-end="url(#a2)" style="stroke:var(--p-slate-600)"/>
+        <path d="M656 128V166H104V132" fill="none" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a2)" style="stroke:var(--p-slate-600)"/>
+        <rect x="24" y="64" width="160" height="64" rx="12" stroke-width="2.5" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/><text x="104" y="90" text-anchor="middle" font-weight="900" style="fill:var(--p-indigo-800)">1. Fetch (lire)</text><text x="104" y="111" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">IR ← M[PC]</text>
+        <rect x="208" y="64" width="160" height="64" rx="12" stroke-width="2.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/><text x="288" y="90" text-anchor="middle" font-weight="900" style="fill:var(--p-sky-800)">2. Avancer</text><text x="288" y="111" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">PC ← PC + 1</text>
+        <rect x="392" y="64" width="160" height="64" rx="12" stroke-width="2.5" style="fill:var(--p-purple-100);stroke:var(--p-purple-500)"/><text x="472" y="90" text-anchor="middle" font-weight="900" style="fill:var(--p-purple-800)">3. Decode</text><text x="472" y="111" text-anchor="middle" style="fill:var(--p-slate-800)">analyser l'instruction</text>
+        <rect x="576" y="64" width="160" height="64" rx="12" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/><text x="656" y="90" text-anchor="middle" font-weight="900" style="fill:var(--p-pink-800)">4. Execute</text><text x="656" y="111" text-anchor="middle" style="fill:var(--p-slate-800)">faire l'opération</text>
+        <text x="380" y="190" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-500)">puis on recommence avec l'instruction suivante (1 tour = 1 instruction machine)</text>
+      </svg>
+      <figcaption>La boucle d'interprétation du CPU</figcaption>
+    </figure>
+    <div class="encadre attention"><span class="encadre-titre">Attention</span>1 tour = 1 instruction machine, mais une instruction peut prendre <strong>plusieurs cycles</strong> du datapath.</div>
+
+    <h3 id="c4-risc"><span class="sn">4.6</span>CISC vs RISC</h3>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-orange-500)"><h5>CISC (jusqu'aux années 80)</h5><p><em>Complex Instruction Set Computer</em> : des milliers d'instructions de plus en plus complexes (ex. Intel).</p></div>
+      <div class="card" style="--k:var(--p-teal-500)"><h5>RISC (dès les années 80, Patterson)</h5><p><em>Reduced Instruction Set Computer</em> : moins d'instructions, plus simples et plus rapides (ex. ARM).</p></div>
+    </div>
+
+    <h3 id="c4-par" data-court="Parallélisme et pipeline"><span class="sn">4.7</span>Le parallélisme</h3>
+    <p><strong>Idée : faire plusieurs choses en même temps.</strong></p>
+    <h4>① Le pipeline (travail à la chaîne)</h4>
+    <p>5 étapes : fetch → décoder → lire l'opérande → exécuter → écrire le résultat. Dès que i1 passe à l'étape 2, i2 entre à l'étape 1 :</p>
+    <div class="tableau"><table class="pipe">
+      <tr><th>Cycle</th><th class="c">Fetch</th><th class="c">Decode</th><th class="c">Opérande</th><th class="c">Execute</th><th class="c">Write back</th></tr>
+      <tr><td>1</td><td class="i1">i1</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td class="i2">i2</td><td class="i1">i1</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td class="i3">i3</td><td class="i2">i2</td><td class="i1">i1</td><td></td><td></td></tr>
+      <tr><td>4</td><td class="i4">i4</td><td class="i3">i3</td><td class="i2">i2</td><td class="i1">i1</td><td></td></tr>
+      <tr><td>5</td><td class="i5">i5</td><td class="i4">i4</td><td class="i3">i3</td><td class="i2">i2</td><td class="i1">i1 ✓</td></tr>
+    </table></div>
+    <p>Après le démarrage, <strong>une instruction se termine à chaque cycle</strong> (au lieu d'une tous les 5 cycles).</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-indigo-500)"><h5>② Superscalaire</h5><p>Une unité de fetch alimente <strong>deux pipelines</strong> (ou plus).</p></div>
+      <div class="card" style="--k:var(--p-purple-500)"><h5>③ Multiprocesseurs</h5><p>Plusieurs CPU en parallèle.</p></div>
+      <div class="card" style="--k:var(--p-pink-500)"><h5>④ Multi-cœurs</h5><p>Plusieurs unités de calcul dans un même CPU.</p></div>
+      <div class="card" style="--k:var(--p-orange-500)"><h5>⑤ Clusters / grids</h5><p>Plusieurs ordinateurs en parallèle.</p></div>
+    </div>
+    <p><strong>Mémoire secondaire</strong> (SSD, clé USB, disque dur) : stockage à <strong>long terme</strong>, garde les données sans courant, mais beaucoup plus lente que la RAM.</p>
+</section>
+
+<section class="chapitre" id="c5">
+<h2>L'algèbre booléenne et les portes logiques</h2>
+<p class="chapitre-meta">Partie 5 · cours du 12/10 au 15/10 · syllabus §4.1–4.2</p>
+<p class="lead">L'algèbre booléenne (George Boole, 1815–1864) raisonne sur des choses <span class="hl">vraies (1) ou fausses (0)</span>. Claude Shannon (1916–2001) a eu l'idée de l'utiliser pour construire des circuits : c'est la base de tous les processeurs.</p>
+
+    <h3 id="c5-alg" data-court="Opérateurs et tables"><span class="sn">5.1</span>Une « algèbre » avec seulement 0 et 1</h3>
+    <p>Les seules valeurs possibles sont <strong>{0, 1}</strong>. Les opérateurs se définissent avec des <strong>tables de vérité</strong> : le résultat pour toutes les combinaisons. Avec 2 variables : 2 × 2 = 4 lignes.</p>
+    <div class="tableau"><table>
+      <tr><th class="c">a</th><th class="c">b</th><th class="c" style="background:var(--p-indigo-500)">ET a ∧ b</th><th class="c" style="background:var(--p-orange-500)">OU a ∨ b</th><th class="c" style="background:var(--p-green-600)">XOR</th><th class="c" style="background:var(--p-blue-900)">NAND</th><th class="c" style="background:var(--p-pink-600)">NOR</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td class="c zero">0</td><td class="c zero">0</td><td class="c zero">0</td><td class="c one">1</td><td class="c one">1</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td class="c zero">0</td><td class="c one">1</td><td class="c one">1</td><td class="c one">1</td><td class="c zero">0</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td class="c zero">0</td><td class="c one">1</td><td class="c one">1</td><td class="c one">1</td><td class="c zero">0</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td class="c one">1</td><td class="c one">1</td><td class="c zero">0</td><td class="c zero">0</td><td class="c zero">0</td></tr>
+    </table></div>
+    <p>Et la <strong>négation</strong> : ¬0 = 1, ¬1 = 0.</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-orange-500)"><h5>OU inclusif (∨)</h5><p>« Il faut un bachelier en math <strong>ou</strong> en info » → avoir les deux est OK.</p></div>
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>OU exclusif (XOR)</h5><p>« Fromage <strong>ou</strong> dessert » → pas les deux !</p></div>
+    </div>
+
+    <h3 id="c5-id" data-court="Identités et De Morgan"><span class="sn">5.2</span>Les identités à connaître</h3>
+    <div class="tableau"><table>
+      <tr><th>Identité</th><th>En mots</th></tr>
+      <tr><td>x ∧ 1 = x</td><td>1 est <strong>neutre</strong> pour ET</td></tr>
+      <tr><td>x ∧ 0 = 0</td><td>0 est <strong>absorbant</strong> pour ET</td></tr>
+      <tr><td>x ∨ 0 = x</td><td>0 est <strong>neutre</strong> pour OU</td></tr>
+      <tr><td>x ∨ 1 = 1</td><td>1 est <strong>absorbant</strong> pour OU</td></tr>
+      <tr><td>x ∧ ¬x = 0</td><td>une chose et son contraire : jamais vrai</td></tr>
+      <tr><td>x ∨ ¬x = 1</td><td>une chose ou son contraire : toujours vrai</td></tr>
+      <tr class="mark"><td>¬(a ∧ b) = ¬a ∨ ¬b</td><td>De Morgan n°1 (= NAND)</td></tr>
+      <tr class="mark"><td>¬(a ∨ b) = ¬a ∧ ¬b</td><td>De Morgan n°2 (= NOR)</td></tr>
+    </table></div>
+    <div class="encadre astuce"><span class="encadre-titre">Astuce De Morgan</span>Le NON « rentre » dans la parenthèse et <strong>retourne</strong> le ET en OU (et inversement). On le prouve en comparant les colonnes de la table de vérité.</div>
+
+    <h3 id="c5-exp" data-court="Expression → table"><span class="sn">5.3</span>Expression → table de vérité</h3>
+    <p>Exemple : <strong>x ∨ ¬y ∧ z</strong></p>
+    <ol class="steps">
+      <li><strong>Priorités</strong> : ¬ d'abord, puis ∧ (comme ×), puis ∨ et XOR (comme +). Donc x ∨ ((¬y) ∧ z).</li>
+      <li><strong>Une colonne par sous-expression.</strong></li>
+      <li><strong>Lignes</strong> = 2^(nb de variables) = 2³ = 8.</li>
+    </ol>
+    <div class="tableau"><table>
+      <tr><th class="c">x</th><th class="c">y</th><th class="c">z</th><th class="c">¬y</th><th class="c">(¬y) ∧ z</th><th class="c">x ∨ ((¬y) ∧ z)</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c zero">0</td></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c one">1</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c zero">0</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c zero">0</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c one">1</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c one">1</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c one">1</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c one">1</td></tr>
+    </table></div>
+
+    <h3 id="c5-tab" data-court="Table → expression"><span class="sn">5.4</span>Table de vérité → expression (méthode inverse)</h3>
+    <p>s vaut 1 seulement pour (x,y,z) = <strong>001</strong>, <strong>101</strong> et <strong>111</strong>.</p>
+    <ol class="steps">
+      <li>Pour <strong>chaque ligne où s = 1</strong> : un <strong>ET</strong> de toutes les variables, avec <strong>¬ devant celles qui valent 0</strong>.<br>001 → ¬x ∧ ¬y ∧ z &nbsp;·&nbsp; 101 → x ∧ ¬y ∧ z &nbsp;·&nbsp; 111 → x ∧ y ∧ z</li>
+      <li>On relie par des <strong>OU</strong> : s = (¬x ∧ ¬y ∧ z) ∨ (x ∧ ¬y ∧ z) ∨ (x ∧ y ∧ z)</li>
+      <li>Bonus, on <strong>simplifie</strong> : (x ∧ z) ∧ (¬y ∨ y) = x ∧ z → <strong>s = (¬x ∧ ¬y ∧ z) ∨ (x ∧ z)</strong></li>
+    </ol>
+    <div class="encadre attention"><span class="encadre-titre">Pourquoi pas x ∨ y ∨ z pour la ligne 001 ?</span>Parce que c'est aussi vrai sur la ligne 011, où s = 0. Il faut une expression vraie <strong>seulement</strong> sur sa ligne : d'où les ET.</div>
+
+    <h3 id="c5-portes" data-court="Transistors et portes"><span class="sn">5.5</span>Des transistors aux portes logiques</h3>
+    <p>Dans un circuit, <strong>5 V = 1</strong> et <strong>0 V = 0</strong>. Un <strong>transistor</strong> est un interrupteur commandé par une tension. Deux transistors en série : la sortie tombe à 0 V <strong>seulement si les deux</strong> entrées sont à 5 V → c'est une porte <strong>NAND</strong>.</p>
+    <figure>
+      <svg viewBox="0 0 760 344" role="img" aria-label="Les portes logiques de base" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <text x="24" y="30" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">Les 6 portes logiques de base (entrées à gauche, sortie à droite)</text>
+        <g stroke-width="2" fill="none" style="stroke:var(--p-slate-400)">
+          <path d="M86 70H114M86 90H114M160 80H184"/><path d="M326 70H354M326 90H354M410 80H434"/><path d="M571 80H595M655 80H679"/>
+          <path d="M86 230H114M86 250H114M170 240H194"/><path d="M326 230H354M326 250H354M420 240H444"/><path d="M566 230H594M566 250H594M650 240H674"/>
+        </g>
+        <path d="M110 60H140A20 20 0 0 1 140 100H110Z" stroke-width="2.5" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/>
+        <path d="M350 60Q365 80 350 100Q390 100 410 80Q390 60 350 60Z" stroke-width="2.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+        <path d="M595 60L645 80L595 100Z" stroke-width="2.5" style="fill:var(--p-teal-100);stroke:var(--p-teal-500)"/><circle cx="650" cy="80" r="5" stroke-width="2.5" style="fill:var(--p-blanc);stroke:var(--p-teal-500)"/>
+        <path d="M110 220H140A20 20 0 0 1 140 260H110Z" stroke-width="2.5" style="fill:var(--p-blue-100);stroke:var(--p-blue-800)"/><circle cx="165" cy="240" r="5" stroke-width="2.5" style="fill:var(--p-blanc);stroke:var(--p-blue-800)"/>
+        <path d="M350 220Q365 240 350 260Q390 260 410 240Q390 220 350 220Z" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-600)"/><circle cx="415" cy="240" r="5" stroke-width="2.5" style="fill:var(--p-blanc);stroke:var(--p-pink-600)"/>
+        <path d="M590 220Q605 240 590 260Q630 260 650 240Q630 220 590 220Z" stroke-width="2.5" style="fill:var(--p-green-100);stroke:var(--p-green-600)"/><path d="M582 220Q597 240 582 260" fill="none" stroke-width="2.5" style="stroke:var(--p-green-600)"/>
+        <text x="140" y="132" text-anchor="middle" font-weight="900" style="fill:var(--p-indigo-700)">ET (AND)</text><text x="140" y="151" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">a ∧ b : 1 si les deux valent 1</text>
+        <text x="380" y="132" text-anchor="middle" font-weight="900" style="fill:var(--p-orange-700)">OU (OR)</text><text x="380" y="151" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">a ∨ b : 1 si au moins un vaut 1</text>
+        <text x="620" y="132" text-anchor="middle" font-weight="900" style="fill:var(--p-teal-700)">NON (NOT)</text><text x="620" y="151" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">¬a : inverse le bit</text>
+        <text x="140" y="292" text-anchor="middle" font-weight="900" style="fill:var(--p-blue-800)">NON-ET (NAND)</text><text x="140" y="311" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">¬(a ∧ b) : ET puis NON</text>
+        <text x="380" y="292" text-anchor="middle" font-weight="900" style="fill:var(--p-pink-700)">NON-OU (NOR)</text><text x="380" y="311" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">¬(a ∨ b) : OU puis NON</text>
+        <text x="620" y="292" text-anchor="middle" font-weight="900" style="fill:var(--p-green-700)">OU exclusif (XOR)</text><text x="620" y="311" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">1 si exactement un vaut 1</text>
+      </svg>
+      <figcaption>Le petit rond = une négation</figcaption>
+    </figure>
+    <p>Un <strong>circuit logique</strong> = des portes reliées par des fils. Toute formule booléenne se traduit directement en circuit, et inversement.</p>
+</section>
+
+<section class="chapitre" id="c6">
+<h2>Les circuits : calculer et mémoriser</h2>
+<p class="chapitre-meta">Partie 6 · cours du 15/10 au 05/11 · syllabus §4.3–4.4</p>
+<p class="lead">Avec des portes logiques, on construit tout : additionneur, décodeur, multiplexeur, ALU, et même une mémoire. Méthode : <span class="hl">table de vérité → formule → circuit</span>.</p>
+
+    <h3 id="c6-demi" data-court="Demi-additionneur"><span class="sn">6.1</span>Le demi-additionneur (2 bits)</h3>
+    <p>a + b (1 bit chacun) donne 2 bits : la <strong>retenue r</strong> (poids fort) et la <strong>somme s</strong> (poids faible).</p>
+    <div class="grid2">
+      <div class="tableau"><table>
+        <tr><th class="c">a</th><th class="c">b</th><th class="c">r</th><th class="c">s</th><th>calcul</th></tr>
+        <tr><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td>0+0 = 00</td></tr>
+        <tr><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td>0+1 = 01</td></tr>
+        <tr><td class="c">1</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td>1+0 = 01</td></tr>
+        <tr><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">0</td><td>1+1 = 10</td></tr>
+      </table></div>
+      <div class="encadre retenir" style="align-self:center"><span class="encadre-titre">On reconnaît les colonnes</span><strong>r = a ∧ b</strong> (porte ET)<br><strong>s = a XOR b</strong> (porte XOR)</div>
+    </div>
+
+    <h3 id="c6-complet" data-court="Additionneur complet"><span class="sn">6.2</span>L'additionneur complet (3 bits)</h3>
+    <p>Chaque colonne d'une addition additionne <strong>3 bits</strong> : a, b et la retenue précédente. Comme a + b + c = (a + b) + c, on enchaîne <strong>deux demi-additionneurs</strong> et on relie leurs retenues par un <strong>OU</strong>.</p>
+    <div class="encadre astuce"><span class="encadre-titre">Pourquoi un OU suffit ?</span>Les deux ET ne valent jamais 1 en même temps : si le 1ᵉʳ vaut 1, alors a = b = 1, donc a XOR b = 0, donc le 2ᵉ ET vaut 0.</div>
+
+    <h3 id="c6-nbits" data-court="Additionneur n bits"><span class="sn">6.3</span>L'additionneur n bits</h3>
+    <p>On met des additionneurs complets <strong>en chaîne</strong> : la retenue de chaque bit entre dans le suivant. Au départ, r = 0.</p>
+    <figure>
+      <svg viewBox="0 0 760 236" role="img" aria-label="Additionneur 4 bits" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-400)"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-orange-500)"/></marker></defs>
+        <text x="24" y="30" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">4 additionneurs 1 bit en chaîne : 1011 + 0111 = 10010 (11 + 7 = 18)</text>
+        <text x="736" y="54" text-anchor="end" font-size="12" style="fill:var(--p-slate-500)">la retenue va de droite (poids faible) vers la gauche</text>
+        <g stroke-width="2" fill="none" marker-end="url(#a3)" style="stroke:var(--p-slate-400)"><path d="M164 86V104"/><path d="M324 86V104"/><path d="M484 86V104"/><path d="M644 86V104"/><path d="M164 160V188"/><path d="M324 160V188"/><path d="M484 160V188"/><path d="M644 160V188"/></g>
+        <rect x="116" y="106" width="96" height="54" rx="12" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/><rect x="276" y="106" width="96" height="54" rx="12" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/><rect x="436" y="106" width="96" height="54" rx="12" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/><rect x="596" y="106" width="96" height="54" rx="12" stroke-width="2.5" style="fill:var(--p-pink-100);stroke:var(--p-pink-500)"/>
+        <g font-size="26" font-weight="900" text-anchor="middle" style="fill:var(--p-pink-800)"><text x="164" y="142">+</text><text x="324" y="142">+</text><text x="484" y="142">+</text><text x="644" y="142">+</text></g>
+        <g text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" style="fill:var(--p-slate-800)"><text x="164" y="80">a₃=1 b₃=0</text><text x="324" y="80">a₂=0 b₂=1</text><text x="484" y="80">a₁=1 b₁=1</text><text x="644" y="80">a₀=1 b₀=1</text></g>
+        <g stroke-width="2.5" fill="none" marker-end="url(#a4)" style="stroke:var(--p-orange-500)"><path d="M740 133H696"/><path d="M596 133H536"/><path d="M436 133H376"/><path d="M276 133H216"/><path d="M116 133H56V188"/></g>
+        <g text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--p-orange-600)"><text x="718" y="124">r=0</text><text x="566" y="124">r=1</text><text x="406" y="124">r=1</text><text x="246" y="124">r=1</text></g>
+        <g text-anchor="middle" font-weight="900" font-size="14" style="fill:var(--p-slate-800)"><text x="56" y="208" style="fill:var(--p-orange-600)">s₄=1</text><text x="164" y="208">s₃=0</text><text x="324" y="208">s₂=0</text><text x="484" y="208">s₁=1</text><text x="644" y="208">s₀=0</text></g>
+      </svg>
+      <figcaption>Résultat lu de gauche à droite : 1 0 0 1 0 = 18</figcaption>
+    </figure>
+
+    <h3 id="c6-dec" data-court="Circuit de décalage"><span class="sn">6.4</span>Le circuit de décalage</h3>
+    <p>Entrées : D₂ D₁ D₀ + un bit <strong>C</strong> (<strong>C = 1 : droite</strong>, <strong>C = 0 : gauche</strong>). Le bit qui sort est perdu, un 0 entre.</p>
+    <div class="tableau"><table>
+      <tr><th>C</th><th>Effet</th><th class="c">S₂</th><th class="c">S₁</th><th class="c">S₀</th></tr>
+      <tr><td>0 (gauche)</td><td>D₂D₁D₀ → D₁D₀0</td><td class="c">D₁</td><td class="c">D₀</td><td class="c">0</td></tr>
+      <tr><td>1 (droite)</td><td>D₂D₁D₀ → 0D₂D₁</td><td class="c">0</td><td class="c">D₂</td><td class="c">D₁</td></tr>
+    </table></div>
+    <p>Formules : <strong>S₀ = C ∧ D₁</strong> · <strong>S₂ = ¬C ∧ D₁</strong> · <strong>S₁ = (¬C ∧ D₀) ∨ (C ∧ D₂)</strong>. Rappel : gauche = × 2, droite = ÷ 2.</p>
+
+    <h3 id="c6-decod" data-court="Décodeur"><span class="sn">6.5</span>Le décodeur</h3>
+    <p>Entrée : un nombre k sur n bits. Sorties : 2ⁿ fils ; <strong>seule la sortie S_k s'allume</strong>.</p>
+    <div class="tableau"><table>
+      <tr><th class="c">E₁</th><th class="c">E₀</th><th class="c">S₃</th><th class="c">S₂</th><th class="c">S₁</th><th class="c">S₀</th><th>Formule</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td class="c zero">0</td><td class="c zero">0</td><td class="c zero">0</td><td class="c one">1</td><td>S₀ = ¬E₁ ∧ ¬E₀</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td class="c zero">0</td><td class="c zero">0</td><td class="c one">1</td><td class="c zero">0</td><td>S₁ = ¬E₁ ∧ E₀</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td class="c zero">0</td><td class="c one">1</td><td class="c zero">0</td><td class="c zero">0</td><td>S₂ = E₁ ∧ ¬E₀</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td class="c one">1</td><td class="c zero">0</td><td class="c zero">0</td><td class="c zero">0</td><td>S₃ = E₁ ∧ E₀</td></tr>
+    </table></div>
+
+    <h3 id="c6-mux" data-court="Multiplexeur"><span class="sn">6.6</span>Le multiplexeur</h3>
+    <p>Un <strong>aiguillage</strong> : plusieurs entrées E₀…E₃, un <strong>numéro</strong> I₁I₀ qui choisit l'entrée, et <strong>une seule sortie</strong> qui recopie l'entrée choisie.</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-pink-500)"><h5>Les propriétés utilisées</h5><p><strong>x ∧ 0 = 0</strong> : le zéro <em>cache</em> x<br><strong>x ∧ 1 = x</strong> : le un <em>laisse passer</em> x<br><strong>x ∨ 0 = x</strong> : le OU récupère x</p></div>
+      <div class="card" style="--k:var(--p-purple-500)"><h5>La construction</h5><p>Un <strong>décodeur</strong> sur I₁I₀ allume un seul fil → chaque fil fait un ET avec son Eᵢ → un grand OU final. Ex. I₁I₀ = 10 → S₂ = 1 → sortie = E₂.</p></div>
+    </div>
+
+    <h3 id="c6-alu" data-court="ALU 1 bit et n bits"><span class="sn">6.7</span>L'ALU 1 bit et n bits</h3>
+    <p>Entrées : A, B (1 bit), <strong>F₁F₀</strong> = l'opération, et le report précédent. Sorties : S et le report suivant.</p>
+    <div class="tableau"><table>
+      <tr><th class="c">F₁</th><th class="c">F₀</th><th>Opération</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td>A ET B</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td>A OU B</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td>NON B</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td>A + B + report</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">L'idée</span>On calcule <strong>les 4 opérations en même temps</strong>, puis un <strong>multiplexeur</strong> (piloté par F₁F₀) ne laisse sortir que celle demandée.<br><strong>ALU 4 bits</strong> = 4 ALU 1 bit côte à côte, mêmes F₀F₁, reports en chaîne (report de départ = 0). Sorties : S₀…S₃ + report = 5 bits.</div>
+
+    <h3 id="c6-mem" data-court="Circuits de mémoire"><span class="sn">6.8</span>Les circuits de mémoire</h3>
+    <div class="encadre attention"><span class="encadre-titre">Différence fondamentale</span>Un circuit de calcul dépend <strong>seulement des entrées actuelles</strong>. Une mémoire dépend du <strong>passé</strong> : write(5,2) puis lire(5) → 2 ; write(5,3) puis lire(5) → 3. Même appel, résultat différent !</div>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-indigo-500)"><h5>① Mémoire simple</h5><p>Deux NON en boucle. Toujours Q = ¬Q̄, bloqué dans un état (Q = 1 ou Q = 0). Mais on ne peut pas choisir la valeur.</p></div>
+      <div class="card" style="--k:var(--p-orange-500)"><h5>③ L'horloge</h5><p>Signal qui oscille 0/1 régulièrement pour <strong>synchroniser</strong>. Indique <strong>quand</strong> écrire (horloge = 1).</p></div>
+    </div>
+    <h4>② La bascule SR (1 bit)</h4>
+    <p>Sorties Q (le contenu) et Q̄ = ¬Q. Entrées <strong>S</strong> (Set) et <strong>R</strong> (Reset).</p>
+    <div class="tableau"><table>
+      <tr><th class="c">S</th><th class="c">R</th><th>Effet</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td style="background:var(--p-yellow-100)"><strong>maintenir</strong> la dernière valeur</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td>écrire 0 : Q = 0</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td>écrire 1 : Q = 1</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td style="background:var(--p-red-100);color:var(--p-red-700);font-weight:900">interdit !</td></tr>
+    </table></div>
+    <p>Q vaut 1 quand Q̄ = 0 et R = 0 : Q = ¬Q̄ ∧ ¬R = <strong>Q̄ NOR R</strong>. De même <strong>Q̄ = Q NOR S</strong>. Donc : <strong>deux portes NOR croisées</strong>. Vérification S = 1, R = 0 : Q̄ = Q NOR 1 = 0, puis Q = 0 NOR 0 = 1 ✓</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>④ La bascule D (Data)</h5><p>Une seule entrée D : D = 1 → S=1, R=0 ; D = 0 → S=0, R=1. Le cas interdit disparaît. <strong>D = quoi écrire, horloge = quand.</strong></p></div>
+      <div class="card" style="--k:var(--p-pink-500)"><h5>⑤ La flip-flop</h5><p>La bascule D écrit pendant <em>tout</em> l'intervalle horloge = 1. Un <strong>générateur de pulsation</strong> (E ∧ ¬E, qui exploite le délai Δ de la porte NON) crée une impulsion très brève.</p></div>
+    </div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>La flip-flop enregistre D <strong>au moment où l'horloge passe de 0 à 1 (front montant)</strong>.</div>
+    <p><strong>⑥ Une mémoire complète</strong> : une grille de flip-flops (une ligne par case, une colonne par bit). Un <strong>décodeur</strong> sur l'adresse choisit la ligne ; ET/OU pour lire (comme un multiplexeur) ; seule la ligne choisie reçoit l'impulsion pour écrire. Ex. du cours : 4 cases de 3 bits → 2 bits d'adresse (00, 01, 10, 11).</p>
+</section>
+
+<section class="chapitre" id="c7">
+<h2>La micro-architecture : Mic-1 et IJVM</h2>
+<p class="chapitre-meta">Partie 7 · cours du 05/11 au 12/11 · syllabus ch. 5 + slides Micro-code</p>
+<p class="lead">Le langage machine n'est pas exécuté directement par les portes : un petit programme caché dans le CPU, le <span class="hl">micro-programme</span>, l'interprète instruction par instruction.</p>
+    <div class="tableau"><table>
+      <tr><th>Niveau</th><th>Exemple</th><th>Qui l'exécute ?</th></tr>
+      <tr><td>Haut niveau</td><td>Python</td><td>traduit en langage machine</td></tr>
+      <tr class="mark"><td>Langage machine</td><td>IJVM : BIPUSH, IADD…</td><td>interprété par le micro-programme</td></tr>
+      <tr class="mark"><td>Micro-architecture</td><td><code>MAR = SP = SP - 1; rd</code></td><td>exécuté par le chemin des données</td></tr>
+      <tr><td>Portes logiques</td><td>ET, OU, flip-flops</td><td>l'électronique</td></tr>
+    </table></div>
+
+    <h3 id="c7-ijvm" data-court="L'IJVM, machine à pile"><span class="sn">7.1</span>L'IJVM : une machine à pile</h3>
+    <p>L'<strong>IJVM</strong> (<em>Integer Java Virtual Machine</em>) est un langage machine pédagogique qui fonctionne avec une <strong>pile (stack)</strong>, comme une <strong>pile d'assiettes</strong> : on ne touche qu'à celle <strong>du dessus</strong>.</p>
+    <div class="stackdemo">
+      <div class="stk"><span>7</span><span class="top">5</span></div><div class="arr">Push(8)</div>
+      <div class="stk"><span>7</span><span>5</span><span class="top">8</span></div><div class="arr">Pop()</div>
+      <div class="stk"><span>7</span><span class="top">5</span></div>
+      <div style="width:24px"></div>
+      <div class="stk"><span class="top">7</span></div><div class="arr">Push(12)</div>
+      <div class="stk"><span>7</span><span class="top">12</span></div><div class="arr">IADD</div>
+      <div class="stk"><span class="top">19</span></div>
+    </div>
+    <div class="tableau"><table>
+      <tr><th>Opcode</th><th>Instruction</th><th>Effet</th></tr>
+      <tr><td class="mono">01</td><td class="mono">NOP</td><td>ne fait rien</td></tr>
+      <tr><td class="mono">0B</td><td class="mono">BIPUSH v</td><td>push v (1 octet)</td></tr>
+      <tr><td class="mono">08</td><td class="mono">POP</td><td>pop le sommet</td></tr>
+      <tr><td class="mono">02</td><td class="mono">IADD</td><td>pop deux valeurs, push la somme</td></tr>
+      <tr><td class="mono">05</td><td class="mono">ISUB</td><td>pop deux valeurs, push la différence</td></tr>
+      <tr><td class="mono">14</td><td class="mono">IFEQ o</td><td>pop ; si c'était 0, saute de o positions (conditionnel)</td></tr>
+      <tr><td class="mono">0E</td><td class="mono">GOTO o</td><td>saute de o positions : PC + o (inconditionnel)</td></tr>
+    </table></div>
+    <p>L'offset o est sur <strong>2 octets</strong> et peut être négatif (complément à 2), pour faire des boucles.</p>
+    <div class="grid2">
+<pre><span class="cm">; Exemple 1 : 10 + 20 + 12</span>
+<span class="kw">BIPUSH</span> <span class="nb">10</span>   <span class="cm">; 10</span>
+<span class="kw">BIPUSH</span> <span class="nb">20</span>   <span class="cm">; 10 20</span>
+<span class="kw">BIPUSH</span> <span class="nb">12</span>   <span class="cm">; 10 20 12</span>
+<span class="kw">IADD</span>        <span class="cm">; 10 32</span>
+<span class="kw">IADD</span>        <span class="cm">; 42</span></pre>
+<pre><span class="cm">; Exemple 2 : a == b ?</span>
+      <span class="kw">ISUB</span>          <span class="cm">; a - b</span>
+      <span class="kw">IFEQ</span> <span class="lb">equ</span>      <span class="cm">; = 0 ? saute</span>
+      <span class="kw">BIPUSH</span> <span class="nb">0</span>      <span class="cm">; non : 0</span>
+      <span class="kw">GOTO</span> <span class="lb">fin</span>
+<span class="lb">equ:</span>  <span class="kw">BIPUSH</span> <span class="nb">1</span>      <span class="cm">; oui : 1</span>
+<span class="lb">fin:</span>  <span class="kw">NOP</span></pre>
+    </div>
+    <p>Équivalent Python de l'exemple 2 : <code>if a - b == 0: push(1) else: push(0)</code>. Avec 42, 42 → sommet = 1 ; avec 42, 43 → sommet = 0.</p>
+
+    <h3 id="c7-memprog"><span class="sn">7.2</span>Le programme en mémoire</h3>
+    <p>Cases d'<strong>1 octet</strong>. Une instruction = <strong>1 opcode</strong> (1 octet, le code qui identifie l'instruction) + ses <strong>opérandes</strong> (0, 1 ou 2 octets), en hexa.</p>
+    <p><strong>Exemple 1</strong> (8 octets) :</p>
+    <div class="mem">
+      <div style="background:var(--p-yellow-200)"><b>0</b><span>0B</span><i>BIPUSH</i></div><div style="background:var(--p-yellow-200)"><b>1</b><span>0A</span><i>10</i></div>
+      <div style="background:var(--p-green-200)"><b>2</b><span>0B</span><i>BIPUSH</i></div><div style="background:var(--p-green-200)"><b>3</b><span>14</span><i>20</i></div>
+      <div style="background:var(--p-cyan-200)"><b>4</b><span>0B</span><i>BIPUSH</i></div><div style="background:var(--p-cyan-200)"><b>5</b><span>0C</span><i>12</i></div>
+      <div style="background:var(--p-fuchsia-200)"><b>6</b><span>02</span><i>IADD</i></div><div style="background:var(--p-orange-200)"><b>7</b><span>02</span><i>IADD</i></div>
+    </div>
+    <p><strong>Exemple 2</strong> : l'offset se compte <strong>depuis l'adresse de l'opcode du saut</strong>.</p>
+    <div class="mem">
+      <div style="background:var(--p-yellow-200)"><b>0</b><span>05</span><i>ISUB</i></div>
+      <div style="background:var(--p-blue-200)"><b>1</b><span>14</span><i>IFEQ</i></div><div style="background:var(--p-blue-200)"><b>2</b><span>00</span><i>o</i></div><div style="background:var(--p-blue-200)"><b>3</b><span>08</span><i>o</i></div>
+      <div style="background:var(--p-green-200)"><b>4</b><span>0B</span><i>BIPUSH</i></div><div style="background:var(--p-green-200)"><b>5</b><span>00</span><i>0</i></div>
+      <div style="background:var(--p-red-200)"><b>6</b><span>0E</span><i>GOTO</i></div><div style="background:var(--p-red-200)"><b>7</b><span>00</span><i>o</i></div><div style="background:var(--p-red-200)"><b>8</b><span>05</span><i>o</i></div>
+      <div style="background:var(--p-fuchsia-200)"><b>9</b><span>0B</span><i>equ:</i></div><div style="background:var(--p-fuchsia-200)"><b>10</b><span>01</span><i>1</i></div>
+      <div style="background:var(--p-orange-200)"><b>11</b><span>01</span><i>fin: NOP</i></div>
+    </div>
+    <div class="encadre exemple"><span class="encadre-titre">Calcul des offsets</span>IFEQ (adresse 1) → equ (adresse 9) : o = 9 − 1 = <strong>8</strong> = 00 08.<br>GOTO (adresse 6) → fin (adresse 11) : o = 11 − 6 = <strong>5</strong> = 00 05.</div>
+
+    <h3 id="c7-dp" data-court="Le chemin des données"><span class="sn">7.3</span>Le chemin des données du Mic-1</h3>
+    <p>Le <strong>Mic-1</strong> (processeur fictif, d'après Tanenbaum) exécute l'IJVM. Chemin des données = <strong>registres + ALU + bus</strong>. Registres de 32 bits, sauf <strong>IR</strong> (8 bits = un opcode).</p>
+    <figure>
+      <svg viewBox="0 0 760 524" role="img" aria-label="Chemin des données du Mic-1" font-family="Nunito, Inter, system-ui, sans-serif" font-size="13">
+        <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-pink-600)"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-sky-600)"/></marker></defs>
+        <text x="24" y="30" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">Mic-1 : en 1 cycle, bus B → ALU → shifter → bus C → registres</text>
+        <rect x="24" y="60" width="140" height="140" rx="12" stroke-width="2" stroke-dasharray="6 4" style="fill:var(--p-slate-50);stroke:var(--p-slate-500)"/>
+        <text x="94" y="124" text-anchor="middle" font-weight="900" style="fill:var(--p-slate-800)">Mémoire</text><text x="94" y="142" text-anchor="middle" font-weight="900" style="fill:var(--p-slate-800)">principale</text>
+        <g fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--p-slate-500)"><path d="M298 73H166" marker-end="url(#m1)"/><path d="M298 107H166" marker-start="url(#m1)" marker-end="url(#m1)"/><path d="M298 141H166" marker-end="url(#m1)"/><path d="M166 175H298" marker-end="url(#m1)"/></g>
+        <g font-size="10.5" style="fill:var(--p-slate-500)"><text x="176" y="68">adresse</text><text x="176" y="102">donnée (rd / wr)</text><text x="176" y="136">adresse instr.</text><text x="176" y="170">octet (fetch)</text></g>
+        <path d="M430 462V490H268V73" fill="none" stroke-width="3" style="stroke:var(--p-pink-600)"/>
+        <g fill="none" stroke-width="2" marker-end="url(#m2)" style="stroke:var(--p-pink-600)"><path d="M268 73H296"/><path d="M268 107H296"/><path d="M268 141H296"/><path d="M268 209H296"/><path d="M268 243H296"/><path d="M268 277H296"/><path d="M268 311H296"/></g>
+        <g fill="none" stroke-width="2" style="stroke:var(--p-sky-600)"><path d="M420 107H478M420 141H478M420 175H478M420 209H478M420 243H478M420 277H478"/><path d="M480 100V376" stroke-width="3" marker-end="url(#m3)"/></g>
+        <path d="M360 324V376" stroke-width="3" marker-end="url(#m1)" style="stroke:var(--p-violet-600)"/>
+        <g stroke-width="2">
+          <rect x="300" y="60" width="120" height="26" rx="7" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/><rect x="300" y="94" width="120" height="26" rx="7" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/>
+          <rect x="300" y="128" width="120" height="26" rx="7" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/><rect x="300" y="162" width="120" height="26" rx="7" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+          <rect x="300" y="196" width="120" height="26" rx="7" style="fill:var(--p-emerald-100);stroke:var(--p-emerald-500)"/><rect x="300" y="230" width="120" height="26" rx="7" style="fill:var(--p-emerald-100);stroke:var(--p-emerald-500)"/>
+          <rect x="300" y="264" width="120" height="26" rx="7" style="fill:var(--p-purple-100);stroke:var(--p-purple-500)"/><rect x="300" y="298" width="120" height="26" rx="7" style="fill:var(--p-purple-100);stroke:var(--p-purple-500)"/>
+        </g>
+        <g text-anchor="middle" font-weight="900" style="fill:var(--p-slate-800)"><text x="360" y="77">MAR</text><text x="360" y="111">MDR</text><text x="360" y="145">PC</text><text x="360" y="179">IR (8 bits)</text><text x="360" y="213">SP</text><text x="360" y="247">TOS</text><text x="360" y="281">OPC</text><text x="360" y="315">H</text></g>
+        <g font-size="12" style="fill:var(--p-slate-800)"><text x="496" y="77">adresse mémoire à lire / écrire</text><text x="496" y="111">donnée lue (rd) ou à écrire (wr)</text><text x="496" y="145">adresse de la prochaine instruction</text><text x="496" y="179">octet du programme lu par fetch</text><text x="496" y="213">adresse du sommet de la pile</text><text x="496" y="247">copie de la valeur au sommet</text><text x="496" y="281">sauvegarde temporaire (sauts)</text><text x="496" y="315">seule source de l'entrée A</text></g>
+        <text x="490" y="362" font-size="12" font-weight="900" style="fill:var(--p-sky-600)">bus B</text><text x="352" y="356" text-anchor="end" font-size="12" font-weight="900" style="fill:var(--p-violet-600)">bus A</text>
+        <polygon points="340,380 520,380 490,420 370,420" stroke-width="2.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="430" y="406" text-anchor="middle" font-weight="900" style="fill:var(--p-yellow-800)">ALU</text>
+        <text x="528" y="404" font-size="12" style="fill:var(--p-slate-500)">sorties N (négatif ?) et Z (zéro ?)</text>
+        <path d="M430 420V434" stroke-width="2" marker-end="url(#m1)" style="stroke:var(--p-slate-500)"/>
+        <rect x="390" y="436" width="80" height="26" rx="7" stroke-width="2" style="fill:var(--p-blanc);stroke:var(--p-slate-500)"/><text x="430" y="453" text-anchor="middle" font-size="12" font-weight="900" style="fill:var(--p-slate-800)">Shifter</text>
+        <text x="276" y="510" font-size="12" font-weight="900" style="fill:var(--p-pink-600)">bus C : le résultat peut aller dans un ou plusieurs registres</text>
+      </svg>
+      <figcaption>Couleurs : <span style="color:var(--p-indigo-500)">■</span> mémoire · <span style="color:var(--p-orange-500)">■</span> instructions · <span style="color:var(--p-emerald-500)">■</span> pile · <span style="color:var(--p-purple-500)">■</span> autres</figcaption>
+    </figure>
+    <ul>
+      <li><strong>H est le seul registre qui alimente l'entrée A</strong> de l'ALU.</li>
+      <li>Un <strong>seul</strong> registre alimente le bus B par cycle ; MAR n'y est pas relié.</li>
+      <li>Le bus C n'écrit pas dans IR (IR ne reçoit que de la mémoire).</li>
+      <li>ALU : A, B, A + B, A − B, A OU B. Shifter : rien, décalage d'un octet à gauche (<code>&lt;&lt; 8</code>), ou d'un bit à droite.</li>
+    </ul>
+    <p><strong>Un cycle = 4 étapes :</strong></p>
+    <ol class="steps">
+      <li>Choisir <strong>un</strong> registre qui alimente le bus B</li>
+      <li>Choisir les opérations de l'<strong>ALU</strong> et du <strong>shifter</strong></li>
+      <li>Choisir <strong>un ou plusieurs</strong> registres qui reçoivent le résultat (bus C)</li>
+      <li>Communiquer éventuellement avec la <strong>mémoire</strong></li>
+    </ol>
+
+    <h3 id="c7-mem"><span class="sn">7.4</span>Communiquer avec la mémoire</h3>
+    <div class="tableau"><table>
+      <tr><th>Ordre</th><th>Adresse dans</th><th>Résultat dans</th><th>Usage</th></tr>
+      <tr><td><code>rd</code></td><td>MAR</td><td>MDR</td><td>lire une donnée</td></tr>
+      <tr><td><code>wr</code></td><td>MAR (donnée dans MDR)</td><td>—</td><td>écrire une donnée</td></tr>
+      <tr><td><code>fetch</code></td><td>PC</td><td>IR</td><td>lire un octet du programme</td></tr>
+    </table></div>
+    <div class="encadre attention"><span class="encadre-titre">Le délai mémoire</span>L'ordre est lancé en <strong>fin de cycle</strong> et la mémoire met <strong>un cycle</strong> à répondre : une lecture lancée au cycle i n'est utilisable qu'au cycle <strong>i + 2</strong>.</div>
+
+    <h3 id="c7-micro" data-court="Micro-instructions"><span class="sn">7.5</span>Les micro-instructions</h3>
+    <p><strong>1 cycle = 1 micro-instruction.</strong> Elle précise : le registre du bus B, les opérations ALU/shifter, les registres qui reçoivent le résultat, la communication mémoire, et la micro-instruction suivante.</p>
+    <div class="formula" style="font-family:'JetBrains Mono',monospace">opération registres ; mémoire ; saut</div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple : MAR = SP = SP - 1 ; rd (lu de droite à gauche)</span>
+      ① SP → bus B → entrée B &nbsp; ② l'ALU calcule B − 1 &nbsp; ③ résultat dans SP <strong>et</strong> MAR &nbsp; ④ lecture mémoire à l'adresse MAR</div>
+
+    <h3 id="c7-pile"><span class="sn">7.6</span>La pile en mémoire</h3>
+    <p>La pile occupe des <strong>cases contiguës</strong> : le fond en a, l'élément au-dessus en a+1, etc.</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>SP (Stack Pointer)</h5><p>L'<strong>adresse</strong> de la case du sommet.</p></div>
+      <div class="card" style="--k:var(--p-teal-500)"><h5>TOS (Top Of Stack)</h5><p>Une <strong>copie de la valeur</strong> au sommet (évite de relire la mémoire, qui est lente).</p></div>
+    </div>
+
+    <h3 id="c7-interp" data-court="L'interpréteur"><span class="sn">7.7</span>L'interpréteur : le micro-programme</h3>
+    <p><strong>Main1</strong> lit l'opcode, avance PC, puis <strong>saute vers le micro-code de cette instruction</strong> (à l'adresse égale à son opcode : IADD = 02 → ligne 2). Chaque morceau finit par <code>goto Main1</code>.</p>
+    <div class="encadre astuce"><span class="encadre-titre">L'astuce de Main1</span>Naïvement : fetch, PC = PC + 1, goto IR = 3 micro-instructions (à cause du délai). Trop coûteux ! On s'arrange pour que <strong>IR contienne déjà l'opcode suivant</strong> en arrivant : <code>Main1: PC = PC + 1; fetch; goto (IR)</code> → <strong>1 seule</strong>.</div>
+<pre><span class="ad">0 </span> <span class="lb">Main1:</span>   PC = PC + 1; <span class="kw">fetch</span>; <span class="kw">goto</span> (IR)         <span class="cm"># avance + lit l'octet suivant</span>
+<span class="ad">1 </span> <span class="lb">nop1:</span>    <span class="kw">goto</span> (Main1)                          <span class="cm"># NOP : rien à faire</span>
+
+<span class="ad">2 </span> <span class="lb">iadd1:</span>   MAR = SP = SP - 1; <span class="kw">rd</span>                 <span class="cm"># SP descend, lit le 2e élément</span>
+<span class="ad">3 </span>          H = TOS                               <span class="cm"># H = ancien sommet</span>
+<span class="ad">4 </span>          MDR = TOS = MDR + H; <span class="kw">wr</span>; <span class="kw">goto</span> (Main1)   <span class="cm"># somme → sommet + mémoire</span>
+
+<span class="ad">5 </span> <span class="lb">isub1:</span>   MAR = SP = SP - 1; <span class="kw">rd</span>
+<span class="ad">6 </span>          H = TOS
+<span class="ad">7 </span>          MDR = TOS = MDR - H; <span class="kw">wr</span>; <span class="kw">goto</span> (Main1)
+
+<span class="ad">8 </span> <span class="lb">pop1:</span>    MAR = SP = SP - 1; <span class="kw">rd</span>                 <span class="cm"># descend, lit le nouveau sommet</span>
+<span class="ad">9 </span>                                                <span class="cm"># cycle vide (attente mémoire)</span>
+<span class="ad">10</span>          TOS = MDR; <span class="kw">goto</span> (Main1)
+
+<span class="ad">11</span> <span class="lb">bipush1:</span> SP = MAR = SP + 1                    <span class="cm"># nouvelle case en haut</span>
+<span class="ad">12</span>          PC = PC + 1; <span class="kw">fetch</span>                    <span class="cm"># lit l'opcode suivant</span>
+<span class="ad">13</span>          MDR = TOS = IR; <span class="kw">wr</span>; <span class="kw">goto</span> Main1        <span class="cm"># IR contient v</span>
+
+<span class="ad">14</span> <span class="lb">goto1:</span>   OPC = PC - 1                          <span class="cm"># sauve l'adresse de l'opcode</span>
+<span class="ad">15</span> <span class="lb">goto2:</span>   PC = PC + 1; <span class="kw">fetch</span>                    <span class="cm"># lit le 2e octet de l'offset</span>
+<span class="ad">16</span>          H = IR &lt;&lt; 8                           <span class="cm"># 1er octet décalé de 8 bits</span>
+<span class="ad">17</span>          H = IRU <span class="kw">or</span> H                         <span class="cm"># + 2e octet = offset complet</span>
+<span class="ad">18</span>          PC = OPC + H; <span class="kw">fetch</span>                   <span class="cm"># saut !</span>
+<span class="ad">19</span>          <span class="kw">goto</span> Main1
+
+<span class="ad">20</span> <span class="lb">ifeq1:</span>   MAR = SP = SP - 1; <span class="kw">rd</span>                 <span class="cm"># pop</span>
+<span class="ad">21</span>          OPC = TOS                             <span class="cm"># garde l'ancien sommet</span>
+<span class="ad">22</span>          TOS = MDR                             <span class="cm"># nouveau sommet</span>
+<span class="ad">23</span>          Z = OPC; <span class="kw">if</span> (Z) <span class="kw">goto</span> T; <span class="kw">else goto</span> F
+<span class="ad">24</span> <span class="lb">T:</span>       OPC = PC - 1; <span class="kw">fetch</span>; <span class="kw">goto</span> goto2         <span class="cm"># = 0 : comme un GOTO</span>
+<span class="ad">25</span> <span class="lb">F:</span>       PC = PC + 1                           <span class="cm"># ≠ 0 : on saute les 2 octets</span>
+<span class="ad">26</span>          PC = PC + 1; <span class="kw">fetch</span>
+<span class="ad">27</span>          <span class="kw">goto</span> Main1</pre>
+    <h4>Zoom sur 3 instructions</h4>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-indigo-500)"><h5>POP</h5><p><code>MAR = SP = SP - 1; rd</code> → <strong>cycle vide</strong> (la lecture n'est pas arrivée) → <code>TOS = MDR</code>.</p></div>
+      <div class="card" style="--k:var(--p-orange-500)"><h5>BIPUSH v (0B v)</h5><p>IR contient déjà v. <code>SP = MAR = SP + 1</code> → <code>PC = PC + 1; fetch</code> → <code>MDR = TOS = IR; wr</code>.</p></div>
+    </div>
+    <div class="card" style="--k:var(--p-pink-500);margin-top:16px"><h5>GOTO o (0E o₁ o₂)</h5><p>On lit le programme octet par octet, donc o₁ et o₂ arrivent <strong>séparément</strong>. Ex. o = 1001 1111 0000 1001 → o₁ = 1001 1111, o₂ = 0000 1001. On veut « simplement » ajouter o à PC, mais il faut d'abord <strong>reconstruire o dans H</strong> : H = o₁ &lt;&lt; 8, puis H = o₂ OU H. PC ayant déjà avancé, on a sauvé l'adresse de l'opcode dans OPC → <strong>PC = OPC + H</strong>.</p></div>
+    <h4 id="c7-goto" data-court="GOTO en détail">GOTO en détail : l'offset peut être négatif !</h4>
+    <p>Un GOTO peut sauter <strong>en arrière</strong> (ex. <code>GOTO -3</code> pour une boucle) : l'offset est un entier signé en <strong>complément à 2</strong> sur 16 bits. Or IR ne fait que 8 bits et les bus en font 32. Quand on copie IR sur le bus B, il faut compléter les 24 bits de gauche. Il y a deux façons de le faire :</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>IR : extension du signe (par défaut)</h5><p>On recopie le <strong>bit de poids fort</strong> à gauche. La valeur signée est conservée.</p></div>
+      <div class="card" style="--k:var(--p-sky-500)"><h5>IRU : compléter avec des 0 (U = unsigned)</h5><p>On remplit avec des <strong>0</strong>. Correct pour une valeur non signée.</p></div>
+    </div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple : étendre −3 de 3 bits à 8 bits</span>−3 sur 3 bits = <span class="mono">101</span>.
+      <div class="bitrow"><span class="lab">compléter avec des 1</span><span class="bits"><span class="bit be">1</span><span class="bit be">1</span><span class="bit be">1</span><span class="bit be">1</span><span class="bit be">1</span><span class="gap"></span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span></span> = −3 ✓ (−1 → 1111 1100, inverser → 0000 0011 = 3)</div>
+      <div class="bitrow"><span class="lab">compléter avec des 0</span><span class="bits"><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="gap"></span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span></span> = +5 ✗ : la valeur a changé !</div></div>
+    <p><strong>Reconstruire o dans H, en 3 étapes :</strong></p>
+    <ol class="steps">
+      <li>On lit <strong>o₁</strong> dans IR (fetch).</li>
+      <li><code>H = IR &lt;&lt; 8</code> : on écrit o₁ dans H <strong>avec extension du signe</strong>, décalé de 8 bits vers la gauche.<br><span class="mono">H = [ss…s s o₁][0000 0000]</span> (s = bit de signe de o₁)</li>
+      <li>On lit <strong>o₂</strong> dans IR, puis <code>H = IRU or H</code>. Cette fois on complète o₂ <strong>avec des 0</strong> (IRU), sinon un o₂ commençant par 1 écraserait les bits de gauche avec des 1. Comme x OU 0 = x, le OU « colle » o₂ dans les 8 bits de droite :<br><span class="mono">H = [ss…s o₁][o₂]</span> = l'offset complet sur 32 bits.</li>
+    </ol>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>o₁ (poids fort) : <strong>avec</strong> extension du signe (IR), car il porte le signe de l'offset. o₂ (poids faible) : <strong>sans</strong> extension (IRU), car c'est juste la suite des bits.</div>
+
+    <h3 id="c7-ctrl" data-court="Unité de contrôle"><span class="sn">7.8</span>L'unité de contrôle</h3>
+    <p>Le micro-programme est rangé dans le <strong>Control Store</strong>. <strong>MPC</strong> (Micro Program Counter) = adresse de la micro-instruction en cours, copiée dans <strong>MIR</strong> (Micro Instruction Register) dont les bits commandent bus B, ALU, shifter, bus C et mémoire. Le <strong>séquenceur</strong> calcule le prochain MPC : l'adresse indiquée, ou IR pour <code>goto (IR)</code>, ou un choix selon N/Z pour les <code>if</code>.</p>
+</section>
+
+<section class="chapitre" id="c8">
+<h2>Le langage machine : la notion d'architecture</h2>
+<p class="chapitre-meta">Partie 8 · cours du 12/11 · syllabus §6.1</p>
+<p class="lead">Le <span class="hl">langage machine</span> est le langage directement exécuté par le processeur : le plus bas niveau accessible au programmeur. Python, C ou Java sont <span class="hl">traduits</span> vers lui (par un compilateur ou un interpréteur). Chaque famille de processeurs a son propre langage machine.</p>
+    <div class="encadre astuce"><span class="encadre-titre">Convention d'écriture</span>En mémoire, les instructions sont en binaire. Pour les lire, on utilise la <strong>syntaxe de l'assembleur</strong> : des noms d'instructions et de registres en texte (<code>mov eax, ebx</code>) et des étiquettes pour les sauts. C'est une simplification de la notation.</div>
+
+    <h3 id="c8-def"><span class="sn">8.1</span>Qu'est-ce qu'une architecture ?</h3>
+    <p>On dit qu'un processeur est d'architecture <strong>x86</strong> (Intel, AMD), <strong>ARM</strong> (téléphones, Mac récents) ou Sparc. Un programme compilé pour x86 ne tourne pas sur ARM : <strong>x86 ≠ ARM</strong>. D'ailleurs, les compilateurs C (gcc, clang) ont une option <code>ARCH</code> pour choisir l'architecture visée, pas le modèle précis de processeur.</p>
+    <div class="formula" style="background:var(--p-blue-50);border-color:var(--p-blue-300);text-align:left">Une <span style="color:var(--p-blue-700)">architecture</span> = l'ensemble des caractéristiques communes à une famille de CPU qui sont <strong>importantes pour le langage machine</strong>. Elles garantissent qu'un programme tourne sur tous les CPU de cette architecture.</div>
+    <svg viewBox="0 0 760 236" role="img" aria-label="Les 3 piliers d'une architecture" font-family="Nunito, Inter, system-ui, sans-serif" style="width:100%;height:auto;margin:10px 0">
+      <rect x="24" y="8" width="712" height="44" rx="12" stroke-width="2.5" style="fill:var(--p-blue-100);stroke:var(--p-blue-600)"/>
+      <text x="380" y="36" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--p-blue-900)">Architecture (x86, ARM…) = la « machine abstraite » vue par le langage machine</text>
+      <path d="M140 52V72M380 52V72M620 52V72" stroke-width="2" style="stroke:var(--p-blue-600)"/>
+      <rect x="24" y="72" width="232" height="120" rx="14" stroke-width="2.5" style="fill:var(--p-cyan-50);stroke:var(--p-cyan-600)"/>
+      <text x="140" y="102" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--p-cyan-700)">① Modèle mémoire</text>
+      <text x="140" y="128" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">Comment la mémoire</text><text x="140" y="146" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">est-elle organisée ?</text>
+      <text x="140" y="172" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">taille des adresses, des cases</text>
+      <rect x="264" y="72" width="232" height="120" rx="14" stroke-width="2.5" style="fill:var(--p-violet-50);stroke:var(--p-violet-600)"/>
+      <text x="380" y="102" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--p-violet-700)">② Registres</text>
+      <text x="380" y="128" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">Combien ? De quelle taille ?</text><text x="380" y="146" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">Pour quel usage ?</text>
+      <text x="380" y="172" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">travail ou contrôle</text>
+      <rect x="504" y="72" width="232" height="120" rx="14" stroke-width="2.5" style="fill:var(--p-rose-50);stroke:var(--p-rose-600)"/>
+      <text x="620" y="102" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--p-rose-700)">③ Types de données</text>
+      <text x="620" y="128" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">Comment le CPU interprète</text><text x="620" y="146" text-anchor="middle" font-size="13" style="fill:var(--p-slate-800)">et manipule le binaire ?</text>
+      <text x="620" y="172" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">booléens, entiers, IEEE 754…</text>
+      <text x="380" y="222" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-500)">+ la syntaxe et la signification (sémantique) des instructions machine</text>
+    </svg>
+    <div class="encadre exemple"><span class="encadre-titre">Même architecture, réalisation différente</span>Environ 4 ans après l'Intel <strong>i486</strong>, AMD sort l'<strong>Am486</strong>, qui exécute exactement les mêmes programmes. Même architecture, mais le micro-code et le cache sont différents, et les performances aussi. La micro-architecture (partie 7) n'est <strong>pas</strong> visible depuis le langage machine : c'est pour ça qu'on parle de <strong>machine abstraite</strong>.</div>
+
+    <h3 id="c8-proc" data-court="6502 et i486"><span class="sn">8.2</span>Les deux processeurs pour comparer</h3>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-cyan-600)"><h5>MOS 6502 (1975)</h5><p>Processeur <strong>8 bits</strong> très simple, le moins cher de son époque. Au cœur de l'Apple II (1977), de l'Atari 800 (1979) et du Commodore 64 (1982). Instructions de 1 à 3 octets : le 1ᵉʳ est toujours l'opcode.</p></div>
+      <div class="card" style="--k:var(--p-blue-600)"><h5>Intel i486</h5><p>Processeur <strong>32 bits</strong> de l'architecture <strong>x86</strong>, l'ancêtre des processeurs Intel et AMD actuels. Plus complexe, il illustre les mécanismes des processeurs modernes.</p></div>
+    </div>
+
+    <h3 id="c8-mem" data-court="Le modèle mémoire"><span class="sn">8.3</span>① Le modèle mémoire</h3>
+    <p>Questions à se poser : <strong>quelle taille ont les adresses ?</strong> <strong>Quelle taille ont les cases ?</strong></p>
+    <h4>Le 6502 : simple</h4>
+    <ul>
+      <li>1 adresse = <strong>16 bits</strong> = directement le numéro de la case mémoire (adresse physique).</li>
+      <li>Au maximum 2¹⁶ = 65 536 adresses différentes ; 1 case = 1 octet → <strong>64 Ko</strong> de mémoire au maximum.</li>
+      <li>Petite astuce : les cases 0 à 255 peuvent s'écrire avec une adresse de <strong>8 bits</strong> (le processeur complète avec des 0 à gauche : 0101 1111 → 0000 0000 0101 1111). On économise un cycle.</li>
+    </ul>
+    <h4>L'i486 : deux modes</h4>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-orange-500)"><h5>Mode réel (compatibilité)</h5><p>Accès à <strong>1 Mo</strong> seulement. La mémoire = un ensemble de <strong>segments</strong> de 64 Ko. Une adresse = <strong>n° de segment S</strong> (16 bits) + <strong>décalage O</strong> dans le segment (16 bits), notée S : O en hexa.</p></div>
+      <div class="card" style="--k:var(--p-emerald-500)"><h5>Mode protégé</h5><p>Les décalages font <strong>32 bits</strong> : un segment peut faire jusqu'à <strong>4 Go</strong>. Les segments ont un mécanisme de <strong>protection</strong> (ex. interdire d'exécuter du code dans un segment de données). Il y a aussi la pagination (vue au chapitre 9).</p></div>
+    </div>
+    <div class="encadre formule">adresse réelle = S × 2⁴ + O &nbsp;&nbsp;(on décale S de 4 bits vers la gauche, puis on additionne O)</div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple : 01F0 : F0AA</span>Segment S = 0000 0001 1111 0000, décalage O = 1111 0000 1010 1010.
+<pre style="margin:10px 0 6px">    S × 2⁴  =  <span class="nb">0000 0001 1111 0000</span> <span class="lb">0000</span>     <span class="cm">← S décalé de 4 bits</span>
+  +    O    =       <span class="kw">1111 0000 1010 1010</span>
+  -----------------------------------------
+  adresse   =  0001 0000 1111 1010 1010    <span class="cm">= 10FAA en hexa (20 bits → 1 Mo)</span></pre>
+      Une même adresse physique peut s'écrire de plusieurs façons : 0000 : 00A0 et 000A : 0000 désignent la même case (0 × 16 + 160 = 10 × 16 + 0 = 160).</div>
+
+    <h3 id="c8-reg" data-court="Les registres"><span class="sn">8.4</span>② Les registres</h3>
+    <p>Seuls certains registres sont accessibles au langage machine. Par exemple, TOS du Mic-1 ne peut pas être manipulé par une instruction IJVM. On distingue :</p>
+    <div class="grid2">
+      <div class="card" style="--k:var(--p-violet-600)"><h5>Registres de travail</h5><p>Contiennent les <strong>données</strong> des opérations. Parfois interchangeables, parfois dédiés.</p></div>
+      <div class="card" style="--k:var(--p-rose-600)"><h5>Registres de contrôle</h5><p>Contiennent les infos nécessaires au <strong>déroulement du programme</strong> (pointeur de programme, pile, flags…).</p></div>
+    </div>
+    <div class="tableau"><table>
+      <tr><th></th><th>6502</th><th>i486</th></tr>
+      <tr><td><strong>Travail</strong></td><td>A (l'accumulateur), 8 bits : le seul</td><td>eax, ebx, ecx, edx (32 bits) + 8 registres de 80 bits pour les flottants</td></tr>
+      <tr><td><strong>Index (calcul d'adresses)</strong></td><td>X, Y (8 bits)</td><td>esi, edi, ebp, esp</td></tr>
+      <tr><td><strong>Pile</strong></td><td>SP (8 bits)</td><td>esp</td></tr>
+      <tr><td><strong>Flags</strong></td><td>P (8 bits, ex. flag N = résultat négatif)</td><td>1 registre de flags</td></tr>
+      <tr><td><strong>Pointeur de programme</strong></td><td><strong>PC (16 bits)</strong></td><td><strong>eip (32 bits) = PC</strong></td></tr>
+      <tr><td><strong>Segments</strong></td><td>—</td><td>cs, ds, es, fs, gs, ss (16 bits)</td></tr>
+    </table></div>
+    <div style="break-inside:avoid"><p><strong>Compatibilité avec les anciens processeurs 16 bits :</strong> on peut n'utiliser qu'une partie d'eax.</p>
+    <svg viewBox="0 0 760 120" role="img" aria-label="Découpage du registre eax" font-family="Nunito, Inter, system-ui, sans-serif" style="width:100%;height:auto;margin:8px 0">
+      <rect x="40" y="20" width="680" height="44" rx="10" stroke-width="2.5" style="fill:var(--p-violet-100);stroke:var(--p-violet-600)"/>
+      <rect x="380" y="20" width="340" height="44" stroke-width="2.5" style="fill:var(--p-violet-200);stroke:var(--p-violet-600)"/>
+      <rect x="550" y="20" width="170" height="44" stroke-width="2.5" style="fill:var(--p-violet-300);stroke:var(--p-violet-600)"/>
+      <text x="210" y="48" text-anchor="middle" font-weight="900" style="fill:var(--p-violet-900)">bits 31 … 16</text>
+      <text x="465" y="48" text-anchor="middle" font-weight="900" style="fill:var(--p-violet-900)">ah (bits 15 … 8)</text>
+      <text x="635" y="48" text-anchor="middle" font-weight="900" style="fill:var(--p-violet-900)">al (bits 7 … 0)</text>
+      <path d="M40 74H720" stroke-width="2" style="stroke:var(--p-violet-600)"/><text x="380" y="92" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--p-violet-700)">eax (32 bits)</text>
+      <path d="M380 100H720" stroke-width="2" style="stroke:var(--p-pink-600)"/><text x="550" y="116" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--p-pink-700)">ax (16 bits) = ah + al</text>
+    </svg>
+    <p><strong>h</strong> = <em>high</em> (poids fort), <strong>l</strong> = <em>low</em> (poids faible).</p></div>
+
+    <h3 id="c8-types" data-court="Les types de données"><span class="sn">8.5</span>③ Les types de données</h3>
+    <p>En Python, on manipule des types complexes : <code>"hello world!".capitalize()</code> donne <code>Hello world!</code>, et on peut calculer 2²³⁸. Un processeur 32 ou 64 bits <strong>ne sait pas</strong> faire ça en une seule instruction. Le langage machine manipule typiquement :</p>
+    <ul>
+      <li><strong>des booléens</strong> : ET / OU bit à bit sur les registres ;</li>
+      <li><strong>des nombres</strong> : entiers signés (complément à 2) ou non signés, <strong>limités à la taille des registres</strong> (au-delà, il faut plusieurs instructions) ; souvent des flottants IEEE 754 ; parfois le <strong>BCD</strong> (<em>Binary Coded Decimal</em>) : chaque chiffre décimal sur 4 bits, ex. 123 → <span class="mono">0001 0010 0011</span> ;</li>
+      <li><strong>plus rarement</strong>, des chaînes de caractères.</li>
+    </ul>
+    <div class="tableau"><table>
+      <tr><th>Type</th><th>6502</th><th>i486</th></tr>
+      <tr><td>Booléens</td><td class="one">✓ (and, ora, sur 8 bits avec A)</td><td class="one">✓</td></tr>
+      <tr><td>Entiers (compl. à 2)</td><td class="one">✓ 8 bits : adc, sbc, décalages, comparaisons</td><td class="one">✓ 32 bits signés ou non : + − × ÷, décalages</td></tr>
+      <tr><td>Multiplication</td><td style="color:var(--p-red-600);font-weight:800">✗ à programmer soi-même !</td><td class="one">✓</td></tr>
+      <tr><td>BCD</td><td>—</td><td class="one">✓</td></tr>
+      <tr><td>IEEE 754</td><td style="color:var(--p-red-600);font-weight:800">✗</td><td class="one">✓</td></tr>
+      <tr><td>Chaînes (ASCII 8 bits)</td><td style="color:var(--p-red-600);font-weight:800">✗</td><td class="one">✓ déplacer, comparer, chercher</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Architecture = <strong>modèle mémoire + registres + types de données</strong> (+ les instructions). C'est tout ce qui est <strong>visible depuis le langage machine</strong>. Le « comment c'est construit à l'intérieur » (micro-architecture) n'en fait pas partie.</div>
+</section>
+
+<section class="chapitre" id="revision">
+<h2>Fiche de révision : l'essentiel et les pièges</h2>
+<p class="chapitre-meta">Partie 9 · à relire la veille</p>
+<h3 id="revision-ess"><span class="sn">9.1</span>L'essentiel en 18 phrases</h3>
+    <ol class="steps">
+      <li>Un ordinateur exécute des <strong>programmes</strong> ; programme et données sont en <strong>mémoire</strong>, sous forme numérique (Von Neumann).</li>
+      <li>Sur <strong>n bits</strong> → <strong>2ⁿ valeurs</strong>.</li>
+      <li>10 → 2 : <strong>divisions</strong> (restes de bas en haut) et <strong>multiplications</strong> (après la virgule, de haut en bas).</li>
+      <li>1 chiffre hexa = <strong>4 bits</strong>.</li>
+      <li>Négatifs : <strong>complément à 2</strong> (inverser + 1) ; 8 bits : −128 à 127.</li>
+      <li><strong>IEEE 754</strong> = signe (1) + exposant + 127 (8) + mantisse sans « 1, » (23).</li>
+      <li><strong>ASCII</strong> : A = 41₁₆ = 65. Images : pixels <strong>RVB</strong>, 1 octet par couleur.</li>
+      <li><strong>Parité</strong> : détecte un nombre impair d'erreurs. <strong>Hamming</strong> : somme des contrôles faux = position.</li>
+      <li><strong>Cache</strong> : copie rapide (hit / miss) ; <strong>endianness</strong> = ordre des octets.</li>
+      <li>CPU : <strong>IR ← M[PC], PC ← PC+1, décoder, exécuter</strong> ; pipeline = travail à la chaîne.</li>
+      <li>Logique : tables de vérité, <strong>De Morgan</strong>, « un ET par ligne à 1, reliés par des OU ».</li>
+      <li>Demi-additionneur : <strong>r = a ∧ b, s = a XOR b</strong> ; complet = 2 demi + 1 OU ; n bits = chaîne.</li>
+      <li>Décodeur (1 sortie parmi 2ⁿ), multiplexeur (aiguillage), ALU = toutes les opérations + multiplexeur.</li>
+      <li>Mémoire : SR (2 NOR croisés) → D + horloge → <strong>flip-flop</strong> (front montant).</li>
+      <li>Mic-1 : 1 cycle = 1 micro-instruction ; le micro-programme <strong>interprète</strong> l'IJVM (machine à pile).</li>
+      <li>GOTO : o₁ est copié <strong>avec extension du signe</strong> (IR &lt;&lt; 8), o₂ <strong>avec des 0</strong> (IRU), puis PC = OPC + H.</li>
+      <li><strong>Architecture</strong> = modèle mémoire + registres + types de données : ce que voit le langage machine (x86 ≠ ARM).</li>
+      <li>6502 : adresses 16 bits → 64 Ko. i486 mode réel : adresse = <strong>S × 16 + O</strong> (1 Mo) ; eax = ah + al pour sa partie basse.</li>
+    </ol>
+
+    <h3 id="revision-pieges"><span class="sn">9.2</span>Les pièges classiques</h3>
+    <div class="tableau"><table>
+      <tr><th>Piège</th><th>La bonne réponse</th></tr>
+      <tr><td>1 ko = 1 024 octets ?</td><td>Non : 1 ko = 1 000 ; <strong>1 Kio</strong> = 1 024.</td></tr>
+      <tr><td>Lire les restes de haut en bas</td><td>Non : de <strong>bas en haut</strong>.</td></tr>
+      <tr><td>0,1₁₀ s'écrit exactement en binaire</td><td>Non : beaucoup de décimaux sont <strong>infinis</strong> en base 2.</td></tr>
+      <tr><td>Complément à 2 = inverser les bits</td><td>Non : inverser <strong>puis + 1</strong>.</td></tr>
+      <tr><td>La retenue finale en complément à 2</td><td>On l'<strong>oublie</strong>.</td></tr>
+      <tr><td>Exposant IEEE stocké tel quel</td><td>Non : <strong>exposant + 127</strong>.</td></tr>
+      <tr><td>Le « 1, » de la mantisse est stocké</td><td>Non : il est <strong>implicite</strong>.</td></tr>
+      <tr><td>La parité détecte 2 erreurs</td><td>Non : seulement un nombre <strong>impair</strong>.</td></tr>
+      <tr><td>Priorité des opérateurs</td><td>¬, puis ∧, puis ∨.</td></tr>
+      <tr><td>Ligne 001 → x ∨ y ∨ z</td><td>Non : <strong>¬x ∧ ¬y ∧ z</strong>.</td></tr>
+      <tr><td>Bascule SR avec S = R = 1</td><td><strong>Interdit.</strong></td></tr>
+      <tr><td>rd au cycle i → MDR au cycle i+1</td><td>Non : au cycle <strong>i + 2</strong>.</td></tr>
+      <tr><td>Offset IJVM depuis l'opérande</td><td>Non : depuis <strong>l'opcode</strong> du saut.</td></tr>
+      <tr><td>Étendre un nombre négatif avec des 0</td><td>Non : on recopie le <strong>bit de signe</strong> (101 → 1111 1101).</td></tr>
+      <tr><td>Deux CPU de même architecture sont identiques</td><td>Non : même langage machine, mais réalisation différente (i486 vs Am486).</td></tr>
+      <tr><td>Adresse réelle = S + O</td><td>Non : <strong>S × 2⁴ + O</strong>.</td></tr>
+      <tr><td>SP contient la valeur du sommet</td><td>Non : SP = <strong>adresse</strong>, TOS = <strong>valeur</strong>.</td></tr>
+    </table></div>
+    <p>Pour aller plus loin : exercices corrigés du syllabus §2.8 (bases, négatifs, flottants), §4.5 (tables de vérité, Logisim) et §5.5 (micro-instructions), §6.5 (langage x86).</p>
+</section>
+
+<section class="chapitre quiz" id="quiz">
+<h2>Quiz : teste-toi !</h2>
+<p class="chapitre-meta">Entraînement</p>
+<p class="lead">Deux modes : des <span class="hl">cartes</span> (question visible, réponse cachée : clique pour la révéler) et un <span class="hl">QCM personnalisable</span> : tu choisis le nombre de questions (10 à 50) et les chapitres, et les questions sont tirées au hasard dans une grande banque. Par défaut, la correction ne s'affiche qu'à la fin du QCM ; coche « Correction immédiate » pour la voir après chaque réponse.</p>
+<h3 id="quiz-cartes">Cartes question / réponse</h3>
+<div data-mini-quiz data-type="cartes"></div>
+<h3 id="quiz-qcm">QCM personnalisable</h3>
+<div data-qcm></div>
+</section>
+
+<footer class="pied-synthese">Synthèse INFO-F102 · basée sur le syllabus 2026–2027, les notes de cours et les slides Micro-code.</footer>
+</main>
+</body>
+</html>

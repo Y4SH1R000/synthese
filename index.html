@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mes synthèses de cours — BA1 Informatique, ULB</title>
+<link rel="stylesheet" href="assets/css/synthese.css">
+<script src="catalogue.js"></script>
+<script src="assets/js/engine.js"></script>
+</head>
+<body data-page="accueil">
+<header class="site-tete">
+  <div class="site-tete-in">
+    <div class="site-tete-haut">
+      <p class="site-surtitre">BA1 Informatique · ULB · 2026–2027</p>
+      <button type="button" class="btn btn-petit btn-icone" data-action="theme"></button>
+    </div>
+    <h1 class="site-titre">Mes synthèses de cours</h1>
+    <p class="site-intro">Des synthèses de révision : le cours expliqué pas à pas, avec des schémas, des encadrés et des quiz pour s'entraîner. Choisis un cours pour commencer.</p>
+    <label class="recherche">
+      <span class="sr-only">Filtrer les synthèses par code ou par titre</span>
+      <input type="search" placeholder="Filtrer par code ou titre (ex. MATH, ordinateurs)…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main class="accueil" id="contenu">
+  <section class="reprendre" hidden></section>
+  <h2>Toutes les synthèses</h2>
+  <ul class="grille-cours"></ul>
+  <p class="aucun-resultat" hidden>Aucune synthèse ne correspond à ce filtre.</p>
+  <noscript><p>Active JavaScript pour afficher la liste des synthèses.</p></noscript>
+</main>
+
+<footer class="site-pied">Synthèses personnelles de révision, non officielles.</footer>
+</body>
+</html>

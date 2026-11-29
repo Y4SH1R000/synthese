@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype — Synthèse INFO-F102</title>
+<script src="proto.js"></script>
+</head>
+<body class="synthese" style="--accent:#7c3aed">
+<div class="proto-switch" aria-label="Prototype">
+  <a href="?d=a">Direction A</a><a href="?d=b">Direction B</a>
+  <a href="accueil.html">→ accueil</a>
+  <button type="button" data-theme-toggle>Clair / sombre</button>
+</div>
+
+<header class="topbar">
+  <a class="back" href="accueil.html">← Toutes les synthèses</a>
+  <p class="topbar-course"><span class="course-code">INFO-F102</span> <span class="topbar-title">Fonctionnement des ordinateurs</span></p>
+  <div class="topbar-actions">
+    <button type="button" class="btn-icon" data-theme-toggle aria-label="Basculer le thème">◐</button>
+    <button type="button" class="btn-ghost">Imprimer / PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sommaire">
+    <div class="here" style="--c:#0ea5e9">
+      <span class="here-lab">Tu es ici</span>
+      <span class="here-ch">2 · Bits et bases</span>
+      <span class="here-sub">↳ 2.3 Notation positionnelle</span>
+    </div>
+    <ol class="toc-list">
+      <li class="done" style="--c:#6366f1"><a href="#"><span class="toc-n">1</span>Qu'est-ce qu'un ordinateur ?</a></li>
+      <li class="active" style="--c:#0ea5e9"><a href="#"><span class="toc-n">2</span>Bits et bases</a>
+        <ul>
+          <li class="sub-done"><a href="#">2.1 Information vs représentation</a></li>
+          <li class="sub-done"><a href="#">2.2 Les unités</a></li>
+          <li class="sub-active"><a href="#" aria-current="location">2.3 Notation positionnelle</a></li>
+          <li><a href="#">2.4 Base 2 → base 10</a></li>
+          <li><a href="#">2.5 Base 10 → base 2</a></li>
+          <li><a href="#">2.6 Après la virgule</a></li>
+        </ul>
+      </li>
+      <li style="--c:#a855f7"><a href="#"><span class="toc-n">3</span>Négatifs, virgule, texte, images</a></li>
+      <li style="--c:#14b8a6"><a href="#"><span class="toc-n">4</span>Mémoire et processeur</a></li>
+      <li style="--c:#f97316"><a href="#"><span class="toc-n">5</span>Algèbre booléenne et portes</a></li>
+      <li style="--c:#ec4899"><a href="#"><span class="toc-n">6</span>Circuits : calculer et mémoriser</a></li>
+      <li style="--c:#10b981"><a href="#"><span class="toc-n">7</span>Micro-architecture : Mic-1</a></li>
+      <li style="--c:#2563eb"><a href="#"><span class="toc-n">8</span>Langage machine</a></li>
+      <li style="--c:#f59e0b"><a href="#"><span class="toc-n">9</span>Fiche de révision</a></li>
+      <li style="--c:#ef4444"><a href="#"><span class="toc-n">?</span>Quiz d'entraînement</a></li>
+    </ol>
+  </nav>
+
+  <main class="content">
+    <section class="course-hero">
+      <p class="course-code">INFO-F102 · ULB · 2026–2027</p>
+      <h1>Fonctionnement des ordinateurs</h1>
+      <p class="lead">Tout le cours du 16 septembre au 12 novembre (chapitres 1 à 5 du syllabus et début du chapitre 6 : la notion d'architecture), expliqué pas à pas, avec des exemples, des schémas et des quiz pour t'entraîner.</p>
+    </section>
+
+    <section class="chapitre" id="c2" style="--c:#0ea5e9">
+      <header class="chapitre-head">
+        <span class="chapitre-num">2</span>
+        <div>
+          <p class="chapitre-meta">Partie 2 · cours du 21/09 au 28/09 · syllabus §2.1–2.2</p>
+          <h2>Représenter l'information : bits et bases</h2>
+        </div>
+      </header>
+
+      <p class="lead">Un ordinateur ne connaît que deux symboles, <mark>0 et 1</mark> : tout (nombres, textes, images, programmes) doit être écrit avec eux. C'est la <mark>base 2</mark> (le binaire).</p>
+
+      <h3 id="c2-unites"><span class="sn">2.2</span>Les unités</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Préfixe décimal</th><th>Valeur</th><th>Préfixe binaire</th><th>Valeur</th></tr>
+        <tr><td>kilooctet (ko)</td><td>10³ = 1 000 octets</td><td>kibioctet (Kio)</td><td>2¹⁰ = 1 024 octets</td></tr>
+        <tr><td>mégaoctet (Mo)</td><td>10⁶ octets</td><td>mébioctet (Mio)</td><td>2²⁰ = 1 048 576 octets</td></tr>
+      </table></div>
+      <div class="encadre attention"><p class="encadre-titre">Piège classique</p><p>1 ko = 1 000 octets, mais 1 Kio = 1 024 octets. Le « i » signale une puissance de 2.</p></div>
+
+      <h3 id="c2-base"><span class="sn">2.3</span>Comment fonctionne une base ? (notation positionnelle)</h3>
+      <p>Chaque chiffre a un <strong>poids</strong> qui dépend de sa <strong>position</strong>. En base 10, les poids sont des puissances de 10 :</p>
+      <div class="encadre formule"><p>1234,56 = 1·10³ + 2·10² + 3·10¹ + 4·10⁰ + 5·10⁻¹ + 6·10⁻²</p></div>
+      <p>En base 2, c'est exactement pareil avec des puissances de 2 (on note la base en indice).</p>
+      <div class="encadre definition"><p class="encadre-titre">Définition</p><p>Le <strong>bit de poids fort</strong> est le chiffre le plus à gauche, le <strong>bit de poids faible</strong> le plus à droite.</p></div>
+      <div class="encadre exemple"><p class="encadre-titre">Exemple</p><p>1001,101₂ = 8 + 1 + 0,5 + 0,125 = 9,625₁₀</p></div>
+      <p>Pour convertir dans l'autre sens, on divise par 2 encore et encore, on note les <strong>restes</strong>, puis on les lit de bas en haut.</p>
+      <div class="encadre annotation"><p class="encadre-titre">Annoté au cours</p><p class="main">« on lit les restes de bas en haut ! »</p></div>
+      <div class="encadre astuce"><p class="encadre-titre">Astuce</p><p>Pour passer en hexadécimal, regroupe les bits par paquets de 4 en partant de la droite.</p></div>
+      <div class="encadre retenir"><p class="encadre-titre">À retenir</p><p>Le CPU <strong>calcule</strong>, la mémoire <strong>retient</strong>, les entrées/sorties <strong>communiquent</strong>.</p></div>
+      <p>Les autres types de notes légères, pour comparaison :</p>
+      <div class="encadre informaticien"><p class="encadre-titre">Vu par un informaticien</p><p>Les magnitudes fonctionnent comme les décibels : une échelle logarithmique.</p></div>
+      <div class="encadre complement"><p class="encadre-titre">Complément (hors slides)</p><p>La fonction <code>sorted()</code> renvoie une nouvelle liste triée.</p></div>
+
+      <pre class="code python" data-titre="conversion.py"><code><span class="tk-k">def</span> <span class="tk-f">en_binaire</span>(n):
+    <span class="tk-c"># divisions successives par 2</span>
+    bits = <span class="tk-s">""</span>
+    <span class="tk-k">while</span> n &gt; <span class="tk-n">0</span>:
+        bits = <span class="tk-b">str</span>(n % <span class="tk-n">2</span>) + bits
+        n //= <span class="tk-n">2</span>
+    <span class="tk-k">return</span> bits</code></pre>
+
+      <div class="mini-quiz">
+        <button type="button" class="mini-quiz-head" aria-expanded="false" aria-controls="mq1">
+          <span class="mq-ic" aria-hidden="true">🧠</span>
+          <span class="mq-tt"><b>Mini-quiz · Bits et bases</b><small>5 questions · correction immédiate</small></span>
+          <span class="mq-tog">Afficher</span>
+        </button>
+        <div id="mq1" hidden></div>
+      </div>
+
+      <div class="mini-quiz">
+        <button type="button" class="mini-quiz-head" aria-expanded="true" aria-controls="mq2">
+          <span class="mq-ic" aria-hidden="true">🧠</span>
+          <span class="mq-tt"><b>Mini-quiz · Bits et bases (ouvert)</b><small>5 questions · correction immédiate</small></span>
+          <span class="mq-tog">Masquer</span>
+        </button>
+        <div id="mq2">
+          <div class="question corrigee">
+            <p class="q-enonce"><span class="q-num">1</span>Combien de valeurs différentes peut-on écrire sur 8 bits ?</p>
+            <div class="options" role="group">
+              <button type="button" class="option" disabled><span class="opt-l">A</span>8</button>
+              <button type="button" class="option bonne" disabled><span class="opt-l">B</span>256</button>
+              <button type="button" class="option fausse" disabled><span class="opt-l">C</span>255</button>
+              <button type="button" class="option" disabled><span class="opt-l">D</span>1 024</button>
+            </div>
+            <p class="feedback ko"><b>Pas tout à fait.</b> 2⁸ = 256 valeurs, de 0 à 255.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre qcm-demo" style="--c:#ef4444">
+      <header class="chapitre-head">
+        <span class="chapitre-num">?</span>
+        <div><p class="chapitre-meta">Entraînement</p><h2>QCM personnalisable</h2></div>
+      </header>
+      <div class="question">
+        <p class="q-enonce"><span class="q-num">3</span><span class="chip" style="--c:#f97316">5 · Logique</span>Que vaut NAND(1, 1) ?</p>
+        <div class="options" role="group">
+          <button type="button" class="option selection"><span class="opt-l">A</span>0</button>
+          <button type="button" class="option"><span class="opt-l">B</span>1</button>
+        </div>
+      </div>
+      <div class="question manquante">
+        <p class="q-enonce"><span class="q-num">4</span><span class="chip" style="--c:#14b8a6">4 · Organisation</span>Dans le cycle fetch–decode–execute, que fait l'étape « fetch » ?</p>
+        <div class="options" role="group">
+          <button type="button" class="option"><span class="opt-l">A</span>Elle va chercher l'instruction en mémoire</button>
+          <button type="button" class="option"><span class="opt-l">B</span>Elle exécute l'instruction dans l'ALU</button>
+          <button type="button" class="option"><span class="opt-l">C</span>Elle écrit le résultat dans un registre</button>
+        </div>
+      </div>
+      <div class="score-bar"><span><b>12 / 20</b> répondues</span><span class="track"><span class="fill" style="width:60%"></span></span><button type="button" class="btn-primary">Corriger</button></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

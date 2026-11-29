@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype — Accueil</title>
+<!-- Prototype de design : ?d=a ou ?d=b choisit la direction, ?t=dark force le mode sombre -->
+<script src="proto.js"></script>
+</head>
+<body>
+<div class="proto-switch" aria-label="Prototype">
+  <a href="?d=a">Direction A</a><a href="?d=b">Direction B</a>
+  <a href="synthese.html">→ page de synthèse</a>
+  <button type="button" data-theme-toggle>Clair / sombre</button>
+</div>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <p class="site-kicker">BA1 Informatique · ULB · 2026–2027</p>
+    <h1 class="site-title">Mes synthèses de cours</h1>
+    <p class="site-intro">Six synthèses de révision : le cours expliqué pas à pas, des schémas, des encadrés et des quiz pour s'entraîner. Choisis un cours pour commencer.</p>
+    <label class="search">
+      <span class="sr-only">Filtrer les synthèses</span>
+      <input type="search" placeholder="Filtrer par code ou titre (ex. MATH, ordinateurs)…">
+    </label>
+  </div>
+</header>
+
+<main class="home">
+  <section class="resume" style="--accent:#7c3aed">
+    <p class="resume-lab">Reprendre là où tu t'es arrêté</p>
+    <a class="resume-card" href="synthese.html">
+      <span class="course-code">INFO-F102</span>
+      <span class="resume-title">Fonctionnement des ordinateurs</span>
+      <span class="resume-go">Ouvrir →</span>
+    </a>
+  </section>
+
+  <h2 class="home-h2">Toutes les synthèses</h2>
+  <ul class="course-grid">
+    <li><a class="course-card" href="synthese.html" style="--accent:#2563eb">
+      <span class="course-band"><span class="course-code">INFO-F101</span>
+      <span class="course-title">Programmation (Python)</span></span>
+      <span class="course-stats"><span><b>11</b> chapitres</span><span><b>200</b> QCM</span><span><b>65</b> Vrai/Faux</span></span>
+      <span class="course-date">Mis à jour le 26/11/2026</span>
+    </a></li>
+    <li><a class="course-card" href="synthese.html" style="--accent:#7c3aed">
+      <span class="course-band"><span class="course-code">INFO-F102</span>
+      <span class="course-title">Fonctionnement des ordinateurs</span></span>
+      <span class="course-stats"><span><b>9</b> parties</span><span><b>245</b> QCM</span><span><b>31</b> cartes</span></span>
+      <span class="course-date">Mis à jour le 20/11/2026</span>
+    </a></li>
+    <li><a class="course-card" href="synthese.html" style="--accent:#c2410c">
+      <span class="course-band"><span class="course-code">MATH-F-114</span>
+      <span class="course-title">Logique, combinatoire, limites &amp; continuité</span></span>
+      <span class="course-stats"><span><b>3</b> chapitres</span><span><b>60</b> QCM</span><span><b>56</b> mini-quiz</span></span>
+      <span class="course-date">Mis à jour le 20/11/2026</span>
+    </a></li>
+    <li><a class="course-card" href="synthese.html" style="--accent:#0f766e">
+      <span class="course-band"><span class="course-code">MATH-F-117</span>
+      <span class="course-title">Mathématiques élémentaires</span></span>
+      <span class="course-stats"><span><b>8</b> chapitres</span><span><b>200</b> QCM</span></span>
+      <span class="course-date">Mis à jour le 29/11/2026</span>
+    </a></li>
+    <li><a class="course-card" href="synthese.html" style="--accent:#be185d">
+      <span class="course-band"><span class="course-code">PHYS-F-105</span>
+      <span class="course-title">La structure de l'Univers</span></span>
+      <span class="course-stats"><span><b>5</b> chapitres</span><span><b>81</b> QCM</span><span><b>31</b> Vrai/Faux</span></span>
+      <span class="course-date">Mis à jour le 17/11/2026</span>
+    </a></li>
+    <li><a class="course-card" href="synthese.html" style="--accent:#15803d">
+      <span class="course-band"><span class="course-code">ENVI-F-1001</span>
+      <span class="course-title">Sciences de la Terre, environnement &amp; sociétés</span></span>
+      <span class="course-stats"><span><b>8</b> chapitres</span><span><b>200</b> QCM</span></span>
+      <span class="course-date">Mis à jour le 15/11/2026</span>
+    </a></li>
+  </ul>
+</main>
+<footer class="site-foot">Synthèses personnelles de révision — non officielles.</footer>
+</body>
+</html>

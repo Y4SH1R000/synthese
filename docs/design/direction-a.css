@@ -1,0 +1,60 @@
+/* Direction A — « Carnet » : papier chaud, titres à empattement, couleur en filets et chiffres */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600&display=swap");
+@import url("proto-base.css");
+
+:root{
+  --font-titre:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --font-texte:"Inter",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Math",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,"Segoe UI Symbol",monospace;
+  --fs-base:17px;
+  --bg:#f7f4ee;--surface:#fffdf8;--surface-2:#f0ebe1;
+  --text:#2b2d35;--text-strong:#191a20;--text-muted:#5d6070;--border:#e4ddd0;
+  --lien:#1d4ed8;--focus:#2563eb;--ink-mix:#000;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 1px 0 rgba(60,40,10,.04);
+  --shadow-hover:0 10px 24px -12px rgba(60,40,10,.25);
+  --topbar-bg:color-mix(in oklab,var(--bg) 88%,transparent);
+  --encadre-teinte:8%;
+  --code-bg:#1f2230;--code-text:#e6e9f2;--code-muted:#8b95ad;
+  --def:#2563eb;--prop:#16a34a;--ex:#0891b2;--tip:#d97706;--warn:#dc2626;--keep:#c026d3;
+  --plus:#64748b;--prof:#7c3aed;--cs:#0d9488;--renf:#ca8a04;--info:#0284c7;--ok:#16a34a;
+}
+:root[data-theme="dark"]{
+  --bg:#1a1916;--surface:#23211d;--surface-2:#2f2c26;
+  --text:#e6e1d6;--text-strong:#faf6ee;--text-muted:#b1a998;--border:#3b372f;
+  --lien:#93b4ff;--focus:#93b4ff;--ink-mix:#fff;
+  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow-hover:0 10px 24px -10px rgba(0,0,0,.7);
+  --encadre-teinte:14%;--code-bg:#14151c;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1916;--surface:#23211d;--surface-2:#2f2c26;
+  --text:#e6e1d6;--text-strong:#faf6ee;--text-muted:#b1a998;--border:#3b372f;
+  --lien:#93b4ff;--focus:#93b4ff;--ink-mix:#fff;
+  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow-hover:0 10px 24px -10px rgba(0,0,0,.7);
+  --encadre-teinte:14%;--code-bg:#14151c;
+}}
+
+/* accueil */
+.site-head{padding:56px 0 8px;border-bottom:1px solid var(--border);background:linear-gradient(var(--surface),var(--bg))}
+.site-title{font-weight:700;letter-spacing:-.01em}
+.course-card{border-top:6px solid var(--accent);border-radius:6px 6px var(--radius) var(--radius)}
+.course-title{font-size:1.4rem}
+
+/* synthèse */
+.chapitre-head{border-bottom:2px solid var(--c);padding-bottom:12px}
+.chapitre-num{font-family:var(--font-titre);font-size:4rem;line-height:.9;font-weight:700;color:var(--c-ink);min-width:1.1em;text-align:center}
+.encadre{border-left:4px solid var(--k);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.encadre.renforcement{border-left-style:dashed}
+.encadre.formule{border-left:0;border-top:2px solid var(--k);border-bottom:2px solid var(--k);border-radius:0;background:var(--surface)}
+/* Niveau 2 : « notes » légères, sans fond ni cadre — seuls définition, propriété,
+   attention, à retenir et formule restent des encadrés pleins */
+.encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement){
+  background:none;border-radius:0;padding:2px 0 2px 16px;margin:14px 0;
+  border-left:2px solid color-mix(in oklab,var(--k) 60%,transparent)}
+.encadre.renforcement{border-left-style:dashed}
+.encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement) .encadre-titre{
+  display:inline;margin-right:.6em;font-size:.7rem}
+.encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement) .encadre-titre+p{display:inline}
+.course-hero{border-bottom:1px solid var(--border);padding-bottom:12px}
+.course-hero .course-code{color:var(--accent-ink)}
+.mini-quiz{border-left:4px solid var(--c)}
