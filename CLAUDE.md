@@ -11,6 +11,7 @@ Spec complète : `docs/specs/SPEC.md` (architecture, modèle de données, design
 - Pas de `alert` / `confirm` / `prompt`. Pas de gestionnaire `onclick="…"` dans le HTML.
 - `localStorage` : seulement `syntheses.theme` et `syntheses.derniere`, toujours dans un `try/catch`.
 - Design sobre : encadrés à 2 niveaux (pleins : définition, propriété, attention, à retenir, formule ; tous les autres sont des notes légères). Ne pas alourdir sans montrer une capture.
+- **Commits : l'utilisateur doit être le seul contributeur.** Auteur = l'identité Git locale du dépôt ; **aucune ligne `Co-Authored-By`** ni signature d'outil dans les messages de commit (ni dans les descriptions de pull request).
 - **Avant chaque commit** : `npm run check` (catalogue à jour + `tools/verifier.mjs` + tests Playwright). Tout doit passer.
 - Le vérificateur interdit toute **perte** par rapport aux pages d'origine (`tools/reference/*.json`) ; ajouter des questions est permis.
 - Ne relance pas `tools/migration/<id>.mjs --force` : ces scripts ont servi une fois et écraseraient les modifications faites depuis dans `index.html` / `data.js`.
