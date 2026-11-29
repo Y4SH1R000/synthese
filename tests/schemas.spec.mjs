@@ -12,7 +12,8 @@ for (const c of catalogue()) {
     await page.evaluate(() => document.fonts.ready);
     const problemes = await page.evaluate(() => {
       const MARGE = 3, sortie = [];
-      document.querySelectorAll('main svg').forEach((svg, n) => {
+      // les formules MathJax (mjx-container) sont aussi des SVG : on ne contrôle que les schémas
+      [...document.querySelectorAll('main svg')].filter((svg) => !svg.closest('mjx-container')).forEach((svg, n) => {
         const nom = svg.getAttribute('aria-label') || `schéma n°${n + 1}`;
         const formes = [...svg.querySelectorAll('rect, polygon, ellipse, circle')].map((f) => ({ f, b: f.getBBox() }))
           .filter(({ b }) => b.width > 0 && b.height > 0);

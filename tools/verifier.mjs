@@ -35,7 +35,8 @@ function verifierQuestion(id, q, ou, chapitres, chObligatoire = true) {
   if (!Array.isArray(q.mauvaises) || !q.mauvaises.length) err(id, `${ou} : aucune mauvaise réponse`);
   else {
     // texte brut (sauf questions marquées html) : « `<class 'int'>` » n'est pas une balise
-    const brut = (o) => (q.html ? norm(o) : String(o).toLowerCase().replace(/\s+/g, ' ').trim());
+    // la casse compte (F'=f ≠ f'=F) : on ne compare qu'après normalisation des espaces
+    const brut = (o) => (q.html ? texte(String(o)) : String(o).replace(/\s+/g, ' ').trim());
     const opts = [q.bonne, ...q.mauvaises].map(brut);
     if (new Set(opts).size !== opts.length) err(id, `${ou} : options en double (${opts.join(' | ')})`);
     if (q.mauvaises.some((m) => !String(m).trim())) err(id, `${ou} : mauvaise réponse vide`);

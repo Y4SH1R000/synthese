@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MATH-F-117 · Mathématiques élémentaires — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="../../assets/js/python-highlight.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">MATH-F-117 · Synthèse</span>
+<h1>Mathématiques élémentaires</h1>
+<p class="meta">BA1 Informatique · Prof. Laurent La Fuente</p>
+<p class="lead">Basée sur les slides annotées (chap. 1 → 7), le syllabus, le renforcement math (M. Leonora) et le syllabus d'exercices.</p>
+<div class="encadre info"><span class="encadre-titre">Infos pratiques</span><p><b>Examen :</b> théorie = toutes les slides <i>+ annotations</i> ; exercices = tous les TP ex cathedra et TP en petits groupes. Rattrapage possible en janvier, juin, août/septembre.</p>
+  <p><b>Méthode TP :</b> préparer les exercices à l'avance et venir avec des questions — les TP en petits groupes servent à travailler <i>par soi-même</i>.</p></div>
+</header>
+
+<section class="chapitre" id="c1">
+<h2>Notions de base</h2>
+<p class="chapitre-sous-titre">Nombres, ensembles, inégalités, sommes, puissances, logarithmes, équations, polynômes et un peu de géométrie.</p>
+<div class="topic"><h3 id="c1-1"><span class="sn">1.1</span>Classification des nombres</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+    <ul>
+      <li>\(\mathbb N=\{0,1,2,\dots\}\) : les naturels (pour compter).</li>
+      <li>\(\mathbb Z=\{\dots,-2,-1,0,1,2,\dots\}\) : les entiers (naturels et leurs opposés).</li>
+      <li>\(\mathbb Q\) : les rationnels \(\frac ab\) avec \(a\in\mathbb Z\), \(b\in\mathbb Z_0\). On a \(\frac ab=\frac cd\iff ad=bc\).</li>
+      <li>\(\mathbb R\) : les réels = « tous » les nombres qui admettent un développement décimal.</li>
+    </ul>
+    \[\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\]
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition</span>
+    <p>Un nombre est rationnel \(\iff\) son développement décimal est <b>périodique</b>. Ex. \(\frac13=0{,}333\ldots\), \(\frac{11}{13}=0{,}\overline{846153}\). Par contre \(\sqrt2\), \(\pi\), \(e\) ne sont pas rationnels (irrationnels).</p>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c1-2"><span class="sn">1.2</span>Les ensembles</h3>
+  <div class="sub"><h4>Vocabulaire</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+      <ul>
+        <li>\(x\in X\) : « \(x\) est un élément de \(X\) » ; \(y\notin X\) sinon.</li>
+        <li>\(\emptyset\) : l'unique ensemble sans élément.</li>
+        <li>Cardinalité d'un ensemble fini : \(\#X\) ou \(|X|\) = nombre d'éléments.</li>
+        <li>\(Y\subseteq X\) (sous-ensemble) si tout élément de \(Y\) est dans \(X\) ; \(Y\subsetneq X\) : sous-ensemble <i>strict</i>.</li>
+        <li>Notation en compréhension : \(\{x\in\mathbb N\mid x \text{ pair}\}\).</li>
+      </ul>
+    </div>
+    <div class="encadre attention"><span class="encadre-titre">Attention</span>
+      <p>Ne pas confondre \(\in\) (élément ↔ ensemble) et \(\subset\) (ensemble ↔ ensemble) : \(2\in\{2,3\}\), \(\{2\}\notin\{2,3\}\), \(\{2\}\subset\{2,3\}\), et \(\emptyset\subseteq S\) pour tout \(S\).</p>
+    </div>
+  </div>
+  <div class="sub"><h4>Opérations</h4>
+    <div class="tableau"><table>
+      <tr><th>Opération</th><th>Définition</th><th>\(X=\{0,1\}, Y=\{1,2,3\}\)</th></tr>
+      <tr><td>Différence</td><td>\(X\setminus Y=\{x\in X\mid x\notin Y\}\)</td><td>\(\{0\}\)</td></tr>
+      <tr><td>Union</td><td>\(X\cup Y=\{z\mid z\in X\text{ ou }z\in Y\}\)</td><td>\(\{0,1,2,3\}\)</td></tr>
+      <tr><td>Intersection</td><td>\(X\cap Y=\{z\mid z\in X\text{ et }z\in Y\}\)</td><td>\(\{1\}\)</td></tr>
+      <tr><td>Produit cartésien</td><td>\(X\times Y=\{(x,y)\mid x\in X, y\in Y\}\)</td><td>\(\{(0,1),(0,2),(0,3),(1,1),(1,2),(1,3)\}\)</td></tr>
+    </table></div>
+    <pre class="py"><span class="c"># Produit cartésien en Python (exemple des slides)</span>
+X = [0, 1]
+Y = [1, 2, 3]
+out = []
+for x in X:          <span class="c"># pour chaque élément de X…</span>
+    for y in Y:      <span class="c"># …on l'associe à chaque élément de Y</span>
+        out.append((x, y))
+print(out)           <span class="c"># 6 couples = #X · #Y</span></pre>
+    <div class="encadre propriete"><span class="encadre-titre">À retenir (TP)</span>
+      <ul>
+        <li>De Morgan : \(\overline{A\cup B}=\bar A\cap\bar B\) et \(\overline{A\cap B}=\bar A\cup\bar B\).</li>
+        <li>Distributivité : \((A\cup B)\cap C=(A\cap C)\cup(B\cap C)\) ; \(A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)\).</li>
+        <li>\(|A\cup B|=|A|+|B|-|A\cap B|\) et \(|A\times B|=|A|\cdot|B|\). \(\mathbb R^2=\mathbb R\times\mathbb R\) ≈ le plan.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c1-3"><span class="sn">1.3</span>Relations entre nombres</h3>
+  <div class="sub"><h4>Ordre et inégalités</h4>
+    <div class="encadre propriete"><span class="encadre-titre">Propriétés</span>
+      <ul>
+        <li>Anti-symétrie : \(a\le b\) et \(b\le a\Rightarrow a=b\). Transitivité : \(a\le b\le c\Rightarrow a\le c\).</li>
+        <li>\(a\le b\Rightarrow a+c\le b+c\).</li>
+        <li>\(a\le b\) et \(c\ge0\Rightarrow ac\le bc\) ; <b>\(c&lt;0\Rightarrow ac\ge bc\)</b>.</li>
+        <li>\(a\le b,\ c\le d\Rightarrow a+c\le b+d\) ; si de plus \(0\le a\), \(0\le c\) : \(ac\le bd\).</li>
+      </ul>
+    </div>
+    <div class="encadre attention"><span class="encadre-titre">Attention</span><p>Multiplier (ou diviser) par un nombre négatif <b>change le sens</b> de l'inégalité : \(1\le2\Rightarrow -1\ge-2\).</p></div>
+  </div>
+  <div class="sub"><h4>Intervalles</h4>
+    <p>Un intervalle est un ensemble de réels « sans trou » : \([a,b]\), \(]a,b]\), \([a,b[\), \(]a,b[\), \(]-\infty,b]\), \([a,+\infty[\), \(]-\infty,+\infty[=\mathbb R\)…</p>
+    <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>\(\mathbb R^+=[0,+\infty[\) ; \(\{4\}=[4,4]\) ; \(\mathbb R_0=\mathbb R\setminus\{0\}\) n'est <b>pas</b> un intervalle. Un intervalle (sauf \([a,a]\)) est infini, mais peut être borné : \([0,1]\) contient \(1,\frac12,\frac13,\dots\)</p></div>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c1-4"><span class="sn">1.4</span>Manipulation des nombres</h3>
+  <div class="sub"><h4>Le symbole somme \(\sum\)</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définition</span>\[\sum_{k=m}^{n}a_k:=a_m+a_{m+1}+\dots+a_n\]</div>
+    <div class="encadre propriete"><span class="encadre-titre">Propriétés</span>
+      \[\sum(a_k+b_k)=\sum a_k+\sum b_k,\qquad\sum\lambda a_k=\lambda\sum a_k,\qquad \sum_{k=m}^{n}a_k=\sum_{k=m}^n a_{n+m-k}\]
+      \[\boxed{\sum_{k=1}^{n}k=\frac{n(n+1)}{2}}\quad\text{(astuce de Gauss : on additionne la somme à l'envers)}\]
+    </div>
+    <pre class="py"><span class="c"># Une somme = une boucle for</span>
+out = 0
+for i in range(1, 101):   <span class="c"># i = 1, 2, …, 100</span>
+    out += i * i          <span class="c"># on ajoute le terme a_i = i²</span>
+print(out)                <span class="c"># 338350</span></pre>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\(\sum_{k=5}^{10}(k-1)=4+5+6+7+8+9=39\) ; \(\sum_{i=1}^{10}1=10\).</p></div>
+  </div>
+  <div class="sub"><h4>Valeur absolue</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définition</span>\[|x|=\begin{cases}x&x\ge0\\-x&x&lt;0\end{cases}\qquad |x|=|-x|,\quad |x-y|=|y-x|=\text{distance de }x\text{ à }y\]</div>
+    <div class="encadre astuce"><span class="encadre-titre">Astuce TP</span><p>\(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\) ; \(|x-a|&gt;r\iff x&lt;a-r\) ou \(x&gt;a+r\). Pour \(|f|=|g|\) ou \(|f|&lt;|g|\) : élever au carré ou découper selon les signes.</p></div>
+  </div>
+  <div class="sub"><h4>Puissances et racines</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+      <ul>
+        <li>\(x^b=x\cdot x\cdots x\) (\(b\) fois), \(x^0=1\) ; \(x^{-b}=\frac1{x^b}\) (\(x\neq0\)).</li>
+        <li>\(\sqrt t\) (\(t\ge0\)) : l'<b>unique réel \(\ge0\)</b> dont le carré vaut \(t\). \(\sqrt[n]t\) : l'unique réel \(\ge0\) dont la puissance \(n\)-ième vaut \(t\).</li>
+        <li>\(x^{1/b}=\sqrt[b]x\) (\(x&gt;0\)), donc \(x^{a/b}\) est défini pour tout rationnel.</li>
+      </ul>
+    </div>
+    <div class="encadre propriete"><span class="encadre-titre">Règles de calcul</span>\[x^ay^a=(xy)^a\qquad x^ax^b=x^{a+b}\qquad (x^a)^b=x^{ab}\qquad \frac{x^a}{x^b}=x^{a-b}\]</div>
+    <div class="encadre attention"><span class="encadre-titre">Attention</span><p>\((2^3)^2=2^6=64\) mais \(2^{(3^2)}=2^9=512\). Et \(\sqrt{x^2}=|x|\), pas \(x\). Si \(t&gt;0\), il y a deux nombres de carré \(t\) (\(\pm\sqrt t\)), mais « la » racine carrée est la positive.</p></div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple (virus)</span><p>Chaque malade contamine 3 personnes par jour : le jour \(n\), il y a \(3^n\) cas (croissance exponentielle).</p></div>
+  </div>
+  <div class="sub"><h4>Logarithmes</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Pour \(x&gt;0\), \(a&gt;0\), \(a\neq1\) : \(\quad\log_a(x)=y\iff a^y=x\). <br>\(\ln=\log_e\) (logarithme népérien).</p>
+      <p>Pourquoi ces conditions ? \(x&gt;0\) car \(a^y&gt;0\) ; \(a&gt;0\) pour que \(a^y\) soit défini ; \(a\neq1\) car \(1^y=1\) toujours.</p></div>
+    <div class="encadre propriete"><span class="encadre-titre">Règles</span>
+      \[a^{\log_a x}=x\qquad \log_a(x^y)=y\log_a x\qquad \log_a(xu)=\log_a x+\log_a u\qquad \log_a\tfrac xy=\log_a x-\log_a y\]
+      \[\textbf{Changement de base : }\ \log_b x=\frac{\log_a x}{\log_a b}\]
+    </div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>\(\log_2 16=4\), \(\log_{10}0{,}01=-2\), \(\log_3 1=0\), \(\log_{100}x=\frac{\log_{10}x}{2}\). Virus : \(3^n=19683\Rightarrow n=\log_3 19683=9\) jours.</p></div>
+    <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Équations exponentielles & logarithmiques</span>
+      <ul>
+        <li><b>Même base :</b> \(a^{f(x)}=a^{g(x)}\iff f(x)=g(x)\) (car \(x\mapsto a^x\) est injective). Ex. \(4^x=8\iff2^{2x}=2^3\iff x=\frac32\).</li>
+        <li><b>Mise en évidence :</b> \(2^x+2^{x+1}=3\iff 2^x(1+2)=3\iff x=0\).</li>
+        <li><b>Substitution \(t=e^x&gt;0\) :</b> \(e^{2x}-7e^x+12=0\iff t^2-7t+12=0\iff t\in\{3,4\}\iff x\in\{\ln3,\ln4\}\). Ne garder que les \(t&gt;0\) !</li>
+        <li><b>Équations log :</b> poser d'abord les <b>conditions d'existence</b> (arguments \(&gt;0\)), regrouper avec les règles, puis vérifier les solutions.</li>
+        <li><b>Inéquations :</b> si \(a&gt;1\), \(a^x\) et \(\log_a\) sont croissantes (le sens est conservé) ; si \(0&lt;a&lt;1\), elles sont décroissantes (le sens s'inverse).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c1-5"><span class="sn">1.5</span>Équations, inéquations et systèmes</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Une <b>équation</b> est une égalité faisant intervenir des inconnues. La <b>résoudre</b> = trouver l'ensemble \(S\) des valeurs qui la vérifient. Un <b>système</b> = plusieurs équations à vérifier simultanément.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span>
+    <ul>
+      <li>\(2x-3=1\) : \(S=\{2\}\) ; \(t^2-1=0\) : \(S=\{-1,1\}\) ; \(x^2+1=0\) : \(S=\emptyset\) dans \(\mathbb R\).</li>
+      <li>\(\sin x=0\) : \(S=\{k\pi\mid k\in\mathbb Z\}\) (infinité de solutions).</li>
+      <li>\(x^2+y^2=0\) : \(S=\{(0,0)\}\) ; \(x+y^2=0\) : \(S=\{(-r^2,r)\mid r\in\mathbb R\}\).</li>
+      <li>\(\begin{cases}x+y=1\\x-y=3\end{cases}\Rightarrow S=\{(2,-1)\}\) ; \(\begin{cases}x-y^2=1\\x+y^2=3\end{cases}\Rightarrow S=\{(2,1),(2,-1)\}\).</li>
+    </ul>
+  </div>
+  <div class="encadre astuce"><span class="encadre-titre">Méthode (inéquations des TP)</span><p>Tout ramener d'un côté (\(\ldots&gt;0\)), factoriser, puis faire un <b>tableau de signes</b>. Ne jamais multiplier par une expression dont on ne connaît pas le signe (ex. \(\frac1x&lt;3\) : ne pas multiplier par \(x\) sans distinguer les cas).</p></div>
+</div>
+
+<div class="topic"><h3 id="c1-6"><span class="sn">1.6</span>Polynômes</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span><p>\(P(X)=a_nX^n+\dots+a_1X+a_0\) (\(a_n\neq0\)) est de <b>degré</b> \(n\). Une <b>racine</b> est une solution de \(P(X)=0\).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Degré 2</span><p>\(aX^2+bX+c\), \(\Delta=b^2-4ac\). Si \(\Delta\ge0\) : \(X=\frac{-b\pm\sqrt\Delta}{2a}\). Si \(\Delta&lt;0\) : pas de racine réelle.</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Division euclidienne & factorisation</span>
+    <p>Si \(\deg P_1\ge\deg P_2\), il existe des polynômes uniques \(Q,R\) avec \(P_1=QP_2+R\) et \(\deg R&lt;\deg P_2\).</p>
+    <p>\(t\) est racine de \(P\iff P(X)=(X-t)Q(X)\) avec \(\deg Q=n-1\).</p>
+  </div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\(P=X^3-2X^2-X+2\). On voit que \(-1\) est racine, donc \((X+1)\mid P\) : \(P=(X+1)(X^2-3X+2)=(X+1)(X-1)(X-2)\). Racines : \(-1,1,2\).</p></div>
+  <div class="encadre definition"><span class="encadre-titre">Irréductibles</span><p>Un polynôme non constant est <b>irréductible</b> s'il n'est pas produit de deux polynômes non constants. Ce sont exactement : les polynômes de <b>degré 1</b> et ceux de <b>degré 2 sans racine</b> (\(\Delta&lt;0\)). Tout polynôme de degré \(\ge3\) est factorisable (même sans racine : \(X^4+1=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\)).</p></div>
+</div>
+
+<div class="topic"><h3 id="c1-7"><span class="sn">1.7</span>Notions de géométrie</h3>
+  <div class="grid2">
+    <div class="encadre definition"><span class="encadre-titre">Repère orthonormé</span><p>Origine \(O\), points \(e_1,e_2\) à distance 1 de \(O\), axes perpendiculaires. Points du plan ↔ couples \((x,y)\in\mathbb R^2\).</p></div>
+    <div class="encadre propriete"><span class="encadre-titre">Pythagore</span><p>Triangle rectangle en \(C\) : \(\|AB\|^2=\|AC\|^2+\|BC\|^2\).</p></div>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Thalès</span><p>Deux droites sécantes en \(S\) coupées par deux parallèles \((AC)\parallel(BD)\) : \(\frac{\|SA\|}{\|SB\|}=\frac{\|SC\|}{\|SD\|}=\frac{\|AC\|}{\|BD\|}\).</p></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c1" data-n="4"></div>
+<div data-exercices data-pages="2-5"></div>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Trigonométrie</h2>
+<p class="chapitre-sous-titre">Angles, cercle trigonométrique, fonctions trigo et leurs réciproques, angles associés, triangles, formulaire.</p>
+<div class="topic"><h3 id="c2-1"><span class="sn">2.1</span>La notion d'angle</h3>
+  <div class="encadre definition"><span class="encadre-titre">Mesures</span>
+    <p>Un angle mesure une fraction de tour : \(360^\circ=2\pi\) rad, donc \(\boxed{\pi\text{ rad}=180^\circ}\). La <b>détermination principale</b> est la mesure dans \([0,360[\) (degrés) ou \([0,2\pi[\) (radians).</p>
+    <p>Interprétation du radian : sur un cercle de rayon \(r\), un angle \(\theta\) intercepte un arc de longueur \(r\theta\).</p>
+  </div>
+  <div class="encadre definition"><span class="encadre-titre">Cercle trigonométrique</span><p>Cercle de rayon 1 centré à l'origine ; les angles sont <b>orientés</b> : sens anti-horaire = positif, horaire = négatif.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>\(\frac\pi{10}\) rad \(=18^\circ\) = \(\frac1{20}\) de tour ; \(\frac{7\pi}3\to\frac\pi3\) (détermination principale) ; \(-\frac\pi2\) correspond à \(\frac{3\pi}2\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c2-2"><span class="sn">2.2</span>Définitions des fonctions trigonométriques</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span><p>Si le point du cercle trigonométrique associé à \(\alpha\) est \((x,y)\) : \(\cos\alpha=x\) (abscisse), \(\sin\alpha=y\) (ordonnée),</p>
+  \[\tan\alpha=\frac{\sin\alpha}{\cos\alpha}\ (\cos\alpha\neq0),\qquad\cot\alpha=\frac{\cos\alpha}{\sin\alpha}\ (\sin\alpha\neq0)\]
+  <p>Géométriquement : \(\tan\alpha\) = ordonnée de l'intersection de la droite \(d\) (d'angle \(\alpha\)) avec \(x=1\) ; \(\cot\alpha\) = abscisse de l'intersection avec \(y=1\). Aussi : \(\sec=\frac1\cos\), \(\operatorname{cos\acute ec}=\frac1\sin\).</p></div>
+  <div class="tableau"><table>
+    <tr><th>\(\alpha\)</th><th>0</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr>
+    <tr><td>\(\sin\)</td><td>0</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>1</td></tr>
+    <tr><td>\(\cos\)</td><td>1</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>0</td></tr>
+    <tr><td>\(\tan\)</td><td>0</td><td>\(\frac{\sqrt3}3\)</td><td>1</td><td>\(\sqrt3\)</td><td>∄</td></tr>
+  </table></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés de base</span>
+    <ul>
+      <li>\(-1\le\sin,\cos\le1\) ; \(\sin,\cos\) sont \(2\pi\)-périodiques ; \(\tan,\cot\) sont \(\pi\)-périodiques.</li>
+      <li>\(\cos\) est paire, \(\sin\), \(\tan\) sont impaires.</li>
+      <li><b>Relation fondamentale :</b> \(\cos^2\alpha+\sin^2\alpha=1\) ; d'où \(1+\tan^2\alpha=\frac1{\cos^2\alpha}\) et \(1+\cot^2\alpha=\frac1{\sin^2\alpha}\).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c2-3"><span class="sn">2.3</span>Retrouver un angle : fonctions réciproques</h3>
+  <div class="tableau"><table>
+    <tr><th>Fonction</th><th>Domaine</th><th>Image</th><th>Signification</th></tr>
+    <tr><td>\(\arcsin\)</td><td>\([-1,1]\)</td><td>\([-\frac\pi2,\frac\pi2]\)</td><td>l'angle de cette plage dont le sinus vaut \(x\)</td></tr>
+    <tr><td>\(\arccos\)</td><td>\([-1,1]\)</td><td>\([0,\pi]\)</td><td>l'angle de cette plage dont le cosinus vaut \(x\)</td></tr>
+    <tr><td>\(\arctan\)</td><td>\(\mathbb R\)</td><td>\(]-\frac\pi2,\frac\pi2[\)</td><td>l'angle de cette plage dont la tangente vaut \(x\)</td></tr>
+  </table></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span><p>\(\sin x=\frac12\) a une infinité de solutions, mais \(\arcsin\frac12=\frac\pi6\) est <b>une seule</b> valeur (celle de \([-\frac\pi2,\frac\pi2]\)).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples (TP)</span><p>\(\arccos\frac{\sqrt3}2=\frac\pi6\), \(\arctan1=\frac\pi4\), \(\cos(\arcsin x)=\sqrt{1-x^2}\) (car le cosinus est \(\ge0\) sur \([-\frac\pi2,\frac\pi2]\)), \(\sin(\arctan x)=\frac{x}{\sqrt{1+x^2}}\).</p></div>
+  <div class="encadre astuce"><span class="encadre-titre">Résoudre une équation trigo</span>
+    <ul>
+      <li>\(\sin x=\sin a\iff x=a+2k\pi\) ou \(x=\pi-a+2k\pi\)</li>
+      <li>\(\cos x=\cos a\iff x=\pm a+2k\pi\)</li>
+      <li>\(\tan x=\tan a\iff x=a+k\pi\) \((k\in\mathbb Z)\)</li>
+    </ul></div>
+</div>
+
+<div class="topic"><h3 id="c2-4"><span class="sn">2.4</span>Angles associés</h3>
+  <div class="tableau"><table>
+    <tr><th>Angle</th><th>Symétrie</th><th>\(\sin\)</th><th>\(\cos\)</th></tr>
+    <tr><td>\(-\alpha\)</td><td>axe des abscisses</td><td>\(-\sin\alpha\)</td><td>\(\cos\alpha\)</td></tr>
+    <tr><td>\(\pi-\alpha\)</td><td>axe des ordonnées</td><td>\(\sin\alpha\)</td><td>\(-\cos\alpha\)</td></tr>
+    <tr><td>\(\pi+\alpha\)</td><td>origine</td><td>\(-\sin\alpha\)</td><td>\(-\cos\alpha\)</td></tr>
+    <tr><td>\(\frac\pi2-\alpha\)</td><td>1re bissectrice</td><td>\(\cos\alpha\)</td><td>\(\sin\alpha\)</td></tr>
+    <tr><td>\(\frac\pi2+\alpha\)</td><td>décalage de \(90^\circ\)</td><td>\(\cos\alpha\)</td><td>\(-\sin\alpha\)</td></tr>
+  </table></div>
+  <div class="encadre astuce"><span class="encadre-titre">Méthode</span><p>Réduction au 1er quadrant : on se ramène à un angle de \([0,\frac\pi2]\) puis on ajuste le signe selon le quadrant. Ex. \(\cos\frac{5\pi}6=\cos(\pi-\frac\pi6)=-\frac{\sqrt3}2\) ; \(\sin\frac{8\pi}3=\sin\frac{2\pi}3=\frac{\sqrt3}2\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c2-5"><span class="sn">2.5</span>Trigonométrie dans les triangles</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Triangle rectangle (SOH-CAH-TOA)</span><p>\(\sin=\frac{\text{opposé}}{\text{hypoténuse}}\), \(\cos=\frac{\text{adjacent}}{\text{hypoténuse}}\), \(\tan=\frac{\text{opposé}}{\text{adjacent}}\).</p></div>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Loi des sinus</span>\[\frac{a}{\sin\hat A}=\frac{b}{\sin\hat B}=\frac{c}{\sin\hat C}\]</div>
+    <div class="encadre propriete"><span class="encadre-titre">Loi des cosinus (Al-Kashi)</span>\[a^2=b^2+c^2-2bc\cos\hat A\]</div>
+  </div>
+  <div class="encadre astuce"><span class="encadre-titre">Quand utiliser quoi ?</span><p>2 angles + 1 côté → loi des sinus. 2 côtés + angle compris, ou 3 côtés → loi des cosinus (c'est Pythagore généralisé).</p></div>
+</div>
+
+<div class="topic"><h3 id="c2-6"><span class="sn">2.6</span>Formules de sommes d'angles</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Addition</span>
+  \[\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\qquad \sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\]
+  \[\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}\]</div>
+</div>
+
+<div class="topic"><h3 id="c2-7"><span class="sn">2.7</span>Formulaire (identités remarquables)</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Duplication & Carnot</span>
+  \[\sin2a=2\sin a\cos a\qquad\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a\]
+  \[\cos^2a=\frac{1+\cos2a}2\qquad\sin^2a=\frac{1-\cos2a}2\qquad\tan2a=\frac{2\tan a}{1-\tan^2a}\]</div>
+  <div class="encadre propriete"><span class="encadre-titre">En fonction de \(t=\tan\frac a2\)</span>\[\sin a=\frac{2t}{1+t^2}\qquad\cos a=\frac{1-t^2}{1+t^2}\qquad\tan a=\frac{2t}{1-t^2}\]</div>
+  <div class="encadre propriete"><span class="encadre-titre">Simpson (somme → produit)</span>
+  \[\sin p+\sin q=2\sin\tfrac{p+q}2\cos\tfrac{p-q}2\qquad\sin p-\sin q=2\cos\tfrac{p+q}2\sin\tfrac{p-q}2\]
+  \[\cos p+\cos q=2\cos\tfrac{p+q}2\cos\tfrac{p-q}2\qquad\cos p-\cos q=-2\sin\tfrac{p+q}2\sin\tfrac{p-q}2\]</div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c2" data-n="4"></div>
+<div data-exercices data-pages="6-7"></div>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Géométrie analytique</h2>
+<p class="chapitre-sous-titre">Repères, vecteurs, coordonnées polaires/cylindriques/sphériques, produits scalaire et vectoriel, droites, plans, cercles, distances.</p>
+<div class="topic"><h3 id="c3-1"><span class="sn">3.1</span>Repères orthonormés et points</h3>
+  <p>Droite ↔ \(\mathbb R\), plan ↔ \(\mathbb R^2\), espace ↔ \(\mathbb R^3\), et plus généralement \(\mathbb R^n=\{(x_1,\dots,x_n)\}\). Dans l'espace, le repère est orienté <b>positivement</b> (règle de la main droite : \(e_1,e_2,e_3\) = pouce, index, majeur).</p>
+</div>
+
+<div class="topic"><h3 id="c3-2"><span class="sn">3.2</span>Vecteurs</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+    <ul>
+      <li>Un <b>vecteur (libre)</b> \(v\in\mathbb R^n\) = un déplacement (direction, sens, longueur), indépendant du point de départ.</li>
+      <li>Un <b>vecteur lié</b> = un vecteur libre + un point-base (origine). Deux vecteurs liés sont <b>équipollents</b> s'ils ont le même vecteur libre.</li>
+      <li>Du point \(a\) au point \(b\) : \(\vec{ab}=b-a\) (<b>composantes</b> = extrémité − origine ; les <b>coordonnées</b> sont celles des points).</li>
+      <li><b>Norme</b> : \(\|v\|=\sqrt{v_1^2+\dots+v_n^2}\). <b>Distance</b> : \(d(a,b)=\|b-a\|\).</li>
+    </ul>
+  </div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Vecteurs</span>
+    <ul>
+      <li>Vecteurs <b>égaux</b> : même direction, même sens, même norme ⇔ mêmes composantes. Vecteurs <b>opposés</b> : composantes opposées.</li>
+      <li>\(r\vec v\) est <b>colinéaire</b> à \(\vec v\) (même direction ; sens inversé si \(r&lt;0\)). \(\vec u\parallel\vec v\iff\exists k:\vec u=k\vec v\). Points \(A,B,C\) <b>alignés</b> \(\iff\vec{AB}\) et \(\vec{AC}\) colinéaires.</li>
+      <li><b>Relation de Chasles :</b> \(\vec{AB}+\vec{BC}=\vec{AC}\).</li>
+      <li><b>Combinaison linéaire :</b> \(\lambda_1\vec v_1+\dots+\lambda_n\vec v_n\). Des vecteurs <b>linéairement indépendants</b> (aucun n'est combinaison des autres), en nombre égal à la dimension, forment une <b>base</b> : tout vecteur s'écrit comme leur combinaison linéaire. Deux vecteurs colinéaires ne forment pas une base du plan.</li>
+      <li>Ex. \(A=(1,3)\), \(C=(-2,-4)\), \(\vec{CD}=6\vec{AB}\) avec \(\vec{AB}=(3,2)\) ⇒ \(D=C+(18,12)=(16,8)\).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c3-3"><span class="sn">3.3</span>Opérations de base</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Opérations</span>
+    <ul>
+      <li>Somme composante par composante (règle du parallélogramme / mise bout à bout) ; différence \(v-w\) = vecteur de l'extrémité de \(w\) vers celle de \(v\).</li>
+      <li>Multiplication par un scalaire \(\lambda v\) : étire (\(|\lambda|&gt;1\)), rétrécit, ou retourne (\(\lambda&lt;0\)).</li>
+      <li>Vecteur nul \(\vec 0\) ; base canonique de \(\mathbb R^3\) : \(e_1=(1,0,0)\), \(e_2=(0,1,0)\), \(e_3=(0,0,1)\) ; \(v=v_1e_1+v_2e_2+v_3e_3\).</li>
+    </ul>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Milieu & centre de gravité</span><p>Milieu de \([ab]\) : \(\frac{a+b}2\). Centre de gravité de \(abc\) : \(g=\frac{a+b+c}3\), et \(\vec{ga}+\vec{gb}+\vec{gc}=\vec0\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple (TP 3.1)</span><p>\(a=(1,2)\), \(b=(4,4)\), \(c=(4,3)\) : \(\vec{ab}=(3,2)\), \(\vec{ba}=(-3,-2)\), milieu \((\frac52,3)\), \(g=(3,3)\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c3-4"><span class="sn">3.4</span>Autres systèmes de coordonnées</h3>
+  <div class="tableau"><table>
+    <tr><th>Système</th><th>Coordonnées</th><th>→ cartésiennes</th><th>Réciproque</th></tr>
+    <tr><td>Polaires (plan)</td><td>\((r,\theta)\)</td><td>\(x=r\cos\theta,\ y=r\sin\theta\)</td><td>\(r=\sqrt{x^2+y^2}\)</td></tr>
+    <tr><td>Cylindriques</td><td>\((r,\theta,z)\)</td><td>\(x=r\cos\theta,\ y=r\sin\theta,\ z=z\)</td><td>\(r=\sqrt{x^2+y^2}\)</td></tr>
+    <tr><td>Sphériques</td><td>\((r,\varphi,\theta)\)</td><td>\(x=r\sin\theta\cos\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\theta\)</td><td>\(r=\sqrt{x^2+y^2+z^2}\)</td></tr>
+  </table></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span><p>Dans le cours, en sphériques, \(\theta\) est l'angle avec l'axe vertical (\(z=r\cos\theta\)) et \(\varphi\) l'angle dans le plan horizontal. Pour \(\theta\) en polaires, attention au quadrant (\(\arctan\frac yx\) ne suffit pas toujours).</p></div>
+</div>
+
+<div class="topic"><h3 id="c3-5"><span class="sn">3.5</span>Produit scalaire</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>\[v\cdot w=v_1w_1+\dots+v_nw_n\in\mathbb R\]</div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés</span>
+    <ul>
+      <li>Bilinéaire, symétrique (\(a\cdot b=b\cdot a\)), défini positif (\(a\cdot a\ge0\), \(=0\iff a=0\)).</li>
+      <li>\(\|v\|^2=v\cdot v\).</li>
+      <li><b>Cauchy-Schwarz :</b> \(|v\cdot w|\le\|v\|\|w\|\).</li>
+      <li><b>Angle :</b> \(\cos\theta=\frac{v\cdot w}{\|v\|\|w\|}\), donc \(v\perp w\iff v\cdot w=0\).</li>
+      <li><b>Projection orthogonale</b> de \(a\) sur la droite de direction \(v\) : \(\operatorname{proj}_v a=\frac{a\cdot v}{\|v\|^2}v\).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c3-6"><span class="sn">3.6</span>Produit vectoriel (dans \(\mathbb R^3\))</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>\[v\times w=(v_2w_3-v_3w_2,\ v_3w_1-v_1w_3,\ v_1w_2-v_2w_1)\]</div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés</span>
+    <ul>
+      <li>Anti-symétrique : \(w\times v=-(v\times w)\) ; \(v\times v=\vec0\) ; bilinéaire ; <b>pas associatif</b>.</li>
+      <li>\(v\times w\) est orthogonal à \(v\) et à \(w\) ; \((v,w,v\times w)\) est un trièdre direct ; \(e_1\times e_2=e_3\).</li>
+      <li>\(\|v\times w\|=\|v\|\|w\|\sin\theta\) = <b>aire du parallélogramme</b> (aire du triangle = moitié).</li>
+      <li>\(v\times w=\vec0\iff v,w\) colinéaires.</li>
+    </ul>
+  </div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\((1,2,3)\times(-1,4,2)=(4-12,\,-3-2,\,4+2)=(-8,-5,6)\). Vérif : \((-8,-5,6)\cdot(1,2,3)=-8-10+18=0\) ✔︎</p></div>
+</div>
+
+<div class="topic"><h3 id="c3-7"><span class="sn">3.7</span>Équations de droites, plans, cercles…</h3>
+  <div class="sub"><h4>Droites du plan</h4>
+    <ul>
+      <li><b>Paramétrique :</b> \(p+tv\), \(t\in\mathbb R\) (point \(p\), vecteur directeur \(v\)).</li>
+      <li><b>Cartésienne :</b> \(ax+by=c\), où \(n=(a,b)\) est un <b>vecteur normal</b> ; pente \(-\frac ab\) si \(b\neq0\). Passage : éliminer \(t\).</li>
+      <li>Parallèles ⇔ normales colinéaires ; perpendiculaires ⇔ normales orthogonales.</li>
+    </ul>
+  </div>
+  <div class="sub"><h4>Plans et droites de l'espace</h4>
+    <ul>
+      <li>Plan : \(p+su+tv\) (paramétrique) ou \(ax+by+cz=d\) (cartésienne) avec normale \(n=(a,b,c)=u\times v\).</li>
+      <li>Droite de l'espace : \(p+tv\), ou <b>deux</b> équations cartésiennes (intersection de deux plans).</li>
+    </ul>
+  </div>
+  <div class="sub"><h4>Cercles, sphères, cylindres</h4>
+    <p>Cercle : \((x-a)^2+(y-b)^2=r^2\). Sphère : \((x-a)^2+(y-b)^2+(z-c)^2=r^2\). Cylindre (axe \(Oz\)) : \(x^2+y^2=r^2\).</p>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple (TP 3.15)</span><p>\(x^2+y^2-4x+6y-3=0\iff(x-2)^2+(y+3)^2=16\) : centre \((2,-3)\), rayon 4 (compléter les carrés).</p></div>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c3-8"><span class="sn">3.8</span>Interprétations géométriques</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Distances</span>
+    <ul>
+      <li>Point \(p\) – droite \(d\) (passant par \(q\), direction \(v\)) : le point le plus proche est \(p'=q+\frac{(p-q)\cdot v}{\|v\|^2}v\), et \(d(p,d)^2=\|p-q\|^2-\frac{((p-q)\cdot v)^2}{\|v\|^2}\).</li>
+      <li>Dans le plan, droite \(ax+by=c\) : \(d=\frac{|ax_0+by_0-c|}{\sqrt{a^2+b^2}}\).</li>
+      <li>Point – plan \(ax+by+cz=d\) : \(\frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}\).</li>
+    </ul>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Angles</span><p>Angle entre deux droites = angle entre vecteurs directeurs ; entre deux plans = angle entre normales. Ex. angle entre deux diagonales d'un cube : \(\arccos\frac13\approx70{,}5^\circ\).</p></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c3" data-n="4"></div>
+<div data-exercices data-pages="8-13"></div>
+</section>
+
+<section class="chapitre" id="c4">
+<h2>Fonctions</h2>
+<p class="chapitre-sous-titre">Définition, graphes, opérations, classes de fonctions, propriétés (croissance, parité, périodicité, injectivité…), réciproques.</p>
+<div class="topic"><h3 id="c4-1"><span class="sn">4.1</span>Fonctions et graphes</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Une fonction \(f:A\to B\) est la donnée d'un <b>domaine</b> \(A\), d'un <b>ensemble d'arrivée</b> \(B\) et d'une règle associant à chaque \(x\in A\) un <b>unique</b> \(f(x)\in B\). Notation : \(f:A\to B:x\mapsto f(x)\).</p>
+  <p>Graphe : \(G_f=\{(x,f(x))\mid x\in A\}\). Une courbe est un graphe ssi toute droite verticale la coupe <b>au plus une fois</b>.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li>Identité \(x\mapsto x\) ; plancher \(\lfloor x\rfloor\) (plus grand entier \(\le x\)) ; plafond \(\lceil x\rceil\) (plus petit entier \(\ge x\)).</li>
+    <li>Complexité d'algorithmes : \(n\mapsto\) nombre d'opérations (\(n\), \(n^2\), \(2^n\)…).</li>
+    <li>Fonction de Dirichlet (1 sur \(\mathbb Q\), 0 ailleurs) : impossible à dessiner.</li>
+    <li>Les noms des variables sont arbitraires : \(f(x)=x^2\) et \(f(t)=t^2\) sont la même fonction.</li>
+  </ul></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Domaine & image</span>
+    <ul>
+      <li><b>Image</b> \(\operatorname{Im}f=f(A)\) : les valeurs effectivement atteintes (≠ ensemble d'arrivée en général).</li>
+      <li><b>Conditions d'existence</b> pour trouver le domaine : dénominateur \(\neq0\) ; radicand d'une racine paire \(\ge0\) ; argument d'un log \(&gt;0\) ; polynôme : \(\mathbb R\).</li>
+      <li>Ex. \(\operatorname{dom}\ln\frac{3-2x}{3+2x}=\,]-\frac32,\frac32[\) (tableau de signes) ; \(\operatorname{dom}\frac{1-\ln x}{1+\ln x}=\,]0,+\infty[\setminus\{e^{-1}\}\).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c4-2"><span class="sn">4.2</span>Opérations sur les fonctions</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span><ul>
+    <li><b>Restriction</b> \(f|_C\) : même règle, domaine \(C\subset A\).</li>
+    <li><b>Composition</b> \((g\circ f)(x)=g(f(x))\) : « \(g\) après \(f\) ». Il faut \(f(x)\in\operatorname{dom}g\).</li>
+    <li><b>Somme et produit</b> : \((f+g)(x)=f(x)+g(x)\), \((fg)(x)=f(x)g(x)\).</li>
+  </ul></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span><p>En général \(g\circ f\neq f\circ g\). Ex. \(f(x)=4x+1\), \(g(x)=\sqrt x\) : \(g\circ f=\sqrt{4x+1}\) mais \(f\circ g=4\sqrt x+1\).</p></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Composition</span><p>Décomposer une fonction en « étapes » : \(h(x)=\sqrt{4x+1}\) = d'abord \(x\mapsto4x+1\), puis \(\sqrt{\ \cdot\ }\). L'image de la 1re fonction doit être dans le domaine de la 2e (ex. \(\sqrt{\,\cdot\,}\circ(x\mapsto-x^2-1)\) n'est définie nulle part). La composée de deux injections est une injection.</p></div>
+</div>
+
+<div class="topic"><h3 id="c4-3"><span class="sn">4.3</span>Quelques classes de fonctions</h3>
+  <div class="grid2">
+    <div class="encadre definition"><span class="encadre-titre">Polynomiales</span><p>\(x\mapsto a_nx^n+\dots+a_0\), domaine \(\mathbb R\).</p></div>
+    <div class="encadre definition"><span class="encadre-titre">Rationnelles</span><p>\(x\mapsto\frac{P(x)}{Q(x)}\), domaine = \(\mathbb R\) privé des zéros de \(Q\).</p></div>
+  </div>
+  <div class="encadre definition"><span class="encadre-titre">Exponentielles</span><p>\(x\mapsto a^x\) (\(a&gt;0\)) : croissante si \(a&gt;1\), décroissante si \(0&lt;a&lt;1\), passe par \((0,1)\), toujours \(&gt;0\). Croissance exponentielle ≫ polynomiale (algorithmes en \(2^n\) : inutilisables pour de grands \(n\)).</p>
+  <p>Nombre d'Euler : \(e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2{,}718\).</p></div>
+  <div class="encadre definition"><span class="encadre-titre">Trigonométriques</span><p>\(\sin,\cos\) : domaine \(\mathbb R\), image \([-1,1]\). \(\tan\) : \(\mathbb R\setminus\{\frac\pi2+k\pi\}\) ; \(\cot\) : \(\mathbb R\setminus\{k\pi\}\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c4-4"><span class="sn">4.4</span>Propriétés de fonctions</h3>
+  <div class="sub"><h4>Croissance</h4><p>\(f\) croissante sur \(I\) : \(x&lt;y\Rightarrow f(x)\le f(y)\) ; <b>strictement</b> : \(f(x)&lt;f(y)\). Décroissante : inégalité inversée. La croissance dépend du domaine considéré (ex. \(\frac1x\) est décroissante sur \(]0,+\infty[\) et sur \(]-\infty,0[\), mais pas sur \(\mathbb R_0\)).</p></div>
+  <div class="sub"><h4>Parité</h4>
+    <div class="grid2">
+      <div class="encadre definition"><span class="encadre-titre">Paire</span><p>\(f(-x)=f(x)\) : symétrie par rapport à l'axe \(Oy\). Ex. \(x^2\), \(\cos\), \(|x|\).</p></div>
+      <div class="encadre definition"><span class="encadre-titre">Impaire</span><p>\(f(-x)=-f(x)\) : symétrie par rapport à l'origine. Ex. \(x^3\), \(\sin\), \(\tan\).</p></div>
+    </div>
+    <p>Somme de paires = paire ; somme d'impaires = impaire ; (le domaine doit être symétrique). Une fonction peut n'être ni l'une ni l'autre (\(\sin x+\cos x\)).</p>
+  </div>
+  <div class="sub"><h4>Périodicité</h4><p>\(f\) est \(T\)-périodique (\(T&gt;0\)) si \(f(x+T)=f(x)\) pour tout \(x\). La <b>période minimale</b> est le plus petit tel \(T\). Ex. \(\sin(2x)\) : période \(\pi\). Le graphe se répète par translation.</p></div>
+  <div class="sub"><h4>Injectivité, surjectivité, bijectivité</h4>
+    <div class="encadre definition"><span class="encadre-titre">Définitions</span><ul>
+      <li><b>Injective</b> : \(f(x)=f(x')\Rightarrow x=x'\) (deux éléments distincts ont des images distinctes).</li>
+      <li><b>Surjective</b> : tout \(y\in B\) a (au moins) un antécédent.</li>
+      <li><b>Bijective</b> : injective et surjective (chaque \(y\) a exactement un antécédent).</li>
+    </ul></div>
+    <div class="tableau"><table>
+      <tr><th>\(x\mapsto x^2\)</th><th>Injective</th><th>Surjective</th><th>Bijective</th></tr>
+      <tr><td>\(\mathbb R\to\mathbb R\)</td><td>✗</td><td>✗</td><td>✗</td></tr>
+      <tr><td>\(\mathbb R\to\mathbb R^+\)</td><td>✗</td><td>✓</td><td>✗</td></tr>
+      <tr><td>\(\mathbb R^+\to\mathbb R\)</td><td>✓</td><td>✗</td><td>✗</td></tr>
+      <tr><td>\(\mathbb R^+\to\mathbb R^+\)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </table></div>
+    <div class="encadre attention"><span class="encadre-titre">Importance des ensembles</span><p>La même règle peut être injective ou non selon le domaine et l'ensemble d'arrivée !</p></div>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c4-5"><span class="sn">4.5</span>Fonctions réciproques</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Si \(f:A\to B\) est <b>bijective</b>, sa réciproque \(f^{-1}:B\to A\) vérifie \(f^{-1}(y)=x\iff f(x)=y\), donc \(f^{-1}\circ f=\mathrm{id}_A\) et \(f\circ f^{-1}=\mathrm{id}_B\). \(f\) est inversible \(\iff\) \(f\) est bijective.</p></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span><p>\(f^{-1}\neq\frac1f\) ! Le graphe de \(f^{-1}\) est le symétrique de celui de \(f\) par rapport à la droite \(y=x\).</p></div>
+  <div class="tableau"><table>
+    <tr><th>\(f\)</th><th>restreinte à</th><th>\(f^{-1}\)</th></tr>
+    <tr><td>\(x^n\)</td><td>\(\mathbb R^+\to\mathbb R^+\) (n pair)</td><td>\(\sqrt[n]x\)</td></tr>
+    <tr><td>\(a^x\)</td><td>\(\mathbb R\to\,]0,+\infty[\)</td><td>\(\log_a x\)</td></tr>
+    <tr><td>\(\sin\)</td><td>\([-\frac\pi2,\frac\pi2]\to[-1,1]\)</td><td>\(\arcsin\)</td></tr>
+    <tr><td>\(\cos\)</td><td>\([0,\pi]\to[-1,1]\)</td><td>\(\arccos\)</td></tr>
+    <tr><td>\(\tan\)</td><td>\(]-\frac\pi2,\frac\pi2[\to\mathbb R\)</td><td>\(\arctan\)</td></tr>
+  </table></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Trouver une réciproque</span><ol style="margin:4px 0;padding-left:20px">
+    <li>Vérifier que \(f\) est bijective (sinon restreindre le domaine, ex. \(x^2\) sur \([0,+\infty[\)).</li>
+    <li>Écrire \(y=f(x)\) et isoler \(x\) ; ou décomposer \(f\) en fonctions élémentaires et composer leurs réciproques <b>dans l'ordre inverse</b>.</li>
+    <li>Échanger les noms : \(f^{-1}(x)=\dots\). Ex. \(y=2x+3\Rightarrow f^{-1}(x)=\frac{x-3}2\).</li>
+  </ol></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c4" data-n="4"></div>
+<div data-exercices data-pages="14-15"></div>
+</section>
+
+<section class="chapitre" id="c5">
+<h2>Dérivées</h2>
+<p class="chapitre-sous-titre">Pente, tangente, règles de dérivation, dérivées des fonctions usuelles et réciproques, étude du comportement.</p>
+<div class="topic"><h3 id="c5-1"><span class="sn">5.1</span>Une définition (naïve) de la dérivée</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>La pente de la sécante entre \(a\) et \(a+h\) est \(\frac{f(a+h)-f(a)}h\). Quand \(h\to0\) :</p>
+  \[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h=\text{pente de la tangente en }a\]
+  <p>Notations : \(f'(x)\), \(\frac{df}{dx}\), \(\frac{d}{dx}f\). Dérivées multiples : \(f''\), \(f^{(n)}\).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Tangente</span>\[y=f(a)+f'(a)(x-a)\]<p>C'est la meilleure <b>approximation linéaire</b> de \(f\) près de \(a\) : \(f(x)\approx f(a)+f'(a)(x-a)\).</p></div>
+  <div class="encadre attention"><span class="encadre-titre">Fonctions non dérivables</span><p>\(|x|\) n'est pas dérivable en 0 (point anguleux : pente −1 à gauche, +1 à droite).</p></div>
+</div>
+
+<div class="topic"><h3 id="c5-2"><span class="sn">5.2</span>Dérivées de quelques classes de fonctions</h3>
+  <p>\((ax+b)'=a\) ; \((c)'=0\) ; \((\sin x)'=\cos x\) ; \((\cos x)'=-\sin x\) ; \((e^x)'=e^x\).</p>
+</div>
+
+<div class="topic"><h3 id="c5-3"><span class="sn">5.3</span>Dérivées et opérations</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Règles</span>
+  \[(f+g)'=f'+g'\qquad(\lambda f)'=\lambda f'\qquad (fg)'=f'g+fg'\ \text{(Leibniz)}\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\]
+  \[\textbf{Composition : }(g\circ f)'(x)=g'(f(x))\cdot f'(x)\qquad\textbf{Réciproque : }(f^{-1})'(y)=\frac1{f'(f^{-1}(y))}\]</div>
+  <div class="encadre exemple"><span class="encadre-titre">Conséquences du cours</span><ul>
+    <li>\((\tan x)'=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}=1+\tan^2x\).</li>
+    <li>\((x^n)'=nx^{n-1}\) pour \(n\in\mathbb N\), puis \(n\in\mathbb Z\), et \((x^a)'=ax^{a-1}\) pour \(a\in\mathbb R\).</li>
+    <li>\((\ln x)'=\frac1{e^{\ln x}}=\frac1x\) ; \((\arcsin x)'=\frac1{\cos(\arcsin x)}=\frac1{\sqrt{1-x^2}}\).</li>
+    <li>\((\sin(x^2))'=2x\cos(x^2)\) ; \((e^{3x})'=3e^{3x}\) ; \((\ln u)'=\frac{u'}u\).</li>
+  </ul></div>
+</div>
+
+<div class="topic"><h3 id="c5-4"><span class="sn">5.4</span>Tableau récapitulatif</h3>
+  <div class="tableau"><table>
+    <tr><th>\(f(x)\)</th><th>\(f'(x)\)</th><th>\(f(x)\)</th><th>\(f'(x)\)</th></tr>
+    <tr><td>\(x^a\)</td><td>\(ax^{a-1}\)</td><td>\(\tan x\)</td><td>\(\frac1{\cos^2x}=1+\tan^2x\)</td></tr>
+    <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\cot x\)</td><td>\(-\frac1{\sin^2x}\)</td></tr>
+    <tr><td>\(a^x\)</td><td>\(a^x\ln a\)</td><td>\(\arcsin x\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td></tr>
+    <tr><td>\(\ln|x|\)</td><td>\(\frac1x\)</td><td>\(\arccos x\)</td><td>\(-\frac1{\sqrt{1-x^2}}\)</td></tr>
+    <tr><td>\(\log_a x\)</td><td>\(\frac1{x\ln a}\)</td><td>\(\arctan x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+    <tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\operatorname{sh}x\)</td><td>\(\operatorname{ch}x\)</td></tr>
+    <tr><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\operatorname{ch}x\)</td><td>\(\operatorname{sh}x\)</td></tr>
+  </table></div>
+</div>
+
+<div class="topic"><h3 id="c5-5"><span class="sn">5.5</span>Dérivées et comportement des fonctions</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Croissance</span><p>Sur un intervalle : \(f'&gt;0\Rightarrow f\) strictement croissante ; \(f'&lt;0\Rightarrow\) strictement décroissante ; \(f'=0\Rightarrow\) constante.</p></div>
+  <div class="encadre definition"><span class="encadre-titre">Extrema</span><p>\(f(c)\) est un maximum (minimum) <b>local</b> si \(f(c)\ge f(x)\) (\(\le\)) pour \(x\) proche de \(c\) ; <b>global</b> si pour tout \(x\) du domaine. Un <b>point critique</b> est un point où \(f'(c)=0\) ou où \(f\) n'est pas dérivable.</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Extrema et dérivées</span><p>Si \(f\) est dérivable en un extremum local \(c\) (intérieur), alors \(f'(c)=0\). La <b>réciproque est fausse</b> : \(x^3\) en 0. Test : \(f'\) change de signe (− → + : minimum ; + → − : maximum). Les points non dérivables peuvent aussi être des extrema (\(|x|\) en 0).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Concavité</span><p>\(f''&gt;0\) : <b>convexe</b> (« cuvette », la pente augmente) ; \(f''&lt;0\) : <b>concave</b> (« cloche »). Un point où \(f''\) change de signe est un <b>point d'inflexion</b>.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\(f(x)=x^2-2x\), \(f'(x)=2x-2\) : négative pour \(x&lt;1\), nulle en 1, positive après → minimum en \(x=1\), \(f(1)=-1\). \(f''=2&gt;0\) : convexe.</p></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c5" data-n="4"></div>
+<div data-exercices data-pages="16-24"></div>
+</section>
+
+<section class="chapitre" id="c6">
+<h2>Primitives (calcul intégral)</h2>
+<p class="chapitre-sous-titre">Primitives immédiates, fonctions hyperboliques, linéarité, changement de variable, intégration par parties, fractions simples.</p>
+<div class="topic"><h3 id="c6-0"><span class="sn">6.0</span>Définition et introduction</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>\(F\) est une <b>primitive</b> de \(f\) sur \(I\) si \(F'=f\). Notation : \(\int f(x)\,dx=F(x)+C\).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Unicité à une constante près</span><p>Sur un <b>intervalle</b>, deux primitives de \(f\) diffèrent d'une constante. Chercher \(F\) = résoudre l'équation différentielle \(F'=f\) ; une condition initiale (\(F(x_0)=y_0\)) fixe \(C\).</p></div>
+  <div class="encadre attention"><span class="encadre-titre">L'intégration, c'est compliqué</span><p>Dériver est mécanique ; primitiver non : \(e^{-x^2}\) a une primitive mais elle ne s'exprime pas avec les fonctions élémentaires. <b>Toujours vérifier en dérivant</b> le résultat !</p></div>
+</div>
+
+<div class="topic"><h3 id="c6-1"><span class="sn">6.1</span>Intégration immédiate</h3>
+  <div class="tableau"><table>
+    <tr><th>\(f(x)\)</th><th>\(\int f\,dx\)</th><th>\(f(x)\)</th><th>\(\int f\,dx\)</th></tr>
+    <tr><td>\(x^a\ (a\neq-1)\)</td><td>\(\frac{x^{a+1}}{a+1}\)</td><td>\(\frac1{\cos^2x}\)</td><td>\(\tan x\)</td></tr>
+    <tr><td>\(\frac1x\)</td><td>\(\ln|x|\)</td><td>\(\frac1{\sin^2x}\)</td><td>\(-\cot x\)</td></tr>
+    <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td><td>\(\arcsin x\)</td></tr>
+    <tr><td>\(a^x\)</td><td>\(\frac{a^x}{\ln a}\)</td><td>\(\frac1{1+x^2}\)</td><td>\(\arctan x\)</td></tr>
+    <tr><td>\(\sin x\)</td><td>\(-\cos x\)</td><td>\(\frac1{\sqrt{x^2+1}}\)</td><td>\(\operatorname{argsh}x\)</td></tr>
+    <tr><td>\(\cos x\)</td><td>\(\sin x\)</td><td>\(\frac1{\sqrt{x^2-1}}\ (x&gt;1)\)</td><td>\(\operatorname{argch}x\)</td></tr>
+    <tr><td>\(\operatorname{ch}x\)</td><td>\(\operatorname{sh}x\)</td><td>\(\operatorname{sh}x\)</td><td>\(\operatorname{ch}x\)</td></tr>
+  </table></div>
+  <div class="encadre definition"><span class="encadre-titre">Sinus et cosinus hyperboliques</span>
+    \[\operatorname{sh}x=\frac{e^x-e^{-x}}2\qquad\operatorname{ch}x=\frac{e^x+e^{-x}}2\]
+    <ul>
+      <li>\(\operatorname{ch}^2x-\operatorname{sh}^2x=1\) ; \(\operatorname{ch}\) paire, \(\operatorname{sh}\) impaire ; \((\operatorname{sh})'=\operatorname{ch}\), \((\operatorname{ch})'=\operatorname{sh}\).</li>
+      <li>Réciproques : \(\operatorname{argsh}x=\ln(x+\sqrt{x^2+1})\) ; \(\operatorname{argch}x=\ln(x+\sqrt{x^2-1})\) (\(x\ge1\)), de dérivées \(\frac1{\sqrt{x^2+1}}\) et \(\frac1{\sqrt{x^2-1}}\).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic"><h3 id="c6-2"><span class="sn">6.2</span>Intégration et opérations</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Linéarité</span>\[\int(\lambda f+\mu g)\,dx=\lambda\int f\,dx+\mu\int g\,dx\]<p>Ex. \(\int(3x^2+2)\,dx=x^3+2x+C\). <b>Attention :</b> pas de règle simple pour \(\int fg\) ou \(\int\frac fg\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c6-3"><span class="sn">6.3</span>Intégration par changement de variable</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Formule</span>\[\int f(g(x))\,g'(x)\,dx=F(g(x))+C\quad\text{où }F'=f\]
+  <p><b>Moyen mnémotechnique :</b> poser \(u=g(x)\), donc \(du=g'(x)\,dx\), intégrer en \(u\), puis revenir à \(x\). Ne jamais laisser un mélange de \(x\) et de \(u\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li>\(\int2x\cos(x^2)\,dx\) : \(u=x^2\) → \(\int\cos u\,du=\sin(x^2)+C\).</li>
+    <li>\(\int\frac{f'}f=\ln|f|+C\), d'où \(\int\tan x\,dx=-\ln|\cos x|+C\).</li>
+    <li>\(\int\sin x\cos x\,dx\) : \(u=\sin x\) → \(\frac{\sin^2x}2+C\).</li>
+    <li>\(\int\frac{dx}{(x+1)^3}\) : \(t=x+1\) → \(-\frac{1}{2(x+1)^2}+C\).</li>
+  </ul></div>
+</div>
+
+<div class="topic"><h3 id="c6-4"><span class="sn">6.4</span>Intégration par parties</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Formule</span>\[\int u\,v'\,dx=uv-\int u'\,v\,dx\]<p>(vient de \((uv)'=u'v+uv'\)). Choisir pour \(u\) ce qui <b>se simplifie en dérivant</b> (polynôme, \(\ln\), arctan…) et pour \(v'\) ce qu'on sait intégrer.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li>\(\int xe^x\,dx\) : \(u=x\), \(v'=e^x\) → \(xe^x-\int e^x=(x-1)e^x+C\).</li>
+    <li>\(\int\ln x\,dx\) : \(u=\ln x\), \(v'=1\) → \(x\ln x-x+C\).</li>
+    <li>\(\int x\sin x\,dx=-x\cos x+\sin x+C\).</li>
+    <li>Parfois deux fois de suite (\(\int x^2e^x\)) ou on retombe sur l'intégrale de départ (\(\int e^x\sin x\)) → on résout l'équation.</li>
+  </ul></div>
+</div>
+
+<div class="topic"><h3 id="c6-5"><span class="sn">6.5</span>Décomposition en fractions simples</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Une <b>fraction simple</b> a pour dénominateur une puissance d'un polynôme irréductible et un numérateur de degré strictement inférieur à celui de ce polynôme :</p>
+  \[\frac{A}{(Bx+C)^k}\qquad\text{ou}\qquad\frac{Ax+B}{(Cx^2+Dx+E)^k}\ \ (D^2-4CE&lt;0)\]</div>
+  <div class="encadre astuce"><span class="encadre-titre">Méthode</span><ol style="margin:4px 0;padding-left:20px">
+    <li>Si \(\deg P\ge\deg Q\) : <b>division euclidienne</b> \(\frac PQ=\text{polynôme}+\frac RQ\).</li>
+    <li>Factoriser \(Q\) en irréductibles.</li>
+    <li>Écrire \(\frac RQ\) comme somme de fractions simples à coefficients inconnus (un terme par puissance de chaque facteur), réduire au même dénominateur, identifier → système.</li>
+    <li>Intégrer chaque morceau : \(\int\frac{dx}{x-a}=\ln|x-a|\) ; \(\int\frac{dx}{(x-a)^k}=\frac{(x-a)^{1-k}}{1-k}\) ; pour \(x^2+px+q\) irréductible : compléter le carré \((x+d)^2+e\) puis \(\arctan\) (et \(\ln\) pour la partie « dérivée du dénominateur »).</li>
+  </ol></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li>\(\frac1{x^2-1}=\frac{1/2}{x-1}-\frac{1/2}{x+1}\Rightarrow\int\frac{dx}{x^2-1}=\frac12\ln\left|\frac{x-1}{x+1}\right|+C\).</li>
+    <li>\(\int\frac{dx}{x^2+4x+5}=\int\frac{dx}{(x+2)^2+1}=\arctan(x+2)+C\).</li>
+  </ul></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · La démarche</span><ul>
+    <li><b>1.</b> L'intégrande est-elle la dérivée d'une fonction connue ? → immédiate (I).</li>
+    <li><b>2.</b> Fonction composée × dérivée de l'intérieur, ou une fonction et sa dérivée ? → <b>substitution</b> (S).</li>
+    <li><b>3.</b> Produit de deux fonctions de « natures différentes » (polynôme × exp/trig, ln, arctan) ? → <b>par parties</b> (P).</li>
+    <li><b>4.</b> Fraction rationnelle : 1er cas — dénominateur irréductible de degré 2 : \(\frac{1}{(x+d)^2+e}\) → \(\frac1{\sqrt e}\arctan\frac{x+d}{\sqrt e}\) ; 2e cas — \(\deg P&lt;\deg Q\) et \(Q\) factorisable : fractions simples ; 3e cas — \(\deg P\ge\deg Q\) : division euclidienne d'abord.</li>
+    <li>En cas d'écueil : essai-erreur… et <b>toujours dériver la réponse</b> pour vérifier.</li>
+  </ul></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c6" data-n="4"></div>
+<div data-exercices data-pages="25-27"></div>
+</section>
+
+<section class="chapitre" id="c7">
+<h2>Nombres complexes</h2>
+<p class="chapitre-sous-titre">Forme algébrique, opérations, conjugué, module, forme polaire et formule d'Euler, racines n-ièmes, équations polynomiales.</p>
+<div class="topic"><h3 id="c7-1"><span class="sn">7.1</span>Motivation et définition</h3>
+  <p>\(x^2+1=0\) n'a pas de solution réelle : on introduit \(i\) avec \(\boxed{i^2=-1}\).</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>\(\mathbb C=\{a+bi\mid a,b\in\mathbb R\}\) (forme algébrique, unique). \(\mathrm{Re}(z)=a\), \(\mathrm{Im}(z)=b\). Plan complexe : \(z=a+bi\) ↔ point \((a,b)\). \(a+bi=c+di\iff a=c\) et \(b=d\).</p></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Puissances de i</span><p>\(i^0=1,\ i^1=i,\ i^2=-1,\ i^3=-i,\ i^4=1\), puis ça recommence : \(i^n\) dépend du reste de \(n\) modulo 4. Ex. \(i^{2026}=i^2=-1\). Un réel non nul × \(i\) = <b>imaginaire pur</b>.</p></div>
+</div>
+
+<div class="topic"><h3 id="c7-2"><span class="sn">7.2</span>Somme et produit</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Règles</span>
+  \[(a+bi)+(c+di)=(a+c)+(b+d)i\qquad(a+bi)(c+di)=(ac-bd)+(ad+bc)i\]
+  <p>La somme est commutative, associative, de neutre 0 ; elle s'interprète comme une somme de vecteurs. Le produit prolonge le produit réel.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\((2+i)(3+2i)=6+4i+3i+2i^2=4+7i\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c7-3"><span class="sn">7.3</span>Conjugué, module, inverse</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span><p>\(\bar z=a-bi\) (symétrie par rapport à l'axe réel) ; \(|z|=\sqrt{a^2+b^2}\) (distance à l'origine).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés</span><ul>
+    <li>\(\overline{z+w}=\bar z+\bar w\), \(\overline{zw}=\bar z\,\bar w\), \(\bar{\bar z}=z\).</li>
+    <li>\(z+\bar z=2\,\mathrm{Re}(z)\), \(z-\bar z=2i\,\mathrm{Im}(z)\), \(z\bar z=|z|^2\).</li>
+    <li>\(|zw|=|z||w|\), \(|\bar z|=|z|\), \(|z+w|\le|z|+|w|\).</li>
+    <li><b>Inverse :</b> \(\frac1z=\frac{\bar z}{|z|^2}\) (\(z\neq0\)). Pour diviser : multiplier haut et bas par le conjugué du dénominateur.</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>\(\frac1i=-i\) ; \(\frac1{1+i}=\frac{1-i}2\) ; \(|3+4i|=5\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c7-4"><span class="sn">7.4</span>Forme polaire (trigonométrique)</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>L'<b>argument</b> \(\arg z\) est l'angle polaire du point \(z\). Avec \(\rho=|z|\) et \(\theta=\arg z\) :</p>
+  \[z=\rho(\cos\theta+i\sin\theta)=\rho\,e^{i\theta}\qquad\text{(Euler : }e^{i\theta}=\cos\theta+i\sin\theta)\]
+  <p>Ex. \(\arg i=\frac\pi2\), \(\arg(-1)=\pi\), \(1+i=\sqrt2e^{i\pi/4}\), \(e^{i\pi}=-1\).</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés</span>
+  \[\rho e^{i\alpha}\cdot\sigma e^{i\beta}=\rho\sigma\,e^{i(\alpha+\beta)}\qquad\frac{\rho e^{i\alpha}}{\sigma e^{i\beta}}=\frac\rho\sigma e^{i(\alpha-\beta)}\qquad(\rho e^{i\theta})^n=\rho^ne^{in\theta}\ \text{(De Moivre)}\]
+  <p>Multiplier = <b>multiplier les modules et additionner les arguments</b> (rotation + homothétie). \(\overline{\rho e^{i\theta}}=\rho e^{-i\theta}\).</p></div>
+  <div class="encadre renforcement"><span class="encadre-titre">Renforcement · Forme trigonométrique</span><ul>
+    <li>Passer de \(a+bi\) à la forme polaire : \(\rho=\sqrt{a^2+b^2}\), puis \(\cos\theta=\frac a\rho\), \(\sin\theta=\frac b\rho\) (vérifier le quadrant !).</li>
+    <li>Deux complexes sont égaux ⇔ même module et arguments égaux à \(2k\pi\) près.</li>
+    <li>Conjugués : même module, arguments opposés. Inverse : \(\frac1{\rho e^{i\theta}}=\frac1\rho e^{-i\theta}\).</li>
+    <li>Ex. \((1+i)^8=(\sqrt2)^8e^{2i\pi}=16\).</li>
+  </ul></div>
+</div>
+
+<div class="topic"><h3 id="c7-5"><span class="sn">7.5</span>Racines n-ièmes</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition</span><p>Si \(z=\rho e^{i\theta}\neq0\), ses racines \(n\)-ièmes (les \(w\) tels que \(w^n=z\)) sont les <b>\(n\) nombres distincts</b></p>
+  \[w_k=\sqrt[n]\rho\;e^{i\frac{\theta+2k\pi}{n}},\qquad k=0,1,\dots,n-1\]
+  <p>Ils forment un <b>polygone régulier à \(n\) côtés</b> centré en 0 (rayon \(\sqrt[n]\rho\)).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>Racines 4es de 1 : \(1,i,-1,-i\). Racines cubiques de 1 : \(1,e^{2i\pi/3},e^{4i\pi/3}\). Racines carrées de \(i=e^{i\pi/2}\) : \(\pm e^{i\pi/4}=\pm\frac{\sqrt2}2(1+i)\).</p></div>
+</div>
+
+<div class="topic"><h3 id="c7-6"><span class="sn">7.6</span>Équations polynomiales</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Résultats</span><ul>
+    <li>Degré 1 : \(az+b=0\Rightarrow z=-\frac ba\).</li>
+    <li>Degré 2 (coefficients réels), \(\Delta&lt;0\) : \(z=\frac{-b\pm i\sqrt{-\Delta}}{2a}\). Ex. \(z^2-2z+5=0\Rightarrow z=1\pm2i\).</li>
+    <li>Degré supérieur : tout polynôme de degré \(n\) a exactement \(n\) racines complexes (comptées avec multiplicité) — théorème fondamental de l'algèbre. Coefficients réels ⇒ les racines non réelles vont par paires conjuguées.</li>
+  </ul></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="c7" data-n="4"></div>
+<div data-exercices data-pages="28-29"></div>
+</section>
+
+<section class="chapitre" id="cR">
+<h2>Matière du renforcement hors chapitres</h2>
+<p class="chapitre-sous-titre">Ce qui, dans les notes de renforcement (M. Leonora), ne correspond pas directement à un chapitre du cours. Le reste (logarithmes/exponentielles, vecteurs, fonctions, calcul intégral, complexes) a été intégré dans les chapitres correspondants (encadrés violets).</p>
+<div class="topic"><h3 id="cR-1"><span class="sn">R.1</span>Étude complète de fonction</h3>
+  <p>Sans graphe, on analyse la fonction pour en déduire son allure. Les étapes :</p>
+  <div class="encadre astuce"><span class="encadre-titre">Check-list</span><ol style="margin:4px 0;padding-left:20px">
+    <li><b>Domaine</b> : où la fonction est-elle calculable ? (conditions d'existence)</li>
+    <li><b>Parité / périodicité</b> : pour réduire l'étude.</li>
+    <li><b>Intersections</b> avec les axes : \(f(0)\) et racines de \(f(x)=0\) ; <b>signe</b> de \(f\).</li>
+    <li><b>Dérivée première</b> : tableau de signes de \(f'\) → croissance/décroissance, <b>extrema</b>.</li>
+    <li><b>Dérivée seconde</b> : signe de \(f''\) → concavité, <b>points d'inflexion</b>.</li>
+    <li><b>Image</b> et tableau récapitulatif, puis tracé du graphe.</li>
+  </ol></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\(f(x)=2x^2+x\) : domaine \(\mathbb R\) ; racines \(0\) et \(-\frac12\) ; \(f'(x)=4x+1\) : − pour \(x&lt;-\frac14\), + après → <b>minimum</b> en \(x=-\frac14\), \(f(-\frac14)=-\frac18\) ; \(f''=4&gt;0\) : convexe partout ; image \([-\frac18,+\infty[\).</p>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>\(x\)</th><th>\(-\infty\)</th><th></th><th>\(-\frac14\)</th><th></th><th>\(+\infty\)</th></tr>
+    <tr><td>\(f'(x)\)</td><td></td><td>−</td><td>0</td><td>+</td><td></td></tr>
+    <tr><td>\(f(x)\)</td><td></td><td>↘</td><td>min \(-\frac18\)</td><td>↗</td><td></td></tr>
+  </table></div></div>
+</div>
+
+<div class="topic"><h3 id="cR-2"><span class="sn">R.2</span>Modélisation exponentielle</h3>
+  <div class="encadre definition"><span class="encadre-titre">Idée</span><p>Les fonctions <b>exponentielles</b> \(x\mapsto a^x\) (la variable est en exposant) ≠ fonctions <b>puissances</b> \(x\mapsto x^a\). « La » fonction exponentielle est \(e^x\).</p>
+  <p>Modèle \(f(x)=k\cdot a^x\) : quand \(x\) augmente de 1, \(f\) est multipliée par le <b>facteur multiplicatif</b> \(a\). \(a&gt;1\) : croissance de \((a-1)\cdot100\,\%\) ; \(0&lt;a&lt;1\) : décroissance de \((1-a)\cdot100\,\%\). Valeur de départ \(f(0)=k\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><p>Culture de bactéries qui double chaque heure : \(N(t)=N_0\cdot2^t\). Médicament éliminé à 20 %/h : \(Q(t)=Q_0\cdot0{,}8^t\). Placement à 5 % : \(C(t)=C_0\cdot1{,}05^t\).</p></div>
+</div>
+
+<div class="topic"><h3 id="cR-3"><span class="sn">R.3</span>Interprétation de l'intégrale</h3>
+  <div class="encadre definition"><span class="encadre-titre">Aire et accumulation</span><p>Si \(f\ge0\) sur \([a,b]\) et \(F\) est une primitive : \(\int_a^bf(x)\,dx=F(b)-F(a)\) = <b>aire</b> sous la courbe entre \(a\) et \(b\). Physiquement, c'est une <b>accumulation</b> (ex. intégrer une vitesse donne une distance).</p></div>
+</div>
+
+<div data-mini-quiz data-type="qcm" data-ch="cR" data-n="4"></div>
+</section>
+
+<section class="chapitre quiz" id="qcm">
+<h2>QCM d'entraînement</h2>
+<p class="chapitre-sous-titre">Banque de <b>200 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
+<div data-qcm></div>
+</section>
+
+<footer class="pied-synthese">Synthèse MATH-F-117 · généré à partir de tes supports (slides annotées, syllabus, renforcement, syllabus d'exercices) · 2026–2027</footer>
+</main>
+</body>
+</html>
