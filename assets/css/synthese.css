@@ -353,7 +353,7 @@ svg.schema{display:block;width:100%;height:auto;margin:14px 0}
 .encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement)>.encadre-titre{display:inline;margin-right:.6em;font-size:.7rem}
 .encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement)>.encadre-titre+p{display:inline}
 .encadre.renforcement,.encadre.preuve{border-left-style:dashed}
-.main,.encadre.annotation .main{font-family:var(--font-main);font-size:1.4em;line-height:1.2;color:color-mix(in oklab,var(--k-annotation) 72%,var(--melange))}
+.hand{font-family:var(--font-main);font-size:1.38em;line-height:1.3;color:var(--p-blue-700)} /* notes manuscrites du cours (Caveat, encre bleue) */
 
 /* ---------- 10. Composants propres à certains cours ---------- */
 /* INFO-F102 : bits, cases mémoire, pile, pipeline, tables de vérité */
@@ -393,6 +393,50 @@ h3 .tag{font-family:var(--font-texte);font-size:.68rem;font-weight:650;letter-sp
   padding:10px 14px;white-space:pre;overflow-x:auto;margin:10px 0}
 .stack{display:flex;flex-direction:column-reverse;gap:4px;max-width:360px;margin:10px 0}
 .stack>div{background:var(--c-voile);border:1px solid color-mix(in oklab,var(--c) 40%,var(--bordure));border-radius:6px;padding:4px 10px;font-family:var(--font-mono);font-size:.84rem}
+
+/* MATH-F-114 : notation mathématique en HTML/Unicode (.binom, .frac, indices superposés) */
+.binom{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
+.binom::before,.binom::after{font-size:2.1em;font-weight:200;line-height:1;transform:scaleX(.7)}
+.binom::before{content:"("}.binom::after{content:")"}
+.bi{display:inline-flex;flex-direction:column;text-align:center;font-size:.82em;line-height:1.15}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.2;margin:0 2px}
+.frac>span:last-child{border-top:1.5px solid currentColor}
+.indices{display:inline-flex;flex-direction:column;vertical-align:-.5em;font-size:.72em;line-height:1.05;margin-left:1px}
+.indices sup,.indices sub{font-size:1em;vertical-align:baseline;line-height:1.05}
+.f{font-family:var(--font-mono);background:var(--surface-2);padding:1px 6px;border-radius:5px;font-size:.92em;white-space:nowrap;font-variant-ligatures:none}
+td.f{white-space:normal}
+.big{display:block;text-align:center;font-size:1.15rem;margin:10px 0;font-weight:600;overflow-x:auto}
+.qed{float:right;color:var(--texte-doux)}
+.pill{display:inline-block;padding:1px 9px;border-radius:var(--rayon-pilule);font-size:.8rem;font-weight:650}
+.p-or{background:var(--p-orange-100);color:var(--p-orange-800)}.p-gr{background:var(--p-green-100);color:var(--p-green-800)}
+.p-bl{background:var(--p-blue-100);color:var(--p-blue-800)}.p-vi{background:var(--p-violet-100);color:var(--p-violet-800)}
+.p-rd{background:var(--p-red-100);color:var(--p-red-800)}
+.tableau-centre{border:0}
+.tableau-centre>table.tt{width:auto;margin:0 auto;border:1px solid var(--bordure)}
+.tt{font-family:var(--font-mono)}
+.tt th,.tt td{text-align:center;padding:6px 12px;border:1px solid var(--bordure)}
+.tt th small{font-family:var(--font-texte);font-weight:500;color:var(--texte-doux)}
+.tt td.v{background:var(--p-green-100)!important;color:var(--p-green-800);font-weight:700}
+.tt td.f{background:var(--p-red-100)!important;color:var(--p-red-800);font-family:var(--font-mono);padding:6px 12px;border-radius:0}
+.tt td.hl{outline:3px solid var(--p-red-600);outline-offset:-3px}
+.tt.sm td.c1,.tt.sm th.c1{background:var(--p-amber-200)!important;font-weight:700}
+.tree{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--bordure);border-radius:var(--rayon);padding:8px;margin:12px 0}
+.tree .t{font-family:Inter,system-ui,sans-serif;font-size:15px}
+.tree .b{font-weight:700}.tree .w{fill:var(--p-blanc)}.tree .s{font-size:13px}.tree .xs{font-size:11.5px}
+.tree .f{font-family:"JetBrains Mono",Consolas,monospace;font-size:21px;font-weight:700}
+.pascal{background:var(--surface);border:1px solid var(--bordure);border-radius:var(--rayon);padding:14px;margin:12px 0;overflow-x:auto}
+.prow{display:flex;justify-content:center;gap:6px;margin:4px 0;position:relative}
+.pc{width:42px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--p-orange-100);color:var(--p-orange-800);font-weight:700;font-family:var(--font-mono)}
+.pc.pe{background:var(--p-orange-200)}
+.pn{position:absolute;left:4px;top:8px;font-size:12px;color:var(--texte-doux)}
+.domino{display:flex;gap:6px;align-items:flex-end;margin:10px 0;flex-wrap:wrap}
+.domino span{display:inline-flex;align-items:center;justify-content:center;width:46px;height:64px;border-radius:6px;background:var(--p-indigo-100);
+  color:var(--p-indigo-800);font-weight:700;border:2px solid var(--p-indigo-400);font-size:14px}
+.domino span.first{background:var(--p-indigo-600);color:#fff}
+.domino i{color:var(--p-indigo-400);font-style:normal;font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.keys>div{border-radius:var(--rayon-petit);padding:12px 14px}
+.k-or{background:var(--p-orange-50);border:2px solid var(--p-orange-300)}.k-gr{background:var(--p-green-50);border:2px solid var(--p-green-300)}
 
 /* ENVI-F-1001 : chiffres clés */
 .keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -516,7 +560,7 @@ h3 .tag{font-family:var(--font-texte);font-size:.68rem;font-weight:650;letter-sp
   .toc.ouvert{transform:none;visibility:visible}
   .voile-toc{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.35)}
   .voile-toc[hidden]{display:none}
-  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .grid2,.grid3,.keys{grid-template-columns:minmax(0,1fr)}
   .chapitre-num{font-size:2.8rem}
 }
 @media (max-width:560px){
@@ -540,7 +584,7 @@ h3 .tag{font-family:var(--font-texte);font-size:.68rem;font-weight:650;letter-sp
   .sommaire-impression li{margin:.35em 0}
   .sommaire-impression .subs{color:var(--texte-doux);font-size:.9em}
   .chapitre{break-before:page;margin-top:0}
-  .encadre,table,.tableau,figure,svg,pre,.grid2,.grid3,.card,.bitrow,.mem,.stackdemo,.steps>li{break-inside:avoid}
+  .encadre,table,.tableau,figure,svg,pre,.grid2,.grid3,.card,.bitrow,.mem,.stackdemo,.steps>li,.pascal,.keys,.domino,.trace,.stack,.keynums{break-inside:avoid}
   h2,h3,h4,.chapitre-tete{break-after:avoid}
   pre{white-space:pre-wrap}
   a{color:inherit;text-decoration:none}

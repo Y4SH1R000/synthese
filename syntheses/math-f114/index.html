@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MATH-F-114 · Logique, combinatoire, limites & continuité — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">MATH-F-114 · Synthèse</span>
+<h1>Logique, Combinatoire, Limites &amp; Continuité</h1>
+<p class="lead">Chapitres 1 à 3 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
+</header>
+
+<section class="chapitre" id="c1">
+<h2>Chapitre 1 — Logique et langage des mathématiques</h2>
+<p class="chapitre-sous-titre">Comment on écrit, combine et démontre des affirmations mathématiques.</p>
+<h3 id="c1-1"><span class="sn">1.1</span>Langage des mathématiques</h3>
+
+  <h4>Définitions, axiomes, notations</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition — à quoi ça sert ?</span>
+    Une définition a deux buts : <b>fixer une terminologie</b> et <b>fixer les axiomes</b>. Les <b>axiomes</b> sont des propriétés que les objets sont <i>supposés</i> satisfaire : on les admet vraies sans démonstration.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span>
+    « Un carré est un quadrilatère plan ayant tous ses angles égaux et tous ses côtés de même longueur. » → 2 axiomes : angles tous égaux, côtés tous égaux.<br>
+    Une définition est souvent suivie d'une <b>notation</b> (ex. : le rapport circonférence/diamètre est noté π) et d'<b>exemples</b>.</div>
+  <div class="encadre attention"><span class="encadre-titre">Pourquoi des exemples ?</span>
+    Ils illustrent la théorie et évitent de développer une théorie sans application. Contre-exemple amusant : un <b>« nombre ridicule »</b> = entier avec 0 &lt; |n| &lt; 1. Un tel nombre n'existe pas : c'est une définition <i>vide</i>.</div>
+
+  <h4>Les types d'affirmations vraies</h4>
+  <div class="tableau"><table>
+    <tr><th style="width:24%">Nom</th><th>Rôle</th></tr>
+    <tr><td><span class="pill p-bl">Théorème</span></td><td>Un résultat important.</td></tr>
+    <tr><td><span class="pill p-vi">Lemme</span></td><td>Résultat préliminaire, sert à démontrer un théorème.</td></tr>
+    <tr><td><span class="pill p-gr">Proposition</span></td><td>Résultat vrai, sans le statut de théorème.</td></tr>
+    <tr><td><span class="pill p-or">Propriété</span></td><td>Résultat qui découle (plus ou moins aisément) d'une définition.</td></tr>
+    <tr><td><span class="pill p-rd">Corollaire</span></td><td>Résultat qui découle facilement d'un théorème important.</td></tr>
+  </table></div>
+
+  <h4>Preuves et mode hypothético-déductif</h4>
+  <p>Une <b>preuve</b> = une succession d'affirmations qui découlent les unes des autres par des règles logiques appliquées à des résultats connus. Les règles logiques elles-mêmes sont prises comme axiomes (« 1 + 1 = 2 » n'est pas démontré dans ce cours !). On raisonne en <b>mode hypothético-déductif</b> : on part d'hypothèses admises et on en <i>déduit</i> d'autres affirmations (« <b>sous l'hypothèse</b> que n est divisible par 4, <b>alors</b> n est pair »).</p>
+
+  <div class="grid2">
+    <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — diagonale du carré</span>
+      <span class="hand">ABC est un triangle rectangle en B. Pythagore : AB² + BC² = AC², donc a² + a² = d², donc d = √2 · a.</span></div>
+    <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — carré d'un pair</span>
+      <span class="hand">Soit n pair, i.e. n/2 = k entier. Alors n = 2k, n² = 4k². Or k² est entier, donc n² est divisible par 4.</span></div>
+  </div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="logA" data-ch="c1" data-titre="Mini-quiz 1.1 · Langage"></div>
+
+  <h3 id="c1-2"><span class="sn">1.2</span>Logique formelle</h3>
+
+  <h4>Propositions et prédicats</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition — proposition</span>
+    Une <b>proposition</b> est une assertion qui est <b>soit vraie, soit fausse</b>.</div>
+  <div class="grid2">
+    <div class="encadre attention"><span class="encadre-titre">Pas des propositions</span>« Il est 6 heures » · « l'ULB est une chouette université » · « Tapez cinq ! » · « Pourvu qu'il pleuve » · « J'ai trois frères et une sœur »</div>
+    <div class="encadre propriete"><span class="encadre-titre">Des propositions (vraies ou fausses !)</span>« Tous les chevaux sont de la même couleur » · « La Terre est ronde » · « π est rationnel » · « Un carré a quatre côtés » · « 2423 est pair »</div>
+  </div>
+  <div class="encadre astuce"><span class="encadre-titre">Principe du tiers-exclus</span>
+    Une proposition est vraie <b>ou</b> fausse, il n'y a pas de 3<sup>e</sup> possibilité. (On peut ne pas <i>savoir</i> laquelle, mais c'est l'une ou l'autre.) C'est la base de la preuve par l'absurde.</div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span>
+    Quand un texte écrit « <b>Proposition 3.4.1.</b> blah blah », il est sous-entendu que l'énoncé est <b>vrai</b> (il est suivi d'une preuve).</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — prédicat</span>
+    Assertion qui dépend d'une ou plusieurs variables : <span class="f">p(x)</span> = « x est un réel positif », <span class="f">q(n)</span> = « n est pair », <span class="f">r(x,y)</span> = « x ≤ y ».
+    On doit connaître la valeur de la variable pour décider : p(−1) faux, p(1) vrai ; q(504) vrai ; r(2,1) faux, r(1,2) vrai.</div>
+
+  <h4>Les 5 connecteurs logiques</h4>
+  <div class="tableau"><table>
+    <tr><th>Connecteur</th><th>Notation</th><th>Se lit</th><th>Vrai quand…</th></tr>
+    <tr><td>Conjonction</td><td class="f">p ∧ q</td><td>p <b>et</b> q</td><td>les deux sont vrais</td></tr>
+    <tr><td>Disjonction</td><td class="f">p ∨ q</td><td>p <b>ou</b> q</td><td>au moins un est vrai (<b>ou inclusif</b>)</td></tr>
+    <tr><td>Négation</td><td class="f">¬p</td><td><b>non</b> p</td><td>p est faux</td></tr>
+    <tr><td>Implication</td><td class="f">p ⇒ q</td><td>si p alors q</td><td>sauf si p vrai et q faux</td></tr>
+    <tr><td>Équivalence</td><td class="f">p ⇔ q</td><td>p si et seulement si q</td><td>p et q ont la même valeur</td></tr>
+  </table></div>
+
+  <h4>Table de vérité complète <small style="font-weight:400;color:var(--p-slate-500)">(1 = vrai, 0 = faux)</small></h4>
+  
+<div class="tableau tableau-centre"><table class="tt">
+<thead><tr><th>p</th><th>q</th><th>p ∧ q<br><small>« et »</small></th><th>p ∨ q<br><small>« ou »</small></th><th>p ⇒ q<br><small>implication</small></th><th>p ⇔ q<br><small>équivalence</small></th><th>¬p<br><small>négation</small></th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td class="v">1</td><td class="v">1</td><td class="v">1</td><td class="v">1</td><td class="f">0</td></tr>
+<tr><td>1</td><td>0</td><td class="f">0</td><td class="v">1</td><td class="f hl">0</td><td class="f">0</td><td class="f">0</td></tr>
+<tr><td>0</td><td>1</td><td class="f">0</td><td class="v">1</td><td class="v">1</td><td class="f">0</td><td class="v">1</td></tr>
+<tr><td>0</td><td>0</td><td class="f">0</td><td class="f">0</td><td class="v">1</td><td class="v">1</td><td class="v">1</td></tr>
+</tbody></table></div>
+  <div class="encadre attention"><span class="encadre-titre">Le piège de l'implication</span>
+    p ⇒ q est fausse <b>uniquement</b> dans le cas encadré : <b>p vrai, q faux</b>. Si p est faux, l'implication est toujours vraie. Et l'implication logique <b>n'est pas une causalité</b> : rien n'impose de lien de cause à effet entre p et q.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Vérifie ta table recopiée</span>
+    Dans la table manuscrite du slide 39, la colonne ¬p porte « 1 » sur la ligne p = 1, q = 1 : c'est une erreur de recopie, <b>¬p vaut 0 quand p vaut 1</b> (corrigé ci-dessus).</div>
+
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">Exemples avec p(x) = « x pair », q(x) = « x multiple de 3 »</span>
+      • <span class="f">p ∧ q</span> vrai pour les multiples de 6, et eux seuls.<br>
+      • <span class="f">p ∨ q</span> vrai pour 0, 2, 3, 4, 6… mais faux pour 1 et 5.<br>
+      • <span class="f">p ⇒ q</span> vrai si x est impair <b>ou</b> multiple de 3.</div>
+    <div class="encadre annotation"><span class="encadre-titre">Intuition ensembliste (annotée)</span>
+      <span class="hand">« ou » ↔ réunion A ∪ B, « et » ↔ intersection A ∩ B.</span><br>
+      Le « ou exclusif » (XOR) existe mais est quasi absent des raisonnements mathématiques.</div>
+  </div>
+
+  <h4>Équivalences à connaître par cœur</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — équivalences</span>
+    1. <span class="f">¬(A ∨ B) ⇔ (¬A ∧ ¬B)</span> &nbsp;<span class="pill p-gr">De Morgan</span><br>
+    2. <span class="f">¬(A ∧ B) ⇔ (¬A ∨ ¬B)</span> &nbsp;<span class="pill p-gr">De Morgan</span><br>
+    3. <span class="f">¬(A ⇒ B) ⇔ (A ∧ ¬B)</span><br>
+    4. <span class="f">¬(A ⇔ B) ⇔ ((A ∧ ¬B) ∨ (B ∧ ¬A))</span><br>
+    5. <span class="f">(A ⇒ B) ⇔ (¬B ⇒ ¬A)</span> &nbsp;<span class="pill p-or">contraposée</span><br>
+    6. <span class="f">(A ⇔ B) ⇔ (¬A ⇔ ¬B)</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Ajouté au cours</span>
+    <span class="hand">(A ⇔ B) ⇔ (A ⇒ B ∧ B ⇒ A) &nbsp;·&nbsp; (A ⇒ B) ⇔ (¬A ∨ B) &nbsp;·&nbsp; ¬(A ⇒ B) ⇔ A ∧ ¬B</span></div>
+  <div class="encadre preuve"><span class="encadre-titre"><b>Méthode de preuve : la table de vérité.</b></span> On calcule les deux membres pour les 4 cas possibles ; s'ils ont <b>des colonnes identiques</b>, ils sont équivalents. Exemple pour De Morgan (colonnes jaunes identiques) :
+  
+<div class="tableau tableau-centre"><table class="tt sm">
+<thead><tr><th>A</th><th>B</th><th>A ∨ B</th><th class="c1">¬(A ∨ B)</th><th>¬A</th><th>¬B</th><th class="c1">¬A ∧ ¬B</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>1</td><td class="c1">0</td><td>0</td><td>0</td><td class="c1">0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="c1">0</td><td>0</td><td>1</td><td class="c1">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="c1">0</td><td>1</td><td>0</td><td class="c1">0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="c1">1</td><td>1</td><td>1</td><td class="c1">1</td></tr>
+</tbody></table></div>
+  <span class="qed">□</span><div style="clear:both"></div></div>
+  <div class="encadre attention"><span class="encadre-titre">Ne pas confondre</span>
+    Pour <span class="f">A ⇒ B</span> : la <b>réciproque</b> est B ⇒ A (pas équivalente !) ; la <b>contraposée</b> est ¬B ⇒ ¬A (équivalente). « ¬A ⇒ ¬B » n'est <b>pas</b> la contraposée.</div>
+
+  <h4>Quantificateurs</h4>
+  <div class="grid2">
+    <div class="encadre definition"><span class="encadre-titre">Pour tout ∀</span>
+      <span class="f">∀x ∈ E, p(x)</span> est vraie si p(x) est vraie pour <b>chaque</b> x de E ; fausse s'il existe <b>au moins un</b> x qui la rend fausse.<br><i>Ex. : ∀x ∈ ℝ, x² ≥ 0 est vraie.</i></div>
+    <div class="encadre definition"><span class="encadre-titre">Il existe ∃</span>
+      <span class="f">∃x ∈ E : p(x)</span> est vraie s'il existe <b>au moins une</b> valeur rendant p(x) vraie ; fausse si p(x) est fausse pour <b>toutes</b> les valeurs.<br><i>Ex. : ∃x : x² ≤ 0 vraie (x = 0) ; ∃x ∈ ℝ : x² &lt; 0 fausse.</i></div>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Négation des quantificateurs</span>
+    <span class="big">¬(∀x ∈ E, p(x)) ⇔ ∃x ∈ E : ¬p(x)</span>
+    <span class="big">¬(∃x ∈ E : p(x)) ⇔ ∀x ∈ E, ¬p(x)</span>
+    Avec deux variables (syllabus, Rem. 1.37) : la négation de <span class="f">∀x, ∃y : p(x,y)</span> est <span class="f">∃x : ∀y, ¬p(x,y)</span>.</div>
+  <div class="encadre astuce"><span class="encadre-titre">Astuce</span> Pour nier : on <b>échange ∀ ↔ ∃</b> (de gauche à droite) et on <b>nie le prédicat</b> à la fin.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="logB" data-ch="c1" data-titre="Mini-quiz 1.2 · Logique formelle"></div>
+
+  <h3 id="c1-3"><span class="sn">1.3</span>Types de preuves</h3>
+  <div class="tableau"><table>
+    <tr><th>Méthode</th><th>Idée</th><th>Quand l'utiliser ?</th></tr>
+    <tr><td><span class="pill p-bl">Directe</span></td><td>Hypothèses ⇒ … ⇒ thèse (chaîne d'implications)</td><td>Par défaut</td></tr>
+    <tr><td><span class="pill p-rd">Absurde</span></td><td>On suppose l'énoncé faux et on obtient une contradiction</td><td>Énoncés « il n'existe pas… », « n'a pas de… »</td></tr>
+    <tr><td><span class="pill p-or">Contraposée</span></td><td>Prouver ¬q ⇒ ¬p au lieu de p ⇒ q</td><td>Quand ¬q donne une info plus facile à exploiter</td></tr>
+    <tr><td><span class="pill p-vi">Récurrence</span></td><td>Cas de base + étape inductive</td><td>« pour tout n ∈ ℕ (ou n ≥ n₀) »</td></tr>
+  </table></div>
+
+  <h4>Preuve par l'absurde</h4>
+  <p>Basée sur le <b>tiers-exclus</b> : pour montrer qu'un énoncé est vrai, on montre qu'il ne peut pas être faux.</p>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — 0 n'a pas d'inverse multiplicatif</span>
+    <span class="hand">Définition : x possède un inverse si ∃y tel que xy = 1.<br>
+    Supposons par l'absurde que 0 possède un inverse : ∃y tel que 0·y = 1. Or on sait que 0·y = 0. On en déduit 1 = 0 → contradiction (l'hypothèse initiale est fausse).</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Autre exemple (syllabus)</span> Il n'existe pas de plus petit réel strictement positif : si x en était un, x/2 &gt; 0 serait encore plus petit. Contradiction.</div>
+
+  <h4>Preuve par contraposée</h4>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — si n² est pair, alors n est pair</span>
+    <span class="hand">(n² pair ⇒ n pair) ⇔ (n impair ⇒ n² impair).<br>
+    Supposons n impair : ∃k entier tel que n = 2k+1. Alors n² = (2k+1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, donc n² est impair.<br>
+    Essayer de montrer « ⇒ » directement : n² = 2k… bloque !</span></div>
+  <div class="encadre attention"><span class="encadre-titre">Coquille du syllabus</span> Le syllabus écrit 2(2k² + 2) + 1 : la bonne factorisation est <b>2(2k² + 2k) + 1</b> (comme dans tes notes).</div>
+
+  <h4>Récurrence (induction) faible</h4>
+  <div class="domino"><span class="first">p(0)</span><i>⇒</i><span>p(1)</span><i>⇒</i><span>p(2)</span><i>⇒</i><span>p(3)</span><i>⇒</i><span>…</span></div>
+  <div class="encadre astuce"><span class="encadre-titre">Méthode — rédiger une récurrence</span>
+    <b>0.</b> Écrire clairement le prédicat p(n).<br>
+    <b>1. Cas de base :</b> montrer p(0) (ou p(n₀) si on démarre au rang initial n₀).<br>
+    <b>2. Étape inductive :</b> fixer un N ≥ n₀ <i>quelconque</i>, supposer p(N) vraie (<b>hypothèse de récurrence</b>) et montrer p(N+1).<br>
+    <b>3. Conclusion :</b> p(n) est vraie pour tout n ≥ n₀.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — 1 + 2 + … + n = n(n+1)/2</span>
+    <span class="hand">p(1) : « 1 = 1·2/2 » OK.<br>
+    Soit n ≥ 1, supposons p(n) vraie (hyp.) : 1 + … + n = n(n+1)/2. On veut 1 + … + n + (n+1) = (n+1)(n+2)/2.<br>
+    1 + … + n + (n+1) =<sup>hyp</sup> n(n+1)/2 + (n+1) = (n+1)(n/2 + 1) = (n+1)(n+2)/2. Donc p(n+1) vraie.<br>
+    Donc p(n) est vraie pour tout entier n ≥ 1.</span></div>
+
+  <h4>Récurrence forte</h4>
+  <div class="encadre definition"><span class="encadre-titre">Différence avec la récurrence faible</span>
+    Dans l'étape inductive, on suppose <b>p(0), p(1), …, p(N)</b> toutes vraies pour montrer p(N+1) :
+    <span class="big">(p(0) ∧ p(1) ∧ … ∧ p(N)) ⇒ p(N+1)</span>
+    Plus puissant : utile quand le rang N+1 dépend de rangs <b>plus lointains</b> que N.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — tout n ≥ 2 est premier ou produit de premiers</span>
+    <span class="hand">p(n) : « n est soit premier soit produit de nombres premiers ». p(2) vraie car 2 est premier.<br>
+    Soit n ≥ 2, supposons p(j) vraie ∀ j = 2, …, n. Montrons p(n+1) :<br>
+    • si n+1 est premier, p(n+1) vraie ;<br>
+    • sinon ∃ entiers 2 ≤ k, l ≤ n tels que n+1 = k·l. On sait que p(k) et p(l) sont vraies, donc k·l est produit de nombres premiers.<br>
+    Conclusion : p(n) vraie ∀ n ≥ 2.</span></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="logC" data-ch="c1" data-titre="Mini-quiz 1.3 · Types de preuves"></div>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Chapitre 2 — Combinatoire</h2>
+<p class="chapitre-sous-titre">Compter des configurations d'objets sans tout lister. Base des probabilités, de la complexité et de la sécurité en informatique.</p>
+<div class="encadre attention"><span class="encadre-titre">Note sur les sources</span>
+    Tes slides de combinatoire ne sont annotées que jusqu'au slide 28 environ (tiroirs, bijections, produit cartésien, arrangements). La suite (quotient, binomiaux, somme, binôme) est complétée à partir du <b>syllabus</b> (sections 2.1 à 2.6).</div>
+
+  <h3 id="c2-schema"><span class="sn">★</span>Schéma : l'ordre a-t-il de l'importance ?</h3>
+  <p>La question à se poser <b>en premier</b> devant tout exercice de dénombrement. Puis : peut-on reprendre plusieurs fois le même objet ?</p>
+  
+<svg viewBox="0 0 960 610" class="tree" role="img" aria-label="Schéma : l'ordre a-t-il de l'importance ?">
+ <defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--p-slate-500)"/></marker>
+ </defs>
+ <rect x="330" y="10" width="300" height="50" rx="12" style="fill:var(--p-slate-800)"/>
+ <text x="480" y="33" class="t w b" text-anchor="middle">Je choisis k objets</text>
+ <text x="480" y="51" class="t w s" text-anchor="middle">parmi n objets distincts</text>
+ <line x1="480" y1="60" x2="480" y2="92" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-slate-500)"/>
+ <rect x="300" y="95" width="360" height="56" rx="28" stroke-width="2.5" style="fill:var(--p-amber-100);stroke:var(--p-amber-600)"/>
+ <text x="480" y="129" class="t b" text-anchor="middle" font-size="19" style="fill:var(--p-amber-800)">L'ordre a-t-il de l'importance ?</text>
+ <path d="M380,151 C300,180 240,180 240,205" fill="none" stroke-width="3" marker-end="url(#ar)" style="stroke:var(--p-orange-600)"/>
+ <path d="M580,151 C660,180 720,180 720,205" fill="none" stroke-width="3" marker-end="url(#ar)" style="stroke:var(--p-green-600)"/>
+ <rect x="262" y="160" width="60" height="24" rx="12" style="fill:var(--p-orange-600)"/><text x="292" y="177" class="t w b" text-anchor="middle">OUI</text>
+ <rect x="638" y="160" width="60" height="24" rx="12" style="fill:var(--p-green-600)"/><text x="668" y="177" class="t w b" text-anchor="middle">NON</text>
+ <rect x="110" y="208" width="260" height="46" rx="23" stroke-width="2" style="fill:var(--p-orange-50);stroke:var(--p-orange-600)"/>
+ <text x="240" y="237" class="t b" text-anchor="middle" style="fill:var(--p-orange-800)">Répétition autorisée ?</text>
+ <rect x="590" y="208" width="260" height="46" rx="23" stroke-width="2" style="fill:var(--p-green-50);stroke:var(--p-green-600)"/>
+ <text x="720" y="237" class="t b" text-anchor="middle" style="fill:var(--p-green-800)">Répétition autorisée ?</text>
+ <path d="M170,254 L120,300" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-slate-500)"/>
+ <path d="M310,254 L360,300" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-slate-500)"/>
+ <path d="M650,254 L600,300" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-slate-500)"/>
+ <path d="M790,254 L840,300" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-slate-500)"/>
+ <text x="128" y="276" class="t s b" style="fill:var(--p-slate-600)">oui</text>
+ <text x="340" y="276" class="t s b" style="fill:var(--p-slate-600)">non</text>
+ <text x="598" y="276" class="t s b" style="fill:var(--p-slate-600)">non</text>
+ <text x="822" y="276" class="t s b" style="fill:var(--p-slate-600)">oui</text>
+ <g>
+  <rect x="10" y="303" width="220" height="175" rx="14" stroke-width="2" style="fill:var(--p-red-50);stroke:var(--p-red-600)"/>
+  <text x="120" y="328" class="t b" text-anchor="middle" style="fill:var(--p-red-800)">k-uplets / séquences</text>
+  <text x="120" y="366" class="t f" text-anchor="middle" style="fill:var(--p-red-800)">nᵏ</text>
+  <text x="120" y="394" class="t s" text-anchor="middle" style="fill:var(--p-red-900)">ex. séquences binaires : 2ⁿ</text>
+  <text x="120" y="413" class="t s" text-anchor="middle" style="fill:var(--p-red-900)">code PIN : 10⁴</text>
+  <text x="120" y="432" class="t xs" text-anchor="middle" style="fill:var(--p-red-900)">(produit cartésien Xᵏ)</text>
+ </g>
+ <g>
+  <rect x="250" y="303" width="220" height="175" rx="14" stroke-width="2" style="fill:var(--p-orange-50);stroke:var(--p-orange-600)"/>
+  <text x="360" y="328" class="t b" text-anchor="middle" style="fill:var(--p-orange-800)">Arrangements</text>
+  <text x="360" y="366" class="t f" text-anchor="middle" style="fill:var(--p-orange-800)">n! / (n−k)!</text>
+  <text x="360" y="394" class="t s" text-anchor="middle" style="fill:var(--p-orange-900)">= n(n−1)…(n−k+1)</text>
+  <text x="360" y="413" class="t s" text-anchor="middle" style="fill:var(--p-orange-900)">ex. Prés/Trés/Secr : 4·3·2 = 24</text>
+  <text x="360" y="432" class="t xs" text-anchor="middle" style="fill:var(--p-orange-900)">(règle généralisée du produit)</text>
+ </g>
+ <g>
+  <rect x="490" y="303" width="220" height="175" rx="14" stroke-width="2" style="fill:var(--p-green-50);stroke:var(--p-green-600)"/>
+  <text x="600" y="328" class="t b" text-anchor="middle" style="fill:var(--p-green-800)">Combinaisons</text>
+  <text x="600" y="366" class="t f" text-anchor="middle" style="fill:var(--p-green-800)">n! / ((n−k)! k!)</text>
+  <text x="600" y="394" class="t s" text-anchor="middle" style="fill:var(--p-green-900)">« k parmi n »</text>
+  <text x="600" y="413" class="t s" text-anchor="middle" style="fill:var(--p-green-900)">ex. 3 amis parmi 10 : 120</text>
+  <text x="600" y="432" class="t xs" text-anchor="middle" style="fill:var(--p-green-900)">(sous-ensembles, règle du quotient)</text>
+ </g>
+ <g>
+  <rect x="730" y="303" width="220" height="175" rx="14" stroke-width="2" stroke-dasharray="6 4" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+  <text x="840" y="328" class="t b" text-anchor="middle" style="fill:var(--p-slate-700)">Combinaisons avec</text>
+  <text x="840" y="346" class="t b" text-anchor="middle" style="fill:var(--p-slate-700)">répétition</text>
+  <text x="840" y="380" class="t f" text-anchor="middle" style="fill:var(--p-slate-700)">C(n+k−1, k)</text>
+  <text x="840" y="408" class="t s" text-anchor="middle" style="fill:var(--p-slate-600)">ex. 3 boules, glaces</text>
+  <text x="840" y="427" class="t xs" text-anchor="middle" style="fill:var(--p-slate-500)">⚠ hors syllabus — pour info</text>
+ </g>
+ <line x1="25" y1="447" x2="215" y2="447" style="stroke:var(--p-red-200)"/><text x="120" y="468" class="t" text-anchor="middle" font-size="14" style="fill:var(--p-red-800)"><tspan font-weight="700">Notation : </tspan><tspan font-family="JetBrains Mono" font-weight="700" font-size="18">nᵏ</tspan></text>
+ <line x1="265" y1="447" x2="455" y2="447" style="stroke:var(--p-orange-200)"/><text x="360" y="468" class="t" text-anchor="middle" font-size="14" style="fill:var(--p-orange-800)"><tspan font-weight="700">Notation : </tspan><tspan font-family="JetBrains Mono" font-weight="700" font-size="18">A</tspan><tspan font-size="12" dy="-8" font-weight="700">k</tspan><tspan font-size="12" dy="13" dx="-7" font-weight="700">n</tspan></text>
+ <line x1="505" y1="447" x2="695" y2="447" style="stroke:var(--p-green-200)"/><text x="600" y="468" class="t" text-anchor="middle" font-size="14" style="fill:var(--p-green-800)"><tspan font-weight="700">Notation : </tspan><tspan font-family="JetBrains Mono" font-weight="700" font-size="18">C</tspan><tspan font-size="12" dy="-8" font-weight="700">k</tspan><tspan font-size="12" dy="13" dx="-7" font-weight="700">n</tspan></text>
+ <line x1="745" y1="447" x2="935" y2="447" style="stroke:var(--p-slate-300)"/><text x="840" y="468" class="t" text-anchor="middle" font-size="14" style="fill:var(--p-slate-700)"><tspan font-weight="700">Notation : </tspan><tspan font-family="JetBrains Mono" font-weight="700" font-size="18">K</tspan><tspan font-size="12" dy="-8" font-weight="700">k</tspan><tspan font-size="12" dy="13" dx="-7" font-weight="700">n</tspan><tspan dy="-5" font-size="11"> (rare)</tspan></text>
+ <path d="M360,478 L360,510" stroke-width="2" marker-end="url(#ar)" style="stroke:var(--p-orange-600)"/>
+ <rect x="200" y="513" width="320" height="72" rx="12" stroke-width="1.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-600)"/>
+ <text x="360" y="535" class="t b s" text-anchor="middle" style="fill:var(--p-orange-800)">Cas k = n → Permutations : Pₙ = n!</text>
+ <text x="360" y="555" class="t s" text-anchor="middle" style="fill:var(--p-orange-900)">trier une liste de n éléments</text>
+ <text x="360" y="575" class="t s" text-anchor="middle" style="fill:var(--p-orange-900)">table ronde (rotations égales) : n!/n = (n−1)!</text>
+ <text x="480" y="362" class="t b xs" text-anchor="middle" style="fill:var(--p-violet-600)">÷k!</text>
+ <path d="M470,373 C480,373 480,373 490,373" stroke-width="2.5" marker-end="url(#ar)" style="stroke:var(--p-violet-600)"/>
+ <rect x="545" y="513" width="320" height="72" rx="12" stroke-width="1.5" style="fill:var(--p-violet-100);stroke:var(--p-violet-600)"/>
+ <text x="705" y="535" class="t b s" text-anchor="middle" style="fill:var(--p-violet-800)">Lien arrangements → combinaisons</text>
+ <text x="705" y="555" class="t s" text-anchor="middle" style="fill:var(--p-violet-900)">on divise par k! (les k! ordres d'un même</text>
+ <text x="705" y="575" class="t s" text-anchor="middle" style="fill:var(--p-violet-900)">sous-ensemble donnent le même groupe)</text>
+</svg>
+
+  <div class="encadre astuce"><span class="encadre-titre">Comment on écrit les notations</span>
+    <div class="tableau"><table style="margin:6px 0">
+      <tr><th>Notion</th><th>Notation</th><th>Se lit</th><th>Formule</th></tr>
+      <tr><td><span class="pill p-or">Arrangement</span></td><td style="font-size:20px"><b>A<span class="indices"><sup>k</sup><sub>n</sub></span></b></td><td>« A, n, k »</td><td><span class="frac"><span>n!</span><span>(n−k)!</span></span></td></tr>
+      <tr><td><span class="pill p-gr">Combinaison</span></td><td style="font-size:20px"><b>C<span class="indices"><sup>k</sup><sub>n</sub></span></b> = <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span></td><td>« k parmi n »</td><td><span class="frac"><span>n!</span><span>(n−k)! k!</span></span></td></tr>
+      <tr><td><span class="pill p-or">Permutation</span></td><td style="font-size:20px"><b>P<sub>n</sub></b> = n!</td><td>« factorielle n »</td><td>n · (n−1) · … · 1</td></tr>
+    </table></div>
+    <b>Règle à retenir :</b> dans A<span class="indices"><sup>k</sup><sub>n</sub></span> et C<span class="indices"><sup>k</sup><sub>n</sub></span>, <b>n (le total) est en bas</b> (indice) et <b>k (ce qu'on choisit) est en haut</b> (exposant). Exemple : choisir 3 amis parmi 10 → C<span class="indices"><sup>3</sup><sub>10</sub></span> = 120 ; élire 3 rôles parmi 4 → A<span class="indices"><sup>3</sup><sub>4</sub></span> = 24.</div>
+  <div class="encadre attention"><span class="encadre-titre">Piège : les deux écritures s'inversent !</span>
+    Avec la notation de ton cours <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span>, <b>n est en HAUT</b> et k en bas. Avec C<span class="indices"><sup>k</sup><sub>n</sub></span>, <b>n est en BAS</b> et k en haut. Même nombre : C<span class="indices"><sup>3</sup><sub>10</sub></span> = <span class="binom"><span class="bi"><span>10</span><span>3</span></span></span> = 120. Astuce : le total n est toujours « le plus gros » nombre. Ton syllabus utilise uniquement <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> ; la notation C<span class="indices"><sup>k</sup><sub>n</sub></span> est celle qu'on voit souvent en secondaire en Belgique et en France.</div>
+  <div class="keys">
+    <div class="k-or"><b style="color:var(--p-orange-800)">L'ordre COMPTE</b> si échanger deux éléments donne un résultat différent :<br>
+      classement, podium, rôles distincts (Prés./Trés./Secr.), mot ou code, liste triée, places numérotées.</div>
+    <div class="k-gr"><b style="color:var(--p-green-800)">L'ordre NE COMPTE PAS</b> si on forme un simple groupe :<br>
+      équipe, comité sans rôles, sous-ensemble, amis dans la voiture, livres dans la valise, main de cartes.</div>
+  </div>
+  <div class="tableau"><table>
+    <tr><th></th><th style="background:var(--p-red-100)">Avec répétition</th><th style="background:var(--p-orange-100)">Sans répétition</th></tr>
+    <tr><th style="background:var(--p-orange-100)">Ordre important</th><td><b>nᵏ</b><br><small>k-uplets de Xᵏ</small></td><td><b><span class="frac"><span>n!</span><span>(n−k)!</span></span></b> (arrangements)<br><small>k = n : n! (permutations)</small></td></tr>
+    <tr><th style="background:var(--p-green-100)">Ordre sans importance</th><td><b><span class="binom"><span class="bi"><span>n+k−1</span><span>k</span></span></span></b><br><small>hors syllabus</small></td><td><b><span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> = <span class="frac"><span>n!</span><span>(n−k)! k!</span></span></b> (combinaisons)</td></tr>
+  </table></div>
+
+  <h3 id="c2-1"><span class="sn">2.1</span>Le principe des tiroirs</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Principe des tiroirs</span>
+    Si on range <b>m</b> chaussettes dans <b>n</b> tiroirs et <b>m &gt; n</b>, alors il existe un tiroir qui contient <b>au moins deux</b> chaussettes.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — deux Bruxellois ont le même nombre de cheveux</span>
+    <span class="hand">En moyenne un humain a moins de 200 000 cheveux ; Bruxelles a plus d'un million d'habitants. On considère n = 200 000 tiroirs (numérotés 0, 1, …, 199 999) et on range les m = 1 000 000 Bruxellois dans ces tiroirs (équivaut à spécifier le nombre de cheveux de chaque Bruxellois). m &gt; n ⇒ deux Bruxellois dans le même tiroir.</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple (syllabus, Q 1.38)</span> 3 paires de chaussettes différentes : il faut en prendre <b>4</b> pour être sûr d'avoir deux chaussettes d'une même paire (3 tiroirs, 4 chaussettes).</div>
+
+  <h3 id="c2-2"><span class="sn">2.2</span>Comptage et bijections</h3>
+  <div class="encadre annotation"><span class="encadre-titre">Rappel annoté — fonction</span>
+    <span class="hand">f : A → B est une fonction si ∀x ∈ A, ∃! y = f(x) ∈ B. Ensemble image : f(A) = {f(x) | x ∈ A} ⊂ B.</span></div>
+  <div class="encadre definition"><span class="encadre-titre">Injective · surjective · bijective</span>
+    <b>Injective</b> : f(x₁) = f(x₂) ⇒ x₁ = x₂ → tout élément de B est image d'<b>au plus un</b> élément de A.<br>
+    <b>Surjective</b> : ∀y ∈ B, ∃x ∈ A : f(x) = y → tout élément de B est image d'<b>au moins un</b> élément.<br>
+    <b>Bijective</b> = injective + surjective → <b>exactement un</b>.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition 2.2 — compter une chose pour en compter une autre</span>
+    Si E et F sont finis et s'il existe une bijection E → F, alors <b>#E = #F</b> (#A = nombre d'éléments de A).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (par l'absurde)</span>
+    <span class="hand">Soit f : E → F bijective, supposons #E ≠ #F.<br>
+    • Si #E &gt; #F : principe des tiroirs ⇒ ∃x ≠ y ∈ E tels que f(x) = f(y) ⇒ f non injective.<br>
+    • Si #E &lt; #F : #f(E) ≤ #E &lt; #F ⇒ f(E) ≠ F ⇒ f non surjective.</span> Contradiction dans les deux cas.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple clé — chemins ↔ séquences binaires</span>
+    Aller de A à B dans une grille 2 × 2 (sans détour) : 2 blocs vers le nord et 2 vers l'est. On code un bloc nord par <b>1</b> et un bloc est par <b>0</b>.
+    Bijection : <i>chemins</i> ↔ <i>séquences binaires de longueur 4 avec exactement deux 1</i> : 1100, 1010, 1001, 0110, 0101, 0011 → <b>6 chemins</b> = <span class="binom"><span class="bi"><span>4</span><span>2</span></span></span>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Question posée au cours</span>
+    <span class="hand">Grille de 8 × 4 → dénombrer les séquences binaires de longueur 12 avec quatre « 1 ».</span> Réponse : <span class="binom"><span class="bi"><span>12</span><span>4</span></span></span> = 495 chemins.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="comA" data-ch="c2" data-titre="Mini-quiz 2.1–2.2 · Tiroirs & bijections"></div>
+
+  <h3 id="c2-3"><span class="sn">2.3</span>La règle du produit</h3>
+  <div class="encadre definition"><span class="encadre-titre">Produit cartésien</span>
+    <span class="f">X × Y = {(x, y) | x ∈ X et y ∈ Y}</span> ; plus généralement <span class="f">X₁ × … × Xₙ</span> = ensemble des <b>n-uplets</b> (x₁, …, xₙ), et <span class="f">Xⁿ = X × … × X</span> (n copies).</div>
+  <div class="encadre propriete"><span class="encadre-titre">Règle du produit</span>
+    <span class="big">#(X × Y) = #X · #Y</span>
+    Ex. : 3 pantalons × 5 t-shirts = <b>15 tenues</b>. Conséquence : il y a <b>2ⁿ séquences binaires</b> de longueur n (car {0,1}ⁿ) — ex. n = 3 : 000, 001, …, 111 (8).</div>
+  <div class="encadre propriete"><span class="encadre-titre">Règle généralisée du produit (choix non indépendants)</span>
+    Si un ensemble E de k-uplets (a₁, …, a_k) offre n₁ choix pour a₁, puis n₂ choix pour a₂, …, n_k choix pour a_k, alors <b>#E = n₁ · n₂ · … · n_k</b>.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — Prés., Trés., Secr. parmi 4 personnes (pas de cumul)</span>
+    4 choix pour le président, puis 3 pour le trésorier, puis 2 pour le secrétaire : <b>4 · 3 · 2 = 24</b>. On encode un choix par un triplet, ex. (Aïcha, David, Bertrand).</div>
+
+  <h4>Notation : factorielle</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>
+    <b>n! = n · (n−1) · … · 2 · 1</b> pour n ≥ 1, et <b>0! = 1</b>. &nbsp; 0! = 1, 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720.</div>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Permutations</span>Il y a <b>n!</b> façons de trier une liste de n éléments différents (n choix pour la 1<sup>re</sup> place, n−1 pour la 2<sup>e</sup>…).<br>Récursivité : <span class="f">n! = n · (n−1)!</span></div>
+    <div class="encadre propriete"><span class="encadre-titre">Quotient de factorielles</span>Pour 1 ≤ n &lt; m : <span class="frac"><span>m!</span><span>n!</span></span> = m(m−1)…(n+1).<br>Ex. : <span class="frac"><span>40!</span><span>37!</span></span> = 40 · 39 · 38 = 59 280.</div>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition 2.22 — arrangements (choix ordonné d'éléments distincts)</span>
+    Si #E = n : <span class="big">#{(a₁,…,a_k) | aᵢ ∈ E, aᵢ ≠ aⱼ si i ≠ j} = n(n−1)…(n−k+1) = <span class="frac"><span>n!</span><span>(n−k)!</span></span></span>
+    Ex. : mots de 2 lettres différentes : 26 · 25 = 650 = <span class="frac"><span>26!</span><span>24!</span></span>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand"># sous-ensembles ordonnés à k éléments parmi n éléments = n × (n−1) × … × (n−k+1) : k choix. Ex. 4 personnes, 3 rôles (Trés, Secr, Prés) : n = 4, k = 3.</span></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="comB" data-ch="c2" data-titre="Mini-quiz 2.3 · Règle du produit"></div>
+
+  <h3 id="c2-4"><span class="sn">2.4</span>La règle du quotient et les sous-ensembles</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Règle du quotient</span>
+    Si α : E → F est telle que chaque y ∈ F a exactement <b>k</b> antécédents, alors <span class="big">#F = <span class="frac"><span>#E</span><span>k</span></span></span>
+    Ex. intuitif : 26 chaussures dans le hall du yoga, 2 par personne ⇒ 26/2 = <b>13 personnes</b>.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — 5 personnes autour d'une table ronde</span>
+    E = listes triées de 1…5 (5! = 120), F = dispositions à table (deux dispositions identiques à rotation près). Chaque disposition provient de <b>5</b> listes (ses 5 rotations, ex. 2,1,4,3,5 · 1,4,3,5,2 · 4,3,5,2,1 · …). Donc #F = 5!/5 = 4! = <b>24</b>. En général : <b>(n−1)!</b></div>
+
+  <h4>Compter des sous-ensembles (l'ordre ne compte pas)</h4>
+  <div class="encadre exemple"><span class="encadre-titre">Situations « choisir 3 parmi 10 »</span>3 amis parmi 10 pour le cinéma · 3 parfums de glace parmi 10 · 3 livres parmi 10 pour les vacances. Sous-entendu : l'ordre de choix n'a pas d'importance.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition 2.27</span>
+    Le nombre de façons de choisir k éléments dans un ensemble de taille n est <span class="big"><span class="frac"><span>n!</span><span>(n−k)! k!</span></span></span></div>
+  <div class="encadre preuve"><span class="encadre-titre"><b>Preuve (combine produit + quotient).</b></span>
+    Il y a <span class="frac"><span>n!</span><span>(n−k)!</span></span> k-uplets ordonnés d'éléments distincts. L'application (a₁,…,a_k) ↦ {a₁,…,a_k} envoie exactement <b>k!</b> uplets sur chaque sous-ensemble (les k! façons de le trier). Règle du quotient : <span class="frac"><span>n!</span><span>(n−k)!</span></span> ÷ k! = <span class="frac"><span>n!</span><span>(n−k)! k!</span></span>. <span class="qed">□</span><div style="clear:both"></div></div>
+
+  <h4>Coefficients binomiaux</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>
+    <span class="big"><span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> := <span class="frac"><span>n!</span><span>(n−k)! k!</span></span></span> se lit « <b>k parmi n</b> » (« n choose k »).
+    <span class="binom"><span class="bi"><span>n</span><span>0</span></span></span> = 1 (seul sous-ensemble vide) · <span class="binom"><span class="bi"><span>n</span><span>1</span></span></span> = n · ex. <span class="binom"><span class="bi"><span>4</span><span>2</span></span></span> = 6 : {1,2},{1,3},{1,4},{2,3},{2,4},{3,4}.</div>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Symétrie</span><span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> = <span class="binom"><span class="bi"><span>n</span><span>n−k</span></span></span><br><small><b>Combinatoire :</b> choisir k éléments = choisir les n−k qu'on ne prend pas. <b>Algébrique :</b> la formule est symétrique en k et n−k.</small></div>
+    <div class="encadre propriete"><span class="encadre-titre">Identité de Pascal (k ≥ 1)</span><span class="binom"><span class="bi"><span>n+1</span><span>k</span></span></span> = <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> + <span class="binom"><span class="bi"><span>n</span><span>k−1</span></span></span><br><small>On isole un objet ω : les ensembles qui ne contiennent pas ω (<span class="binom"><span class="bi"><span>n</span><span>k</span></span></span>) + ceux qui le contiennent (<span class="binom"><span class="bi"><span>n</span><span>k−1</span></span></span>).</small></div>
+  </div>
+  <div class="encadre propriete"><span class="encadre-titre">Nombre total de sous-ensembles</span>
+    <span class="big">Σ<span class="indices"><sup>n</sup><sub>k=0</sub></span> <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> = 2ⁿ</span>
+    <small>On compte les sous-ensembles de deux façons : par taille k, ou via la bijection sous-ensemble ↔ séquence binaire (1 si l'élément est pris, 0 sinon).</small></div>
+  <h4>Triangle de Pascal</h4>
+  <p>Ligne n, position k (à partir de 0) = <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span>. Bords = 1 ; chaque case = somme des deux cases au-dessus.</p>
+  <div class="pascal"><div class="prow"><span class="pc pe">1</span><span class="pn">n = 0</span></div><div class="prow"><span class="pc pe">1</span><span class="pc pe">1</span><span class="pn">n = 1</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">2</span><span class="pc pe">1</span><span class="pn">n = 2</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">3</span><span class="pc">3</span><span class="pc pe">1</span><span class="pn">n = 3</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">4</span><span class="pc">6</span><span class="pc">4</span><span class="pc pe">1</span><span class="pn">n = 4</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">5</span><span class="pc">10</span><span class="pc">10</span><span class="pc">5</span><span class="pc pe">1</span><span class="pn">n = 5</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">6</span><span class="pc">15</span><span class="pc">20</span><span class="pc">15</span><span class="pc">6</span><span class="pc pe">1</span><span class="pn">n = 6</span></div></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="comC" data-ch="c2" data-titre="Mini-quiz 2.4 · Quotient & binomiaux"></div>
+
+  <h3 id="c2-5"><span class="sn">2.5</span>Règle de la somme et inclusion-exclusion</h3>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Règle de la somme</span>Si E ∩ F = ∅ (<b>disjoints</b>) : <span class="big">#(E ∪ F) = #E + #F</span><small>Entrée à 5 ingrédients + plat à 7 ingrédients sans ingrédient commun : 12 ingrédients.</small></div>
+    <div class="encadre propriete"><span class="encadre-titre">Inclusion-exclusion (2 ensembles)</span>Pour E, F quelconques : <span class="big">#(E ∪ F) = #E + #F − #(E ∩ F)</span><small>On retire l'intersection, comptée deux fois.</small></div>
+  </div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span>410 inscrits en MATH-F-114, 390 en INFO-F-101, 381 dans les deux : 410 + 390 − 381 = <b>419 étudiants</b>.</div>
+  <div class="encadre astuce"><span class="encadre-titre">Pour aller plus loin (3 ensembles)</span>#(A ∪ B ∪ C) = #A + #B + #C − #(A∩B) − #(A∩C) − #(B∩C) + #(A∩B∩C). <small>(« Le saviez-vous ? » du syllabus, pas exigé.)</small></div>
+
+  <h3 id="c2-6"><span class="sn">2.6</span>Application : binôme de Newton</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition 2.38</span>Pour tous réels x, y et tout n ∈ ℕ :
+    <span class="big">(x + y)ⁿ = Σ<span class="indices"><sup>n</sup><sub>k=0</sub></span> <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span> xᵏ yⁿ⁻ᵏ</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples (coefficients = ligne n du triangle)</span>
+    (x + y)³ = x³ + 3x²y + 3xy² + y³<br>
+    (x + y)⁴ = x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴</div>
+  <div class="encadre preuve"><span class="encadre-titre"><b>Idée de la preuve (récurrence).</b></span> n = 0 : 1 = 1. Si vrai pour p, on écrit (x+y)<sup>p+1</sup> = (x+y)(x+y)<sup>p</sup>, on développe, on décale l'indice d'une des deux sommes et on regroupe avec l'<b>identité de Pascal</b> <span class="binom"><span class="bi"><span>p</span><span>k−1</span></span></span> + <span class="binom"><span class="bi"><span>p</span><span>k</span></span></span> = <span class="binom"><span class="bi"><span>p+1</span><span>k</span></span></span>. <span class="qed">□</span><div style="clear:both"></div></div>
+  <div class="encadre astuce"><span class="encadre-titre">Le lien avec le dénombrement</span>
+    Développer (x+y)ⁿ, c'est choisir x ou y dans chacun des n facteurs : le terme xᵏyⁿ⁻ᵏ apparaît autant de fois qu'il y a de façons de choisir les k facteurs qui donnent x, soit <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span>. Et avec x = y = 1 : 2ⁿ = Σ <span class="binom"><span class="bi"><span>n</span><span>k</span></span></span>.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="comD" data-ch="c2" data-titre="Mini-quiz 2.5–2.6 · Somme & binôme"></div>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Chapitre 3 — Limites et continuité</h2>
+<p class="chapitre-sous-titre">Décrire rigoureusement le comportement d'une fonction près d'un point, qu'elle y soit définie ou non, puis caractériser les fonctions « sans saut ».</p>
+<div class="encadre attention"><span class="encadre-titre">Note sur les sources</span>
+    Tes slides sont annotées jusqu'au théorème des bornes atteintes (slide 73). La fin de la partie Continuité (fonctions élémentaires, sin x/x, théorème de l'intervalle, réciproques) est complétée avec le <b>syllabus</b> (section 3.3).</div>
+
+  <h3 id="c3-1"><span class="sn">3.1</span>Préliminaires sur les nombres réels</h3>
+
+  <h4 id="c3-1a">Intervalles</h4>
+  <div class="tableau"><table>
+    <tr><th>Notation</th><th>Ensemble</th><th>Notation</th><th>Ensemble</th></tr>
+    <tr><td class="f">[a, b]</td><td>a ≤ x ≤ b</td><td class="f">]−∞, b]</td><td>x ≤ b</td></tr>
+    <tr><td class="f">]a, b]</td><td>a &lt; x ≤ b</td><td class="f">]−∞, b[</td><td>x &lt; b</td></tr>
+    <tr><td class="f">[a, b[</td><td>a ≤ x &lt; b</td><td class="f">[a, +∞[</td><td>a ≤ x</td></tr>
+    <tr><td class="f">]a, b[</td><td>a &lt; x &lt; b</td><td class="f">]a, +∞[</td><td>a &lt; x</td></tr>
+  </table></div>
+  <div class="encadre astuce"><span class="encadre-titre">Astuce</span> Le crochet <b>tourné vers le nombre</b> [ inclut la borne ; le crochet <b>tourné vers l'extérieur</b> ] l'exclut. L'infini est toujours exclu : ]−∞ … ou … +∞[.</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — intervalle (ensemble « sans trou »)</span>
+    E ⊆ ℝ est un <b>intervalle</b> si pour tous x, y ∈ E avec x &lt; y, tout z tel que x &lt; z &lt; y est aussi dans E. Autrement dit : <span class="f">[x, y] ⊆ E</span>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — pas des intervalles</span>
+    <span class="hand">E = ]0,1[ ∪ ]2,3[ n'est pas un intervalle. E = ]0,1[ \ {1/3} non plus (il y a un trou en 1/3).</span></div>
+
+  <h4 id="c3-1b">Valeur absolue et distance</h4>
+  <div class="encadre annotation"><span class="encadre-titre">Rappel annoté</span>
+    <span class="hand">|x| = x si x ≥ 0 ; |x| = −x si x &lt; 0. Ex. : |−2| = −(−2) = 2.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés (pour tous x, y ∈ ℝ)</span>
+    1. |x| = |−x| &nbsp;&nbsp; 2. <b>|x| &lt; y ⇔ −y &lt; x &lt; y</b> &nbsp;&nbsp; 3. |x| ≥ 0 et (|x| = 0 ⇔ x = 0)<br>
+    4. <b>|x + y| ≤ |x| + |y|</b> <span class="pill p-gr">inégalité triangulaire</span> &nbsp;&nbsp; 5. |x − y| ≥ ||x| − |y|| &nbsp;&nbsp; 6. |xy| = |x|·|y|</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée du point 5</span>
+    <span class="hand">|x| = |y + (x − y)| ≤ |y| + |x − y| (inégalité triangulaire), donc |x| − |y| ≤ |x − y|. Idem : |y| ≤ |x| + |x − y|, donc |y| − |x| ≤ |x − y|. Comme a &lt; b et −a &lt; b ⇒ |a| &lt; b, on obtient ||x| − |y|| ≤ |x − y|.</span></div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — distance</span>
+    La distance entre x et y est <b>|x − y|</b>. Pour δ &gt; 0 :
+    <span class="big">|x − y| &lt; δ ⇔ x ∈ ]y − δ, y + δ[ ⇔ y − δ &lt; x &lt; y + δ</span></div>
+
+  <h4 id="c3-1c">Minorants, majorants, supremum, infimum</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+    E est <b>minoré</b> s'il existe x ∈ ℝ avec x ≤ y pour tout y ∈ E (x est un <b>minorant</b>).<br>
+    E est <b>majoré</b> s'il existe x ∈ ℝ avec x ≥ y pour tout y ∈ E (x est un <b>majorant</b>).<br>
+    Minoré <b>et</b> majoré = <b>borné</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">x minorant de E ⇔ (∀y ∈ E, y ≥ x). E est minoré ⇔ (∃x ∈ ℝ, ∀y ∈ E, y ≥ x).<br>
+    ℝ₀⁺ est minoré par −2, minoré par 0. ℝ⁻ = ]−∞, 0] est majoré par 1, majoré par 0 (∀y ∈ ℝ⁻, y ≤ 0).</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème — propriété de la borne supérieure</span>
+    Si E ⊂ ℝ est majoré, il possède un <b>plus petit majorant</b> : le <b>supremum</b> sup E. Si E est minoré, il possède un <b>plus grand minorant</b> : l'<b>infimum</b> inf E.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — l'ensemble des majorants</span>
+    <span class="hand">E = ]−3, 1[ ∪ ]3, 10] : ensemble des majorants E_M = [10, +∞[, ensemble des minorants E_m = ]−∞, −3]. sup E = min E_M = 10, inf E = max E_m = −3.</span><br>
+    Remarque : inf E = −3 <b>n'appartient pas</b> à E. Le sup et l'inf ne sont pas forcément dans l'ensemble.</div>
+
+  <h4 id="c3-1d">Ensembles ouverts et fermés</h4>
+  <div class="encadre definition"><span class="encadre-titre">Intérieur et ouvert</span>
+    <b>Int A</b> = points p tels qu'il existe ε &gt; 0 avec ]p − ε, p + ε[ ⊂ A.<br>
+    A est <b>ouvert</b> si pour tout p ∈ A il existe ε &gt; 0 tel que ]p − ε, p + ε[ ⊂ A. Intuition : de chaque point, on peut bouger un peu dans les deux sens en restant dans A.
+    <span class="big">Int A ⊆ A &nbsp;&nbsp;&nbsp; A ouvert ⇔ Int A = A</span></div>
+  <div class="encadre definition"><span class="encadre-titre">Adhérence et fermé</span>
+    <b>Adh A</b> = points p tels que pour <b>tout</b> δ &gt; 0, il existe a ∈ A avec |a − p| &lt; δ (points « arbitrairement près » de A).<br>
+    A est <b>fermé</b> si tous ses points adhérents sont dans A.
+    <span class="big">A ⊆ Adh A &nbsp;&nbsp;&nbsp; A fermé ⇔ A = Adh A</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">A ⊂ ℝ est ouvert si ∀x ∈ A, ∃ε &gt; 0, ∀y ∈ ]x − ε, x + ε[, y ∈ A (3 formulations équivalentes : ]x−ε, x+ε[ ⊂ A ; |x − y| &lt; ε ⇒ y ∈ A). ]a − ε, a + ε[ (ε &gt; 0) est un <b>voisinage</b> de a. Int A ⊂ A ⊂ Adh A.</span></div>
+  <div class="tableau"><table>
+    <tr><th>A</th><th>Adh A</th><th>Int A</th><th>Ouvert ?</th><th>Fermé ?</th></tr>
+    <tr><td class="f">]0, 1]</td><td>[0, 1]</td><td>]0, 1[</td><td>non</td><td>non</td></tr>
+    <tr><td class="f">[0, 1[</td><td>[0, 1]</td><td>]0, 1[</td><td>non</td><td>non</td></tr>
+    <tr><td class="f">[0, 1]</td><td>[0, 1]</td><td>]0, 1[</td><td>non</td><td><b>oui</b></td></tr>
+    <tr><td class="f">]0, 1[</td><td>[0, 1]</td><td>]0, 1[</td><td><b>oui</b></td><td>non</td></tr>
+    <tr><td class="f">ℝ</td><td>ℝ</td><td>ℝ</td><td><b>oui</b></td><td><b>oui</b></td></tr>
+    <tr><td class="f">]−∞, 2[</td><td>]−∞, 2]</td><td>]−∞, 2[</td><td><b>oui</b></td><td>non</td></tr>
+    <tr><td class="f">ℝ₀</td><td>ℝ</td><td>ℝ₀</td><td><b>oui</b></td><td>non</td></tr>
+    <tr><td class="f">ℚ</td><td>ℝ</td><td>∅</td><td>non</td><td>non</td></tr>
+    <tr><td class="f">ℕ</td><td>ℕ</td><td>∅</td><td>non</td><td><b>oui</b></td></tr>
+    <tr><td class="f">{1}</td><td>{1}</td><td>∅</td><td>non</td><td><b>oui</b></td></tr>
+  </table></div>
+  <div class="encadre attention"><span class="encadre-titre">« Un ensemble n'est pas une porte »</span>
+    Ouvert et fermé <b>ne sont pas contraires</b> : ℝ est à la fois ouvert et fermé (rare), et ]0, 1] n'est ni l'un ni l'autre (fréquent !).</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="limA" data-ch="c3" data-titre="Mini-quiz 3.1 · Nombres réels"></div>
+
+  <h3 id="c3-2"><span class="sn">3.2</span>Limites</h3>
+
+  <h4 id="c3-2a">Intuition et définition ε-δ</h4>
+  <div class="encadre exemple"><span class="encadre-titre">Motivation</span>
+    f(x) = sin(x)/x n'est pas définie en 0, mais on dira que lim<sub>x→0</sub> f(x) = 1. Par contre, sin(1/x) oscille de plus en plus vite près de 0 : sa limite en 0 <b>n'existe pas</b>.</div>
+  <p>Intuition : L est la limite de f en a si <b>f(x) ≈ L dès que x ≈ a</b> (a étant un point adhérent au domaine).</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition — limite</span>
+    Soit f : A → B et a adhérent à A. L ∈ ℝ est la <b>limite de f en a</b> si
+    <span class="big">(∀ε &gt; 0)(∃δ &gt; 0)(∀x ∈ A) ( (x ≠ a et |x − a| &lt; δ) ⇒ |f(x) − L| &lt; ε )</span>
+    On note <span class="f">lim<sub>x→a</sub> f(x) = L</span>. ε = <b>précision à garantir</b> ; δ = <b>rayon de sécurité</b>.</div>
+  
+<svg viewBox="0 -38 560 338" class="tree" role="img" aria-label="Illustration de la définition epsilon-delta" style="max-width:640px;display:block;margin:12px auto">
+ <rect x="40" y="94.0" width="500" height="68" style="fill:var(--p-green-100)"/>
+ <rect x="226.2" y="20" width="67.7" height="250" opacity=".85" style="fill:var(--p-violet-100)"/>
+ <line x1="40" y1="270" x2="540" y2="270" stroke-width="1.5" style="stroke:var(--p-slate-700)"/>
+ <line x1="50" y1="280" x2="50" y2="15" stroke-width="1.5" style="stroke:var(--p-slate-700)"/>
+ <line x1="40" y1="94.0" x2="540" y2="94.0" stroke-dasharray="5 4" style="stroke:var(--p-green-600)"/>
+ <line x1="40" y1="162.0" x2="540" y2="162.0" stroke-dasharray="5 4" style="stroke:var(--p-green-600)"/>
+ <line x1="226.2" y1="20" x2="226.2" y2="270" stroke-dasharray="5 4" style="stroke:var(--p-violet-600)"/>
+ <line x1="293.8" y1="20" x2="293.8" y2="270" stroke-dasharray="5 4" style="stroke:var(--p-violet-600)"/>
+ <polyline points="60,246.4 65,244.5 70,242.6 75,240.6 80,238.5 85,236.4 90,234.2 95,232.0 100,229.8 105,227.4 110,225.0 115,222.6 120,220.1 125,217.6 130,215.0 135,212.3 140,209.6 145,206.8 150,204.0 155,201.1 160,198.2 165,195.2 170,192.2 175,189.1 180,185.9 185,182.7 190,179.4 195,176.1 200,172.8 205,169.3 210,165.8 215,162.3 220,158.7 225,155.1 230,151.4 235,147.6 240,143.8 245,139.9 250,136.0 255,132.0 260,128.0 265,123.9 270,119.8 275,115.6 280,111.3 285,107.0 290,102.6 295,98.2 300,93.8 305,89.2 310,84.6 315,80.0 320,75.3 325,70.6 330,65.8 335,60.9 340,56.0 345,51.0 350,46.0 355,40.9 360,35.8 365,30.6 370,25.4 375,20.1 380,14.7 385,9.3 390,3.8 395,-1.7 400,-7.2 405,-12.9 410,-18.6 415,-24.3 420,-30.1 425,-35.9 430,-41.8 435,-47.8 440,-53.8 445,-59.9 450,-66.0 455,-72.2 460,-78.4 465,-84.7" fill="none" stroke-width="3" style="stroke:var(--p-teal-600)"/>
+ <line x1="50" y1="128.0" x2="260" y2="128.0" stroke-dasharray="2 3" style="stroke:var(--p-slate-500)"/>
+ <line x1="260" y1="128.0" x2="260" y2="270" stroke-dasharray="2 3" style="stroke:var(--p-slate-500)"/>
+ <circle cx="260" cy="128.0" r="5" stroke-width="2.5" style="fill:var(--p-blanc);stroke:var(--p-teal-600)"/>
+ <text x="22" y="133.0" class="t b" style="fill:var(--p-slate-900)">L</text>
+ <text x="256" y="290" class="t b" style="fill:var(--p-slate-900)">a</text>
+ <text x="545" y="98.0" class="t s b" text-anchor="end" dy="-6" style="fill:var(--p-green-700)">L + ε</text>
+ <text x="545" y="178.0" class="t s b" text-anchor="end" style="fill:var(--p-green-700)">L − ε</text>
+ <text x="226.2" y="14" class="t s b" text-anchor="middle" style="fill:var(--p-violet-700)">a − δ</text>
+ <text x="293.8" y="14" class="t s b" text-anchor="middle" style="fill:var(--p-violet-700)">a + δ</text>
+ <text x="470" y="90" class="t s" text-anchor="end" style="fill:var(--p-teal-700)">y = f(x)</text>
+ <text x="62" y="-20" class="t xs" style="fill:var(--p-slate-600)">Si x est dans la bande violette (à moins de δ de a, x ≠ a)…</text>
+ <text x="62" y="-4" class="t xs" style="fill:var(--p-slate-600)">…alors f(x) est dans la bande verte (à moins de ε de L).</text>
+ <text x="268" y="152.0" class="t xs" style="fill:var(--p-slate-600)">la valeur f(a) ne compte pas</text>
+</svg>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">f(x) est aussi proche que possible de L (∀ε, |f(x) − L| &lt; ε) si x est suffisamment proche de a (∃δ &gt; 0, |x − a| &lt; δ).</span></div>
+  <div class="encadre attention"><span class="encadre-titre">Ordre des quantificateurs</span>
+    On choisit <b>d'abord</b> ε, <b>ensuite</b> δ adapté à ε. Plus ε est petit, plus δ doit être petit : <b>δ dépend de ε</b>. Inverser ∀ε et ∃δ change complètement le sens.</div>
+
+  <div class="encadre astuce"><span class="encadre-titre">Méthode — prouver une limite avec ε-δ (comme annoté au cours)</span>
+    <b>1. Brouillon :</b> partir de |f(x) − L| &lt; ε et chercher un δ (en fonction de ε) qui garantit cette inégalité.<br>
+    <b>2. Rédaction :</b> « Soit ε &gt; 0. Je choisis δ = … Alors pour tout x ∈ A \ {a} avec |x − a| &lt; δ, on a … &lt; ε. Donc lim<sub>x→a</sub> f(x) = L. »</div>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">lim<sub>x→a</sub> x = a</span>On veut |x − a| &lt; δ ⇒ |x − a| &lt; ε : on prend simplement <b>δ = ε</b>.</div>
+    <div class="encadre exemple"><span class="encadre-titre">lim<sub>x→0</sub> √x = 0</span>On prend <b>δ = ε²</b> : |x| &lt; ε² ⇒ √x &lt; ε. Pour ε = 10⁻², δ = 10⁻⁴ suffit.</div>
+  </div>
+  <div class="encadre attention"><span class="encadre-titre">Pourquoi x ≠ a ?</span>
+    La limite ne regarde <b>pas</b> la valeur en a. Ex. : f(x) = 0 si x ≠ 0 et f(0) = 1. On a lim<sub>x→0</sub> f(x) = 0 même si f(0) = 1.</div>
+
+  <h4 id="c3-2b">Non-existence, unicité, limites latérales</h4>
+  <div class="encadre definition"><span class="encadre-titre">La limite ne vaut pas L (négation de la définition)</span>
+    <span class="big">(∃ε &gt; 0)(∀δ &gt; 0)(∃x ∈ A) (x ≠ a et |x − a| &lt; δ et |f(x) − L| ≥ ε)</span>
+    La limite <b>n'existe pas</b> si c'est vrai pour tout L ∈ ℝ. <small>(Le slide écrit « x ≠ 0 » : il faut lire <b>x ≠ a</b>.)</small></div>
+  <div class="encadre propriete"><span class="encadre-titre">Unicité de la limite</span>Si L₁ et L₂ vérifient tous deux la définition de « limite de f en a », alors L₁ = L₂.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (par l'absurde)</span>
+    <span class="hand">Supposons L₁ &gt; L₂. Je choisis ε = (L₁ − L₂)/2 &gt; 0. Il existe δ₁ et δ₂ ; je prends δ = min(δ₁, δ₂). Pour x dans ]a − δ, a + δ[ : f(x) &gt; L₁ − ε = (L₁ + L₂)/2 et f(x) &lt; L₂ + ε = (L₁ + L₂)/2. Contradiction !</span></div>
+  <div class="encadre definition"><span class="encadre-titre">Limites à gauche et à droite</span>
+    Même définition, mais en ne gardant que <b>x &lt; a</b> (gauche, notée lim<sub>x→a⁻</sub>) ou <b>x &gt; a</b> (droite, notée lim<sub>x→a⁺</sub>).</div>
+  <div class="encadre propriete"><span class="encadre-titre">Lien</span>lim<sub>x→a</sub> f(x) existe <b>⇔</b> les limites à gauche et à droite existent <b>et sont égales</b>.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — partie entière f(x) = ⌊x⌋ sur [0, 2]</span>
+    lim<sub>x→1⁻</sub> ⌊x⌋ = 0 et lim<sub>x→1⁺</sub> ⌊x⌋ = 1 : elles sont différentes, donc lim<sub>x→1</sub> ⌊x⌋ <b>n'existe pas</b>.</div>
+
+  <h4 id="c3-2c">Limites infinies et à l'infini</h4>
+  <div class="tableau"><table>
+    <tr><th>Si…</th><th>dans la définition, on remplace…</th><th>par…</th></tr>
+    <tr><td>a = +∞</td><td>|x − a| &lt; δ</td><td><b>x &gt; N</b> (N &gt; 0 grand)</td></tr>
+    <tr><td>a = −∞</td><td>|x − a| &lt; δ</td><td><b>x &lt; −N</b></td></tr>
+    <tr><td>L = +∞</td><td>|f(x) − L| &lt; ε</td><td><b>f(x) &gt; M</b> (M &gt; 0 grand)</td></tr>
+    <tr><td>L = −∞</td><td>|f(x) − L| &lt; ε</td><td><b>f(x) &lt; −M</b></td></tr>
+  </table></div>
+  <div class="encadre definition"><span class="encadre-titre">Exemples de définitions</span>
+    lim<sub>x→+∞</sub> f(x) = L : (∀ε &gt; 0)(∃N &gt; 0)(∀x ∈ A)(x &gt; N ⇒ |f(x) − L| &lt; ε)<br>
+    lim<sub>x→a</sub> f(x) = +∞ : (∀M &gt; 0)(∃δ &gt; 0)(∀x ∈ A)(x ≠ a et |x − a| &lt; δ ⇒ f(x) &gt; M)<br>
+    lim<sub>x→+∞</sub> f(x) = +∞ : (∀M &gt; 0)(∃N &gt; 0)(∀x ∈ A)(x &gt; N ⇒ f(x) &gt; M)</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — lim<sub>x→0</sub> 1/|x| = +∞</span>
+    <span class="hand">Je veux montrer : ∀M &gt; 0, ∃δ &gt; 0, ∀x ∈ ℝ₀, |x| &lt; δ ⇒ 1/|x| &gt; M. Brouillon : 1/|x| &gt; M ⇔ |x| &lt; 1/M. Soit M &gt; 0, je choisis δ = 1/M.</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">lim<sub>x→+∞</sub> x² = +∞</span>Pour tout M &gt; 0, on prend <b>N = √M</b> : x &gt; √M ⇒ x² &gt; M.</div>
+  <div class="encadre astuce"><span class="encadre-titre">Exercice du cours</span>Écris toi-même les définitions de lim<sub>x→−∞</sub> f(x) = +∞, lim<sub>x→+∞</sub> f(x) = −∞, lim<sub>x→a⁻</sub> f(x) = +∞, … en combinant les remplacements du tableau.</div>
+
+  <h4 id="c3-2d">Théorème du sandwich</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème du sandwich (des gendarmes)</span>
+    Si <b>f(x) ≤ g(x) ≤ h(x)</b> pour tout x ∈ A et si lim<sub>x→a</sub> f(x) = lim<sub>x→a</sub> h(x) = L, alors lim<sub>x→a</sub> g(x) existe et vaut <b>L</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">Soit ε &gt; 0. Il existe δ₁ (pour f) et δ₂ (pour h). Je choisis δ = min(δ₁, δ₂). Alors pour |x − a| &lt; δ : −ε &lt; f(x) − L ≤ g(x) − L ≤ h(x) − L &lt; ε. Donc |g(x) − L| &lt; ε. OK.</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — x² sin(1/x)</span>
+    Comme −1 ≤ sin(1/x) ≤ 1, on a <b>−x² ≤ x² sin(1/x) ≤ x²</b>. Les deux bornes tendent vers 0, donc lim<sub>x→0</sub> x² sin(1/x) = 0.<br>
+    Cas particulier : si |f(x)| ≤ g(x) et g → 0, alors f → 0.</div>
+  <div class="encadre astuce"><span class="encadre-titre">Sandwich infini</span>
+    Si f ≤ g et f → +∞, alors g → +∞ (pas besoin de h). Ex. : 2ˣ = (1+1)ˣ ≥ <span class="binom"><span class="bi"><span>x</span><span>1</span></span></span> = x (binôme de Newton) et x → +∞, donc 2ˣ → +∞.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="limB" data-ch="c3" data-titre="Mini-quiz 3.2 (a) · Définition de limite"></div>
+
+  <h4 id="c3-2e">Limites et opérations</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — si lim f et lim g existent dans ℝ</span>
+    1. lim (f + g) = lim f + lim g &nbsp;&nbsp; 2. lim (c·f) = c · lim f &nbsp;&nbsp; 3. lim (f − g) = lim f − lim g<br>
+    4. lim (f · g) = lim f · lim g &nbsp;&nbsp; 5. si lim g ≠ 0 : lim <span class="frac"><span>f</span><span>g</span></span> = <span class="frac"><span>lim f</span><span>lim g</span></span><br>
+    <small>Ces règles restent valables quand a = +∞ ou a = −∞.</small></div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée de la somme (astuce ε/2)</span>
+    <span class="hand">Soit ε &gt; 0. Pour ε/2, il existe δ₁, δ₂ tels que |x − a| &lt; δ₁ ⇒ |f(x) − L₁| &lt; ε/2 et |x − a| &lt; δ₂ ⇒ |g(x) − L₂| &lt; ε/2. Je choisis δ = min(δ₁, δ₂). Alors |f(x) + g(x) − L₁ − L₂| ≤ |f(x) − L₁| + |g(x) − L₂| &lt; ε/2 + ε/2 = ε.</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span>
+    lim<sub>x→1</sub> <span class="frac"><span>x⁵ − x³ + 4</span><span>3x³ − x</span></span> = <span class="frac"><span>1 − 1 + 4</span><span>3 − 1</span></span> = <span class="frac"><span>4</span><span>2</span></span> = 2 (on remplace, car le dénominateur ne s'annule pas).</div>
+  <div class="encadre propriete"><span class="encadre-titre">Composition (changement de variable)</span>
+    Si lim<sub>x→a</sub> f(x) = L et lim<sub>t→L</sub> g(t) existe, alors lim<sub>x→a</sub> g(f(x)) = lim<sub>t→L</sub> g(t).<br>
+    Ex. : lim<sub>x→0</sub> <span class="frac"><span>sin(3x)</span><span>x</span></span> = 3 lim<sub>x→0</sub> <span class="frac"><span>sin(3x)</span><span>3x</span></span> = 3 lim<sub>t→0</sub> <span class="frac"><span>sin t</span><span>t</span></span> = 3 (avec t = 3x).<br>
+    Ex. : lim<sub>x→1</sub> <span class="frac"><span>sin(x² − 1)</span><span>x − 1</span></span> = lim (x + 1) · lim <span class="frac"><span>sin(x² − 1)</span><span>x² − 1</span></span> = 2 · 1 = 2.</div>
+
+  <h4 id="c3-2f">Règles étendues (avec ±∞)</h4>
+  <div class="grid2">
+    <table class="tt" style="width:100%">
+      <tr><th colspan="2">Sommes et produits</th></tr>
+      <tr><td>∞ + ∞</td><td>∞</td></tr>
+      <tr><td>(−∞) + (−∞)</td><td>−∞</td></tr>
+      <tr><td>c · (±∞)</td><td>±∞ si c &gt; 0 ; <b>∓∞</b> si c &lt; 0</td></tr>
+      <tr><td>∞ · ∞</td><td>∞</td></tr>
+      <tr><td>∞ · (−∞)</td><td>−∞</td></tr>
+      <tr><td>(−∞) · (−∞)</td><td>∞</td></tr>
+    </table>
+    <table class="tt" style="width:100%">
+      <tr><th colspan="2">Quotients</th></tr>
+      <tr><td>L / 0⁺</td><td>+∞ si L &gt; 0 ; −∞ si L &lt; 0</td></tr>
+      <tr><td>L / 0⁻</td><td>−∞ si L &gt; 0 ; +∞ si L &lt; 0</td></tr>
+      <tr><td>±∞ / 0⁺</td><td>±∞</td></tr>
+      <tr><td>±∞ / 0⁻</td><td><b>∓∞</b></td></tr>
+    </table>
+  </div>
+  <div class="encadre definition"><span class="encadre-titre">0⁺ et 0⁻</span>
+    « La limite vaut 0⁺ » : f(x) → 0 <b>et</b> f(x) &gt; 0 près de a. Ex. : lim<sub>x→0, x&lt;0</sub> x = 0⁻ et lim<sub>x→0, x&gt;0</sub> x = 0⁺.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">∞ + ∞ = ∞ veut dire : f(x) + g(x) = h(x) où lim f = +∞ et lim g = +∞ ⇒ lim h = +∞.</span> Ce sont des <b>conventions</b> qui résument des théorèmes, pas des calculs avec un « nombre » ∞.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span>lim<sub>x→∞</sub> x·2ˣ = ∞ · lim<sub>x→0</sub> 1/x² = ∞ · lim<sub>x→0</sub> (1/x² + 1/x⁴) = ∞.</div>
+
+  <h4 id="c3-2g">Formes indéterminées</h4>
+  <div class="encadre attention"><span class="encadre-titre">Les 7 formes indéterminées</span>
+    <span class="big">∞ − ∞ &nbsp;·&nbsp; 0 · ∞ &nbsp;·&nbsp; 1<sup>∞</sup> &nbsp;·&nbsp; ∞<sup>0</sup> &nbsp;·&nbsp; 0<sup>0</sup> &nbsp;·&nbsp; <span class="frac"><span>0</span><span>0</span></span> &nbsp;·&nbsp; <span class="frac"><span>∞</span><span>∞</span></span></span>
+    Aucune règle générale : il faut transformer l'expression au cas par cas.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — ∞ − ∞ peut donner n'importe quoi (x → +∞)</span>
+    <span class="hand">ln(x+1) − ln(x) = ln(1 + 1/x) → 0<br>
+    √(x+1) − √x = <span class="frac"><span>(√(x+1) − √x)(√(x+1) + √x)</span><span>√(x+1) + √x</span></span> = <span class="frac"><span>1</span><span>√(x+1) + √x</span></span> → 0<br>
+    (x+1) − x → 1 &nbsp;&nbsp; (x+1)² − x² = 2x + 1 → +∞ &nbsp;&nbsp; e<sup>x+1</sup> − eˣ = eˣ(e − 1) → +∞<br>
+    Forme 1<sup>∞</sup> : (1 + 1/x)ˣ = e<sup>x ln(1 + 1/x)</sup>, et lim x ln(1 + 1/x) = lim<sub>t→0⁺</sub> ln(1 + t)/t.</span></div>
+  <div class="tableau"><table>
+    <tr><th>Forme</th><th>Technique</th><th>Exemple</th></tr>
+    <tr><td><span class="frac"><span>0</span><span>0</span></span> (fraction rationnelle)</td><td>Factoriser et simplifier</td><td>lim<sub>x→0</sub> <span class="frac"><span>x² + x</span><span>x² − x</span></span> = lim <span class="frac"><span>x + 1</span><span>x − 1</span></span> = <b>−1</b></td></tr>
+    <tr><td><span class="frac"><span>∞</span><span>∞</span></span></td><td>Diviser par la plus haute puissance</td><td>lim<sub>x→∞</sub> <span class="frac"><span>x² + x</span><span>x² − x</span></span> = lim <span class="frac"><span>1 + 1/x</span><span>1 − 1/x</span></span> = <b>1</b></td></tr>
+    <tr><td>∞ − ∞ avec racines</td><td>Multiplier par le <b>conjugué</b></td><td>√(x+1) − √x → <b>0</b></td></tr>
+    <tr><td>1<sup>∞</sup>, ∞<sup>0</sup>, 0<sup>0</sup></td><td>Écrire f<sup>g</sup> = e<sup>g ln f</sup></td><td>(1 + 1/x)ˣ</td></tr>
+    <tr><td><span class="frac"><span>0</span><span>0</span></span> avec sinus</td><td>Faire apparaître <span class="frac"><span>sin t</span><span>t</span></span> → 1</td><td><span class="frac"><span>sin(3x)</span><span>x</span></span> → <b>3</b></td></tr>
+  </table></div>
+
+  <h4 id="c3-2h">Notation de Landau (grand O, petit o)</h4>
+  <p>Comparer des fonctions « sur le long terme », par exemple la durée de deux algorithmes quand n devient grand.</p>
+  <div class="encadre definition"><span class="encadre-titre">Grand O</span>
+    f est un <b>O(g)</b> quand x → +∞ s'il existe r ∈ ℝ et c &gt; 0 tels que pour tout x &gt; r :
+    <span class="big">|f(x)| ≤ c · |g(x)|</span>
+    Autrement dit, <b>f/g reste borné</b> : l'ordre de grandeur de f est inférieur ou égal à celui de g.</div>
+  <div class="encadre definition"><span class="encadre-titre">Petit o</span>
+    f est un <b>o(g)</b> quand x → a si <span class="big">lim<sub>x→a</sub> <span class="frac"><span>f(x)</span><span>g(x)</span></span> = 0</span> (a peut valoir ±∞). Information <b>plus forte</b> que O : o(g) ⇒ O(g).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Résumé annoté au cours</span>
+    <span class="hand">f(x) = O(g(x)) si ∃C &gt; 0 tel que |f(x)| ≤ C|g(x)| pour x grand. &nbsp; f(x) = o(g(x)) si f(x)/g(x) → 0, i.e. |f(x)| ≤ ε|g(x)|.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Caractérisation par les limites</span>
+    Si lim<sub>x→∞</sub> |f/g| existe dans ℝ, alors f est O(g). Si elle est infinie, f n'est <b>pas</b> O(g).<br>
+    Conséquence : <b>A·xⁿ est O(xᵏ) ⇔ n ≤ k</b> (car |Axⁿ|/|xᵏ| = |A|·xⁿ⁻ᵏ tend vers 0 ou |A| si n ≤ k, vers +∞ si n &gt; k).</div>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">Exemples grand O (x → +∞)</span>
+      10x est O(x) &nbsp;·&nbsp; x est O(10x)<br>sin(x) + x² est O(x²)<br>x est O(x²) mais x² n'est <b>pas</b> O(x)</div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemples petit o</span>
+      10x n'est jamais o(x)<br>x² est o(x³) quand x → ∞ (mais x³ n'est pas o(x²))<br>x³ est o(x²) quand <b>x → 0</b> (mais x² n'est pas o(x³))</div>
+  </div>
+  <div class="encadre astuce"><span class="encadre-titre">Lien avec l'informatique</span>
+    C'est exactement la notation de complexité des algorithmes : un tri en O(n log n) est meilleur qu'un tri en O(n²) quand n devient grand. Et si g → 0 et f = o(g), alors <b>f tend vers 0 plus vite que g</b>.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="limC" data-ch="c3" data-titre="Mini-quiz 3.2 (b) · Calcul de limites & Landau"></div>
+
+  <h3 id="c3-3"><span class="sn">3.3</span>Continuité</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>
+    f : A → B est <b>continue en a ∈ A</b> si <span class="big">lim<sub>x→a</sub> f(x) = f(a)</span>
+    Sinon, f est <b>discontinue</b> en a. f est <b>continue</b> si elle l'est en chaque point de son domaine. Intuition : on trace le graphe sans lever le crayon.</div>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">Continues</span>x ↦ x · tout polynôme P(x) · x ↦ 1/x sur ℝ₀ (continue sur son domaine !) · sin, cos, eˣ</div>
+    <div class="encadre exemple"><span class="encadre-titre">Discontinue</span>⌊x⌋ est discontinue en chaque <b>entier</b> a ∈ ℤ, et continue en tout a ∈ ℝ \ ℤ.</div>
+  </div>
+  <h4 id="c3-3a">Opérations et fonctions élémentaires</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Continuité et opérations</span>
+    Si f et g sont continues en a : <b>f + g</b>, <b>c·f</b>, <b>f·g</b> sont continues en a, et <b>f/g</b> aussi si g(a) ≠ 0.<br>
+    <b>Composition :</b> si f est continue en a et g continue en f(a), alors g ∘ f est continue en a.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Fonctions élémentaires (admis)</span>sin, cos et exp sont continues sur ℝ. La preuve rigoureuse est omise dans ce cours.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Calcul de lim<sub>x→0</sub> sin(x)/x = 1 (syllabus p. 68)</span>
+    Sur le cercle unité, on compare trois aires : triangle OPQ ≤ secteur OAP ≤ triangle OAB, soit
+    <span class="big"><span class="frac"><span>sin x cos x</span><span>2</span></span> ≤ <span class="frac"><span>x</span><span>2</span></span> ≤ <span class="frac"><span>tan x</span><span>2</span></span></span>
+    En multipliant par 2/sin x (x proche de 0) : cos x ≤ <span class="frac"><span>x</span><span>sin x</span></span> ≤ <span class="frac"><span>1</span><span>cos x</span></span>. Comme cos x → 1, le <b>sandwich</b> donne x/sin x → 1, donc sin x / x → 1.</div>
+
+  <h4 id="c3-3b">Théorème de la valeur intermédiaire (TVI)</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème (TVI)</span>
+    Soit f : [a, b] → ℝ <b>continue</b>. Pour tout γ strictement compris entre f(a) et f(b), il existe <b>c ∈ ]a, b[</b> tel que <b>f(c) = γ</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (cas f(a) &lt; γ &lt; f(b))</span>
+    <span class="hand">S = {x ∈ [a, b] : f(x) &lt; γ} est non vide (a ∈ S) et majoré par b. On pose c = sup S et on montre f(c) = γ par l'absurde :<br>
+    • si f(c) &lt; γ : ε = γ − f(c) &gt; 0 ; f continue en c ⇒ ∃δ, pour x ∈ ]c, c + δ[, f(x) &lt; γ ⇒ x ∈ S, mais x &gt; c = sup S. Contradiction.<br>
+    • si f(c) &gt; γ : ε = f(c) − γ ; pour x ∈ ]c − δ, c[, f(x) &gt; γ ⇒ ces x ne sont pas dans S, ce sont des majorants plus petits que c. Contradiction.</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span>
+    cos(0) = 1 et cos(π) = −1 ⇒ pour tout γ ∈ ]−1, 1[, il existe c ∈ ]0, π[ avec cos(c) = γ.<br>
+    <b>Approximer une racine (dichotomie) :</b> p(x) = 2x⁵ − x³ + 2x − 5. p(1) = −2 &lt; 0 et p(2) = 55 &gt; 0 ⇒ racine dans ]1, 2[. Puis p(1,5) ≈ 9,8 ⇒ ]1 ; 1,5[ ; p(1,2) ≈ 0,65 ⇒ ]1 ; 1,2[ ; p(1,1) ≈ −0,9 ⇒ ]1,1 ; 1,2[ ; p(1,15) ≈ −0,12 ⇒ ]1,15 ; 1,2[ ; p(1,17) ≈ 0,12 ⇒ ]1,15 ; 1,17[…<br>
+    <small>(Le slide écrit « p(1,7) » : il faut lire p(1,17).)</small></div>
+  <div class="encadre astuce"><span class="encadre-titre">Lien avec l'informatique</span>C'est l'algorithme de <b>recherche par dichotomie</b> (bisection) : à chaque étape, l'intervalle qui contient la racine est divisé par deux.</div>
+
+  <h4 id="c3-3c">Bornes atteintes, intervalle, réciproques</h4>
+  <div class="encadre definition"><span class="encadre-titre">Fonction bornée</span>f est <b>bornée</b> si son image Im f = {f(x) | x ∈ A} est un ensemble borné.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Lemme (admis)</span>Si f : [a, b] → ℝ est continue, alors f est bornée.
+    <br><b style="color:var(--p-red-700)">⚠ Faux si l'intervalle n'est pas fermé :</b> f : ]0, 1] → ℝ, x ↦ 1/x n'est pas bornée.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème des bornes atteintes (TBA)</span>
+    Si f : [a, b] → ℝ est continue, il existe c₁, c₂ ∈ [a, b] tels que <span class="big">f(c₁) ≤ f(x) ≤ f(c₂) pour tout x ∈ [a, b]</span>
+    f atteint son minimum et son maximum.</div>
+  <div class="encadre preuve"><span class="encadre-titre"><b>Idée de la preuve (borne supérieure).</b></span> Im f est bornée (lemme) donc admet un sup s. Si f(x) &lt; s partout, g(x) = 1/(s − f(x)) est continue donc bornée par un B, d'où f(x) ≤ s − 1/B : s − 1/B serait un majorant plus petit que s. Contradiction. <span class="qed">□</span><div style="clear:both"></div></div>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème de l'intervalle</span>
+    Si f est continue sur un intervalle I, alors <b>Im f est un intervalle</b>. Si I est fermé et borné, Im f = [f(c₁), f(c₂)].<br>
+    Ex. : l'image de [0, 2π] par sin est [−1, 1] = [sin(3π/2), sin(π/2)].</div>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Injection continue</span>Si f : I → ℝ est continue et <b>injective</b> sur un intervalle, alors f est <b>strictement monotone</b>.<br><small>Preuve par l'absurde avec le TVI : sinon f(x₁) &lt; f(x₂) &gt; f(x₃) et une même valeur γ serait atteinte deux fois.</small></div>
+    <div class="encadre propriete"><span class="encadre-titre">Réciproque continue</span>Si f est <b>bijective et continue</b> sur un intervalle, alors <b>f⁻¹ est continue</b>.<br>Conséquence : ln, arcsin, arctan… sont continues.</div>
+  </div>
+  <div class="encadre attention"><span class="encadre-titre">Récapitulatif des hypothèses</span>
+    TVI, TBA et théorème de l'intervalle demandent tous une fonction <b>continue</b> sur un <b>intervalle</b> ; TBA demande en plus un intervalle <b>fermé et borné</b> [a, b].</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="limD" data-ch="c3" data-titre="Mini-quiz 3.3 · Continuité"></div>
+</section>
+
+<section class="chapitre quiz" id="qcm">
+<h2>QCM final</h2>
+<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 60 (20 par chapitre), avec au moins une question par chapitre coché.</p>
+<div data-qcm></div>
+</section>
+
+<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire) et 3 (Limites et continuité) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
+</main>
+</body>
+</html>
