@@ -261,7 +261,7 @@
     } else return;
 
     var idCorps = nouvelId('mq');
-    var bloc = el('div', { class: 'mini-quiz', style: chap ? '--c:' + chap.couleur : null });
+    var bloc = el('div', { class: 'mini-quiz', style: chap ? '--c:' + chap.couleur : null, id: hote.id || null });
     bloc.innerHTML = '<button type="button" class="mq-tete" aria-expanded="false" aria-controls="' + idCorps + '">' +
       '<span class="mq-ic" aria-hidden="true">' + (type === 'cartes' ? '🃏' : '🧠') + '</span>' +
       '<span class="mq-tt"><b>' + esc(titre) + '</b><small>' + esc(desc) + '</small></span>' +
@@ -686,10 +686,12 @@
         var tete = el('header', { class: 'chapitre-tete' });
         var num = c.num || '';
         tete.appendChild(el('span', { class: 'chapitre-num' + (num.length > 2 ? ' long' : ''), 'aria-hidden': 'true' }, esc(num)));
+        var sousTitre = sec.querySelector(':scope > .chapitre-sous-titre');
         var bloc = el('div');
         if (meta) bloc.appendChild(meta);
         h2.parentNode.insertBefore(tete, h2);
         bloc.appendChild(h2);
+        if (sousTitre) bloc.appendChild(sousTitre);
         tete.appendChild(bloc);
       }
       var subs = Array.prototype.map.call(sec.querySelectorAll('h3[id], h4[id]'), function (h) {
@@ -704,7 +706,11 @@
     // sommaire
     var html = '<p class="toc-titre">Sommaire</p><div class="here" aria-live="polite"><span class="here-lab">Tu es ici</span>' +
       '<span class="here-ch"></span><span class="here-sub"></span></div><ol>';
+    var groupe = null;
     parties.forEach(function (p) {
+      // libellé de groupe (ex. « Partie A · Sciences de la Terre ») quand chapitres[].partie change
+      if (p.c.partie && p.c.partie !== groupe) html += '<li class="toc-groupe">' + esc(p.c.partie) + '</li>';
+      groupe = p.c.partie || groupe;
       html += '<li class="toc-partie" style="--c:' + p.c.couleur + '"><a href="#' + p.el.id + '"><span class="toc-n" aria-hidden="true">' + esc(p.c.num || '•') + '</span><span>' + esc(p.c.titre) + '</span></a>';
       if (p.subs.length) {
         html += '<ul>' + p.subs.map(function (s) {

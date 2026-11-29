@@ -249,6 +249,8 @@ input[type="checkbox"]{accent-color:var(--c-plein,var(--accent-plein));width:1.0
 .here-ch{display:block;font-weight:700;color:var(--c-encre);line-height:1.3}
 .here-sub{display:block;font-size:.86rem;color:var(--texte);line-height:1.35;margin-top:2px}
 .toc ol,.toc ul{list-style:none;margin:0;padding:0}
+.toc-groupe{margin:14px 8px 4px;font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--texte-doux)}
+.toc-groupe:first-child{margin-top:0}
 .toc-partie>a{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:var(--rayon-petit);text-decoration:none;color:var(--texte);font-weight:600;line-height:1.3}
 .toc-partie>a:hover{background:var(--surface-2)}
 .toc-n{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:var(--rayon-pilule);background:var(--c-plein);color:#fff;font-size:.76rem;font-weight:800;margin-top:-1px}
@@ -277,6 +279,11 @@ input[type="checkbox"]{accent-color:var(--c-plein,var(--accent-plein));width:1.0
 .chapitre-num.long{font-size:2.4rem}
 .chapitre-tete h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.05rem);font-weight:700}
 .chapitre-meta{margin:0 0 4px;font-size:.84rem;font-weight:600;color:var(--texte-doux)}
+.chapitre-sous-titre{margin:6px 0 0;font-size:.92rem;color:var(--texte-doux);line-height:1.45}
+.partie-banniere{margin:var(--esp-7) 0 0;padding:10px 0;border-top:3px double var(--bordure-forte);border-bottom:1px solid var(--bordure);
+  font-family:var(--font-texte);font-weight:750;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--texte-doux)}
+.partie-banniere+.chapitre{margin-top:var(--esp-5)}
+.small,p.small{font-size:.9rem;color:var(--texte-doux)}
 .chapitre>.lead:first-of-type{margin-top:0}
 h3{font-size:1.32rem;margin:2.1em 0 .55em;display:flex;gap:.55em;align-items:baseline}
 .sn{flex:none;font-family:var(--font-mono);font-size:.78em;font-weight:600;color:var(--c-encre)}
@@ -336,6 +343,10 @@ svg.schema{display:block;width:100%;height:auto;margin:14px 0}
 .encadre.formule{--k:var(--c,var(--accent));border:0;border-top:2px solid var(--k);border-bottom:2px solid var(--k);border-radius:0;
   background:var(--surface);text-align:center;font-family:var(--font-mono);font-size:1.02rem;font-weight:500;overflow-x:auto;padding:12px 14px}
 .encadre.formule .encadre-titre{text-align:left}
+/* formule mêlant texte et équations (.eq) : texte normal à gauche, équations centrées */
+.encadre.formule:has(.eq){text-align:left;font-family:var(--font-texte);font-size:.97rem;font-weight:400}
+.eq{display:block;margin:8px 0;padding:6px 8px;text-align:center;font-family:var(--font-mono);font-size:1.02rem;font-weight:600;
+  color:var(--texte-fort);background:color-mix(in oklab,var(--c,var(--accent)) 7%,var(--surface));border-radius:6px;overflow-x:auto}
 /* niveau 2 : notes légères */
 .encadre:is(.exemple,.astuce,.complement,.informaticien,.annotation,.preuve,.info,.ok,.renforcement){
   background:none;border-radius:0;padding:2px 0 2px 16px;margin:14px 0;border-left:2px solid color-mix(in oklab,var(--k) 60%,transparent)}
@@ -374,6 +385,11 @@ tr.mark td{background:var(--c-voile)!important;font-weight:700}
 .pipe td:first-child{font-family:var(--font-texte)}
 .i1{background:var(--p-indigo-200)!important}.i2{background:var(--p-sky-200)!important}.i3{background:var(--p-purple-200)!important}
 .i4{background:var(--p-pink-200)!important}.i5{background:var(--p-orange-200)!important}
+
+/* ENVI-F-1001 : chiffres clés */
+.keynums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.keynums>div{padding:10px 12px;border-radius:var(--rayon-petit);background:var(--c-voile);font-size:.85rem;color:var(--texte);line-height:1.35}
+.keynums span{display:block;font-size:1.2rem;font-weight:750;color:var(--c-encre);margin-bottom:2px}
 
 /* ---------- 11. Quiz ---------- */
 .quiz-bloc{margin:22px 0}
