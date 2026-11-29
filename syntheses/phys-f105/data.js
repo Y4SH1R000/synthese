@@ -6,6 +6,7 @@ window.SYNTHESE = {
   titre: "La structure de l'Univers",
   accent: "#be185d",
   math: false,
+  nomChapitres: "parties",
   motsCles: "physique astronomie univers étoiles",
   chapitres: [
     {"id":"mode-emploi","num":"0","titre":"Mode d'emploi","court":"Mode d'emploi","couleur":"#64748b"},

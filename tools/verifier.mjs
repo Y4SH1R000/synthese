@@ -71,26 +71,41 @@ function verifierSynthese(id) {
     if (!c.question || !c.reponse) err(id, `cartes[${i}] : question ou réponse vide`);
   });
   const doublons = qcm.map((q) => q.q + '§' + q.bonne);
+  void egal;
   const vus = new Set();
   doublons.forEach((d, i) => { if (vus.has(d)) avert(id, `qcm[${i}] : question en double`); vus.add(d); });
 
-  // totaux attendus
-  const a = ATTENDUS[id] || {};
+  // comptes : aucune PERTE par rapport à l'original (au moment de la migration, ils sont identiques) ;
+  // ajouter des questions est permis et simplement signalé.
   const nbMini = Object.values(mini).reduce((t, l) => t + l.length, 0);
-  if (a.qcm != null && qcm.length !== a.qcm) err(id, `QCM : ${qcm.length} questions au lieu de ${a.qcm}`);
-  if (a.vraiFaux != null && vf.length !== a.vraiFaux) err(id, `Vrai/Faux : ${vf.length} au lieu de ${a.vraiFaux}`);
-  if (a.cartes != null && cartes.length !== a.cartes) err(id, `cartes : ${cartes.length} au lieu de ${a.cartes}`);
-  if (a.miniQuiz != null && nbMini !== a.miniQuiz) err(id, `mini-quiz dédiés : ${nbMini} au lieu de ${a.miniQuiz}`);
+  console.log(`    ${qcm.length} QCM` + (vf.length ? `, ${vf.length} Vrai/Faux` : '') + (cartes.length ? `, ${cartes.length} cartes` : '') +
+    (nbMini ? `, ${nbMini} questions de mini-quiz dédiés` : '') + ` · ${S.chapitres.length} entrées de sommaire`);
+  const a = ATTENDUS[id] || {};
+  const auMoins = (quoi, n, attendu) => {
+    if (attendu == null) return;
+    if (n < attendu) err(id, `${quoi} : ${n} au lieu de ${attendu} (perte par rapport à l'original)`);
+    else if (n > attendu) console.log(`    ℹ ${quoi} : ${n} (${n - attendu} de plus que l'original)`);
+  };
+  auMoins('QCM', qcm.length, a.qcm);
+  auMoins('Vrai/Faux', vf.length, a.vraiFaux);
+  auMoins('cartes', cartes.length, a.cartes);
+  auMoins('mini-quiz dédiés', nbMini, a.miniQuiz);
 
-  // référence de l'original
+  // référence figée de l'original (tools/reference/<id>.json) : absente pour un cours écrit directement ici
   const fRef = join(RACINE, 'tools', 'reference', id + '.json');
   const ref = existsSync(fRef) ? JSON.parse(readFileSync(fRef, 'utf8')) : null;
-  if (!ref) err(id, 'référence tools/reference/' + id + '.json absente');
+  if (!ref) avert(id, 'pas de référence tools/reference/' + id + '.json (normal pour un nouveau cours)');
   else {
-    if (ref.qcm && !egal(compter(qcm), ref.qcm.parChapitre)) err(id, `QCM par chapitre ≠ original : ${JSON.stringify(compter(qcm))} vs ${JSON.stringify(ref.qcm.parChapitre)}`);
-    if (ref.cartes && !egal(compter(cartes), ref.cartes.parChapitre)) err(id, 'cartes par chapitre ≠ original');
-    if (ref.vraiFaux && !egal(compter(vf), ref.vraiFaux.parChapitre)) err(id, 'Vrai/Faux par chapitre ≠ original');
-    if (ref.miniQuiz) for (const [cle, n] of Object.entries(ref.miniQuiz)) if ((mini[cle] || []).length !== n) err(id, `mini-quiz ${cle} : ${(mini[cle] || []).length} au lieu de ${n}`);
+    const parChapitre = (quoi, actuel, origine) => {
+      for (const [ch, n] of Object.entries(origine)) {
+        const m = actuel[ch] || 0;
+        if (m < n) err(id, `${quoi} du chapitre ${ch} : ${m} au lieu de ${n} (perte par rapport à l'original)`);
+      }
+    };
+    if (ref.qcm) parChapitre('QCM', compter(qcm), ref.qcm.parChapitre);
+    if (ref.cartes) parChapitre('cartes', compter(cartes), ref.cartes.parChapitre);
+    if (ref.vraiFaux) parChapitre('Vrai/Faux', compter(vf), ref.vraiFaux.parChapitre);
+    if (ref.miniQuiz) for (const [cle, n] of Object.entries(ref.miniQuiz)) if ((mini[cle] || []).length < n) err(id, `mini-quiz ${cle} : ${(mini[cle] || []).length} au lieu de ${n}`);
   }
 
   // page HTML

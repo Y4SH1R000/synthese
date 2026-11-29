@@ -122,7 +122,7 @@ corps = renommerIds(corps, table);
 
 /* ---------- 3. Écriture ---------- */
 ecrireData(ID, {
-  id: ID, code: 'PHYS-F-105', titre: "La structure de l'Univers", accent: '#be185d', math: false, motsCles: 'physique astronomie univers étoiles',
+  id: ID, code: 'PHYS-F-105', titre: "La structure de l'Univers", accent: '#be185d', math: false, nomChapitres: 'parties', motsCles: 'physique astronomie univers étoiles',
   chapitres,
   qcmConfig: { min: 10, max: 81, defaut: 20, presets: [10, 20, 30, 50, 81] },
 }, { qcm, vraiFaux }, forcer);
