@@ -671,16 +671,15 @@ Pauli, c'est une contrainte d'<b>unicité</b> : chaque électron doit avoir une 
 
 <h4>La ligne des glaces</h4>
 <div class="figure">
-<svg viewBox="0 0 560 120" width="100%" role="img" aria-label="Disque protoplanétaire : chaud près du Soleil (1500 K), ligne des glaces à 5 ua à 160 K, froid au-delà">
+<svg viewBox="0 0 560 148" width="100%" role="img" aria-label="Disque protoplanétaire : chaud près du Soleil (1500 K), ligne des glaces à 5 ua à 160 K, froid au-delà">
   <defs><linearGradient id="disk" x1="0" x2="1"><stop offset="0" style="stop-color:#ff7a3c"/><stop offset=".4" style="stop-color:#ffc56b"/><stop offset=".45" style="stop-color:#bcd4ff"/><stop offset="1" style="stop-color:#4c6fd6"/></linearGradient></defs>
   <circle cx="24" cy="50" r="18" style="fill:#ffd34d"/>
   <rect x="46" y="42" width="500" height="16" rx="8" fill="url(#disk)"/>
   <line x1="250" y1="28" x2="250" y2="74" stroke="var(--texte)" stroke-dasharray="4 3"/>
   <text x="250" y="22" text-anchor="middle" font-size="12" fill="var(--texte)">ligne des glaces · ~5 ua · 160 K</text>
-  <text x="60" y="90" font-size="12" fill="var(--texte-doux)">~1500 K : seuls métaux et silicates solides</text>
-  <text x="60" y="106" font-size="12" fill="var(--texte-doux)">→ planètes rocheuses, lentes (~100 Ma)</text>
-  <text x="270" y="90" font-size="12" fill="var(--texte-doux)">glaces (H₂O, CH₄, NH₃, CO) en grains</text>
-  <text x="270" y="106" font-size="12" fill="var(--texte-doux)">→ gros cœurs → géantes rapides (&lt;10 Ma)</text>
+  <!-- texte en colonnes de part et d'autre de la ligne des glaces (x = 250), pour qu'il ne se chevauche pas -->
+  <text x="50" y="88" font-size="12" fill="var(--texte-doux)"><tspan x="50">~1500 K : seuls métaux</tspan><tspan x="50" dy="16">et silicates solides</tspan><tspan x="50" dy="16">→ planètes rocheuses,</tspan><tspan x="50" dy="16">lentes (~100 Ma)</tspan></text>
+  <text x="262" y="88" font-size="12" fill="var(--texte-doux)"><tspan x="262">glaces (H₂O, CH₄, NH₃, CO) en grains</tspan><tspan x="262" dy="16">→ gros cœurs → géantes rapides (&lt;10 Ma)</tspan></text>
 </svg>
 </div>
 <p>La ceinture d'astéroïdes chevauche cette ligne.</p>
