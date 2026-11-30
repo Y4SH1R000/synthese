@@ -20,7 +20,7 @@ BA1 Informatique (ULB) :
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 281 | 37 cartes |
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées | 4 | 80 | 16 mini-quiz dédiés (81 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
-| `phys-f105` | PHYS-F-105 La structure de l'Univers | 5 (+ ★, mémo, labo) | 81 | 31 Vrai/Faux, 6 calculateurs |
+| `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 257 | mini-quiz tirés de la banque |
 
 ## 2. Architecture
@@ -265,8 +265,15 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
 - **MATH-F-114** : chapitre 4 « Fonctions dérivables » (slides annotées) ; « I \ {c} » de la slide 26 est lu
   I \ {a} (signalé) ; les deux schémas (accroissements finis, Taylor de sin) sont redessinés ; la phrase sur
   la vitesse du yoyo interprète le graphique de la slide 12.
-- Les questions ajoutées (ENVI 57, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes)
-  n'ont pas été relues par une seconde personne.
+- **PHYS-F-105** : chapitres 5.4 (petits corps), 6 (exoplanètes et recherche de la vie), 7 (galaxies) et 8
+  (cosmologie) ; 2 formules roses de plus (vitesse radiale Doppler, densité d'une exoplanète : seules les slides du
+  6.1 en ont) ; 2 calculateurs ajoutés (Doppler, loi de Hubble) ; l'encadré « la suite du cours » de l'aide-mémoire
+  est mis à jour. Signalés dans la page : Cérès 1000 km (slide 5) contre ~940 km (slide 8) ; racine qui semble manquer
+  dans Rp/a = (ΔF/F) tan(πΔt/P) (slide 26 du 6.1) ; acides aminés « à la base de l'ADN » (slide 8 du 6.2) ;
+  le cours 8 appelle « amas local » ce que le chapitre 1 nomme Groupe local. Les deux schémas (Voie lactée, courbe de
+  rotation) sont redessinés.
+- Les questions ajoutées (ENVI 57, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes,
+  PHYS-F-105 87 + 21 Vrai/Faux) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
 PHYS-F-105 (nouveau QCM, case « Correction immédiate ») ; légendes des anciens encadrés retirées (MATH-F-114,

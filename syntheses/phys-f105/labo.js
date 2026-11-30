@@ -1,4 +1,4 @@
-/* Mini-labo de PHYS-F-105 : 6 calculateurs (repris tels quels de la page d'origine).
+/* Mini-labo de PHYS-F-105 : 8 calculateurs (6 repris tels quels de la page d'origine, 2 ajoutés : Doppler et loi de Hubble).
    Chargé par syntheses/phys-f105/index.html ; engine.js appelle window.initialiserLabo() une fois la page construite.
    Chaque calcul est refait à chaque saisie. */
 (function () {
@@ -54,6 +54,22 @@
     $('m-out').textContent = br + ' est ' + fmt(r, r < 10 ? 2 : 0) + ' fois plus brillante (Δm = ' + fmt(Math.abs(b - a), 2) + ')';
   }
 
+  // Effet Doppler : v = (λo − λs) / λs × c (c = 300 000 km/s comme dans le cours)
+  function calcD() {
+    var ls = parseFloat($('d-ls').value), lo = parseFloat($('d-lo').value);
+    if (!(ls > 0 && lo > 0)) { $('d-out').textContent = 'Les deux longueurs d\'onde doivent être positives.'; return; }
+    var v = (lo - ls) / ls * 300000;
+    var sens = v > 0 ? "l'astre s'éloigne (décalage vers le rouge)" : (v < 0 ? "l'astre s'approche (décalage vers le bleu)" : 'pas de mouvement radial');
+    $('d-out').textContent = 'v = (' + fmt(lo, 3) + ' − ' + fmt(ls, 3) + ') / ' + fmt(ls, 3) + ' × 300 000 = ' + fmt(v, Math.abs(v) < 10 ? 3 : 1) + ' km/s : ' + sens;
+  }
+  // Loi de Hubble : v = H0 × d ; z ≈ v/c ; âge ≈ 1/H0 (1 Mpc = 3,086 × 10¹⁹ km, 1 an = 3,156 × 10⁷ s)
+  function calcU() {
+    var d = parseFloat($('u-d').value), H = parseFloat($('u-h').value);
+    if (!(d >= 0 && H > 0)) { $('u-out').textContent = 'La distance doit être positive et H₀ strictement positive.'; return; }
+    var v = H * d, age = 3.086e19 / H / 3.156e7 / 1e9;
+    $('u-out').textContent = 'v = ' + fmt(H, 1) + ' × ' + fmt(d, 1) + ' = ' + fmt(v, 0) + ' km/s · z ≈ v/c ≈ ' + fmt(v / 300000, 4) + ' · âge ≈ 1/H₀ ≈ ' + fmt(age, 1) + " milliards d'années";
+  }
+
   window.initialiserLabo = function () {
     if (!$('h-lat')) return;
     $('h-preset').addEventListener('change', function () { if (this.value !== 'custom') $('h-dec').value = this.value; calcH(); });
@@ -65,6 +81,8 @@
     $('s-type').addEventListener('change', function () { $('s-p').value = this.value === 'inf' ? '583.9' : '398.8'; calcS(); });
     $('s-p').addEventListener('input', calcS);
     ['m-a', 'm-b'].forEach(function (i) { $(i).addEventListener('input', calcM); });
-    calcH(); calcK(); calcL(); calcP(); calcS(); calcM();
+    ['d-ls', 'd-lo'].forEach(function (i) { $(i).addEventListener('input', calcD); });
+    ['u-d', 'u-h'].forEach(function (i) { $(i).addEventListener('input', calcU); });
+    calcH(); calcK(); calcL(); calcP(); calcS(); calcM(); calcD(); calcU();
   };
 })();
