@@ -697,12 +697,111 @@ print(out)                <span class="c"># 338350</span></pre>
   <div class="encadre definition"><span class="encadre-titre">Aire et accumulation</span><p>Si \(f\ge0\) sur \([a,b]\) et \(F\) est une primitive : \(\int_a^bf(x)\,dx=F(b)-F(a)\) = <b>aire</b> sous la courbe entre \(a\) et \(b\). Physiquement, c'est une <b>accumulation</b> (ex. intégrer une vitesse donne une distance).</p></div>
 </div>
 
+<div class="topic"><h3 id="cR-4"><span class="sn">R.4</span>Les limites</h3>
+  <p>Il arrive qu'en une ou plusieurs valeurs de \(x\), \(f(x)\) ne puisse pas être calculée alors que c'est possible à proximité de \(x\) (au « <b>voisinage</b> »). On étudie alors ce qui se passe lorsque \(x\) <b>tend vers</b> ce ou ces points particuliers : c'est la <b>limite</b>.</p>
+
+  <div class="sub"><h4>Principe et définitions</h4>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple 1 : vitesse et temps de parcours</span><p>Temps pour parcourir 1 km = \(\frac1{\text{vitesse}}\) : 0,25 h pour un marcheur (4 km/h), 0,0017 h pour un TGV (580 km/h)… Plus la vitesse augmente, plus le temps diminue, pour <b>tendre vers 0</b> sans jamais l'atteindre. À l'inverse, quand la vitesse tend vers 0, le temps tend vers \(+\infty\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple 2 : \(f(x)=\frac1x\)</span><p>Quand \(x\to-\infty\) ou \(x\to+\infty\), \(f\) se rapproche de 0 sans l'atteindre. Quand \(x\to0\), \(f\) tend vers \(+\infty\) « par la droite » et vers \(-\infty\) « par la gauche » :</p>
+  \[\lim_{x\to0^-}\frac1x=-\infty\qquad\lim_{x\to0^+}\frac1x=+\infty\]</div>
+  <div class="encadre definition"><span class="encadre-titre">Limite à gauche, limite à droite</span><p>\(x\to a^-\) : \(x\) tend vers \(a\) en restant <b>inférieur</b> à \(a\) (par la gauche) ; \(x\to a^+\) : en restant <b>supérieur</b> à \(a\) (par la droite). Si, en \(a\in\mathbb R\), la limite à gauche et la limite à droite donnent un <b>résultat différent</b>, on dit que \(\lim_{x\to a}f(x)\) <b>n'existe pas</b> (\(\nexists\)).</p></div>
+  <div class="encadre retenir"><span class="encadre-titre">À retenir</span><p>La limite peut s'étudier quand \(x\) tend vers \(\pm\infty\) ou vers un réel (3, 0, −4…). La limite est une réponse qui concerne l'<b>axe des ordonnées</b>. Elle ne concerne pas exclusivement les « points critiques » : par exemple \(\lim_{x\to2}(3x^2-x)=8\). Sans graphique, on la détermine <b>analytiquement</b>.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exercice 1 (corrigé)</span><p>\(\lim_{x\to0^+}\frac1{x^2}=+\infty\) et \(\lim_{x\to0^-}\frac1{x^2}=+\infty\). Pour \(\frac1{x^3}\) : \(\lim_{x\to0^+}\frac1{x^3}=+\infty\) mais \(\lim_{x\to0^-}\frac1{x^3}=-\infty\), donc \(\lim_{x\to0}\frac1{x^3}=\nexists\).</p>
+  <p>Les exercices 2 à 5 du support se lisent sur un graphique : \(f(a)\) peut ne pas exister alors que la limite existe (exercice 2 : \(f(1)=\nexists\) mais \(\lim_{x\to1}f(x)=1\)) ; une limite infinie en \(a\) signale une <b>asymptote verticale</b> \(x=a\) (exercice 4 : \(x=-3\) et \(x=1\)).</p></div>
+  </div>
+
+  <div class="sub"><h4>Limite en un réel : la méthode</h4>
+  <p>La méthode dépend du type de limite (en un réel ou en l'infini). Pour \(\lim_{x\to a}f(x)\), on commence par <b>chercher \(\operatorname{dom}f\)</b>, puis :</p>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Situation</th><th>Cas</th><th>Conclusion</th></tr>
+    <tr><td>①</td><td>\(a\in\operatorname{dom}f\)</td><td>\(\lim_{x\to a}f(x)=f(a)\)</td></tr>
+    <tr><td>②a</td><td>\(a\) adhère à \(\operatorname{dom}f\), on obtient \(\frac00\)</td><td>indétermination : <b>factoriser</b> le numérateur et/ou le dénominateur pour simplifier, puis calculer</td></tr>
+    <tr><td>②b</td><td>\(a\) adhère à \(\operatorname{dom}f\), on obtient \(\frac k0\)</td><td>faire un <b>tableau de signes</b> pour trouver \(\lim_{x\to a^-}\) et \(\lim_{x\to a^+}\) (\(+\infty\) ou \(-\infty\))</td></tr>
+    <tr><td>③</td><td>\(a\) n'adhère pas à \(\operatorname{dom}f\) (et \(a\notin\operatorname{dom}f\))</td><td>\(\lim_{x\to a}f(x)=\nexists\)</td></tr>
+  </table></div>
+  <div class="encadre propriete"><span class="encadre-titre">Limites et opérations algébriques</span><p>Si \(\lim_{x\to a}f(x)\) et \(\lim_{x\to a}g(x)\) existent, alors (pour autant que les seconds membres aient un sens) :</p>
+  \[\lim_{x\to a}(f\pm g)=\lim_{x\to a}f\pm\lim_{x\to a}g\qquad\lim_{x\to a}(f\cdot g)=\lim_{x\to a}f\cdot\lim_{x\to a}g\qquad\lim_{x\to a}\frac fg=\frac{\lim_{x\to a}f}{\lim_{x\to a}g}\]
+  <p>Les mêmes règles valent pour \(x\to\pm\infty\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Situation ① : on remplace</span><ul>
+    <li>\(\lim_{x\to9}(-5)=-5\) ; \(\lim_{x\to-2}|x|=2\) ; \(\lim_{x\to9}\sqrt x=3\) ; \(\lim_{x\to4}x=4\) ; \(\lim_{x\to5}\frac1x=0{,}2\).</li>
+    <li>\(\lim_{x\to3}x^4=\lim_{x\to3}x\cdot\lim_{x\to3}x\cdot\lim_{x\to3}x\cdot\lim_{x\to3}x=3^4=81\).</li>
+    <li>\(\lim_{x\to3}(7x^4-4x+12)=7\cdot3^4-4\cdot3+12=567\).</li>
+    <li>\(\lim_{x\to3}\frac{x^2-2x+5}{x^2+7}=\frac{3^2-2\cdot3+5}{3^2+7}=\frac8{16}=\frac12\) ; \(\lim_{x\to2}\sqrt{5x^3-14x+4}=\sqrt{16}=4\).</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Situation ②a : \(\frac00\), on factorise</span><ul>
+    <li><b>Mise en évidence</b> : \(\lim_{x\to0}\frac{x^3-3x^2+6x}{x^2-x}=\lim_{x\to0}\frac{x(x^2-3x+6)}{x(x-1)}=\lim_{x\to0}\frac{x^2-3x+6}{x-1}=\frac6{-1}=-6\).</li>
+    <li>\(\lim_{x\to0}\frac{x^4+3x^2}{x^5+x^3+2x^2}=\lim_{x\to0}\frac{x^2(x^2+3)}{x^2(x^3+x+2)}=\frac32\).</li>
+    <li><b>Racines via \(\Delta\)</b> : \(\lim_{x\to3}\frac{x^2-4x+3}{x^2-2x-3}\) ; numérateur : \(S=\{1;3\}\), dénominateur : \(S=\{-1;3\}\), donc \(\lim_{x\to3}\frac{(x-1)(x-3)}{(x+1)(x-3)}=\lim_{x\to3}\frac{x-1}{x+1}=\frac24=\frac12\).</li>
+    <li><b>Division euclidienne par \(x-a\)</b> : \(2x^3-6x^2+x-3=(x-3)(2x^2+1)\), donc \(\lim_{x\to3}\frac{2x^3-6x^2+x-3}{x-3}=\lim_{x\to3}(2x^2+1)=19\).</li>
+    <li>\(x^3-8=(x-2)(x^2+2x+4)\), donc \(\lim_{x\to2}\frac{x^3-8}{x-2}=\lim_{x\to2}(x^2+2x+4)=12\).</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Situation ②b : \(\frac k0\), tableau de signes</span><p>\(\lim_{x\to2}\frac{x-2}{x^2-4x+4}=\frac00\) ; \(x^2-4x+4=(x-2)^2\) (produit remarquable), donc \(\lim_{x\to2}\frac{x-2}{(x-2)^2}=\lim_{x\to2}\frac1{x-2}=\frac10\). Le signe de \(x-2\) donne \(\lim_{x\to2^-}f(x)=-\infty\) et \(\lim_{x\to2^+}f(x)=+\infty\) : \(\lim_{x\to2}f(x)=\nexists\). De même, \(\lim_{x\to4^\pm}\frac3{x-4}=\pm\infty\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Situation ③ : hors du domaine</span><p>\(\lim_{x\to0}\sqrt{x-1}=\nexists\) (le domaine est \([1,+\infty[\)) ; \(\lim_{x\to-2}\ln x=\nexists\) (le domaine est \(]0,+\infty[\)).</p></div>
+  </div>
+
+  <div class="sub"><h4>Limite en l'infini</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Situation</th><th>Cas</th><th>Méthode</th></tr>
+    <tr><td>④</td><td>\(f\) est un polynôme ou une fonction rationnelle</td><td>ne garder que les <b>termes du plus haut degré</b> (ne s'applique que pour \(\pm\infty\))</td></tr>
+    <tr><td>⑤</td><td>autre fonction</td><td>faire une <b>esquisse du graphe</b></td></tr>
+  </table></div>
+  <div class="encadre exemple"><span class="encadre-titre">Situation ④ : termes du plus haut degré</span><ul>
+    <li>\(\lim_{x\to+\infty}(x^2-x)=\lim_{x\to+\infty}x^2=+\infty\) ; \(\lim_{x\to-\infty}(-6x^4+x^3)=\lim_{x\to-\infty}-6x^4=-\infty\).</li>
+    <li>\(\lim_{x\to+\infty}\frac{x^2-x}{9x^5-6x^2+7}=\lim_{x\to+\infty}\frac{x^2}{9x^5}=\lim_{x\to+\infty}\frac1{9x^3}=0\).</li>
+    <li>\(\lim_{x\to-\infty}(-x^3+3x^2-1)=\lim_{x\to-\infty}-x^3=-(-\infty)^3=+\infty\).</li>
+    <li>\(\lim_{x\to+\infty}\frac{3x^2-5x+7}{4-2x^2}=\lim_{x\to+\infty}\frac{3x^2}{-2x^2}=-\frac32\).</li>
+    <li>\(\lim_{x\to-\infty}\frac{2x-1}{x^2-4}=\lim_{x\to-\infty}\frac{2x}{x^2}=\lim_{x\to-\infty}\frac2x=\frac2{-\infty}=0\).</li>
+    <li>\(\lim_{x\to+\infty}\frac{(1-2x)(1+3x)}{(x-2)(3x-2)}\) : on distribue, puis \(\lim_{x\to+\infty}\frac{-6x^2}{3x^2}=-2\).</li>
+    <li>\(\lim_{x\to+\infty}x^4=(+\infty)^4=+\infty\).</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>Formes calculables et formes indéterminées</h4>
+  <div class="grid2">
+    <div class="encadre propriete"><span class="encadre-titre">Calculables : il y a une réponse</span>\[\infty+\infty=+\infty\qquad-\infty-\infty=-\infty\]\[\infty\cdot\infty=+\infty\qquad(-\infty)\cdot(-\infty)=+\infty\]\[(-\infty)\cdot(+\infty)=-\infty\qquad\sqrt{+\infty}=+\infty\]</div>
+    <div class="encadre attention"><span class="encadre-titre">Formes indéterminées</span>\[\frac00\quad\frac\infty\infty\quad0\cdot\infty\quad\infty-\infty\quad0^0\quad\infty^0\quad1^\infty\]<p>On lève l'indétermination par les méthodes ci-dessus (factoriser, plus haut degré…) ou par la règle de l'Hospital.</p></div>
+  </div>
+  </div>
+
+  <div class="sub"><h4>Méthode additionnelle : la règle de l'Hospital</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Règle de l'Hospital</span><p>Elle peut aider à résoudre une indétermination de type \(\frac00\) ou \(\frac\infty\infty\), <b>sous certaines conditions</b> : l'expression se présente sous la forme \(\frac{f(x)}{g(x)}\) ; \(f\) et \(g\) sont dérivables au voisinage de \(a\) et \(g'(a)\neq0\). Dans ce cas :</p>
+  \[\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{f'(a)}{g'(a)}\]
+  <p>La règle peut être appliquée <b>successivement</b>, même si l'on retombe sur une forme indéterminée à chaque fois : on dérive alors encore le numérateur et le dénominateur (<b>séparément</b>, ce n'est pas la dérivée du quotient).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Trois applications successives</span>
+  \[\lim_{x\to0}\frac{2\sin x-\sin(2x)}{x-\sin x}=\frac00\ \to\ \lim_{x\to0}\frac{2\cos x-2\cos(2x)}{1-\cos x}=\frac{2-2}{1-1}=\frac00\]
+  \[\to\ \lim_{x\to0}\frac{-2\sin x+4\sin(2x)}{\sin x}=\frac00\ \to\ \lim_{x\to0}\frac{-2\cos x+8\cos(2x)}{\cos x}=\frac{-2+8}1=6\]</div>
+  <div class="encadre exemple"><span class="encadre-titre">En l'infini</span><p>\(\lim_{x\to\infty}\frac{-5x+4x^2}{1-3x^2}=\frac\infty{-\infty}\) ; on dérive : \(\lim_{x\to\infty}\frac{-5+8x}{-6x}=\frac\infty{-\infty}\) ; on dérive encore : \(\frac8{-6}=-\frac43\).</p></div>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Cas d'application</th><th>Correctif</th><th>Réponse</th></tr>
+    <tr><td>\(\lim_{x\to0}\frac{1-\cos x}{x}=\frac00\)</td><td>\(\lim_{x\to0}\frac{0+\sin x}1=\lim_{x\to0}\sin x\)</td><td>\(0\)</td></tr>
+    <tr><td>\(\lim_{x\to1}\frac{\sin(\pi x)}{\ln x}=\frac00\)</td><td>\(\lim_{x\to1}\frac{\pi\cos(\pi x)}{\frac1x}=\frac{\pi\cos\pi}1\)</td><td>\(-\pi\)</td></tr>
+    <tr><td>\(\lim_{x\to\infty}\frac{e^{1/x}-1}{\frac1x}=\frac{e^0-1}0=\frac00\)</td><td>\((e^{1/x})'=-\frac{e^{1/x}}{x^2}\), donc \(\lim_{x\to\infty}\frac{-e^{1/x}/x^2}{-1/x^2}=\lim_{x\to\infty}e^{1/x}=e^0\)</td><td>\(1\)</td></tr>
+  </table></div>
+  <div class="encadre astuce"><span class="encadre-titre">Réécrire pour se ramener à un quotient</span><p>Des indéterminations qui ne permettent pas au premier abord d'utiliser la règle (comme \(0\cdot\infty\)) peuvent se réécrire pour la rendre applicable :</p>
+  \[\lim_{x\to0^+}x\ln x=0\cdot(-\infty)\ \to\ \lim_{x\to0^+}\frac{\ln x}{\frac1x}=\frac{-\infty}{\infty}\ \to\ \lim_{x\to0^+}\frac{\frac1x}{-\frac1{x^2}}=\lim_{x\to0^+}(-x)=0\]</div>
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans ton support</span><p>Dans l'exemple à trois applications, le support écrit \(1+\sin x\) au dénominateur de la 2ᵉ étape : or la dérivée de \(1-\cos x\) est \(\sin x\) (le 1 disparaît), ce qui redonne bien \(\frac00\) avant la 3ᵉ application. Pour \(x\ln x\), il écrit \(0\cdot(+\infty)\), mais \(\ln x\to-\infty\) en \(0^+\) : c'est \(0\cdot(-\infty)\), toujours indéterminé. Les résultats (6 et 0) sont justes.</p></div>
+  </div>
+
+  <div class="sub"><h4>Exercices issus des TP (solutions)</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Limite</th><th>Solution</th></tr>
+    <tr><td>a) \(\lim_{x\to3}\frac{3x^2-4x}{2x+2}\)</td><td>\(\frac{3\cdot3^2-4\cdot3}{2\cdot3+2}=\frac{27-12}8=\frac{15}8\)</td></tr>
+    <tr><td>b) \(\lim_{x\to0}xe^x\)</td><td>\(0\cdot e^0=0\)</td></tr>
+    <tr><td>c) \(\lim_{x\to\pm\infty}xe^x\)</td><td>en \(+\infty\) : \(+\infty\cdot e^{+\infty}=+\infty\) ; en \(-\infty\) : \(-\infty\cdot e^{-\infty}=-\infty\cdot0\) (FI) \(\to\lim_{x\to-\infty}\frac x{e^{-x}}=\frac{-\infty}{+\infty}\to\lim_{x\to-\infty}\frac1{-e^{-x}}=0\)</td></tr>
+    <tr><td>d) \(\lim_{x\to\pm\infty}\frac{6x^4+x^2-1}{x^3-x^4+3}\)</td><td>\(\lim_{x\to\pm\infty}\frac{6x^4}{-x^4}=-6\)</td></tr>
+    <tr><td>e) \(\lim_{x\to0^+}x\ln^2x\)</td><td>\(0\cdot(+\infty)\) (FI) \(\to\lim\frac{\ln^2x}{\frac1x}=\frac{+\infty}{+\infty}\to\lim\frac{2\ln x\cdot\frac1x}{-\frac1{x^2}}=\lim(-2x\ln x)\) (FI) \(=-2\lim\frac{\ln x}{\frac1x}\to-2\lim\frac{\frac1x}{-\frac1{x^2}}=\lim2x=0\)</td></tr>
+    <tr><td>f) \(\lim_{x\to0}x\operatorname{cotg}x\)</td><td>\(\operatorname{cotg}x=\frac{\cos x}{\sin x}\) : \(0\cdot\frac10\to\frac00\) (FI) \(\to\lim_{x\to0}\frac{(x\cos x)'}{(\sin x)'}=\lim_{x\to0}\frac{\cos x-x\sin x}{\cos x}=\frac{1-0}1=1\)</td></tr>
+  </table></div>
+  <p class="small">e) L'énoncé écrit \(x\cdot\ln x^2\) ; la solution le lit comme \(x\cdot(\ln x)^2\). Avec \(\ln(x^2)=2\ln x\), la limite vaut aussi 0.</p>
+  </div>
+</div>
+
 <div data-mini-quiz data-type="qcm" data-ch="cR" data-n="4"></div>
 </section>
 
 <section class="chapitre quiz" id="qcm">
 <h2>QCM d'entraînement</h2>
-<p class="chapitre-sous-titre">Banque de <b>200 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
+<p class="chapitre-sous-titre">Banque de <b>219 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
 <div data-qcm></div>
 </section>
 
