@@ -14,7 +14,7 @@
 <header class="intro">
 <span class="code-cours">INFO-F102 · ULB · 2026–2027</span>
 <h1>Fonctionnement des ordinateurs — La synthèse complète</h1>
-<p class="lead">Tout le cours du 16 septembre au 12 novembre (chapitres 1 à 5 du syllabus et début du chapitre 6 : la notion d'architecture), expliqué pas à pas, avec des exemples, des schémas et des quiz pour t'entraîner.</p>
+<p class="lead">Tout le cours du 16 septembre au 23 novembre (chapitres 1 à 5 du syllabus, la notion d'architecture, puis les interruptions, le système d'exploitation et la gestion de la mémoire), expliqué pas à pas, avec des exemples, des schémas et des quiz pour t'entraîner.</p>
 </header>
 
 <section class="chapitre" id="c1">
@@ -896,10 +896,266 @@
     <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Architecture = <strong>modèle mémoire + registres + types de données</strong> (+ les instructions). C'est tout ce qui est <strong>visible depuis le langage machine</strong>. Le « comment c'est construit à l'intérieur » (micro-architecture) n'en fait pas partie.</div>
 </section>
 
+<section class="chapitre" id="c9">
+<h2>Interruptions, système d'exploitation et gestion de la mémoire</h2>
+<p class="chapitre-meta">Partie 9 · cours du 19/11 et du 23/11 · leçon 14 (le mécanisme d'interruption)</p>
+<p class="lead">Jusqu'ici, le CPU exécutait <span class="hl">un seul programme</span>, du début à la fin. En vrai, il doit aussi réagir aux <span class="hl">périphériques</span> (clavier, disque…), partager la machine entre <span class="hl">plusieurs programmes</span> et les empêcher de se gêner. Trois outils pour ça : les <span class="hl">interruptions</span>, le <span class="hl">système d'exploitation</span> et la <span class="hl">gestion de la mémoire</span> (relocation, puis pagination).</p>
+
+    <h3 id="c9-interruption" data-court="Le mécanisme d'interruption"><span class="sn">9.1</span>Le mécanisme d'interruption</h3>
+    <div class="encadre definition"><span class="encadre-titre">Définition</span>Le <strong>mécanisme d'interruption</strong> permet d'interrompre <strong>temporairement</strong> un programme machine en cours d'exécution, pour faire exécuter par le CPU un <strong>autre programme</strong> — le <strong>gestionnaire d'interruption</strong> (<em>handler</em>) — afin de gérer un <strong>événement</strong>.</div>
+    <p>Les <strong>périphériques</strong> (clavier, disque…) signalent un événement en activant une ligne d'<strong>IRQ</strong> (<em>Interrupt ReQuest</em>, demande d'interruption). Trois règles à connaître :</p>
+    <ol class="steps">
+      <li>On interrompt le CPU <strong>uniquement entre deux instructions machine</strong> : l'instruction en cours se termine toujours.</li>
+      <li>Les périphériques envoient des <strong>IRQ</strong> ; chaque interruption a un <strong>numéro</strong> i.</li>
+      <li>Le CPU possède une liste des adresses des gestionnaires d'interruption, rangées selon le numéro d'interruption : c'est le <strong>vecteur d'interruption</strong>. La case i contient l'adresse du gestionnaire de l'interruption i.</li>
+    </ol>
+
+    <h3 id="c9-modes" data-court="Les modes du CPU"><span class="sn">9.2</span>Les modes du CPU : un mécanisme de protection</h3>
+    <p>On divise les instructions machine en <strong>2 catégories</strong> :</p>
+    <div class="grid2">
+      <div class="card" style="--k:#65a30d"><h5>Instructions privilégiées</h5><p>Les instructions <strong>sensibles</strong>, par exemple celles qui accèdent aux <strong>périphériques</strong>.</p></div>
+      <div class="card" style="--k:#0ea5e9"><h5>Instructions non privilégiées</h5><p>Toutes les autres (calculs, copies, sauts…).</p></div>
+    </div>
+    <p>Le CPU peut alors fonctionner dans <strong>2 modes</strong> :</p>
+    <div class="tableau"><table>
+      <tr><th>Mode</th><th>Instructions autorisées</th><th>Interruptible ?</th></tr>
+      <tr><td><strong>Maître</strong></td><td>toutes les instructions</td><td>non</td></tr>
+      <tr><td><strong>Utilisateur</strong> (ou « esclave »)</td><td>seulement les instructions non privilégiées</td><td>oui</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Pour gérer une interruption, on exécute des instructions qui <strong>communiquent avec les périphériques</strong>, donc <strong>privilégiées</strong> : le gestionnaire d'interruption s'exécute en <strong>mode maître</strong>. Les programmes « normaux » tournent en <strong>mode utilisateur</strong>.</div>
+
+    <h3 id="c9-boucle" data-court="La boucle avec interruptions"><span class="sn">9.3</span>La boucle d'interprétation avec interruptions</h3>
+    <p>On reprend la boucle du CPU de la partie 4 (IR ← M[PC], PC ← PC + 1, analyser, exécuter) et on ajoute un test <strong>avant de lire chaque instruction</strong> :</p>
+    <figure>
+      <svg viewBox="0 0 760 360" role="img" aria-label="Boucle d'interprétation avec interruptions" font-size="13">
+        <defs><marker id="c9fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <polygon points="195,8 345,44 195,80 45,44" stroke-width="2" style="fill:var(--p-amber-50);stroke:var(--p-amber-500)"/>
+        <text x="195" y="40" text-anchor="middle" font-weight="800" style="fill:var(--p-slate-800)">IRQ = 1 et</text>
+        <text x="195" y="57" text-anchor="middle" font-weight="800" style="fill:var(--p-slate-800)">interruptible ?</text>
+        <path d="M195 80V112" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <text x="205" y="101" font-size="12" font-weight="800" style="fill:var(--p-slate-500)">NON</text>
+        <rect x="75" y="114" width="240" height="36" rx="8" stroke-width="2" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="195" y="137" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">IR ← M[PC]</text>
+        <path d="M195 150V172" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="75" y="174" width="240" height="36" rx="8" stroke-width="2" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="195" y="197" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">PC ← PC + 1</text>
+        <path d="M195 210V232" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="75" y="234" width="240" height="36" rx="8" stroke-width="2" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="195" y="257" text-anchor="middle" style="fill:var(--p-slate-800)">Analyser l'instruction dans IR</text>
+        <path d="M195 270V292" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="75" y="294" width="240" height="36" rx="8" stroke-width="2" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="195" y="317" text-anchor="middle" style="fill:var(--p-slate-800)">Exécuter l'instruction dans IR</text>
+        <path d="M195 330V348H24V44H43" fill="none" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <path d="M345 44H418" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <text x="362" y="36" font-size="12" font-weight="800" style="fill:var(--p-slate-500)">OUI</text>
+        <rect x="420" y="26" width="320" height="36" rx="8" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="580" y="49" text-anchor="middle" style="fill:var(--p-slate-800)">Déterminer le numéro d'IRQ i</text>
+        <path d="M580 62V82" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="420" y="84" width="320" height="36" rx="8" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="580" y="107" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">IRQ ← 0</text>
+        <path d="M580 120V140" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="420" y="142" width="320" height="36" rx="8" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="580" y="165" text-anchor="middle" style="fill:var(--p-slate-800)">Sauver PC et les registres d'état</text>
+        <path d="M580 178V198" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="420" y="200" width="320" height="36" rx="8" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="580" y="223" text-anchor="middle" style="fill:var(--p-slate-800)">Passer en mode maître (non interruptible)</text>
+        <path d="M580 236V256" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+        <rect x="420" y="258" width="320" height="36" rx="8" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="580" y="281" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" style="fill:var(--p-slate-800)">PC ← vecteur d'interruption[i]</text>
+        <path d="M420 276H372V132H317" fill="none" stroke-width="2" marker-end="url(#c9fl)" style="stroke:var(--p-slate-500)"/>
+      </svg>
+      <figcaption>Avant chaque instruction, le CPU regarde s'il y a une demande d'interruption</figcaption>
+    </figure>
+    <p>Quand le gestionnaire a fini, il exécute l'instruction <strong>IRET</strong> (<em>interrupt return</em>) : elle <strong>restaure PC</strong> et les registres sauvés, et <strong>repasse en mode utilisateur</strong>. Le programme interrompu reprend exactement là où il s'était arrêté.</p>
+    <figure>
+      <svg viewBox="0 0 760 250" role="img" aria-label="Déroulement d'une interruption dans le temps" font-size="13">
+        <defs><marker id="c9tl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <text x="170" y="22" text-anchor="middle" font-weight="800" style="fill:var(--p-sky-700)">Programme utilisateur</text>
+        <text x="170" y="40" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">mode utilisateur</text>
+        <text x="560" y="22" text-anchor="middle" font-weight="800" style="fill:var(--p-lime-700)">Gestionnaire d'interruption</text>
+        <text x="560" y="40" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">mode maître</text>
+        <path d="M170 52V100" stroke-width="3" style="stroke:var(--p-sky-500)"/>
+        <path d="M170 186V236" stroke-width="3" marker-end="url(#c9tl)" style="stroke:var(--p-sky-500)"/>
+        <path d="M60 100H162" stroke-width="2" marker-end="url(#c9tl)" style="stroke:var(--p-red-600)"/>
+        <text x="60" y="92" font-weight="800" style="fill:var(--p-red-600)">IRQ</text>
+        <path d="M172 102C300 72 430 72 552 96" fill="none" stroke-width="2" marker-end="url(#c9tl)" style="stroke:var(--p-slate-500)"/>
+        <text x="362" y="70" text-anchor="middle" font-size="12" style="fill:var(--p-slate-800)">sauver PC et registres, mode maître, PC ← vecteur[i]</text>
+        <path d="M560 100V176" stroke-width="3" style="stroke:var(--p-lime-600)"/>
+        <path d="M700 138H570" stroke-width="2" marker-end="url(#c9tl)" style="stroke:var(--p-red-600)"/>
+        <text x="610" y="130" font-weight="800" style="fill:var(--p-red-600)">IRQ</text>
+        <text x="610" y="158" font-size="12" style="fill:var(--p-red-600)">ignorée pour le moment</text>
+        <path d="M552 178C430 208 300 208 178 186" fill="none" stroke-width="2" marker-end="url(#c9tl)" style="stroke:var(--p-slate-500)"/>
+        <text x="362" y="226" text-anchor="middle" font-size="12" style="fill:var(--p-slate-800)">IRET : restaurer PC et registres, repasser en mode utilisateur</text>
+      </svg>
+      <figcaption>Le programme interrompu ne s'aperçoit de rien</figcaption>
+    </figure>
+    <div class="encadre attention"><span class="encadre-titre">Piège</span>Pendant le gestionnaire, le CPU est en mode maître, donc <strong>non interruptible</strong> : une nouvelle IRQ est <strong>ignorée pour le moment</strong>, elle n'interrompt pas le gestionnaire.</div>
+    <div class="encadre astuce"><span class="encadre-titre">Analyser l'instruction : privilégiée ?</span>Quand il analyse l'instruction dans IR, le CPU vérifie aussi si elle est <strong>privilégiée</strong> : en mode utilisateur, elle est interdite.</div>
+
+    <h3 id="c9-exemple" data-court="Exemple pas à pas"><span class="sn">9.4</span>Un exemple pas à pas</h3>
+    <p>Un processeur avec deux registres de travail <strong>R1</strong> et <strong>R2</strong>, plus PC, IR et le mode. Chaque case mémoire peut contenir une instruction machine. Le programme utilisateur boucle en 42–44 ; le gestionnaire de l'interruption n° 2 est rangé en 76–78, et la case 2 du <strong>vecteur d'interruption</strong> contient <strong>76</strong>.</p>
+    <div class="mem"><div><b>42</b><span>ADD R1 R2</span></div><div><b>43</b><span>MOVE R2 R1</span></div><div><b>44</b><span>GOTO 42</span></div><div><b>…</b><span>…</span></div><div style="border-color:var(--p-lime-600)"><b style="background:var(--p-lime-600)">76</b><span>inst. 1</span></div><div style="border-color:var(--p-lime-600)"><b style="background:var(--p-lime-600)">77</b><span>inst. 2</span></div><div style="border-color:var(--p-lime-600)"><b style="background:var(--p-lime-600)">78</b><span>IRET</span></div></div>
+    <div class="tableau"><table>
+      <tr><th>Étape</th><th class="c">R1</th><th class="c">R2</th><th class="c">PC</th><th class="c">IR</th><th class="c">Mode</th><th class="c">Sauvegarde</th></tr>
+      <tr><td>Départ</td><td class="c">10</td><td class="c">20</td><td class="c">42</td><td class="c">—</td><td class="c">Utilisateur</td><td class="c">—</td></tr>
+      <tr><td>Le CPU exécute ADD R1 R2 ; le périphérique 2 envoie une IRQ <strong>pendant</strong> l'instruction</td><td class="c">30</td><td class="c">20</td><td class="c">43</td><td class="c">ADD R1 R2</td><td class="c">Utilisateur</td><td class="c">—</td></tr>
+      <tr class="mark"><td>ADD terminé : IRQ = 1 et interruptible → sauver PC et registres, mode maître, PC ← vecteur[2]</td><td class="c">30</td><td class="c">20</td><td class="c">76</td><td class="c">ADD R1 R2</td><td class="c">Maître</td><td class="c">20 · 30 · 43</td></tr>
+      <tr><td>Le gestionnaire exécute inst. 1</td><td class="c">12</td><td class="c">30</td><td class="c">77</td><td class="c">inst. 1</td><td class="c">Maître</td><td class="c">20 · 30 · 43</td></tr>
+      <tr><td>… puis inst. 2, puis IRET</td><td class="c">12</td><td class="c">30</td><td class="c">79</td><td class="c">IRET</td><td class="c">Maître</td><td class="c">20 · 30 · 43</td></tr>
+      <tr class="mark"><td>IRET terminé : PC et registres restaurés, mode utilisateur</td><td class="c">30</td><td class="c">20</td><td class="c">43</td><td class="c">IRET</td><td class="c">Utilisateur</td><td class="c">—</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Malgré la demande d'interruption, le processeur <strong>n'interrompt pas l'instruction en cours</strong> : une interruption a toujours lieu <strong>entre deux instructions</strong>. Quand l'exécution d'IRET est terminée, on se retrouve dans la <strong>même situation qu'avant l'interruption</strong> (le programme reprend en 43, en mode utilisateur).</div>
+    <div class="encadre attention"><span class="encadre-titre">Vérifie dans tes diapos</span>Sur la dernière diapo de l'exemple, R1 et R2 sont affichés à <strong>20</strong> et <strong>30</strong>, c'est-à-dire inversés par rapport aux valeurs sauvées (R1 = 30, R2 = 20). Comme la diapo dit elle-même qu'on retrouve « la même situation qu'avant l'interruption », le tableau ci-dessus donne R1 = 30, R2 = 20.</div>
+
+    <h3 id="c9-os" data-court="Le système d'exploitation"><span class="sn">9.5</span>Le système d'exploitation</h3>
+    <div class="encadre definition"><span class="encadre-titre">Définition</span>Le <strong>système d'exploitation</strong> (<em>Operating System</em>, <strong>OS</strong>) est le programme « de base » qui donne accès aux <strong>ressources</strong> de l'ordinateur.</div>
+    <div class="grid2">
+      <div class="card" style="--k:#6366f1"><h5>Ses services</h5><p>Bureau (virtuel), icônes, fenêtres ; login et mot de passe ; gestion de la mémoire secondaire (USB, SSD…) sous forme de <strong>fichiers</strong> et de <strong>dossiers</strong>.</p></div>
+      <div class="card" style="--k:#65a30d"><h5>Plusieurs programmes à la fois</h5><p>Il permet à plusieurs programmes de s'exécuter : <strong>partage du CPU</strong> et <strong>partage de la mémoire primaire</strong>.</p></div>
+    </div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>L'OS a un rôle d'<strong>arbitre</strong> entre les différents programmes (partage des ressources) et il assure la <strong>protection des données</strong>.</div>
+
+    <h3 id="c9-appel" data-court="Protection et appels système"><span class="sn">9.6</span>Le mécanisme de protection de l'OS : les appels système</h3>
+    <figure>
+      <svg viewBox="0 0 760 300" role="img" aria-label="Protection par le système d'exploitation : appel système" font-size="13">
+        <defs><marker id="c9os" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <rect x="190" y="12" width="380" height="44" rx="10" stroke-width="2" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="380" y="39" text-anchor="middle" style="fill:var(--p-slate-800)">Logiciel (traitement de texte, navigateur Web…)</text>
+        <path d="M20 106H740" stroke-dasharray="6 5" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <text x="736" y="98" text-anchor="end" font-size="12" font-weight="800" style="fill:var(--p-sky-700)">mode utilisateur</text>
+        <text x="736" y="122" text-anchor="end" font-size="12" font-weight="800" style="fill:var(--p-lime-700)">mode maître</text>
+        <path d="M290 56V138" stroke-width="2" marker-end="url(#c9os)" style="stroke:var(--p-slate-500)"/>
+        <text x="282" y="80" text-anchor="end" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">appel système</text>
+        <text x="282" y="96" text-anchor="end" font-size="12" style="fill:var(--p-slate-500)">ex. « affiche hello world »</text>
+        <path d="M470 138V58" stroke-width="2" marker-end="url(#c9os)" style="stroke:var(--p-slate-500)"/>
+        <text x="478" y="88" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">réponse</text>
+        <rect x="190" y="140" width="380" height="58" rx="10" stroke-width="2" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="380" y="164" text-anchor="middle" font-weight="800" style="fill:var(--p-slate-800)">Système d'exploitation (noyau de l'OS)</text>
+        <text x="380" y="185" text-anchor="middle" font-size="12" style="fill:var(--p-slate-500)">analyse et traduction des demandes</text>
+        <path d="M290 198V238" stroke-width="2" marker-end="url(#c9os)" style="stroke:var(--p-slate-500)"/>
+        <text x="282" y="224" text-anchor="end" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">requête</text>
+        <path d="M470 238V200" stroke-width="2" marker-end="url(#c9os)" style="stroke:var(--p-slate-500)"/>
+        <text x="478" y="224" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">réponse</text>
+        <rect x="190" y="240" width="380" height="44" rx="10" stroke-width="2" style="fill:var(--p-slate-100);stroke:var(--p-slate-400)"/>
+        <text x="380" y="267" text-anchor="middle" style="fill:var(--p-slate-800)">Matériel (mémoire secondaire, écran, clavier…)</text>
+        <path d="M188 34C96 60 96 236 188 262" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--p-red-600)"/>
+        <path d="M108 134L140 166M140 134L108 166" stroke-width="3" style="stroke:var(--p-red-600)"/>
+        <text x="20" y="190" font-size="12" font-weight="800" style="fill:var(--p-red-600)">requête directe</text>
+        <text x="20" y="206" font-size="12" style="fill:var(--p-red-600)">interdite : instruction</text>
+        <text x="20" y="222" font-size="12" style="fill:var(--p-red-600)">privilégiée</text>
+      </svg>
+      <figcaption>Un logiciel passe toujours par l'OS pour accéder au matériel</figcaption>
+    </figure>
+    <p>Un logiciel tourne en <strong>mode utilisateur</strong> : il ne peut pas parler directement au matériel (ce serait une instruction privilégiée). Il fait un <strong>appel système</strong> : il demande à l'OS, qui tourne en <strong>mode maître</strong>, de faire la requête à sa place.</p>
+    <p><strong>Concrètement, comment faire un appel système ?</strong> Le programme utilisateur doit <strong>s'arrêter temporairement</strong>, et il faut exécuter du code machine <strong>en mode maître</strong>. On <strong>réutilise le mécanisme d'interruption</strong>, mais l'IRQ vient cette fois <strong>du programme lui-même</strong> : c'est une instruction du langage machine (<code>int</code> sur x86).</p>
+<pre><span class="kw">mov</span> eax, <span class="nb">4</span>      <span class="cm">; 4 est l'appel système sys_write</span>
+<span class="kw">mov</span> edx, <span class="nb">10</span>     <span class="cm">; longueur du message</span>
+<span class="kw">mov</span> ecx, msg    <span class="cm">; msg est un pointeur vers la chaîne de caractères en ASCII</span>
+<span class="kw">mov</span> ebx, <span class="nb">1</span>      <span class="cm">; 1 désigne la sortie standard</span>
+<span class="kw">int</span> <span class="nb">0x80</span>       <span class="cm">; déclenchement de l'interruption</span></pre>
+    <p>Ces 5 instructions <strong>affichent un message à l'écran sous Linux</strong> : les registres décrivent la demande, puis <code>int 0x80</code> passe la main à l'OS.</p>
+
+    <h3 id="c9-roles" data-court="Les rôles de l'OS"><span class="sn">9.7</span>Les rôles de l'OS</h3>
+    <div class="grid2">
+      <div class="card" style="--k:#14b8a6"><h5>Mémoire primaire</h5><p>Gestion de la mémoire primaire (voir 9.8 à 9.11).</p></div>
+      <div class="card" style="--k:#f97316"><h5>Processus</h5><p>Gestion des <strong>processus</strong> : les programmes qui s'exécutent.</p></div>
+      <div class="card" style="--k:#a855f7"><h5>Périphériques</h5><p>Gestion des périphériques.</p></div>
+      <div class="card" style="--k:#ec4899"><h5>Utilisateurs</h5><p>Gestion des utilisateurs.</p></div>
+      <div class="card" style="--k:#0ea5e9"><h5>Mémoire secondaire</h5><p>Gestion de la mémoire secondaire (fichiers, dossiers).</p></div>
+      <div class="card" style="--k:#6366f1"><h5>Interface</h5><p>Gestion de l'interface utilisateur : graphique (<strong>GUI</strong>) ou en ligne de commande (<strong>CLI</strong>).</p></div>
+    </div>
+    <div class="encadre attention"><span class="encadre-titre">Temps réel</span>Dans un système <strong>temps réel</strong>, chaque tâche est associée à un <strong>délai</strong> que l'OS doit respecter. C'est une théorie spécialisée.</div>
+
+    <h3 id="c9-adresses" data-court="Le problème des adresses"><span class="sn">9.8</span>Gestion de la mémoire primaire : le problème des adresses</h3>
+    <p>Un petit programme : la case 1 contient une <strong>variable d</strong> ; en 3, <strong>AD</strong> est l'opcode d'une instruction qui reçoit une <strong>adresse</strong> (cases 4 et 5) et charge la variable à cette adresse dans un registre. Ici, l'adresse de d est <strong>00 01</strong> :</p>
+    <div class="mem"><div><b>0</b><span>…</span></div><div style="border-color:#0ea5e9"><b style="background:#0ea5e9">1</b><span>d</span></div><div><b>2</b><span>…</span></div><div><b>3</b><span>AD</span></div><div><b>4</b><span>00</span></div><div><b>5</b><span>01</span></div><div><b>6</b><span>…</span></div></div>
+    <p>Si le programme est chargé à partir de l'adresse 0, tout va bien : <strong>OK s'il n'y a qu'un seul programme en mémoire !</strong> Mais si les cases 0 et 1 sont déjà occupées (par un autre programme ? par l'OS ?), le programme est chargé avec un <strong>décalage</strong> de 2 : d se retrouve en 3, et l'instruction doit maintenant contenir <strong>AD 00 03</strong>.</p>
+    <div class="mem"><div><b>0</b><span>autre</span></div><div><b>1</b><span>autre</span></div><div><b>2</b><span>…</span></div><div style="border-color:#0ea5e9"><b style="background:#0ea5e9">3</b><span>d</span></div><div><b>4</b><span>…</span></div><div><b>5</b><span>AD</span></div><div><b>6</b><span>00</span></div><div style="border-color:var(--p-red-600)"><b style="background:var(--p-red-600)">7</b><span>03</span></div><div><b>8</b><span>…</span></div></div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Les adresses dont on a besoin dans le programme ne sont connues qu'<strong>au moment du chargement en mémoire</strong> !</div>
+
+    <h3 id="c9-relocation" data-court="Relocation et fragmentation"><span class="sn">9.9</span>Solution 1 : la relocation… et la fragmentation</h3>
+    <ol class="steps">
+      <li>Quand on écrit le programme, on utilise des <strong>adresses virtuelles</strong> (a.v.) : comme si le programme était chargé au début de la mémoire (à partir de 0). Ce sont des adresses <strong>relatives au début du programme</strong>.</li>
+      <li>La mémoire a besoin d'<strong>adresses réelles</strong> (a.r.), relatives au <strong>début de la mémoire</strong>. On les obtient en <strong>ajoutant le décalage</strong> aux adresses virtuelles.</li>
+    </ol>
+    <div class="encadre formule">a.r. = a.v. + décalage</div>
+    <p>Le problème apparaît quand des programmes se terminent. Trois programmes P (décalage 0), Q (décalage 3) et R (décalage 5) sont en mémoire ; Q se termine :</p>
+    <div class="tableau"><table>
+      <tr><th>a.r.</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th><th class="c">9</th></tr>
+      <tr><td>Avant</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-slate-200)">Q</td><td class="c" style="background:var(--p-slate-200)">Q</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-yellow-200)">libre</td></tr>
+      <tr><td>Q terminé</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-blue-100)">P</td><td class="c" style="background:var(--p-yellow-200)">libre</td><td class="c" style="background:var(--p-yellow-200)">libre</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-red-100)">R</td><td class="c" style="background:var(--p-yellow-200)">libre</td></tr>
+    </table></div>
+    <p>On veut charger S, qui fait 3 octets… On a bien <strong>3 octets libres</strong> (3, 4 et 9), mais <strong>pas un bloc de 3 octets contigus</strong> !</p>
+    <ul>
+      <li>Solution : <strong>« tasser »</strong> les programmes en mémoire, c'est-à-dire faire une nouvelle relocation → <strong>trop coûteux</strong> et complexe.</li>
+    </ul>
+    <div class="encadre attention"><span class="encadre-titre">La source du problème : la fragmentation</span>Quand les programmes se terminent, ils libèrent des <strong>blocs de tailles différentes</strong> : la mémoire libre est éparpillée en petits trous inutilisables.</div>
+
+    <h3 id="c9-pagination" data-court="La pagination"><span class="sn">9.10</span>Solution 2 : la pagination (<em>paging</em>)</h3>
+    <p><strong>Idée :</strong> on fixe une <strong>taille de page</strong> ℓ (de l'ordre de quelques ko) et on divise les programmes en <strong>pages</strong> de tailles égales. On divise aussi les adresses réelles en <strong>cadres de page</strong> (<em>page frames</em>, <strong>PF</strong>) de la même taille. On peut alors charger <strong>n'importe quelle page de n'importe quel programme dans n'importe quel cadre de page</strong> !</p>
+    <p>Exemple avec ℓ = 3 : P a 3 pages (P₀, P₁, P₂), Q une page (Q₀), R deux pages (R₀, R₁). Un chargement possible :</p>
+    <div class="tableau"><table>
+      <tr><th>Cadre de page</th><th class="c">PF 0 (a.r. 0–2)</th><th class="c">PF 1 (3–5)</th><th class="c">PF 2 (6–8)</th><th class="c">PF 3 (9–11)</th><th class="c">PF 4 (12–14)</th></tr>
+      <tr><td>Contenu</td><td class="c" style="background:var(--p-blue-100)">P₁</td><td class="c" style="background:var(--p-red-100)">Q₀</td><td class="c" style="background:var(--p-blue-100)">P₀</td><td class="c" style="background:var(--p-blue-100)">P₂</td><td class="c">libre</td></tr>
+    </table></div>
+    <p>La <strong>traduction d'adresse est plus compliquée</strong> : l'a.v. 4 de P (dans P₁) devient l'a.r. 1, et son a.v. 8 (dans P₂) devient l'a.r. 11.</p>
+    <div class="encadre attention"><span class="encadre-titre">Remarque</span>Il faut traduire une adresse virtuelle en adresse réelle <strong>au moins une fois par instruction machine</strong> ! Le CPU (y compris PC) <strong>ne manipule que des adresses virtuelles</strong> : c'est la <strong>MMU</strong> (<em>Memory Management Unit</em>) qui traduit.</div>
+    <figure>
+      <svg viewBox="0 0 760 150" role="img" aria-label="La MMU traduit les adresses virtuelles du CPU en adresses réelles" font-size="13">
+        <defs><marker id="c9mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <rect x="40" y="30" width="150" height="56" rx="10" stroke-width="2.5" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)"/>
+        <text x="115" y="63" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">CPU</text>
+        <path d="M190 58H308" stroke-width="2" marker-end="url(#c9mm)" style="stroke:var(--p-slate-500)"/>
+        <text x="249" y="50" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">a. virtuelle</text>
+        <rect x="310" y="30" width="150" height="56" rx="10" stroke-width="2.5" style="fill:var(--p-red-50);stroke:var(--p-red-500)"/>
+        <text x="385" y="63" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--p-red-700)">MMU</text>
+        <path d="M460 58H568" stroke-width="2" marker-end="url(#c9mm)" style="stroke:var(--p-slate-500)"/>
+        <text x="514" y="50" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">a. réelle</text>
+        <rect x="570" y="30" width="150" height="56" rx="10" stroke-width="2.5" style="fill:var(--p-slate-100);stroke:var(--p-slate-400)"/>
+        <text x="645" y="63" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--p-slate-800)">Mémoire</text>
+        <path d="M645 86V118H115V88" fill="none" stroke-width="2" marker-end="url(#c9mm)" style="stroke:var(--p-slate-500)"/>
+        <text x="380" y="138" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--p-slate-800)">données</text>
+      </svg>
+      <figcaption>MMU = Memory Management Unit, entre le CPU et la mémoire</figcaption>
+    </figure>
+    <p>On doit maintenir, <strong>pour chaque programme qui s'exécute</strong>, une <strong>table des pages</strong> (TDP) : une ligne « page x → PF y » signifie que la page n° x est dans le cadre de page n° y.</p>
+    <h4>Le mécanisme de traduction</h4>
+    <p>Exemple : a.v. = 7, ℓ = 3, et la table des pages de P : 0 → 2, 1 → 0, 2 → 3.</p>
+    <ol class="steps">
+      <li><strong>Quelle est la page ?</strong> a.v. ÷ ℓ = 7 ÷ 3 = <strong>2</strong> (division entière).</li>
+      <li><strong>Où se trouve la page en mémoire ?</strong> TDP(2) = <strong>3</strong> : le PF 3 commence à l'adresse réelle 3 × ℓ = 3 × 3 = <strong>9</strong>.</li>
+      <li><strong>On calcule le décalage</strong> Δ = a.v. mod ℓ = 7 mod 3 = <strong>1</strong>.</li>
+      <li>a.r. = début du PF + Δ = 9 + 1 = <strong>10</strong>.</li>
+    </ol>
+    <div class="encadre formule"><span class="encadre-titre">Formule du syllabus</span>a.r. = desc(α ÷ ℓ) × ℓ + α mod ℓ</div>
+    <p>où α est l'adresse virtuelle, α ÷ ℓ le <strong>numéro de page</strong>, desc(…) le <strong>numéro de PF</strong> lu dans la table des pages, et desc(α ÷ ℓ) × ℓ l'<strong>adresse de début du PF</strong>.</p>
+
+    <h3 id="c9-mmu" data-court="Traduction efficace : ℓ = 2ʰ"><span class="sn">9.11</span>Une traduction efficace : des pages de 2ʰ octets</h3>
+    <p>Comment réaliser ce calcul de façon efficace ? Les ingrédients sont : la <strong>division entière par ℓ</strong>, le <strong>mod par ℓ</strong>, la <strong>multiplication par ℓ</strong> et une <strong>somme</strong>. En base 10, avec ℓ = 10², c'est très facile :</p>
+    <div class="encadre formule">12345 ÷ 10² = 123 · 12345 mod 10² = 45 · 123 × 10² = 12300</div>
+    <p>On coupe ou on ajoute simplement des chiffres. En base 2, c'est pareil avec les puissances de 2 :</p>
+    <div class="encadre retenir"><span class="encadre-titre">Conclusion</span>On choisit une longueur de page ℓ qui est une <strong>puissance de 2</strong> : ÷ et × deviennent des <strong>décalages</strong> (<em>shifts</em>), et mod devient un <strong>masque</strong>.</div>
+    <p>Exemple avec ℓ = 4 = 2² et la table des pages de P : 00 → 100, 01 → 010, 10 → 011, 11 → 000. Traduisons l'a.v. 1001 :</p>
+    <div class="bitrow"><span class="lab">a.v. = 1001</span><span class="bits"><span class="bit bs">1</span><span class="bit bs">0</span><span class="gap"></span><span class="bit bm">0</span><span class="bit bm">1</span></span> = page <strong>10</strong> + décalage <strong>01</strong></div>
+    <div class="bitrow"><span class="lab">TDP(10) = 011</span><span class="bits"><span class="bit be">0</span><span class="bit be">1</span><span class="bit be">1</span><span class="gap"></span><span class="bit bm">0</span><span class="bit bm">1</span></span> = a.r. <strong>01101</strong> = 13 (dans le PF 11)</div>
+    <ul>
+      <li>a.v. ÷ ℓ = 1001 ÷ 2² = <strong>10</strong> : les bits de poids fort.</li>
+      <li>a.v. mod ℓ = 1001 mod 2² = <strong>01</strong> : les 2 bits de poids faible.</li>
+      <li>PF × 2² = 011 suivi de <strong>00</strong>, + 01 → <strong>011 01</strong>.</li>
+    </ul>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Avec ℓ = 2ʰ et des adresses sur n bits, la MMU <strong>ne doit faire aucune opération arithmétique</strong> : elle <strong>isole les n − h bits de poids fort</strong> (= le numéro de page), <strong>obtient le numéro de PF</strong> dans la table des pages, puis <strong>remplace le numéro de page par le numéro de PF</strong>. Les h bits de poids faible (le décalage) ne changent pas.</div>
+    <p><strong>L'OS intervient au chargement du programme en mémoire :</strong></p>
+    <ul>
+      <li>il charge les pages du programme dans des <strong>PF libres</strong> ;</li>
+      <li>il <strong>remplit la table des pages</strong> ;</li>
+      <li>il <strong>transmet cette table à la MMU</strong>.</li>
+    </ul>
+</section>
+
 <section class="chapitre" id="revision">
 <h2>Fiche de révision : l'essentiel et les pièges</h2>
-<p class="chapitre-meta">Partie 9 · à relire la veille</p>
-<h3 id="revision-ess"><span class="sn">9.1</span>L'essentiel en 18 phrases</h3>
+<p class="chapitre-meta">Partie 10 · à relire la veille</p>
+<h3 id="revision-ess"><span class="sn">10.1</span>L'essentiel en 18 phrases</h3>
     <ol class="steps">
       <li>Un ordinateur exécute des <strong>programmes</strong> ; programme et données sont en <strong>mémoire</strong>, sous forme numérique (Von Neumann).</li>
       <li>Sur <strong>n bits</strong> → <strong>2ⁿ valeurs</strong>.</li>
@@ -921,7 +1177,17 @@
       <li>6502 : adresses 16 bits → 64 Ko. i486 mode réel : adresse = <strong>S × 16 + O</strong> (1 Mo) ; eax = ah + al pour sa partie basse.</li>
     </ol>
 
-    <h3 id="revision-pieges"><span class="sn">9.2</span>Les pièges classiques</h3>
+    <h3 id="revision-partie9" data-court="L'essentiel de la partie 9"><span class="sn">10.2</span>L'essentiel de la partie 9 : interruptions, OS, mémoire</h3>
+    <ol class="steps">
+      <li>Interruption : on suspend le programme <strong>entre deux instructions</strong> pour exécuter un <strong>gestionnaire</strong>, dont l'adresse est dans le <strong>vecteur d'interruption</strong> ; <strong>IRET</strong> pour revenir.</li>
+      <li>Mode <strong>maître</strong> = toutes les instructions (non interruptible) ; mode <strong>utilisateur</strong> = seulement les instructions non privilégiées.</li>
+      <li>OS = programme « de base » : <strong>arbitre</strong> entre les programmes et <strong>protection</strong> des données ; appel système = interruption déclenchée par le programme (<code>int 0x80</code>).</li>
+      <li>Relocation : <strong>a.r. = a.v. + décalage</strong>, mais les programmes qui se terminent laissent des trous : <strong>fragmentation</strong>.</li>
+      <li>Pagination : pages et cadres de page de même taille ℓ ; <strong>a.r. = desc(α ÷ ℓ) × ℓ + α mod ℓ</strong> ; la <strong>MMU</strong> traduit avec la <strong>table des pages</strong> (une par programme).</li>
+      <li>ℓ = 2ʰ : la MMU remplace les n − h bits de poids fort (n° de page) par le n° de PF, sans calcul.</li>
+    </ol>
+
+    <h3 id="revision-pieges"><span class="sn">10.3</span>Les pièges classiques</h3>
     <div class="tableau"><table>
       <tr><th>Piège</th><th>La bonne réponse</th></tr>
       <tr><td>1 ko = 1 024 octets ?</td><td>Non : 1 ko = 1 000 ; <strong>1 Kio</strong> = 1 024.</td></tr>
@@ -941,6 +1207,11 @@
       <tr><td>Deux CPU de même architecture sont identiques</td><td>Non : même langage machine, mais réalisation différente (i486 vs Am486).</td></tr>
       <tr><td>Adresse réelle = S + O</td><td>Non : <strong>S × 2⁴ + O</strong>.</td></tr>
       <tr><td>SP contient la valeur du sommet</td><td>Non : SP = <strong>adresse</strong>, TOS = <strong>valeur</strong>.</td></tr>
+          <tr><td>Le CPU interrompt l'instruction en cours</td><td>Non : toujours <strong>entre deux instructions</strong>.</td></tr>
+      <tr><td>Le gestionnaire d'interruption tourne en mode utilisateur</td><td>Non : en <strong>mode maître</strong> (non interruptible).</td></tr>
+      <tr><td>Un logiciel accède directement au disque</td><td>Non : il fait un <strong>appel système</strong> à l'OS.</td></tr>
+      <tr><td>Le CPU manipule des adresses réelles</td><td>Non : uniquement des <strong>adresses virtuelles</strong> (la MMU traduit).</td></tr>
+      <tr><td>La MMU remplit la table des pages</td><td>Non : c'est l'<strong>OS</strong>, au chargement ; la MMU <strong>traduit</strong>.</td></tr>
     </table></div>
     <p>Pour aller plus loin : exercices corrigés du syllabus §2.8 (bases, négatifs, flottants), §4.5 (tables de vérité, Logisim) et §5.5 (micro-instructions), §6.5 (langage x86).</p>
 </section>
