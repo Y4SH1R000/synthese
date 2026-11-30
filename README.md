@@ -7,7 +7,7 @@ Il marche aussi hors ligne : ouvre simplement `index.html` dans un navigateur.
 |---|---|
 | INFO-F101 · Programmation (Python) | `syntheses/info-f101/` |
 | INFO-F102 · Fonctionnement des ordinateurs | `syntheses/info-f102/` |
-| MATH-F-114 · Logique, combinatoire, limites & continuité | `syntheses/math-f114/` |
+| MATH-F-114 · Logique, combinatoire, limites, continuité & dérivées | `syntheses/math-f114/` |
 | MATH-F-117 · Mathématiques élémentaires | `syntheses/math-f117/` |
 | PHYS-F-105 · La structure de l'Univers | `syntheses/phys-f105/` |
 | ENVI-F-1001 · Sciences de la Terre, environnement & société | `syntheses/envi-f1001/` |

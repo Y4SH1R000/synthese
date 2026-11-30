@@ -17,11 +17,11 @@ BA1 Informatique (ULB) :
 | Dossier | Cours | Chapitres | QCM | Autres quiz |
 |---|---|---|---|---|
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
-| `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 9 parties | 245 | 31 cartes |
-| `math-f114` | MATH-F-114 Logique, combinatoire, limites | 3 | 60 | 11 mini-quiz dédiés (56 q.) |
-| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 200 | mini-quiz tirés de la banque, 28 pages d'exercices |
+| `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 281 | 37 cartes |
+| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées | 4 | 80 | 16 mini-quiz dédiés (81 q.) |
+| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 5 (+ ★, mémo, labo) | 81 | 31 Vrai/Faux, 6 calculateurs |
-| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 8 | 200 | mini-quiz tirés de la banque |
+| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 257 | mini-quiz tirés de la banque |
 
 ## 2. Architecture
 
@@ -251,6 +251,22 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   les 65 Vrai/Faux vérifiés par relecture seulement ; Tris : 14 questions contre 22 en Séquences.
 - **INFO-F102** : aucune carte question/réponse pour la partie 1 ; les 245 questions n'ont pas été relues par une
   seconde personne.
+
+**Ajouts à partir des nouveaux PDF du cours** (novembre 2026, pages d'origine dans `sources/nouveaux/`) :
+
+- **INFO-F102** : partie 9 « Interruptions, OS et gestion de la mémoire » (19 et 23 novembre) ; la dernière
+  diapo de l'exemple d'interruption affiche R1 = 20 et R2 = 30, inversés (signalé dans la page).
+- **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; le support ne contient que les
+  parties 1 et 2 du chapitre II (signalé) ; le seuil « 10 mg / m3 » de la diapo est lu 10 µg/m³ (signalé) ;
+  les valeurs Londres / Delhi sont lues sur un graphique.
+- **MATH-F-117** : renforcement R.4 « Les limites » (M. Leonora) ; coquilles du support signalées (dénominateur
+  « 1 + sin x » dans l'exemple de l'Hospital, « 0 · (+∞) » pour x ln x) ; l'exercice e) « x · ln x² » est lu
+  x · (ln x)², comme dans la solution du support.
+- **MATH-F-114** : chapitre 4 « Fonctions dérivables » (slides annotées) ; « I \ {c} » de la slide 26 est lu
+  I \ {a} (signalé) ; les deux schémas (accroissements finis, Taylor de sin) sont redessinés ; la phrase sur
+  la vitesse du yoyo interprète le graphique de la slide 12.
+- Les questions ajoutées (ENVI 57, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes)
+  n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
 PHYS-F-105 (nouveau QCM, case « Correction immédiate ») ; légendes des anciens encadrés retirées (MATH-F-114,
