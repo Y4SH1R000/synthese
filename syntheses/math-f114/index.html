@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MATH-F-114 · Logique, combinatoire, limites & continuité — Synthèse</title>
+<title>MATH-F-114 · Logique, combinatoire, limites, continuité & dérivées — Synthèse</title>
 <link rel="stylesheet" href="../../assets/css/synthese.css">
 <script src="data.js"></script>
 <script src="../../assets/js/engine.js"></script>
@@ -13,8 +13,8 @@
 <main id="contenu">
 <header class="intro">
 <span class="code-cours">MATH-F-114 · Synthèse</span>
-<h1>Logique, Combinatoire, Limites &amp; Continuité</h1>
-<p class="lead">Chapitres 1 à 3 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
+<h1>Logique, Combinatoire, Limites, Continuité &amp; Dérivées</h1>
+<p class="lead">Chapitres 1 à 4 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
 </header>
 
 <section class="chapitre" id="c1">
@@ -710,13 +710,231 @@
   <div data-mini-quiz data-type="dedie" data-cle="limD" data-ch="c3" data-titre="Mini-quiz 3.3 · Continuité"></div>
 </section>
 
+<section class="chapitre" id="c4">
+<h2>Chapitre 4 — Fonctions dérivables</h2>
+<p class="chapitre-sous-titre">Mesurer la vitesse de variation d'une fonction : dérivée, règles de calcul, théorèmes de Rolle et des accroissements finis, règle de l'Hospital, polynômes de Taylor.</p>
+<div class="encadre info"><span class="encadre-titre">Note sur les sources</span>
+    Chapitre rédigé à partir des slides annotées du chapitre 4 (39 slides). Les encadrés violets reprennent les preuves et remarques écrites au cours.</div>
+
+  <h3 id="c4-1"><span class="sn">4.1</span>Dérivabilité</h3>
+
+  <h4 id="c4-1a">Taux d'accroissement et dérivée</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition — taux d'accroissement</span>
+    Soit f : A → B avec A, B ⊆ ℝ. Pour a, x ∈ ℝ, le <b>taux d'accroissement</b> de f entre a et x est
+    <span class="big"><span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span></span>
+    C'est la <b>pente de la droite</b> (sécante) qui passe par les points (a, f(a)) et (x, f(x)). Quand x s'approche de a, la sécante se rapproche de la <b>tangente</b> en a.</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — dérivée en un point</span>
+    Soit f : A → B une fonction réelle et a un point <b>intérieur</b> à A. Si la limite
+    <span class="big">f′(a) := lim<sub>x→a, x≠a</sub> <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span></span>
+    existe, on l'appelle la <b>dérivée de f en a</b>. Quand cette limite existe, c'est-à-dire qu'elle est <b>finie</b> (les limites infinies ne sont pas autorisées !), on dit que f est <b>dérivable</b> au point a.</div>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">f : x ↦ x</span>
+      lim<sub>x→a</sub> <span class="frac"><span>x − a</span><span>x − a</span></span> = lim<sub>x→a</sub> 1 = 1 : f est dérivable en tout a ∈ ℝ et <b>f′(a) = 1</b>.</div>
+    <div class="encadre exemple"><span class="encadre-titre">f : x ↦ x²</span>
+      lim<sub>x→a</sub> <span class="frac"><span>x² − a²</span><span>x − a</span></span> = lim<sub>x→a</sub> <span class="frac"><span>(x − a)(x + a)</span><span>x − a</span></span> = lim<sub>x→a</sub> (x + a) = <b>2a</b>.</div>
+  </div>
+
+  <h4 id="c4-1b">Dérivable implique continue</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition</span>Si f est <b>dérivable</b> en u, alors f est <b>continue</b> en u.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">Soit x ≠ u : f(x) = <span class="frac"><span>f(x) − f(u)</span><span>x − u</span></span> · (x − u) + f(u). Quand x → u, le quotient tend vers f′(u) ∈ ℝ et (x − u) tend vers 0, donc f(x) → f(u) : f est continue en u.</span></div>
+
+  <h4 id="c4-1c">Interprétation géométrique</h4>
+  <p>Avec la définition ε-δ de la limite (<span class="hand">∀ε &gt; 0 ∃δ &gt; 0 …</span>) :</p>
+  <span class="big">| <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> − f′(a) | &lt; ε quand |x − a| &lt; δ</span>
+  <span class="big">⇔ f′(a) − ε &lt; <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> &lt; f′(a) + ε quand a − δ &lt; x &lt; a + δ</span>
+  <p>Près de a, le graphe reste entre deux droites qui passent par (a, f(a)), de pentes f′(a) − ε et f′(a) + ε. Les slides montrent ce « cône » pour ε = 0,6 ; 0,3 puis 0,1 : plus ε est petit, plus le cône se referme sur la tangente (et plus δ doit être petit).</p>
+
+  <h4 id="c4-1d">Fonction dérivée et dérivées multiples</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition — fonction dérivée</span>
+    Soit f : A → B (A, B ⊆ ℝ) et C l'ensemble des points de A où f est dérivable. La <b>fonction dérivée</b> (ou la dérivée) de f est f′ : C → ℝ : x ↦ f′(x).
+    C ⊆ A (éventuellement égal), mais l'ensemble image de f′ n'a <b>a priori aucun lien</b> avec B.</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — dérivées multiples</span>
+    Si f est dérivable dans un intervalle ouvert ]a, b[ et si f′ l'est aussi, la <b>dérivée seconde</b> est f″(x) = (f′)′(x), x ∈ ]a, b[. Puis la dérivée troisième f‴ = f<sup>(3)</sup>, et ainsi de suite : <b>f<sup>(n+1)</sup> = (f<sup>(n)</sup>)′</b> si f<sup>(n)</sup> est dérivable dans ]a, b[ (n ∈ ℕ).</div>
+
+  <h4 id="c4-1e">Dérivée et vitesse</h4>
+  <p>Si f = f(t) indique la <b>position</b> d'un mobile au cours du temps, <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span> est la distance parcourue rapportée au temps passé à la parcourir : la <b>vitesse moyenne</b> entre les instants a et b. Quand b → a, on obtient la <b>vitesse instantanée</b> f′(a).</p>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple (yoyo)</span>La hauteur du yoyo oscille entre −1 et 1 au cours du temps. Sa dérivée est sa vitesse : positive quand il monte, négative quand il descend, nulle aux points les plus hauts et les plus bas.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="derA" data-ch="c4" data-titre="Mini-quiz 4.1 · Dérivabilité"></div>
+
+  <h3 id="c4-2"><span class="sn">4.2</span>Dérivées et opérations</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — somme, produit, quotient</span>
+    Soient f et g dérivables au point a, et c ∈ ℝ. Alors f + g, cf et fg sont dérivables en a et :<br>
+    1. (cf)′(a) = c f′(a) &nbsp;&nbsp; 2. (f + g)′(a) = f′(a) + g′(a) &nbsp;&nbsp; <span class="hand">(1 et 2 : la dérivée est linéaire)</span><br>
+    3. (fg)′(a) = f′(a) g(a) + f(a) g′(a) (<b>règle de Leibniz</b>)<br>
+    De plus, si g(a) ≠ 0, <span class="frac"><span>f</span><span>g</span></span> est dérivable en a et 4. <span class="big">(<span class="frac"><span>f</span><span>g</span></span>)′(a) = <span class="frac"><span>f′(a) g(a) − f(a) g′(a)</span><span>g(a)²</span></span></span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuves annotées</span>
+    <span class="hand"><b>Somme :</b> lim<sub>x→a</sub> <span class="frac"><span>f(x) + g(x) − (f(a) + g(a))</span><span>x − a</span></span> = lim<sub>x→a</sub> { <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> + <span class="frac"><span>g(x) − g(a)</span><span>x − a</span></span> } = f′(a) + g′(a).<br>
+    <b>Produit :</b> on ajoute et on retire f(x)g(a) au numérateur :
+    <span class="frac"><span>f(x)g(x) − f(a)g(a)</span><span>x − a</span></span> = <span class="frac"><span>f(x)(g(x) − g(a)) + g(a)(f(x) − f(a))</span><span>x − a</span></span> = f(x) <span class="frac"><span>g(x) − g(a)</span><span>x − a</span></span> + g(a) <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span>
+    → f(a) g′(a) + g(a) f′(a) (lim f(x) = f(a) car f, dérivable, est continue).<br>
+    <b>Inverse :</b> (<span class="frac"><span>1</span><span>f</span></span>)′(a) = − <span class="frac"><span>f′(a)</span><span>f(a)²</span></span>, car
+    <span class="frac"><span>1/f(x) − 1/f(a)</span><span>x − a</span></span> = − <span class="frac"><span>1</span><span>f(a)</span></span> · <span class="frac"><span>1</span><span>f(x)</span></span> · <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> → − <span class="frac"><span>1</span><span>f(a)</span></span> · <span class="frac"><span>1</span><span>f(a)</span></span> · f′(a).</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — composition (« chain rule »)</span>
+    Si f est dérivable en a et g est dérivable en f(a), alors x ↦ g(f(x)) est dérivable en a et
+    <span class="big">(g ∘ f)′(a) = g′(f(a)) · f′(a)</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">lim<sub>x→a</sub> <span class="frac"><span>g(f(x)) − g(f(a))</span><span>x − a</span></span> = lim<sub>x→a</sub> <span class="frac"><span>g(f(x)) − g(f(a))</span><span>f(x) − f(a)</span></span> · lim<sub>x→a</sub> <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span>. On pose t = f(x) : quand x → a, t → f(a), donc le premier facteur vaut lim<sub>t→f(a)</sub> <span class="frac"><span>g(t) − g(f(a))</span><span>t − f(a)</span></span> = g′(f(a)), et le second f′(a).</span></div>
+  <h4 id="c4-2a">Rappel : dérivées usuelles</h4>
+  <div class="tableau"><table>
+    <tr><th>Fonction f(x)</th><th>Dérivée f′(x)</th><th>Fonction f(x)</th><th>Dérivée f′(x)</th></tr>
+    <tr><td>mx + d (m, d ∈ ℝ)</td><td>m</td><td>eˣ</td><td>eˣ</td></tr>
+    <tr><td>xᵃ (a ∈ ℝ)</td><td>a xᵃ⁻¹</td><td>ln(x)</td><td><span class="frac"><span>1</span><span>x</span></span></td></tr>
+    <tr><td>sin(x)</td><td>cos(x)</td><td>aˣ (a ∈ ℝ⁺ \ {0, 1})</td><td>aˣ ln(a)</td></tr>
+    <tr><td>cos(x)</td><td>− sin(x)</td><td>log<sub>a</sub>(x) (a ∈ ℝ⁺ \ {0, 1})</td><td><span class="frac"><span>1</span><span>x ln(a)</span></span></td></tr>
+    <tr><td>tan(x)</td><td><span class="frac"><span>1</span><span>cos²(x)</span></span> = 1 + tan²(x)</td><td>arcsin(x)</td><td><span class="frac"><span>1</span><span>√(1 − x²)</span></span></td></tr>
+    <tr><td>cot(x)</td><td>− <span class="frac"><span>1</span><span>sin²(x)</span></span></td><td>arccos(x)</td><td>− <span class="frac"><span>1</span><span>√(1 − x²)</span></span></td></tr>
+    <tr><td></td><td></td><td>arctan(x)</td><td><span class="frac"><span>1</span><span>1 + x²</span></span></td></tr>
+  </table></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="derB" data-ch="c4" data-titre="Mini-quiz 4.2 · Dérivées et opérations"></div>
+
+  <h3 id="c4-3"><span class="sn">4.3</span>Théorème de la moyenne, extrema et croissance</h3>
+  <h4 id="c4-3a">Extrema</h4>
+  <div class="encadre definition"><span class="encadre-titre">Extremum local</span>
+    Un <b>extremum</b> est un maximum ou un minimum. <span class="hand">a est un minimum local ⇔ ∃δ &gt; 0 tel que f(x) ≥ f(a) pour tout x ∈ ]a − δ, a + δ[</span> (idem pour un maximum local avec f(x) ≤ f(a)).</div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — extrema et dérivée</span>Si f est dérivable en a et a est un extremum <b>local</b>, alors <b>f′(a) = 0</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (par l'absurde)</span>
+    <span class="hand">Supposons f′(a) &gt; 0 et posons ε = <span class="frac"><span>f′(a)</span><span>2</span></span> &gt; 0. f est dérivable en a : ∃δ &gt; 0 tel que pour tout x ∈ ]a − δ, a + δ[, | <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> − f′(a) | &lt; ε. Donc <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> &gt; f′(a) − ε = <span class="frac"><span>f′(a)</span><span>2</span></span> &gt; 0.<br>
+    Pour x ∈ ]a, a + δ[ : f(x) &gt; f(a), donc a n'est pas un maximum. Pour x ∈ ]a − δ, a[ : f(x) &lt; f(a), donc a n'est pas un minimum. a n'est ni minimum ni maximum : contradiction. (Même raisonnement si f′(a) &lt; 0.)</span></div>
+
+  <h4 id="c4-3b">Théorème de Rolle</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème de Rolle</span>
+    Soit f une fonction réelle <b>continue</b> sur [a, b] (a &lt; b) et <b>dérivable</b> dans ]a, b[ <span class="hand">(]a, b[ = int [a, b])</span>. Si <b>f(a) = f(b)</b>, alors il existe c ∈ ]a, b[ tel que <b>f′(c) = 0</b> (tangente horizontale).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (avec le théorème des bornes atteintes)</span>
+    <span class="hand">f est continue sur [a, b], donc elle atteint ses bornes : ∃c₁, c₂ ∈ [a, b] tels que f(c₁) ≤ f(x) ≤ f(c₂). Si c₁ et c₂ sont égaux à a et/ou b, alors (comme f(a) = f(b)) f est constante et f′ = 0 partout. Sinon, l'un des deux est dans ]a, b[ : c'est un extremum, donc f′ y vaut 0.</span></div>
+
+  <h4 id="c4-3c">Théorème des accroissements finis</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème des accroissements finis (ou de la moyenne)</span>
+    Soit f <b>continue</b> sur [a, b] et <b>dérivable</b> dans ]a, b[. Alors il existe c ∈ ]a, b[ tel que
+    <span class="big">f′(c) = <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span></span>
+    <span class="hand">Autrement dit : f(x) = f(a) + f′(c)(x − a) pour un c ∈ ]a, x[.</span></div>
+<svg viewBox="0 0 560 320" class="tree" role="img" aria-label="Théorème des accroissements finis : tangente parallèle à la sécante" style="max-width:600px;display:block;margin:12px auto">
+ <line x1="50" y1="262" x2="540" y2="262" stroke-width="1.5" style="stroke:var(--p-slate-700)"/>
+ <line x1="60" y1="292" x2="60" y2="14" stroke-width="1.5" style="stroke:var(--p-slate-700)"/>
+ <polyline points="83.8,227.3 86.5,226.8 89.2,226.4 91.9,225.9 94.6,225.5 97.3,225.1 100.0,224.6 102.7,224.2 105.4,223.8 108.1,223.5 110.8,223.1 113.5,222.7 116.2,222.4 118.9,222.0 121.6,221.7 124.3,221.3 127.0,221.0 129.7,220.7 132.4,220.4 135.1,220.1 137.8,219.8 140.6,219.5 143.3,219.2 146.0,218.9 148.7,218.6 151.4,218.3 154.1,218.0 156.8,217.7 159.5,217.5 162.2,217.2 164.9,216.9 167.6,216.6 170.3,216.3 173.0,216.0 175.7,215.8 178.4,215.5 181.1,215.2 183.8,214.9 186.5,214.6 189.2,214.3 191.9,214.0 194.6,213.7 197.3,213.3 200.0,213.0 202.7,212.7 205.4,212.3 208.1,212.0 210.8,211.6 213.5,211.3 216.2,210.9 218.9,210.5 221.6,210.1 224.3,209.7 227.0,209.3 229.7,208.9 232.4,208.4 235.1,208.0 237.8,207.5 240.5,207.0 243.2,206.5 245.9,206.0 248.7,205.5 251.4,204.9 254.1,204.4 256.8,203.8 259.5,203.2 262.2,202.6 264.9,202.0 267.6,201.3 270.3,200.7 273.0,200.0 275.7,199.3 278.4,198.6 281.1,197.8 283.8,197.1 286.5,196.3 289.2,195.5 291.9,194.6 294.6,193.8 297.3,192.9 300.0,192.0 302.7,191.1 305.4,190.1 308.1,189.1 310.8,188.1 313.5,187.1 316.2,186.0 318.9,184.9 321.6,183.8 324.3,182.7 327.0,181.5 329.7,180.3 332.4,179.1 335.1,177.8 337.8,176.5 340.5,175.2 343.2,173.8 345.9,172.4 348.6,171.0 351.3,169.5 354.0,168.1 356.8,166.5 359.5,165.0 362.2,163.4 364.9,161.7 367.6,160.1 370.3,158.3 373.0,156.6 375.7,154.8 378.4,153.0 381.1,151.1 383.8,149.2 386.5,147.3 389.2,145.3 391.9,143.3 394.6,141.2 397.3,139.1 400.0,137.0 402.7,134.8 405.4,132.5 408.1,130.3 410.8,127.9 413.5,125.6 416.2,123.2 418.9,120.7 421.6,118.2 424.3,115.7 427.0,113.1 429.7,110.4 432.4,107.7 435.1,105.0 437.8,102.2 440.5,99.3 443.2,96.4 445.9,93.5 448.6,90.5 451.3,87.5 454.0,84.4 456.7,81.2 459.4,78.0 462.1,74.8 464.9,71.4 467.6,68.1 470.3,64.7 473.0,61.2 475.7,57.7 478.4,54.1 481.1,50.4 483.8,46.7 486.5,43.0 489.2,39.1 491.9,35.3 494.6,31.3 497.3,27.3 500.0,23.3 502.7,19.1 505.4,15.0 508.1,10.7 510.8,6.4 513.5,2.1 516.2,-2.4" fill="none" stroke-width="3" style="stroke:var(--p-blue-700)"/>
+ <line x1="116.0" y1="222.4" x2="484.0" y2="46.4" stroke-width="2" stroke-dasharray="7 5" style="stroke:var(--p-slate-600)"/>
+ <line x1="198.2" y1="243.3" x2="455.8" y2="120.1" stroke-width="2.5" style="stroke:var(--p-red-600)"/>
+ <line x1="116.0" y1="222.4" x2="116.0" y2="262" stroke-dasharray="3 4" style="stroke:var(--p-slate-600)"/>
+ <line x1="484.0" y1="46.4" x2="484.0" y2="262" stroke-dasharray="3 4" style="stroke:var(--p-slate-600)"/>
+ <line x1="336.2" y1="177.3" x2="336.2" y2="262" stroke-dasharray="3 4" style="stroke:var(--p-red-600)"/>
+ <circle cx="116.0" cy="222.4" r="5" style="fill:var(--p-slate-800)"/>
+ <circle cx="484.0" cy="46.4" r="5" style="fill:var(--p-slate-800)"/>
+ <circle cx="336.2" cy="177.3" r="5" style="fill:var(--p-red-600)"/>
+ <text x="116.0" y="284" class="t b" text-anchor="middle" style="fill:var(--p-slate-900)">a</text>
+ <text x="484.0" y="284" class="t b" text-anchor="middle" style="fill:var(--p-slate-900)">b</text>
+ <text x="336.2" y="284" class="t b" text-anchor="middle" style="fill:var(--p-red-700)">c</text>
+ <text x="126.0" y="244.4" class="t s" style="fill:var(--p-slate-700)">(a, f(a))</text>
+ <text x="472.0" y="50.4" class="t s" text-anchor="end" style="fill:var(--p-slate-700)">(b, f(b))</text>
+ <text x="350.2" y="197.3" class="t s b" style="fill:var(--p-red-700)">pente f′(c)</text>
+ <text x="175.8" y="184.8" class="t xs" transform="rotate(-25.6 175.8 184.8)" style="fill:var(--p-slate-600)">sécante, pente (f(b) − f(a)) / (b − a)</text>
+ <text x="493.2" y="150.0" class="t s" style="fill:var(--p-blue-700)">y = f(x)</text>
+</svg>
+  <p class="small" style="text-align:center">La tangente en c (rouge) est parallèle à la sécante entre (a, f(a)) et (b, f(b)). Rolle est le cas particulier f(a) = f(b) : la sécante est horizontale.</p>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">On applique Rolle à g(x) = f(x) − <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span> (x − a) − f(a). g est continue sur [a, b], dérivable sur ]a, b[, et g′(x) = f′(x) − <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span>.<br>
+    g(a) = f(a) − 0 − f(a) = 0 et g(b) = f(b) − (f(b) − f(a)) − f(a) = 0. Rolle ⇒ ∃c ∈ ]a, b[ tel que g′(c) = 0, c'est-à-dire f′(c) = <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span>.</span></div>
+
+  <h4 id="c4-3d">Signe de la dérivée et croissance</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition</span>
+    Soit f : [a, b] → ℝ continue sur [a, b] et dérivable sur ]a, b[.<br>
+    • si f′(x) &gt; 0 pour tout x ∈ ]a, b[, f est <b>strictement croissante</b> ;<br>
+    • si f′(x) &lt; 0 pour tout x ∈ ]a, b[, f est <b>strictement décroissante</b> ;<br>
+    • si f′(x) = 0 pour tout x ∈ ]a, b[, f est <b>constante</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée (cas f′ &gt; 0)</span>
+    <span class="hand">f strictement croissante ⇔ (x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂)). Soit x₁ &lt; x₂ : f est continue sur [x₁, x₂] et dérivable sur ]x₁, x₂[, donc (accroissements finis) ∃c ∈ ]x₁, x₂[ tel que 0 &lt; f′(c) = <span class="frac"><span>f(x₂) − f(x₁)</span><span>x₂ − x₁</span></span>, d'où f(x₂) &gt; f(x₁).</span></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="derC" data-ch="c4" data-titre="Mini-quiz 4.3 · Rolle, accroissements finis, croissance"></div>
+
+  <h3 id="c4-4"><span class="sn">4.4</span>Règle de l'Hospital</h3>
+  <p>Les dérivées peuvent aider à lever des indéterminations. Si lim<sub>x→a</sub> f(x) = 0 et lim<sub>x→a</sub> g(x) = 0, la limite de <span class="frac"><span>f(x)</span><span>g(x)</span></span> est indéterminée. Mais si f(x) tend vers 0 « plus vite » que g(x), f « gagne » et la limite vaut 0 : comparer les vitesses, c'est comparer les dérivées.</p>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème — règle de l'Hospital</span>
+    Soit I un intervalle ouvert contenant a ∈ ℝ. Supposons que :<br>
+    1. f et g sont dérivables sur I \ {a} et g′(x) ≠ 0 pour tout x ∈ I \ {a} ;<br>
+    2. la limite lim<sub>x→a</sub> <span class="frac"><span>f′(x)</span><span>g′(x)</span></span> existe (elle peut être infinie) ;<br>
+    3. lim<sub>x→a</sub> f(x) = lim<sub>x→a</sub> g(x) = 0 <b>ou</b> lim<sub>x→a</sub> |f(x)| = lim<sub>x→a</sub> |g(x)| = ∞.<br>
+    Alors <span class="frac"><span>f(x)</span><span>g(x)</span></span> admet une limite pour x → a et
+    <span class="big">lim<sub>x→a</sub> <span class="frac"><span>f(x)</span><span>g(x)</span></span> = lim<sub>x→a</sub> <span class="frac"><span>f′(x)</span><span>g′(x)</span></span></span>
+    <small>Remarque : on peut adapter le résultat aux cas où a est remplacé par a⁻, a⁺ ou ±∞.</small></div>
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans tes slides</span>La slide 26 écrit « dérivables sur I \ {c} » : il faut lire I \ {a} (a est le point où l'on calcule la limite). Attention aussi : on dérive f et g <b>séparément</b>, ce n'est pas la dérivée du quotient.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve d'un cas particulier (annotée)</span>
+    Cas où lim<sub>x→a</sub> f(x) = lim<sub>x→a</sub> g(x) = 0, f et g sont dérivables <b>aussi en a</b> et g′(a) ≠ 0. Alors f et g sont continues en a, donc f(a) = g(a) = 0, et pour x ≠ a :
+    <span class="big"><span class="frac"><span>f(x)</span><span>g(x)</span></span> = <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> · <span class="frac"><span>x − a</span><span>g(x) − g(a)</span></span></span>
+    <span class="hand">Quand x → a, le premier facteur tend vers f′(a) et le second vers <span class="frac"><span>1</span><span>g′(a)</span></span> :</span> le résultat suit des règles de calcul de limites.</div>
+  <h4 id="c4-4a">Exemples</h4>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples du cours</span>
+    • lim<sub>x→0</sub> <span class="frac"><span>sin(x)</span><span>x</span></span> = lim<sub>x→0</sub> <span class="frac"><span>cos(x)</span><span>1</span></span> = <b>1</b>.<br>
+    • lim<sub>x→∞</sub> <span class="frac"><span>x² ln(x)</span><span>x² + 1</span></span> <span class="hand">(+∞ / +∞)</span> = lim<sub>x→∞</sub> <span class="frac"><span>2x ln(x) + x</span><span>2x</span></span> = lim<sub>x→∞</sub> <span class="frac"><span>2 ln(x) + 1</span><span>2</span></span> = <b>∞</b> <span class="hand">((x² ln x)′ = 2x ln x + x² · <span class="frac"><span>1</span><span>x</span></span>)</span>.<br>
+    • lim<sub>x→1</sub> <span class="frac"><span>∛(x³ + 7) − 2</span><span>x³ + 3x² − 2x − 2</span></span> = lim<sub>x→1</sub> <span class="frac"><span>⅓ (x³ + 7)<sup>−2/3</sup> · 3x²</span><span>3x² + 6x − 2</span></span> = lim<sub>x→1</sub> <span class="frac"><span>(x³ + 7)<sup>−2/3</sup> x²</span><span>3x² + 6x − 2</span></span> = <span class="frac"><span>1/4</span><span>7</span></span> = <b><span class="frac"><span>1</span><span>28</span></span></b>.<br>
+    • lim<sub>x→0</sub> x ln(x) <span class="hand">(« 0 × ∞ »)</span> = lim<sub>x→0</sub> <span class="frac"><span>ln(x)</span><span>1/x</span></span> = lim<sub>x→0</sub> <span class="frac"><span>1/x</span><span>−1/x²</span></span> = lim<sub>x→0</sub> (−x) = <b>0</b> : on réécrit le produit en quotient pour appliquer la règle.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="derD" data-ch="c4" data-titre="Mini-quiz 4.4 · Règle de l'Hospital"></div>
+
+  <h3 id="c4-5"><span class="sn">4.5</span>Approximations polynomiales de Taylor</h3>
+  <p>La dérivée première donne une approximation de f par une fonction <b>linéaire</b> autour de a : <span class="hand">f′(a) = lim<sub>x→a</sub> <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span>, donc</span></p>
+  <span class="big">f(x) ≈ f(a) + f′(a)(x − a)</span>
+  <p>C'est la meilleure approximation <b>du premier degré</b> de f, par une droite αx + β. Et la meilleure approximation du deuxième degré, par αx² + βx + γ ? Du troisième, du quatrième degré ? Il faut utiliser les dérivées suivantes de f !</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition — polynôme de Taylor</span>
+    Soit f dérivable n fois dans l'intervalle ouvert ]a − δ, a + δ[ (δ &gt; 0). Le <b>polynôme de Taylor d'ordre n</b> de f au point a est
+    <span class="big">T<sub>f,a,n</sub>(x) = Σ<sub>k=0</sub><sup>n</sup> <span class="frac"><span>f<sup>(k)</sup>(a)(x − a)<sup>k</sup></span><span>k!</span></span> = f(a) + f′(a)(x − a) + <span class="frac"><span>f″(a)(x − a)²</span><span>2</span></span> + ⋯ + <span class="frac"><span>f<sup>(n)</sup>(a)(x − a)<sup>n</sup></span><span>n!</span></span></span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — eˣ en a = 0</span>
+    f<sup>(k)</sup>(x) = eˣ pour tout k ∈ ℕ, donc f<sup>(k)</sup>(0) = 1 et pour n = 3 :
+    <span class="big">T<sub>f,0,3</sub>(x) = 1 + x + <span class="frac"><span>x²</span><span>2</span></span> + <span class="frac"><span>x³</span><span>6</span></span></span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriété fondamentale</span>
+    T<sub>f,a,n</sub> est le <b>seul</b> polynôme P de degré n dont les dérivées en a coïncident avec celles de f jusqu'à l'ordre n :
+    P(a) = f(a), P′(a) = f′(a), P″(a) = f″(a), …, P<sup>(n)</sup>(a) = f<sup>(n)</sup>(a).</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — reste de Taylor</span>
+    L'erreur commise en approximant f(x) par son polynôme de Taylor d'ordre n est le <b>reste de Taylor</b> d'ordre n de f autour de a :
+    <span class="big">R<sub>f,a,n</sub>(x) := f(x) − T<sub>f,a,n</sub>(x)</span>
+    Comme les dérivées de f et de T<sub>n</sub> coïncident en a jusqu'à l'ordre n : R<sub>n</sub>(a) = R′<sub>n</sub>(a) = … = R<sub>n</sub><sup>(n)</sup>(a) = 0. Intuitivement, le reste est « <b>très plat</b> » autour de a.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple — sin x autour de a = 0</span>
+    f′(x) = cos x, f″(x) = − sin x, f‴(x) = − cos x, … En 0 : f(0) = 0, f′(0) = 1, f″(0) = 0, f‴(0) = −1, …<br>
+    T₀(x) = 0 &nbsp;·&nbsp; T₁(x) = 0 + 1 · x = x &nbsp;·&nbsp; T₂(x) = x (le terme de degré 2 est nul) &nbsp;·&nbsp; T₃(x) = x + (−1) · <span class="frac"><span>x³</span><span>3!</span></span> = <b style="white-space:nowrap">x − <span class="frac"><span>x³</span><span>6</span></span></b></div>
+<svg viewBox="0 0 600 310" class="tree" role="img" aria-label="Polynômes de Taylor de sin x en 0" style="max-width:640px;display:block;margin:12px auto">
+ <line x1="16.8" y1="160" x2="443.2" y2="160" stroke-width="1.2" style="stroke:var(--p-slate-500)"/>
+ <line x1="230" y1="17.2" x2="230" y2="302.8" stroke-width="1.2" style="stroke:var(--p-slate-500)"/>
+ <line x1="66.6" y1="156" x2="66.6" y2="164" style="stroke:var(--p-slate-500)"/>
+ <line x1="148.3" y1="156" x2="148.3" y2="164" style="stroke:var(--p-slate-500)"/>
+ <line x1="311.7" y1="156" x2="311.7" y2="164" style="stroke:var(--p-slate-500)"/>
+ <line x1="393.4" y1="156" x2="393.4" y2="164" style="stroke:var(--p-slate-500)"/>
+ <line x1="226" y1="194.0" x2="234" y2="194.0" style="stroke:var(--p-slate-500)"/>
+ <line x1="226" y1="126.0" x2="234" y2="126.0" style="stroke:var(--p-slate-500)"/>
+ <polyline points="120.8,302.8 122.1,301.1 123.4,299.4 124.7,297.7 126.0,296.0 127.3,294.3 128.6,292.6 129.9,290.9 131.2,289.2 132.5,287.5 133.8,285.8 135.1,284.1 136.4,282.4 137.7,280.7 139.0,279.0 140.3,277.3 141.6,275.6 142.9,273.9 144.2,272.2 145.5,270.5 146.8,268.8 148.1,267.1 149.4,265.4 150.7,263.7 152.0,262.0 153.3,260.3 154.6,258.6 155.9,256.9 157.2,255.2 158.5,253.5 159.8,251.8 161.1,250.1 162.4,248.4 163.7,246.7 165.0,245.0 166.3,243.3 167.6,241.6 168.9,239.9 170.2,238.2 171.5,236.5 172.8,234.8 174.1,233.1 175.4,231.4 176.7,229.7 178.0,228.0 179.3,226.3 180.6,224.6 181.9,222.9 183.2,221.2 184.5,219.5 185.8,217.8 187.1,216.1 188.4,214.4 189.7,212.7 191.0,211.0 192.3,209.3 193.6,207.6 194.9,205.9 196.2,204.2 197.5,202.5 198.8,200.8 200.1,199.1 201.4,197.4 202.7,195.7 204.0,194.0 205.3,192.3 206.6,190.6 207.9,188.9 209.2,187.2 210.5,185.5 211.8,183.8 213.1,182.1 214.4,180.4 215.7,178.7 217.0,177.0 218.3,175.3 219.6,173.6 220.9,171.9 222.2,170.2 223.5,168.5 224.8,166.8 226.1,165.1 227.4,163.4 228.7,161.7 230.0,160.0 231.3,158.3 232.6,156.6 233.9,154.9 235.2,153.2 236.5,151.5 237.8,149.8 239.1,148.1 240.4,146.4 241.7,144.7 243.0,143.0 244.3,141.3 245.6,139.6 246.9,137.9 248.2,136.2 249.5,134.5 250.8,132.8 252.1,131.1 253.4,129.4 254.7,127.7 256.0,126.0 257.3,124.3 258.6,122.6 259.9,120.9 261.2,119.2 262.5,117.5 263.8,115.8 265.1,114.1 266.4,112.4 267.7,110.7 269.0,109.0 270.3,107.3 271.6,105.6 272.9,103.9 274.2,102.2 275.5,100.5 276.8,98.8 278.1,97.1 279.4,95.4 280.7,93.7 282.0,92.0 283.3,90.3 284.6,88.6 285.9,86.9 287.2,85.2 288.5,83.5 289.8,81.8 291.1,80.1 292.4,78.4 293.7,76.7 295.0,75.0 296.3,73.3 297.6,71.6 298.9,69.9 300.2,68.2 301.5,66.5 302.8,64.8 304.1,63.1 305.4,61.4 306.7,59.7 308.0,58.0 309.3,56.3 310.6,54.6 311.9,52.9 313.2,51.2 314.5,49.5 315.8,47.8 317.1,46.1 318.4,44.4 319.7,42.7 321.0,41.0 322.3,39.3 323.6,37.6 324.9,35.9 326.2,34.2 327.5,32.5 328.8,30.8 330.1,29.1 331.4,27.4 332.7,25.7 334.0,24.0 335.3,22.3 336.6,20.6 337.9,18.9 339.2,17.2" fill="none" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-red-600)"/>
+ <polyline points="136.4,18.0 137.7,27.2 139.0,36.0 140.3,44.6 141.6,52.9 142.9,60.9 144.2,68.6 145.5,76.0 146.8,83.1 148.1,90.0 149.4,96.6 150.7,102.9 152.0,109.0 153.3,114.8 154.6,120.4 155.9,125.7 157.2,130.8 158.5,135.7 159.8,140.3 161.1,144.6 162.4,148.8 163.7,152.7 165.0,156.5 166.3,160.0 167.6,163.3 168.9,166.4 170.2,169.3 171.5,172.0 172.8,174.5 174.1,176.8 175.4,178.9 176.7,180.9 178.0,182.7 179.3,184.3 180.6,185.7 181.9,187.0 183.2,188.2 184.5,189.1 185.8,190.0 187.1,190.6 188.4,191.2 189.7,191.6 191.0,191.9 192.3,192.0 193.6,192.1 194.9,192.0 196.2,191.8 197.5,191.4 198.8,191.0 200.1,190.5 201.4,189.9 202.7,189.1 204.0,188.3 205.3,187.4 206.6,186.5 207.9,185.4 209.2,184.3 210.5,183.1 211.8,181.9 213.1,180.5 214.4,179.2 215.7,177.8 217.0,176.3 218.3,174.8 219.6,173.2 220.9,171.7 222.2,170.0 223.5,168.4 224.8,166.8 226.1,165.1 227.4,163.4 228.7,161.7 230.0,160.0 231.3,158.3 232.6,156.6 233.9,154.9 235.2,153.2 236.5,151.6 237.8,150.0 239.1,148.3 240.4,146.8 241.7,145.2 243.0,143.7 244.3,142.2 245.6,140.8 246.9,139.5 248.2,138.1 249.5,136.9 250.8,135.7 252.1,134.6 253.4,133.5 254.7,132.6 256.0,131.7 257.3,130.9 258.6,130.1 259.9,129.5 261.2,129.0 262.5,128.6 263.8,128.2 265.1,128.0 266.4,127.9 267.7,128.0 269.0,128.1 270.3,128.4 271.6,128.8 272.9,129.4 274.2,130.0 275.5,130.9 276.8,131.8 278.1,133.0 279.4,134.3 280.7,135.7 282.0,137.3 283.3,139.1 284.6,141.1 285.9,143.2 287.2,145.5 288.5,148.0 289.8,150.7 291.1,153.6 292.4,156.7 293.7,160.0 295.0,163.5 296.3,167.3 297.6,171.2 298.9,175.4 300.2,179.7 301.5,184.3 302.8,189.2 304.1,194.3 305.4,199.6 306.7,205.2 308.0,211.0 309.3,217.1 310.6,223.4 311.9,230.0 313.2,236.9 314.5,244.0 315.8,251.4 317.1,259.1 318.4,267.1 319.7,275.4 321.0,284.0 322.3,292.8 323.6,302.0" fill="none" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-orange-500)"/>
+ <polyline points="115.6,294.2 116.9,282.8 118.2,272.2 119.5,262.4 120.8,253.3 122.1,244.9 123.4,237.1 124.7,230.0 126.0,223.5 127.3,217.5 128.6,212.1 129.9,207.2 131.2,202.8 132.5,198.8 133.8,195.2 135.1,192.1 136.4,189.3 137.7,186.9 139.0,184.9 140.3,183.1 141.6,181.6 142.9,180.4 144.2,179.4 145.5,178.7 146.8,178.2 148.1,177.9 149.4,177.7 150.7,177.7 152.0,177.8 153.3,178.1 154.6,178.5 155.9,179.0 157.2,179.6 158.5,180.2 159.8,180.9 161.1,181.7 162.4,182.5 163.7,183.3 165.0,184.1 166.3,185.0 167.6,185.8 168.9,186.7 170.2,187.5 171.5,188.3 172.8,189.1 174.1,189.8 175.4,190.5 176.7,191.1 178.0,191.7 179.3,192.3 180.6,192.7 181.9,193.2 183.2,193.5 184.5,193.8 185.8,194.0 187.1,194.1 188.4,194.2 189.7,194.1 191.0,194.0 192.3,193.8 193.6,193.6 194.9,193.2 196.2,192.8 197.5,192.3 198.8,191.7 200.1,191.1 201.4,190.3 202.7,189.5 204.0,188.6 205.3,187.7 206.6,186.6 207.9,185.5 209.2,184.4 210.5,183.2 211.8,181.9 213.1,180.6 214.4,179.2 215.7,177.8 217.0,176.3 218.3,174.8 219.6,173.2 220.9,171.7 222.2,170.0 223.5,168.4 224.8,166.8 226.1,165.1 227.4,163.4 228.7,161.7 230.0,160.0 231.3,158.3 232.6,156.6 233.9,154.9 235.2,153.2 236.5,151.6 237.8,150.0 239.1,148.3 240.4,146.8 241.7,145.2 243.0,143.7 244.3,142.2 245.6,140.8 246.9,139.4 248.2,138.1 249.5,136.8 250.8,135.6 252.1,134.5 253.4,133.4 254.7,132.3 256.0,131.4 257.3,130.5 258.6,129.7 259.9,128.9 261.2,128.3 262.5,127.7 263.8,127.2 265.1,126.8 266.4,126.4 267.7,126.2 269.0,126.0 270.3,125.9 271.6,125.8 272.9,125.9 274.2,126.0 275.5,126.2 276.8,126.5 278.1,126.8 279.4,127.3 280.7,127.7 282.0,128.3 283.3,128.9 284.6,129.5 285.9,130.2 287.2,130.9 288.5,131.7 289.8,132.5 291.1,133.3 292.4,134.2 293.7,135.0 295.0,135.9 296.3,136.7 297.6,137.5 298.9,138.3 300.2,139.1 301.5,139.8 302.8,140.4 304.1,141.0 305.4,141.5 306.7,141.9 308.0,142.2 309.3,142.3 310.6,142.3 311.9,142.1 313.2,141.8 314.5,141.3 315.8,140.6 317.1,139.6 318.4,138.4 319.7,136.9 321.0,135.1 322.3,133.1 323.6,130.7 324.9,127.9 326.2,124.8 327.5,121.2 328.8,117.2 330.1,112.8 331.4,107.9 332.7,102.5 334.0,96.5 335.3,90.0 336.6,82.9 337.9,75.1 339.2,66.7 340.5,57.6 341.8,47.8 343.1,37.2 344.4,25.8" fill="none" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-green-600)"/>
+ <polyline points="105.2,22.4 106.5,31.3 107.8,39.5 109.1,47.2 110.4,54.4 111.7,61.1 113.0,67.4 114.3,73.3 115.6,78.8 116.9,83.9 118.2,88.8 119.5,93.4 120.8,97.7 122.1,101.8 123.4,105.7 124.7,109.4 126.0,112.9 127.3,116.3 128.6,119.5 129.9,122.6 131.2,125.6 132.5,128.4 133.8,131.2 135.1,133.9 136.4,136.5 137.7,139.0 139.0,141.5 140.3,143.8 141.6,146.2 142.9,148.5 144.2,150.7 145.5,152.9 146.8,155.0 148.1,157.1 149.4,159.1 150.7,161.1 152.0,163.1 153.3,165.0 154.6,166.9 155.9,168.7 157.2,170.5 158.5,172.2 159.8,173.9 161.1,175.5 162.4,177.0 163.7,178.6 165.0,180.0 166.3,181.4 167.6,182.7 168.9,184.0 170.2,185.2 171.5,186.3 172.8,187.4 174.1,188.4 175.4,189.3 176.7,190.1 178.0,190.9 179.3,191.5 180.6,192.1 181.9,192.7 183.2,193.1 184.5,193.4 185.8,193.7 187.1,193.9 188.4,194.0 189.7,194.0 191.0,193.9 192.3,193.7 193.6,193.5 194.9,193.2 196.2,192.8 197.5,192.3 198.8,191.7 200.1,191.0 201.4,190.3 202.7,189.5 204.0,188.6 205.3,187.7 206.6,186.6 207.9,185.5 209.2,184.4 210.5,183.2 211.8,181.9 213.1,180.6 214.4,179.2 215.7,177.8 217.0,176.3 218.3,174.8 219.6,173.2 220.9,171.7 222.2,170.0 223.5,168.4 224.8,166.8 226.1,165.1 227.4,163.4 228.7,161.7 230.0,160.0 231.3,158.3 232.6,156.6 233.9,154.9 235.2,153.2 236.5,151.6 237.8,150.0 239.1,148.3 240.4,146.8 241.7,145.2 243.0,143.7 244.3,142.2 245.6,140.8 246.9,139.4 248.2,138.1 249.5,136.8 250.8,135.6 252.1,134.5 253.4,133.4 254.7,132.3 256.0,131.4 257.3,130.5 258.6,129.7 259.9,129.0 261.2,128.3 262.5,127.7 263.8,127.2 265.1,126.8 266.4,126.5 267.7,126.3 269.0,126.1 270.3,126.0 271.6,126.0 272.9,126.1 274.2,126.3 275.5,126.6 276.8,126.9 278.1,127.3 279.4,127.9 280.7,128.5 282.0,129.1 283.3,129.9 284.6,130.7 285.9,131.6 287.2,132.6 288.5,133.7 289.8,134.8 291.1,136.0 292.4,137.3 293.7,138.6 295.0,140.0 296.3,141.4 297.6,143.0 298.9,144.5 300.2,146.1 301.5,147.8 302.8,149.5 304.1,151.3 305.4,153.1 306.7,155.0 308.0,156.9 309.3,158.9 310.6,160.9 311.9,162.9 313.2,165.0 314.5,167.1 315.8,169.3 317.1,171.5 318.4,173.8 319.7,176.2 321.0,178.5 322.3,181.0 323.6,183.5 324.9,186.1 326.2,188.8 327.5,191.6 328.8,194.4 330.1,197.4 331.4,200.5 332.7,203.7 334.0,207.1 335.3,210.6 336.6,214.3 337.9,218.2 339.2,222.3 340.5,226.6 341.8,231.2 343.1,236.1 344.4,241.2 345.7,246.7 347.0,252.6 348.3,258.9 349.6,265.6 350.9,272.8 352.2,280.5 353.5,288.7 354.8,297.6" fill="none" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-violet-600)"/>
+ <polyline points="22.0,193.6 23.3,193.8 24.6,194.0 25.9,194.0 27.2,194.0 28.5,193.8 29.8,193.6 31.1,193.3 32.4,192.9 33.7,192.4 35.0,191.9 36.3,191.3 37.6,190.6 38.9,189.8 40.2,188.9 41.5,188.0 42.8,187.0 44.1,185.9 45.4,184.8 46.7,183.6 48.0,182.3 49.3,181.0 50.6,179.7 51.9,178.3 53.2,176.8 54.5,175.3 55.8,173.8 57.1,172.2 58.4,170.6 59.7,169.0 61.0,167.3 62.3,165.6 63.6,164.0 64.9,162.3 66.2,160.6 67.5,158.9 68.8,157.2 70.1,155.5 71.4,153.8 72.7,152.1 74.0,150.5 75.3,148.9 76.6,147.3 77.9,145.7 79.2,144.2 80.5,142.7 81.8,141.3 83.1,139.9 84.4,138.5 85.7,137.2 87.0,136.0 88.3,134.8 89.6,133.7 90.9,132.7 92.2,131.7 93.5,130.8 94.8,130.0 96.1,129.2 97.4,128.5 98.7,127.9 100.0,127.4 101.3,127.0 102.6,126.6 103.9,126.3 105.2,126.1 106.5,126.0 107.8,126.0 109.1,126.1 110.4,126.2 111.7,126.4 113.0,126.8 114.3,127.2 115.6,127.6 116.9,128.2 118.2,128.9 119.5,129.6 120.8,130.4 122.1,131.2 123.4,132.2 124.7,133.2 126.0,134.3 127.3,135.4 128.6,136.6 129.9,137.9 131.2,139.2 132.5,140.6 133.8,142.0 135.1,143.4 136.4,145.0 137.7,146.5 139.0,148.1 140.3,149.7 141.6,151.3 142.9,153.0 144.2,154.6 145.5,156.3 146.8,158.0 148.1,159.7 149.4,161.4 150.7,163.1 152.0,164.8 153.3,166.5 154.6,168.1 155.9,169.8 157.2,171.4 158.5,173.0 159.8,174.5 161.1,176.0 162.4,177.5 163.7,179.0 165.0,180.3 166.3,181.7 167.6,183.0 168.9,184.2 170.2,185.4 171.5,186.5 172.8,187.5 174.1,188.5 175.4,189.3 176.7,190.2 178.0,190.9 179.3,191.6 180.6,192.2 181.9,192.7 183.2,193.1 184.5,193.5 185.8,193.7 187.1,193.9 188.4,194.0 189.7,194.0 191.0,193.9 192.3,193.8 193.6,193.5 194.9,193.2 196.2,192.8 197.5,192.3 198.8,191.7 200.1,191.0 201.4,190.3 202.7,189.5 204.0,188.6 205.3,187.7 206.6,186.6 207.9,185.5 209.2,184.4 210.5,183.2 211.8,181.9 213.1,180.6 214.4,179.2 215.7,177.8 217.0,176.3 218.3,174.8 219.6,173.2 220.9,171.7 222.2,170.0 223.5,168.4 224.8,166.8 226.1,165.1 227.4,163.4 228.7,161.7 230.0,160.0 231.3,158.3 232.6,156.6 233.9,154.9 235.2,153.2 236.5,151.6 237.8,150.0 239.1,148.3 240.4,146.8 241.7,145.2 243.0,143.7 244.3,142.2 245.6,140.8 246.9,139.4 248.2,138.1 249.5,136.8 250.8,135.6 252.1,134.5 253.4,133.4 254.7,132.3 256.0,131.4 257.3,130.5 258.6,129.7 259.9,129.0 261.2,128.3 262.5,127.7 263.8,127.2 265.1,126.8 266.4,126.5 267.7,126.2 269.0,126.1 270.3,126.0 271.6,126.0 272.9,126.1 274.2,126.3 275.5,126.5 276.8,126.9 278.1,127.3 279.4,127.8 280.7,128.4 282.0,129.1 283.3,129.8 284.6,130.7 285.9,131.5 287.2,132.5 288.5,133.5 289.8,134.6 291.1,135.8 292.4,137.0 293.7,138.3 295.0,139.7 296.3,141.0 297.6,142.5 298.9,144.0 300.2,145.5 301.5,147.0 302.8,148.6 304.1,150.2 305.4,151.9 306.7,153.5 308.0,155.2 309.3,156.9 310.6,158.6 311.9,160.3 313.2,162.0 314.5,163.7 315.8,165.4 317.1,167.0 318.4,168.7 319.7,170.3 321.0,171.9 322.3,173.5 323.6,175.0 324.9,176.6 326.2,178.0 327.5,179.4 328.8,180.8 330.1,182.1 331.4,183.4 332.7,184.6 334.0,185.7 335.3,186.8 336.6,187.8 337.9,188.8 339.2,189.6 340.5,190.4 341.8,191.1 343.1,191.8 344.4,192.4 345.7,192.8 347.0,193.2 348.3,193.6 349.6,193.8 350.9,193.9 352.2,194.0 353.5,194.0 354.8,193.9 356.1,193.7 357.4,193.4 358.7,193.0 360.0,192.6 361.3,192.1 362.6,191.5 363.9,190.8 365.2,190.0 366.5,189.2 367.8,188.3 369.1,187.3 370.4,186.3 371.7,185.2 373.0,184.0 374.3,182.8 375.6,181.5 376.9,180.1 378.2,178.7 379.5,177.3 380.8,175.8 382.1,174.3 383.4,172.7 384.7,171.1 386.0,169.5 387.3,167.9 388.6,166.2 389.9,164.5 391.2,162.8 392.5,161.1 393.8,159.4 395.1,157.7 396.4,156.0 397.7,154.4 399.0,152.7 400.3,151.0 401.6,149.4 402.9,147.8 404.2,146.2 405.5,144.7 406.8,143.2 408.1,141.7 409.4,140.3 410.7,139.0 412.0,137.7 413.3,136.4 414.6,135.2 415.9,134.1 417.2,133.0 418.5,132.0 419.8,131.1 421.1,130.2 422.4,129.4 423.7,128.7 425.0,128.1 426.3,127.6 427.6,127.1 428.9,126.7 430.2,126.4 431.5,126.2 432.8,126.0 434.1,126.0 435.4,126.0 436.7,126.2 438.0,126.4" fill="none" stroke-width="3.2" style="stroke:var(--p-slate-900)"/>
+ <circle cx="230" cy="160" r="4.5" style="fill:var(--p-slate-900)"/>
+ <text x="66.6" y="180" class="t xs b" text-anchor="middle" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">−2π</text>
+ <text x="148.3" y="180" class="t xs b" text-anchor="middle" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">−π</text>
+ <text x="311.7" y="180" class="t xs b" text-anchor="middle" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">π</text>
+ <text x="393.4" y="180" class="t xs b" text-anchor="middle" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">2π</text>
+ <text x="222" y="198.0" class="t xs b" text-anchor="end" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">−1</text>
+ <text x="222" y="130.0" class="t xs b" text-anchor="end" style="fill:var(--p-slate-700);paint-order:stroke;stroke:var(--surface);stroke-width:4px">1</text>
+ <line x1="452" y1="40" x2="480" y2="40" stroke-width="3.2" style="stroke:var(--p-slate-900)"/>
+ <text x="488" y="45" class="t s b" style="fill:var(--p-slate-900)">sin x</text>
+ <line x1="452" y1="64" x2="480" y2="64" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-red-600)"/>
+ <text x="488" y="69" class="t xs" style="fill:var(--p-slate-800)">degré 1</text>
+ <line x1="452" y1="88" x2="480" y2="88" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-orange-500)"/>
+ <text x="488" y="93" class="t xs" style="fill:var(--p-slate-800)">degré 3</text>
+ <line x1="452" y1="112" x2="480" y2="112" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-green-600)"/>
+ <text x="488" y="117" class="t xs" style="fill:var(--p-slate-800)">degré 5</text>
+ <line x1="452" y1="136" x2="480" y2="136" stroke-width="2.2" stroke-dasharray="7 4" style="stroke:var(--p-violet-600)"/>
+ <text x="488" y="141" class="t xs" style="fill:var(--p-slate-800)">degré 7</text>
+</svg>
+  <p class="small" style="text-align:center">Les slides tracent les degrés 1 à 13 : chaque polynôme colle à sin x sur un intervalle autour de 0 de plus en plus large, puis s'en écarte. Le reste (sin x − T) est quasi nul près de 0 et grandit quand on s'éloigne.</p>
+
+  <div data-mini-quiz data-type="dedie" data-cle="derE" data-ch="c4" data-titre="Mini-quiz 4.5 · Taylor"></div>
+</section>
+
 <section class="chapitre quiz" id="qcm">
 <h2>QCM final</h2>
-<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 60 (20 par chapitre), avec au moins une question par chapitre coché.</p>
+<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 80 (20 par chapitre), avec au moins une question par chapitre coché.</p>
 <div data-qcm></div>
 </section>
 
-<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire) et 3 (Limites et continuité) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
+<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire), 3 (Limites et continuité) et 4 (Fonctions dérivables) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
 </main>
 </body>
 </html>

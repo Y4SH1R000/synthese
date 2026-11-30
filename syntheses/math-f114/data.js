@@ -3,14 +3,15 @@
 window.SYNTHESE = {
   id: "math-f114",
   code: "MATH-F-114",
-  titre: "Logique, combinatoire, limites & continuité",
+  titre: "Logique, combinatoire, limites, continuité & dérivées",
   accent: "#c2410c",
   math: false,
-  motsCles: "mathématiques logique combinatoire limites",
+  motsCles: "mathématiques logique combinatoire limites dérivées Taylor Hospital",
   chapitres: [
     {"id":"c1","num":"1","titre":"Logique","court":"Logique","couleur":"#4f46e5"},
     {"id":"c2","num":"2","titre":"Combinatoire","court":"Combinatoire","couleur":"#ea580c"},
     {"id":"c3","num":"3","titre":"Limites & continuité","court":"Limites & continuité","couleur":"#0d9488"},
+    {"id":"c4","num":"4","titre":"Fonctions dérivables","court":"Dérivées","couleur":"#db2777"},
     {"id":"qcm","num":"?","titre":"QCM final","court":"QCM","couleur":"#334155","type":"quiz"}
   ],
   qcmConfig: {"min":10,"max":50,"defaut":20,"presets":[10,20,30,40,50]},
@@ -74,7 +75,27 @@ window.SYNTHESE = {
     {"ch":"c3","q":"x² est un o(x³) quand…","bonne":"x → +∞","mauvaises":["x → 0","jamais"],"explication":"x²/x³ = 1/x → 0 quand x → +∞ (mais → ∞ quand x → 0).","html":true},
     {"ch":"c3","q":"A·xⁿ est O(xᵏ) quand x → +∞ si et seulement si…","bonne":"n ≤ k","mauvaises":["n ≥ k","n = k","A = 0"],"explication":"|A|·xⁿ⁻ᵏ reste borné ssi n − k ≤ 0.","html":true},
     {"ch":"c3","q":"Le TVI s'applique à…","bonne":"une fonction continue sur [a, b]","mauvaises":["toute fonction sur [a, b]","une fonction dérivable sur ℝ"],"explication":"Hypothèse essentielle : continuité sur un intervalle fermé [a, b].","html":true},
-    {"ch":"c3","q":"Une injection continue sur un intervalle est…","bonne":"strictement monotone","mauvaises":["bornée","constante","surjective"],"explication":"Proposition 3.81, preuve par l'absurde avec le TVI.","html":true}
+    {"ch":"c3","q":"Une injection continue sur un intervalle est…","bonne":"strictement monotone","mauvaises":["bornée","constante","surjective"],"explication":"Proposition 3.81, preuve par l'absurde avec le TVI.","html":true},
+    {"ch":"c4","q":"Pour que f′(a) soit définie, a doit être…","bonne":"un point intérieur au domaine de f","mauvaises":["un point adhérent quelconque","un extremum de f","un point où f s'annule"],"explication":"La définition de la dérivée demande a intérieur à A.","html":true},
+    {"ch":"c4","q":"Si la limite du taux d'accroissement en a vaut +∞, f est…","bonne":"non dérivable en a","mauvaises":["dérivable en a, avec f′(a) = +∞","dérivable à droite seulement"],"explication":"La dérivée doit être une limite <b>finie</b> : les limites infinies ne sont pas autorisées.","html":true},
+    {"ch":"c4","q":"Dérivée de x ↦ x en tout a ∈ ℝ ?","bonne":"1","mauvaises":["0","a","x"],"explication":"(x − a)/(x − a) = 1.","html":true},
+    {"ch":"c4","q":"Quelle affirmation est vraie ?","bonne":"f dérivable en u ⇒ f continue en u","mauvaises":["f continue en u ⇒ f dérivable en u","f dérivable en u ⇒ f′ continue en u"],"explication":"f(x) = <span class=\"frac\"><span>f(x) − f(u)</span><span>x − u</span></span> · (x − u) + f(u) → f(u).","html":true},
+    {"ch":"c4","q":"Le domaine C de la fonction dérivée f′ (f : A → B) vérifie…","bonne":"C ⊆ A","mauvaises":["C = B","C ⊇ A, toujours","C = ℝ"],"explication":"C est l'ensemble des points de A où f est dérivable ; l'image de f′ n'a a priori aucun lien avec B.","html":true},
+    {"ch":"c4","q":"Vitesse moyenne d'un mobile de position f entre les instants a et b ?","bonne":"<span class=\"frac\"><span>f(b) − f(a)</span><span>b − a</span></span>","mauvaises":["f′(b) − f′(a)","<span class=\"frac\"><span>f(b) + f(a)</span><span>2</span></span>"],"explication":"Quand b → a, on obtient la vitesse instantanée f′(a).","html":true},
+    {"ch":"c4","q":"(cf)′(a) = ? (c ∈ ℝ constante)","bonne":"c f′(a)","mauvaises":["f′(a)","c f(a)","0"],"explication":"La dérivée est linéaire : (cf)′ = c f′ et (f + g)′ = f′ + g′.","html":true},
+    {"ch":"c4","q":"Dérivée de ln(x) ?","bonne":"<span class=\"frac\"><span>1</span><span>x</span></span>","mauvaises":["<span class=\"frac\"><span>ln(x)</span><span>x</span></span>","eˣ","x ln(x) − x"],"explication":"Voir le tableau de rappel des dérivées.","html":true},
+    {"ch":"c4","q":"Dérivée de arctan(x) ?","bonne":"<span class=\"frac\"><span>1</span><span>1 + x²</span></span>","mauvaises":["<span class=\"frac\"><span>1</span><span>√(1 − x²)</span></span>","1 + tan²(x)"],"explication":"<span class=\"frac\"><span>1</span><span>√(1 − x²)</span></span> est la dérivée de arcsin, 1 + tan² celle de tan.","html":true},
+    {"ch":"c4","q":"Dérivée de x ↦ sin(x²) ?","bonne":"2x cos(x²)","mauvaises":["cos(x²)","2x cos(2x)","cos(2x)"],"explication":"Composition : g′(f(x)) · f′(x) = cos(x²) · 2x.","html":true},
+    {"ch":"c4","q":"Sous les hypothèses du théorème de Rolle, il existe c ∈ ]a, b[ tel que…","bonne":"f′(c) = 0","mauvaises":["f(c) = 0","f″(c) = 0"],"explication":"Tangente horizontale en c.","html":true},
+    {"ch":"c4","q":"Le théorème de Rolle se démontre avec…","bonne":"le théorème des bornes atteintes et la proposition sur les extrema","mauvaises":["le TVI uniquement","la règle de l'Hospital"],"explication":"f atteint son min et son max ; si l'un est dans ]a, b[, c'est un extremum, donc f′ y vaut 0.","html":true},
+    {"ch":"c4","q":"Que dit graphiquement le théorème des accroissements finis ?","bonne":"il existe un point où la tangente est parallèle à la sécante entre (a, f(a)) et (b, f(b))","mauvaises":["la tangente en a passe par (b, f(b))","f atteint son maximum au milieu de [a, b]"],"explication":"f′(c) = <span class=\"frac\"><span>f(b) − f(a)</span><span>b − a</span></span> : même pente.","html":true},
+    {"ch":"c4","q":"Si f′(x) = 0 pour tout x ∈ ]a, b[ (f continue sur [a, b]), alors f est…","bonne":"constante sur [a, b]","mauvaises":["nulle sur [a, b]","strictement croissante"],"explication":"Constante ne veut pas dire nulle.","html":true},
+    {"ch":"c4","q":"Preuve « extremum local ⇒ f′(a) = 0 » : on suppose f′(a) &gt; 0 et on choisit ε = …","bonne":"<span class=\"frac\"><span>f′(a)</span><span>2</span></span>","mauvaises":["f′(a)","2f′(a)"],"explication":"Alors le taux d'accroissement reste &gt; f′(a) − ε = f′(a)/2 &gt; 0 près de a.","html":true},
+    {"ch":"c4","q":"lim<sub>x→∞</sub> <span class=\"frac\"><span>x² ln(x)</span><span>x² + 1</span></span> = ?","bonne":"∞","mauvaises":["0","1","<span class=\"frac\"><span>1</span><span>2</span></span>"],"explication":"L'Hospital (∞/∞) : <span class=\"frac\"><span>2x ln(x) + x</span><span>2x</span></span> = <span class=\"frac\"><span>2 ln(x) + 1</span><span>2</span></span> → ∞.","html":true},
+    {"ch":"c4","q":"Règle de l'Hospital : l'hypothèse sur g′ est…","bonne":"g′(x) ≠ 0 pour tout x ∈ I \\ {a}","mauvaises":["g′(a) = 0","g′ est constante"],"explication":"Il faut aussi que lim f′/g′ existe (elle peut être infinie).","html":true},
+    {"ch":"c4","q":"Le polynôme de Taylor d'ordre 1 de f en a est…","bonne":"la tangente f(a) + f′(a)(x − a)","mauvaises":["la constante f(a)","f′(a) x"],"explication":"C'est la meilleure approximation du premier degré.","html":true},
+    {"ch":"c4","q":"T<sub>2</sub> de sin x en 0 ?","bonne":"x","mauvaises":["x − <span class=\"frac\"><span>x²</span><span>2</span></span>","x²"],"explication":"f″(0) = − sin 0 = 0 : le terme de degré 2 est nul, donc T₂ = T₁ = x.","html":true},
+    {"ch":"c4","q":"Le reste de Taylor R<sub>f,a,n</sub>(x) est défini par…","bonne":"f(x) − T<sub>f,a,n</sub>(x)","mauvaises":["T<sub>f,a,n</sub>(x) − f(a)","f<sup>(n+1)</sup>(a)"],"explication":"C'est l'erreur commise en remplaçant f par son polynôme de Taylor.","html":true}
   ],
   miniQuiz: {
     "logA": [
@@ -154,6 +175,41 @@ window.SYNTHESE = {
       {"q":"p(1) = −2 et p(2) = 55, p polynôme. Que dit le TVI ?","bonne":"p a une racine dans ]1, 2[","mauvaises":["p(1,5) = 0","p est croissant"],"explication":"p est continu et 0 est entre −2 et 55 : il existe c ∈ ]1, 2[ avec p(c) = 0.","html":true,"indice":"Un polynôme est continu."},
       {"q":"f : ]0, 1] → ℝ, x ↦ 1/x. Pourquoi n'est-elle pas bornée alors qu'elle est continue ?","bonne":"]0, 1] n'est pas fermé","mauvaises":["Elle n'est pas continue","1/x est toujours bornée"],"explication":"Le lemme et le TBA demandent un intervalle <b>fermé et borné</b> [a, b].","html":true,"indice":"Vérifie les hypothèses du TBA."},
       {"q":"Pourquoi ln est-elle continue ?","bonne":"C'est la réciproque de exp, continue et bijective","mauvaises":["C'est un polynôme","Par le TVI"],"explication":"f bijective continue sur un intervalle ⇒ f⁻¹ continue.","html":true,"indice":"ln = exp⁻¹."}
+    ],
+    "derA": [
+      {"q":"Le taux d'accroissement de f entre a et x est…","bonne":"<span class=\"frac\"><span>f(x) − f(a)</span><span>x − a</span></span>","mauvaises":["f(x) − f(a)","<span class=\"frac\"><span>x − a</span><span>f(x) − f(a)</span></span>"],"explication":"C'est la pente de la sécante passant par (a, f(a)) et (x, f(x)).","html":true,"indice":"Pente = Δy / Δx."},
+      {"q":"f est dérivable en a si la limite du taux d'accroissement…","bonne":"existe et est finie","mauvaises":["existe, même infinie","vaut 0"],"explication":"Les limites infinies ne sont pas autorisées.","html":true,"indice":"Relis la fin de la définition."},
+      {"q":"Dérivée de x ↦ x² en a ?","bonne":"2a","mauvaises":["a²","2"],"explication":"(x² − a²)/(x − a) = x + a → 2a.","html":true,"indice":"Factorise x² − a²."},
+      {"q":"f dérivable en u ⇒ …","bonne":"f continue en u","mauvaises":["f′ continue en u","f bornée sur ℝ"],"explication":"f(x) = <span class=\"frac\"><span>f(x) − f(u)</span><span>x − u</span></span> · (x − u) + f(u) → f′(u) · 0 + f(u).","html":true,"indice":"Écris f(x) avec le taux d'accroissement."},
+      {"q":"Si f(t) est la position d'un mobile, f′(a) est…","bonne":"sa vitesse instantanée en a","mauvaises":["sa vitesse moyenne entre 0 et a","la distance parcourue"],"explication":"Le taux d'accroissement entre a et b est la vitesse moyenne ; quand b → a, on obtient la vitesse instantanée.","html":true,"indice":"Fais tendre b vers a."}
+    ],
+    "derB": [
+      {"q":"(fg)′(a) = ?","bonne":"f′(a)g(a) + f(a)g′(a)","mauvaises":["f′(a)g′(a)","f′(a)g(a) − f(a)g′(a)"],"explication":"Règle de Leibniz.","html":true,"indice":"Ce n'est pas le produit des dérivées."},
+      {"q":"(f/g)′(a) = ? (g(a) ≠ 0)","bonne":"<span class=\"frac\"><span>f′(a)g(a) − f(a)g′(a)</span><span>g(a)²</span></span>","mauvaises":["<span class=\"frac\"><span>f′(a)</span><span>g′(a)</span></span>","<span class=\"frac\"><span>f′(a)g(a) + f(a)g′(a)</span><span>g(a)²</span></span>"],"explication":"Règle du quotient.","html":true,"indice":"Un signe moins, et le dénominateur au carré."},
+      {"q":"(g ∘ f)′(a) = ?","bonne":"g′(f(a)) · f′(a)","mauvaises":["g′(a) · f′(a)","g′(f′(a))"],"explication":"« Chain rule » : on évalue g′ en f(a).","html":true,"indice":"Avec t = f(x), t → f(a)."},
+      {"q":"Dérivée de tan(x) ?","bonne":"1 + tan²(x)","mauvaises":["− <span class=\"frac\"><span>1</span><span>sin²(x)</span></span>","<span class=\"frac\"><span>1</span><span>1 + x²</span></span>"],"explication":"= <span class=\"frac\"><span>1</span><span>cos²(x)</span></span>. − 1/sin² est la dérivée de cot, 1/(1 + x²) celle de arctan.","html":true,"indice":"Dérive sin/cos avec la règle du quotient."},
+      {"q":"Dérivée de aˣ (a &gt; 0, a ≠ 1) ?","bonne":"aˣ ln(a)","mauvaises":["x aˣ⁻¹","aˣ"],"explication":"Ne pas confondre avec (xᵃ)′ = a xᵃ⁻¹ : ici la variable est en exposant.","html":true,"indice":"aˣ = e<sup>x ln a</sup>."}
+    ],
+    "derC": [
+      {"q":"f dérivable en a et a extremum local ⇒ …","bonne":"f′(a) = 0","mauvaises":["f″(a) = 0","f′(a) &gt; 0"],"explication":"Tangente horizontale en un extremum local.","html":true,"indice":"Pense à la tangente au sommet."},
+      {"q":"Hypothèses du théorème de Rolle ?","bonne":"f continue sur [a, b], dérivable sur ]a, b[ et f(a) = f(b)","mauvaises":["f dérivable sur ℝ et f(a) = 0","f continue sur ]a, b[ et f(a) = f(b)"],"explication":"Conclusion : ∃c ∈ ]a, b[ tel que f′(c) = 0.","html":true,"indice":"Trois hypothèses, dont une sur f(a) et f(b)."},
+      {"q":"Les accroissements finis donnent c ∈ ]a, b[ tel que…","bonne":"f′(c) = <span class=\"frac\"><span>f(b) − f(a)</span><span>b − a</span></span>","mauvaises":["f(c) = <span class=\"frac\"><span>f(a) + f(b)</span><span>2</span></span>","f′(c) = 0"],"explication":"La tangente en c est parallèle à la sécante.","html":true,"indice":"Pente de la sécante."},
+      {"q":"Pour prouver les accroissements finis, on applique Rolle à…","bonne":"g(x) = f(x) − <span class=\"frac\"><span>f(b) − f(a)</span><span>b − a</span></span> (x − a) − f(a)","mauvaises":["g(x) = f′(x)","g(x) = f(x) − f(a)"],"explication":"g(a) = g(b) = 0, donc Rolle donne g′(c) = 0.","html":true,"indice":"Il faut g(a) = g(b)."},
+      {"q":"f′(x) &gt; 0 pour tout x ∈ ]a, b[ (f continue sur [a, b]) ⇒ …","bonne":"f strictement croissante sur [a, b]","mauvaises":["f positive sur [a, b]","f convexe sur [a, b]"],"explication":"Accroissements finis entre x₁ &lt; x₂ : f(x₂) − f(x₁) = f′(c)(x₂ − x₁) &gt; 0.","html":true,"indice":"Accroissements finis entre deux points."}
+    ],
+    "derD": [
+      {"q":"lim<sub>x→0</sub> <span class=\"frac\"><span>sin(x)</span><span>x</span></span> par l'Hospital ?","bonne":"1","mauvaises":["0","∞"],"explication":"lim cos(x)/1 = cos(0) = 1.","html":true,"indice":"cos(0) = ?"},
+      {"q":"La règle de l'Hospital s'applique quand…","bonne":"f et g tendent toutes deux vers 0, ou toutes deux vers ∞ en valeur absolue","mauvaises":["f/g tend vers une limite finie","f tend vers 0 et g vers 1"],"explication":"Hypothèse 3 du théorème (formes 0/0 ou ∞/∞).","html":true,"indice":"Quelles formes indéterminées ?"},
+      {"q":"Avec l'Hospital, on calcule…","bonne":"lim <span class=\"frac\"><span>f′(x)</span><span>g′(x)</span></span>","mauvaises":["lim (f/g)′(x)","lim f′(x) · g′(x)"],"explication":"On dérive le numérateur et le dénominateur séparément.","html":true,"indice":"Numérateur et dénominateur séparément."},
+      {"q":"lim<sub>x→0</sub> x ln(x) = ?","bonne":"0","mauvaises":["−∞","1"],"explication":"« 0 × ∞ » : ln(x)/(1/x) → (1/x)/(−1/x²) = −x → 0.","html":true,"indice":"Réécris le produit en quotient."},
+      {"q":"lim<sub>x→1</sub> <span class=\"frac\"><span>∛(x³ + 7) − 2</span><span>x³ + 3x² − 2x − 2</span></span> = ?","bonne":"<span class=\"frac\"><span>1</span><span>28</span></span>","mauvaises":["<span class=\"frac\"><span>1</span><span>4</span></span>","0"],"explication":"L'Hospital : <span class=\"frac\"><span>(x³ + 7)<sup>−2/3</sup> x²</span><span>3x² + 6x − 2</span></span> → <span class=\"frac\"><span>1/4</span><span>7</span></span>.","html":true,"indice":"(x³ + 7)<sup>1/3</sup> se dérive en ⅓ (x³ + 7)<sup>−2/3</sup> · 3x²."}
+    ],
+    "derE": [
+      {"q":"Approximation linéaire de f autour de a ?","bonne":"f(a) + f′(a)(x − a)","mauvaises":["f′(a)(x − a)","f(a) + f′(x)(x − a)"],"explication":"C'est l'équation de la tangente en a.","html":true,"indice":"Équation de la tangente."},
+      {"q":"Terme général du polynôme de Taylor T<sub>f,a,n</sub> ?","bonne":"<span class=\"frac\"><span>f<sup>(k)</sup>(a)(x − a)<sup>k</sup></span><span>k!</span></span>","mauvaises":["<span class=\"frac\"><span>f<sup>(k)</sup>(x)(x − a)<sup>k</sup></span><span>k</span></span>","f<sup>(k)</sup>(a)(x − a)<sup>k</sup>"],"explication":"Somme pour k = 0 à n.","html":true,"indice":"N'oublie pas la factorielle."},
+      {"q":"Polynôme de Taylor d'ordre 3 de eˣ en 0 ?","bonne":"1 + x + <span class=\"frac\"><span>x²</span><span>2</span></span> + <span class=\"frac\"><span>x³</span><span>6</span></span>","mauvaises":["1 + x + x² + x³","x + <span class=\"frac\"><span>x²</span><span>2</span></span> + <span class=\"frac\"><span>x³</span><span>6</span></span>"],"explication":"Toutes les dérivées de eˣ valent 1 en 0, divisées par k!.","html":true,"indice":"f<sup>(k)</sup>(0) = 1 pour tout k."},
+      {"q":"T<sub>3</sub> de sin x en 0 ?","bonne":"x − <span class=\"frac\"><span>x³</span><span>6</span></span>","mauvaises":["x + <span class=\"frac\"><span>x³</span><span>6</span></span>","1 − <span class=\"frac\"><span>x²</span><span>2</span></span>"],"explication":"f(0) = 0, f′(0) = 1, f″(0) = 0, f‴(0) = −1.","html":true,"indice":"f‴(0) = −1 et 3! = 6."},
+      {"q":"Le reste R<sub>f,a,n</sub> vérifie…","bonne":"R(a) = R′(a) = … = R<sup>(n)</sup>(a) = 0","mauvaises":["R(x) = 0 pour tout x","R(a) = f(a)"],"explication":"Les dérivées de f et de T coïncident en a jusqu'à l'ordre n : le reste est « très plat » autour de a.","html":true,"indice":"Compare les dérivées de f et de T en a."}
     ]
   }
 };
