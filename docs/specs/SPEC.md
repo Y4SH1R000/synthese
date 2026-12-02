@@ -12,7 +12,9 @@ BA1 Informatique (ULB) :
 - une **page d'accueil** avec une carte par synthèse ;
 - un **design commun** (direction « Carnet ») et un **moteur commun** : un seul CSS, un seul JS ;
 - chaque synthèse = **du contenu HTML + un fichier de données** (`data.js`) ;
-- **aucune perte de contenu** par rapport aux 6 pages d'origine (vérifié par `tools/verifier.mjs`).
+- **aucune perte de contenu** par rapport aux 6 pages d'origine (vérifié par `tools/verifier.mjs`). La synthèse
+  `git` a été écrite directement pour le site : elle n'a pas de page d'origine, donc pas de `tools/reference/git.json`
+  (le vérificateur le signale par un avertissement, qui est normal).
 
 | Dossier | Cours | Chapitres | QCM | Autres quiz |
 |---|---|---|---|---|
@@ -22,6 +24,7 @@ BA1 Informatique (ULB) :
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
+| `git` | Git : gérer son code, seul et en groupe | 7 (+ mémo) | 57 | 14 Vrai/Faux, 14 cartes |
 
 ## 2. Architecture
 
@@ -273,8 +276,12 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   dans Rp/a = (ΔF/F) tan(πΔt/P) (slide 26 du 6.1) ; acides aminés « à la base de l'ADN » (slide 8 du 6.2) ;
   le cours 8 appelle « amas local » ce que le chapitre 1 nomme Groupe local. Les deux schémas (Voie lactée, courbe de
   rotation) sont redessinés.
+- **Git** (décembre 2026) : synthèse rédigée sans support de cours, d'après les deux objectifs annoncés par mail
+  (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
+  Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
+  section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
 - Les questions ajoutées (ENVI 68, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes,
-  PHYS-F-105 87 + 21 Vrai/Faux) n'ont pas été relues par une seconde personne.
+  PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
 PHYS-F-105 (nouveau QCM, case « Correction immédiate ») ; légendes des anciens encadrés retirées (MATH-F-114,

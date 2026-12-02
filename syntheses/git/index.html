@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Git · Gérer son code, seul et en groupe — Synthèse</title>
+<link rel="stylesheet" href="../../assets/css/synthese.css">
+<script src="data.js"></script>
+<script src="../../assets/js/engine.js"></script>
+</head>
+<body data-page="synthese">
+<main id="contenu">
+<header class="intro">
+<span class="code-cours">GIT · Projets d'informatique 1 et 2</span>
+<h1>Git : gérer son code, seul et en groupe</h1>
+<p class="lead">Une synthèse pour quelqu'un qui n'a <b>jamais</b> utilisé Git, de A à Z. Partie 1 : gérer son code quand on travaille <b>seul</b> (conseillé pour Projets d'informatique 1). Partie 2 : travailler <b>en groupe</b> sur le même code (Projet d'informatique 2). Chaque chapitre finit par un mini-quiz ; un QCM et des cartes de vocabulaire t'attendent à la fin.</p>
+<div class="encadre info"><span class="encadre-titre">Comment lire les exemples</span>Les blocs sombres sont des commandes à taper dans un <b>terminal</b>. Les lignes grises qui commencent par <code>#</code> sont des commentaires, à ne pas taper ; les lignes grises sans <code>#</code> montrent ce que Git répond. Remplace ce qui est entre <code>&lt; &gt;</code> par ta propre valeur (sans les chevrons).</div>
+</header>
+
+<section class="chapitre" id="c1">
+<h2>Pourquoi Git ?</h2>
+<p class="chapitre-sous-titre">Le problème, la gestion de versions, Git ≠ GitHub, le vocabulaire de base</p>
+
+<h3 id="c1-1"><span class="sn">1.1</span>Le problème</h3>
+<p>Sans outil, on finit avec un dossier comme celui-ci :</p>
+<pre data-titre="Un dossier de projet sans Git"><code>projet.py
+projet_v2.py
+projet_v2_corrige.py
+projet_final.py
+projet_final_VRAIMENT_final.py
+projet_final_Bob_modifs.py</code></pre>
+<p>Laquelle est la bonne ? Qu'est-ce qui a changé entre deux versions ? Comment revenir à la version qui marchait hier ? Et en groupe, c'est pire : on s'envoie des fichiers par mail ou par messagerie, on <b>écrase</b> sans le vouloir le travail d'un coéquipier, et personne ne sait qui a modifié quoi.</p>
+
+<h3 id="c1-2"><span class="sn">1.2</span>La gestion de versions</h3>
+<div class="encadre definition"><span class="encadre-titre">Système de gestion de versions</span>Un logiciel qui <b>enregistre l'historique</b> des modifications d'un ensemble de fichiers. Il permet de revenir à n'importe quelle version passée, de voir <b>qui</b> a changé <b>quoi</b>, <b>quand</b> et <b>pourquoi</b>, et de travailler à plusieurs en parallèle puis de <b>fusionner</b> le travail de chacun.</div>
+<p><b>Git</b> est le système de gestion de versions de loin le plus utilisé. Il a été créé en 2005 par Linus Torvalds pour développer le noyau Linux. Il est gratuit, libre, et <b>distribué</b> : chaque copie d'un projet contient tout l'historique, pas seulement la dernière version. Tu peux donc travailler hors ligne.</p>
+
+<h3 id="c1-3"><span class="sn">1.3</span>Git n'est pas GitHub</h3>
+<div class="grid2">
+ <div class="card"><b>Git</b><br>Un <b>logiciel</b> installé sur ton ordinateur. Il gère l'historique de ton projet, dans ton dossier. Il marche très bien sans Internet et sans compte.</div>
+ <div class="card"><b>GitHub, GitLab, Bitbucket…</b><br>Des <b>sites web</b> qui hébergent des dépôts Git en ligne et ajoutent des outils de collaboration (demandes de fusion, tickets, revue de code). Ils servent de sauvegarde et de point de rendez-vous pour l'équipe.</div>
+</div>
+<div class="encadre attention"><span class="encadre-titre">Confusion classique</span>On peut utiliser Git <b>seul</b>, sans jamais créer de compte GitHub. GitHub (ou GitLab) devient utile quand on veut une copie en ligne de son projet ou travailler en groupe (partie 2).</div>
+
+<h3 id="c1-4"><span class="sn">1.4</span>Le vocabulaire de base</h3>
+<div class="tableau commandes"><table>
+<tr><th>Mot</th><th>Sens</th></tr>
+<tr><td><b>Dépôt</b> (<i>repository</i>, « repo »)</td><td>Un dossier de projet suivi par Git. L'historique est rangé dans un sous-dossier caché, <code>.git</code>.</td></tr>
+<tr><td><b>Commit</b></td><td>Une <b>photo</b> (un instantané) de l'état du projet à un moment donné, avec un message, un auteur et une date. Chaque commit a un identifiant unique, son <b>hash</b> (ex. <code>a1b2c3d</code>).</td></tr>
+<tr><td><b>Historique</b></td><td>La suite des commits, du plus ancien au plus récent.</td></tr>
+<tr><td><b>Branche</b></td><td>Une ligne de développement. La branche principale s'appelle en général <code>main</code> (parfois <code>master</code> dans les vieux projets).</td></tr>
+<tr><td><b>Dépôt distant</b> (<i>remote</i>)</td><td>Une copie du dépôt sur un serveur (GitHub, GitLab…). Par défaut, il s'appelle <code>origin</code>.</td></tr>
+</table></div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Git n'enregistre rien tout seul : c'est <b>toi</b> qui décides quand prendre une photo (un commit). Ce n'est pas une sauvegarde automatique, et ce n'est pas Google Docs (pas d'édition simultanée en temps réel) : c'est un historique soigné, que tu construis commit par commit.</div>
+<div data-mini-quiz data-type="qcm" data-ch="c1" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c2">
+<h2>Installer et configurer Git</h2>
+<p class="chapitre-sous-titre">Installation, le terminal en 5 commandes, la configuration à faire une fois</p>
+
+<h3 id="c2-1"><span class="sn">2.1</span>Installer Git</h3>
+<div class="tableau commandes"><table>
+<tr><th>Système</th><th>Comment</th></tr>
+<tr><td><b>Windows</b></td><td>Télécharger <b>Git for Windows</b> sur <code>git-scm.com</code>. Les options par défaut conviennent, sauf l'<b>éditeur par défaut</b> : choisis Visual Studio Code ou le Bloc-notes plutôt que Vim. L'installation ajoute <b>Git Bash</b>, un terminal pratique ; les commandes <code>git</code> marchent aussi dans PowerShell et dans le terminal de VS Code.</td></tr>
+<tr><td><b>macOS</b></td><td>Taper <code>git --version</code> dans le Terminal : macOS propose d'installer les outils de développement (Command Line Tools). Ou, avec Homebrew : <code>brew install git</code>.</td></tr>
+<tr><td><b>Linux</b> (Ubuntu, Debian)</td><td><code>sudo apt install git</code></td></tr>
+</table></div>
+<pre data-titre="Vérifier l'installation"><code>git --version
+<span class="ad">git version 2.47.1</span></code></pre>
+<p class="small">Le numéro exact n'a pas d'importance ; il faut au moins la version 2.23 pour les commandes <code>git switch</code> et <code>git restore</code> utilisées ici.</p>
+
+<h3 id="c2-2"><span class="sn">2.2</span>Le terminal en 5 commandes</h3>
+<p>Git s'utilise surtout dans un <b>terminal</b> (une fenêtre où l'on tape des commandes). Il faut savoir s'y déplacer. Les commandes ci-dessous marchent dans Git Bash, sur macOS et sur Linux (et la plupart aussi dans PowerShell).</p>
+<div class="tableau commandes"><table>
+<tr><th>Commande</th><th>Effet</th></tr>
+<tr><td><code>pwd</code></td><td>Affiche le dossier où tu te trouves (<i>print working directory</i>).</td></tr>
+<tr><td><code>ls</code></td><td>Liste les fichiers du dossier (<code>ls -a</code> montre aussi les fichiers cachés comme <code>.git</code>).</td></tr>
+<tr><td><code>cd &lt;dossier&gt;</code></td><td>Entre dans un dossier ; <code>cd ..</code> remonte d'un niveau.</td></tr>
+<tr><td><code>mkdir &lt;nom&gt;</code></td><td>Crée un dossier.</td></tr>
+<tr><td><code>code .</code></td><td>Ouvre le dossier courant dans VS Code (si VS Code est installé).</td></tr>
+</table></div>
+<div class="encadre astuce"><span class="encadre-titre">Astuce</span>Dans VS Code, ouvre le dossier du projet puis le menu <b>Terminal → Nouveau terminal</b> : le terminal s'ouvre directement dans le bon dossier. La touche <kbd>Tab</kbd> complète les noms de fichiers, et la flèche <kbd>↑</kbd> rappelle les commandes précédentes.</div>
+
+<h3 id="c2-3"><span class="sn">2.3</span>La configuration, une fois par ordinateur</h3>
+<p>Chaque commit enregistre le <b>nom</b> et l'<b>adresse e-mail</b> de son auteur. Il faut donc les donner à Git une seule fois :</p>
+<pre data-titre="Terminal"><code>git config --global user.name "Prénom Nom"
+git config --global user.email "prenom.nom@exemple.be"
+<span class="cm"># la branche principale des nouveaux dépôts s'appellera main</span>
+git config --global init.defaultBranch main
+<span class="cm"># facultatif : VS Code comme éditeur (pour les messages longs, les conflits…)</span>
+git config --global core.editor "code --wait"
+<span class="cm"># vérifier</span>
+git config --list</code></pre>
+<ul>
+  <li><code>--global</code> : le réglage vaut pour tous tes projets sur cet ordinateur.</li>
+  <li>Utilise la même adresse e-mail que sur ton compte GitHub ou GitLab, pour que tes commits te soient bien attribués. Si tu ne veux pas exposer ton adresse, GitHub fournit une adresse « noreply » dans ses paramètres.</li>
+  <li>Pour l'aide : <code>git help &lt;commande&gt;</code> (manuel complet) ou <code>git &lt;commande&gt; -h</code> (résumé).</li>
+</ul>
+<div class="encadre attention"><span class="encadre-titre">Message « Please tell me who you are »</span>Git refuse de faire un commit tant que <code>user.name</code> et <code>user.email</code> ne sont pas configurés. Tape les deux premières commandes ci-dessus et recommence.</div>
+<div data-mini-quiz data-type="qcm" data-ch="c2" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c3">
+<h2>Travailler seul : les bases</h2>
+<p class="chapitre-sous-titre">Créer un dépôt, les trois zones, add et commit, l'historique, le .gitignore</p>
+
+<h3 id="c3-1"><span class="sn">3.1</span>Créer un dépôt</h3>
+<pre data-titre="Terminal"><code>mkdir projet-info
+cd projet-info
+git init
+<span class="ad">Initialized empty Git repository in …/projet-info/.git/</span></code></pre>
+<p><code>git init</code> transforme le dossier en dépôt : il crée le sous-dossier caché <code>.git</code>, qui contiendra tout l'historique. On ne fait <code>git init</code> qu'<b>une fois</b> par projet, à la racine du projet.</p>
+<div class="encadre attention"><span class="encadre-titre">Attention</span>Ne modifie jamais le contenu de <code>.git</code> à la main, et ne le supprime pas : tu perdrais tout l'historique. Évite aussi de faire <code>git init</code> dans un dossier trop large (tout ton disque, ton dossier « Documents ») : Git suivrait des milliers de fichiers qui n'ont rien à voir.</div>
+
+<h3 id="c3-2"><span class="sn">3.2</span>Les trois zones</h3>
+<p>C'est <b>la</b> notion à comprendre. Un fichier passe par trois endroits :</p>
+<figure class="figure">
+<svg viewBox="0 0 610 215" width="100%" role="img" aria-label="Les trois zones de Git : le répertoire de travail, l'index et le dépôt ; git add envoie vers l'index, git commit vers le dépôt, git restore ramène un fichier à la version du dernier commit">
+  <defs><marker id="git-fl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--p-slate-600)"/></marker></defs>
+  <rect x="10" y="45" width="180" height="95" rx="10" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)" stroke-width="1.5"/>
+  <rect x="215" y="45" width="180" height="95" rx="10" style="fill:var(--p-amber-50);stroke:var(--p-amber-500)" stroke-width="1.5"/>
+  <rect x="420" y="45" width="180" height="95" rx="10" style="fill:var(--p-green-50);stroke:var(--p-green-600)" stroke-width="1.5"/>
+  <text x="100" y="74" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-sky-800)">Répertoire de travail</text>
+  <text x="100" y="98" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">tes fichiers, tels que</text>
+  <text x="100" y="115" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">tu les modifies</text>
+  <text x="305" y="74" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-amber-800)">Index (staging)</text>
+  <text x="305" y="98" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">ce qui partira dans</text>
+  <text x="305" y="115" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">le prochain commit</text>
+  <text x="510" y="74" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-green-800)">Dépôt (.git)</text>
+  <text x="510" y="98" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">l'historique de</text>
+  <text x="510" y="115" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">tous les commits</text>
+  <line x1="150" y1="30" x2="255" y2="30" stroke-width="2" marker-end="url(#git-fl1)" style="stroke:var(--p-slate-600)"/>
+  <text x="202" y="22" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-slate-800)">git add</text>
+  <line x1="355" y1="30" x2="460" y2="30" stroke-width="2" marker-end="url(#git-fl1)" style="stroke:var(--p-slate-600)"/>
+  <text x="407" y="22" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-slate-800)">git commit</text>
+  <polyline points="510,140 510,170 100,170 100,144" fill="none" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#git-fl1)" style="stroke:var(--p-slate-500)"/>
+  <text x="305" y="192" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-700)">git restore &lt;fichier&gt; : revenir à la version du dernier commit</text>
+</svg>
+<figcaption>Un fichier modifié n'entre dans l'historique qu'après <code>git add</code> puis <code>git commit</code>.</figcaption>
+</figure>
+<ul>
+  <li><b>Répertoire de travail</b> : les fichiers que tu vois et modifies dans ton éditeur.</li>
+  <li><b>Index</b> (ou zone de préparation, <i>staging area</i>) : la liste de ce que tu veux mettre dans le <b>prochain</b> commit. On y ajoute des fichiers avec <code>git add</code>.</li>
+  <li><b>Dépôt</b> : l'historique. <code>git commit</code> prend une photo de l'index et l'ajoute à l'historique.</li>
+</ul>
+<div class="encadre astuce"><span class="encadre-titre">Pourquoi un index ?</span>Il permet de choisir ce qu'on enregistre. Si tu as corrigé un bug <b>et</b> commencé une nouvelle fonction, tu peux faire deux commits séparés : <code>git add</code> du fichier corrigé, commit, puis le reste.</div>
+
+<h3 id="c3-3"><span class="sn">3.3</span>Le cycle de travail : status, add, commit</h3>
+<pre data-titre="Terminal"><code><span class="cm"># on crée un premier fichier, puis on regarde l'état du dépôt</span>
+git status
+<span class="ad">Untracked files:</span>
+<span class="ad">        main.py</span>
+git add main.py
+git status
+<span class="ad">Changes to be committed:</span>
+<span class="ad">        new file:   main.py</span>
+git commit -m "Ajoute le menu principal"
+<span class="ad">[main (root-commit) 3f2a1c9] Ajoute le menu principal</span>
+<span class="ad"> 1 file changed, 12 insertions(+)</span></code></pre>
+<div class="tableau commandes"><table>
+<tr><th>Commande</th><th>Rôle</th></tr>
+<tr><td><code>git status</code></td><td>Dit où en est chaque fichier : <b>non suivi</b> (<i>untracked</i>, Git ne le connaît pas encore), <b>modifié</b> (<i>modified</i>, pas encore dans l'index) ou <b>indexé</b> (<i>Changes to be committed</i>). À taper sans modération !</td></tr>
+<tr><td><code>git add &lt;fichier&gt;</code></td><td>Met un fichier (nouveau ou modifié) dans l'index. <code>git add .</code> ajoute tout le dossier courant.</td></tr>
+<tr><td><code>git commit -m "message"</code></td><td>Enregistre l'index dans l'historique, avec un message. Sans <code>-m</code>, Git ouvre l'éditeur pour écrire le message.</td></tr>
+<tr><td><code>git diff</code></td><td>Montre les lignes modifiées <b>pas encore indexées</b> (<code>+</code> ajoutée, <code>-</code> supprimée).</td></tr>
+<tr><td><code>git diff --staged</code></td><td>Montre ce qui est dans l'index, donc ce que contiendra le prochain commit.</td></tr>
+<tr><td><code>git log</code></td><td>Liste les commits, du plus récent au plus ancien (<kbd>q</kbd> pour quitter). <code>git log --oneline</code> : une ligne par commit.</td></tr>
+</table></div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir : la boucle de base</span>Modifier → <code>git status</code> → <code>git add</code> → <code>git commit -m "…"</code> → recommencer. Fais un commit à chaque étape qui marche : une fonction terminée, un bug corrigé.</div>
+
+<h3 id="c3-4"><span class="sn">3.4</span>Écrire de bons messages de commit</h3>
+<div class="grid2">
+ <div class="card"><b>À éviter</b><br><code>modif</code>, <code>fix</code>, <code>aaaa</code>, <code>ça marche enfin</code>, <code>commit du 3 mars</code></div>
+ <div class="card"><b>À préférer</b><br><code>Ajoute le calcul du score final</code>, <code>Corrige la division par zéro dans moyenne()</code>, <code>Renomme la classe Joueur</code></div>
+</div>
+<ul>
+  <li>Une phrase courte (environ 50 caractères), qui dit <b>ce que fait</b> le commit. Si nécessaire, ajouter en dessous une ligne vide puis le <b>pourquoi</b>.</li>
+  <li><b>Un commit = un changement cohérent.</b> Mieux vaut cinq petits commits clairs qu'un énorme « tout le travail de la semaine ».</li>
+  <li>Choisis une langue (français ou anglais) et garde-la, surtout en groupe.</li>
+</ul>
+
+<h3 id="c3-5"><span class="sn">3.5</span>Ignorer des fichiers : le .gitignore</h3>
+<p>Certains fichiers ne doivent pas entrer dans l'historique. On les liste dans un fichier texte nommé <code>.gitignore</code>, à la racine du dépôt (lui, on le commite).</p>
+<pre data-titre=".gitignore pour un projet Python"><code><span class="cm"># fichiers générés par Python</span>
+__pycache__/
+*.pyc
+<span class="cm"># environnement virtuel</span>
+.venv/
+<span class="cm"># réglages personnels de l'éditeur</span>
+.vscode/
+.idea/
+<span class="cm"># fichiers système</span>
+.DS_Store
+Thumbs.db</code></pre>
+<div class="encadre attention"><span class="encadre-titre">Ne jamais committer</span>Des <b>mots de passe</b>, clés d'API ou jetons d'accès : même supprimés plus tard, ils restent dans l'historique, donc visibles par quiconque accède au dépôt. Évite aussi les fichiers générés (ils se recréent) et les gros fichiers binaires (vidéos, archives).</div>
+<p class="small">Un fichier déjà commité continue d'être suivi même si tu l'ajoutes au <code>.gitignore</code>. Pour qu'il ne le soit plus (sans le supprimer du disque) : <code>git rm --cached &lt;fichier&gt;</code>, puis un commit.</p>
+<div data-mini-quiz data-type="qcm" data-ch="c3" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c4">
+<h2>Voyager dans l'historique et réparer ses erreurs</h2>
+<p class="chapitre-sous-titre">HEAD, consulter une ancienne version, annuler proprement</p>
+
+<h3 id="c4-1"><span class="sn">4.1</span>Se repérer dans l'historique</h3>
+<pre data-titre="Terminal"><code>git log --oneline
+<span class="ad">9d4e2b1 (HEAD -&gt; main) Corrige la division par zéro dans moyenne()</span>
+<span class="ad">5c81f07 Ajoute le calcul du score final</span>
+<span class="ad">3f2a1c9 Ajoute le menu principal</span></code></pre>
+<ul>
+  <li>Chaque commit est désigné par son <b>hash</b> ; les 7 premiers caractères suffisent (<code>5c81f07</code>).</li>
+  <li><code>HEAD</code> désigne le commit où tu te trouves (en général le dernier de ta branche). <code>HEAD~1</code> est le commit précédent, <code>HEAD~2</code> celui d'avant.</li>
+  <li><code>git show &lt;hash&gt;</code> affiche le détail d'un commit (message et lignes modifiées).</li>
+</ul>
+
+<h3 id="c4-2"><span class="sn">4.2</span>Consulter une ancienne version</h3>
+<pre data-titre="Terminal"><code><span class="cm"># revenir temporairement à l'état du projet au commit 5c81f07</span>
+git switch --detach 5c81f07
+<span class="cm"># … on teste, on regarde …</span>
+<span class="cm"># retour au présent</span>
+git switch main
+<span class="cm"># récupérer UN fichier tel qu'il était dans un ancien commit</span>
+git restore --source=5c81f07 main.py</code></pre>
+<div class="encadre definition"><span class="encadre-titre">HEAD détachée</span>Après <code>git switch --detach</code> (ou l'ancienne commande <code>git checkout &lt;hash&gt;</code>), tu n'es plus sur une branche : Git parle de <b>HEAD détachée</b> (<i>detached HEAD</i>). C'est parfait pour regarder, mais les commits faits dans cet état ne sont rattachés à aucune branche. Reviens avec <code>git switch main</code>, ou crée une branche si tu veux garder ce travail (<code>git switch -c &lt;nom&gt;</code>).</div>
+
+<h3 id="c4-3"><span class="sn">4.3</span>J'ai fait une erreur : que taper ?</h3>
+<div class="tableau commandes"><table>
+<tr><th>Situation</th><th>Commande</th><th>Effet</th></tr>
+<tr><td>J'ai abîmé un fichier et je veux revenir à la version du dernier commit</td><td><code>git restore &lt;fichier&gt;</code></td><td>Les modifications non commitées de ce fichier sont <b>perdues</b> (irréversible).</td></tr>
+<tr><td>J'ai fait <code>git add</code> d'un fichier par erreur</td><td><code>git restore --staged &lt;fichier&gt;</code></td><td>Le retire de l'index ; tes modifications restent dans le fichier.</td></tr>
+<tr><td>J'ai oublié un fichier ou fait une faute dans le dernier commit, <b>pas encore poussé</b></td><td><code>git add &lt;oubli&gt;</code> puis <code>git commit --amend</code></td><td>Remplace le dernier commit par une version corrigée.</td></tr>
+<tr><td>Je veux annuler un commit <b>déjà partagé</b></td><td><code>git revert &lt;hash&gt;</code></td><td>Crée un <b>nouveau</b> commit qui fait l'inverse ; l'historique est conservé.</td></tr>
+<tr><td>Je veux défaire mes derniers commits <b>locaux</b> (non poussés)</td><td><code>git reset --soft HEAD~1</code></td><td>Supprime le dernier commit mais garde ses modifications (prêtes à être recommitées).</td></tr>
+<tr><td>Je veux tout jeter et revenir au dernier commit</td><td><code>git reset --hard</code></td><td>Efface <b>toutes</b> les modifications non commitées. À utiliser en connaissance de cause.</td></tr>
+</table></div>
+<div class="encadre attention"><span class="encadre-titre">La règle d'or</span>Ne réécris jamais un historique <b>déjà partagé</b> (poussé sur GitHub ou GitLab et récupéré par d'autres) : pas de <code>--amend</code>, pas de <code>reset</code> sur ces commits. Utilise <code>git revert</code>, qui ajoute une correction au lieu d'effacer le passé.</div>
+<div class="encadre astuce"><span class="encadre-titre">Le filet de sécurité</span><code>git reflog</code> liste tous les endroits où <code>HEAD</code> est passé, même après un <code>reset</code>. Un commit « perdu » s'y retrouve presque toujours, et on peut y revenir avec <code>git switch --detach &lt;hash&gt;</code>. Tant qu'une chose a été <b>commitée</b>, il est très difficile de la perdre vraiment.</div>
+<div data-mini-quiz data-type="qcm" data-ch="c4" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c5">
+<h2>Les branches</h2>
+<p class="chapitre-sous-titre">Travailler sur une idée sans casser ce qui marche, fusionner, résoudre un conflit</p>
+
+<h3 id="c5-1"><span class="sn">5.1</span>Qu'est-ce qu'une branche ?</h3>
+<p>Une <b>branche</b> est une ligne de développement indépendante. Techniquement, c'est juste une <b>étiquette</b> posée sur un commit, qui avance toute seule à chaque nouveau commit fait sur cette branche. La branche principale s'appelle <code>main</code>.</p>
+<figure class="figure">
+<svg viewBox="0 0 620 210" width="100%" role="img" aria-label="Une branche ma-branche part du commit B de main, reçoit les commits D et E, puis est fusionnée dans main par un commit de fusion M">
+  <defs><marker id="git-fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--p-slate-500)"/></marker></defs>
+  <line x1="74" y1="70" x2="136" y2="70" stroke-width="3" style="stroke:var(--p-sky-600)"/>
+  <line x1="164" y1="70" x2="286" y2="70" stroke-width="3" style="stroke:var(--p-sky-600)"/>
+  <line x1="314" y1="70" x2="446" y2="70" stroke-width="3" style="stroke:var(--p-sky-600)"/>
+  <path d="M160,80 C190,140 200,150 236,150" fill="none" stroke-width="3" style="stroke:var(--p-orange-500)"/>
+  <line x1="264" y1="150" x2="356" y2="150" stroke-width="3" style="stroke:var(--p-orange-500)"/>
+  <path d="M394,146 C430,140 440,100 452,82" fill="none" stroke-width="3" style="stroke:var(--p-orange-500)"/>
+  <circle cx="60" cy="70" r="14" style="fill:var(--p-sky-100);stroke:var(--p-sky-600)" stroke-width="2.5"/>
+  <circle cx="150" cy="70" r="14" style="fill:var(--p-sky-100);stroke:var(--p-sky-600)" stroke-width="2.5"/>
+  <circle cx="300" cy="70" r="14" style="fill:var(--p-sky-100);stroke:var(--p-sky-600)" stroke-width="2.5"/>
+  <circle cx="460" cy="70" r="14" style="fill:var(--p-sky-200);stroke:var(--p-sky-700)" stroke-width="3"/>
+  <circle cx="250" cy="150" r="14" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)" stroke-width="2.5"/>
+  <circle cx="380" cy="150" r="14" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)" stroke-width="2.5"/>
+  <text x="60" y="75" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-sky-800)">A</text>
+  <text x="150" y="75" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-sky-800)">B</text>
+  <text x="300" y="75" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-sky-800)">C</text>
+  <text x="460" y="75" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-sky-800)">M</text>
+  <text x="250" y="155" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-orange-800)">D</text>
+  <text x="380" y="155" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-orange-800)">E</text>
+  <rect x="490" y="55" width="64" height="30" rx="6" style="fill:var(--p-sky-600)"/>
+  <text x="522" y="75" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-blanc)">main</text>
+  <rect x="326" y="174" width="108" height="28" rx="6" style="fill:var(--p-orange-500)"/>
+  <text x="380" y="193" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-blanc)">ma-branche</text>
+  <text x="300" y="34" text-anchor="middle" font-size="12" style="fill:var(--p-slate-600)">pendant ce temps, main peut avancer (commit C)</text>
+  <text x="150" y="190" text-anchor="middle" font-size="12" style="fill:var(--p-orange-800)">git switch -c ma-branche</text>
+  <text x="472" y="112" text-anchor="start" font-size="12" style="fill:var(--p-slate-700)">git merge ma-branche</text>
+  <text x="472" y="128" text-anchor="start" font-size="12" style="fill:var(--p-slate-700)">→ commit de fusion M</text>
+</svg>
+<figcaption>La branche part de B, reçoit ses propres commits (D, E), puis est fusionnée dans main.</figcaption>
+</figure>
+<p><b>Pourquoi des branches ?</b> Pour essayer une idée sans risquer de casser la version qui marche ; pour travailler sur plusieurs choses à la fois ; et surtout, en groupe, pour que chacun travaille sur sa tâche sans gêner les autres (chapitre 7).</p>
+
+<h3 id="c5-2"><span class="sn">5.2</span>Créer, changer, fusionner</h3>
+<pre data-titre="Terminal"><code><span class="cm"># lister les branches (* = celle où tu es)</span>
+git branch
+<span class="ad">* main</span>
+<span class="cm"># créer une branche et y aller</span>
+git switch -c ajout-sauvegarde
+<span class="cm"># … modifier, git add, git commit (autant de fois que nécessaire) …</span>
+<span class="cm"># revenir sur main et y fusionner la branche</span>
+git switch main
+git merge ajout-sauvegarde
+<span class="cm"># supprimer la branche fusionnée (son travail reste dans main)</span>
+git branch -d ajout-sauvegarde</code></pre>
+<div class="tableau commandes"><table>
+<tr><th>Type de fusion</th><th>Quand ?</th><th>Ce que fait Git</th></tr>
+<tr><td><b>Avance rapide</b> (<i>fast-forward</i>)</td><td><code>main</code> n'a pas bougé depuis la création de la branche</td><td>Il avance simplement l'étiquette <code>main</code> jusqu'au dernier commit de la branche.</td></tr>
+<tr><td><b>Commit de fusion</b> (<i>merge commit</i>)</td><td>les deux branches ont reçu des commits</td><td>Il crée un commit à <b>deux parents</b> (M sur le schéma) qui réunit les deux travaux.</td></tr>
+</table></div>
+<p class="small">Anciennes commandes équivalentes, qu'on voit encore dans beaucoup de tutoriels : <code>git checkout &lt;branche&gt;</code> = <code>git switch &lt;branche&gt;</code>, et <code>git checkout -b &lt;branche&gt;</code> = <code>git switch -c &lt;branche&gt;</code>.</p>
+<div class="encadre astuce"><span class="encadre-titre">Changer de branche avec du travail en cours</span>Git refuse de changer de branche si tes modifications non commitées seraient écrasées. Soit tu commites d'abord, soit tu mets ton travail de côté : <code>git stash</code> (range les modifications), tu changes de branche, puis plus tard <code>git stash pop</code> (les ressort).</div>
+
+<h3 id="c5-3"><span class="sn">5.3</span>Les conflits</h3>
+<p>Si les deux branches ont modifié <b>les mêmes lignes</b> du même fichier, Git ne peut pas deviner quelle version garder : c'est un <b>conflit</b>. La fusion s'arrête et Git marque l'endroit dans le fichier :</p>
+<pre data-titre="main.py pendant un conflit"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+print("Bienvenue dans le jeu !")
+=======
+print("Bonjour, joueur !")
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; ajout-accueil</code></pre>
+<ul>
+  <li>Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> et <code>=======</code> : la version de la branche où tu es (ici <code>main</code>).</li>
+  <li>Entre <code>=======</code> et <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> : la version de la branche que tu fusionnes.</li>
+</ul>
+<ol class="steps">
+  <li><code>git status</code> liste les fichiers en conflit (<i>both modified</i>).</li>
+  <li>Ouvre chaque fichier, choisis la bonne version (ou combine les deux), et <b>supprime les trois lignes de marqueurs</b>. VS Code propose des boutons « Accepter l'actuelle / l'entrante / les deux ».</li>
+  <li>Vérifie que le programme marche encore.</li>
+  <li><code>git add &lt;fichier&gt;</code> pour dire que le conflit est résolu, puis <code>git commit</code> pour terminer la fusion.</li>
+</ol>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Un conflit n'est pas une erreur grave : c'est Git qui demande à un humain de trancher. En cas de panique, <code>git merge --abort</code> annule la fusion et remet tout comme avant.</div>
+<div data-mini-quiz data-type="qcm" data-ch="c5" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c6">
+<h2>Les dépôts distants : GitHub et GitLab</h2>
+<p class="chapitre-sous-titre">Cloner, pousser, tirer, s'authentifier</p>
+
+<h3 id="c6-1"><span class="sn">6.1</span>Le dépôt distant</h3>
+<p>Un <b>dépôt distant</b> est une copie de ton dépôt hébergée sur un serveur (GitHub, GitLab…). Il sert de <b>sauvegarde</b> et de <b>point de rendez-vous</b> : chacun y envoie ses commits et y récupère ceux des autres. Par convention, il s'appelle <code>origin</code>.</p>
+<figure class="figure">
+<svg viewBox="0 0 600 270" width="100%" role="img" aria-label="Le dépôt distant origin, sur un serveur, au centre ; Alice et Bob ont chacun un dépôt local complet ; chacun envoie ses commits avec git push et récupère ceux des autres avec git pull">
+  <defs><marker id="git-fl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--p-slate-600)"/></marker></defs>
+  <rect x="180" y="15" width="240" height="70" rx="12" style="fill:var(--p-violet-50);stroke:var(--p-violet-500)" stroke-width="1.5"/>
+  <text x="300" y="44" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-violet-800)">Serveur : GitHub, GitLab…</text>
+  <text x="300" y="66" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-700)">dépôt distant « origin »</text>
+  <rect x="15" y="185" width="200" height="70" rx="12" style="fill:var(--p-sky-50);stroke:var(--p-sky-500)" stroke-width="1.5"/>
+  <text x="115" y="214" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-sky-800)">Ordinateur d'Alice</text>
+  <text x="115" y="236" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-700)">dépôt local complet</text>
+  <rect x="385" y="185" width="200" height="70" rx="12" style="fill:var(--p-orange-50);stroke:var(--p-orange-500)" stroke-width="1.5"/>
+  <text x="485" y="214" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--p-orange-800)">Ordinateur de Bob</text>
+  <text x="485" y="236" text-anchor="middle" font-size="12.5" style="fill:var(--p-slate-700)">dépôt local complet</text>
+  <line x1="100" y1="183" x2="200" y2="90" stroke-width="2" marker-end="url(#git-fl3)" style="stroke:var(--p-slate-600)"/>
+  <line x1="225" y1="90" x2="135" y2="183" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#git-fl3)" style="stroke:var(--p-slate-600)"/>
+  <line x1="500" y1="183" x2="400" y2="90" stroke-width="2" marker-end="url(#git-fl3)" style="stroke:var(--p-slate-600)"/>
+  <line x1="375" y1="90" x2="465" y2="183" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#git-fl3)" style="stroke:var(--p-slate-600)"/>
+  <text x="112" y="125" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--p-slate-800)">git push</text>
+  <text x="196" y="150" text-anchor="start" font-size="12.5" style="fill:var(--p-slate-700)">git pull</text>
+  <text x="488" y="125" text-anchor="start" font-size="12.5" font-weight="700" style="fill:var(--p-slate-800)">git push</text>
+  <text x="404" y="150" text-anchor="end" font-size="12.5" style="fill:var(--p-slate-700)">git pull</text>
+</svg>
+<figcaption>Chacun a une copie complète du dépôt ; le serveur sert de point de rendez-vous.</figcaption>
+</figure>
+
+<h3 id="c6-2"><span class="sn">6.2</span>Commencer : cloner ou relier</h3>
+<p><b>Cas 1 : le dépôt existe déjà en ligne</b> (créé par toi ou par un coéquipier). On le <b>clone</b> : Git télécharge tout l'historique dans un nouveau dossier et configure <code>origin</code> automatiquement.</p>
+<pre data-titre="Terminal"><code>git clone https://github.com/&lt;utilisateur&gt;/&lt;projet&gt;.git
+cd &lt;projet&gt;</code></pre>
+<p><b>Cas 2 : tu as déjà un dépôt local</b> et tu veux le mettre en ligne. Crée sur le site un dépôt <b>vide</b> (sans README ni .gitignore), puis relie-le :</p>
+<pre data-titre="Terminal"><code>git remote add origin https://github.com/&lt;utilisateur&gt;/&lt;projet&gt;.git
+git push -u origin main
+<span class="cm"># vérifier les dépôts distants configurés</span>
+git remote -v</code></pre>
+<div class="encadre attention"><span class="encadre-titre">Public ou privé ?</span>Pour un projet de cours, crée un dépôt <b>privé</b> et n'y invite que ton groupe : un dépôt public permet à n'importe qui de copier ton code, et les règles du cours sur le plagiat s'appliquent aussi à celui qui se fait copier.</div>
+
+<h3 id="c6-3"><span class="sn">6.3</span>Pousser, tirer, récupérer</h3>
+<div class="tableau commandes"><table>
+<tr><th>Commande</th><th>Rôle</th></tr>
+<tr><td><code>git push</code></td><td><b>Envoie</b> tes commits locaux vers le dépôt distant. La première fois pour une branche : <code>git push -u origin &lt;branche&gt;</code> (<code>-u</code> lie la branche locale à la distante, ensuite <code>git push</code> suffit).</td></tr>
+<tr><td><code>git pull</code></td><td><b>Récupère</b> les commits des autres et les <b>fusionne</b> dans ta branche (= <code>git fetch</code> + <code>git merge</code>). Peut provoquer un conflit, à résoudre comme au chapitre 5.</td></tr>
+<tr><td><code>git fetch</code></td><td>Télécharge les nouveautés <b>sans</b> les fusionner : tu peux d'abord regarder (<code>git log origin/main</code>).</td></tr>
+</table></div>
+<div class="encadre attention"><span class="encadre-titre">Push refusé (« rejected », « fetch first »)</span>Quelqu'un a poussé des commits que tu n'as pas encore. Fais <code>git pull</code>, résous les conflits éventuels, puis <code>git push</code>. Ne « force » jamais avec <code>git push --force</code> sur une branche partagée : tu effacerais le travail des autres.</div>
+
+<h3 id="c6-4"><span class="sn">6.4</span>S'authentifier</h3>
+<p>Pour pousser vers GitHub, ton <b>mot de passe de compte ne suffit plus</b> en ligne de commande. Trois solutions :</p>
+<ul>
+  <li><b>Le gestionnaire d'identifiants</b> (Git Credential Manager, installé avec Git for Windows) : au premier <code>git push</code>, une fenêtre du navigateur s'ouvre pour te connecter, puis il retient l'accès. C'est le plus simple sous Windows.</li>
+  <li><b>Un jeton d'accès personnel</b> (<i>personal access token</i>), créé dans les paramètres du compte, qu'on colle à la place du mot de passe quand Git le demande. Traite-le comme un mot de passe.</li>
+  <li><b>Une clé SSH</b> : on crée une paire de clés, on donne la clé <b>publique</b> au site, et on clone avec l'adresse SSH (<code>git@github.com:&lt;utilisateur&gt;/&lt;projet&gt;.git</code>).</li>
+</ul>
+<pre data-titre="Créer une clé SSH"><code>ssh-keygen -t ed25519 -C "prenom.nom@exemple.be"
+<span class="cm"># accepter l'emplacement proposé ; puis afficher la clé PUBLIQUE à copier sur le site</span>
+cat ~/.ssh/id_ed25519.pub</code></pre>
+<div class="encadre attention"><span class="encadre-titre">Attention</span>La clé <b>privée</b> (le fichier sans <code>.pub</code>) ne quitte jamais ton ordinateur et ne se partage avec personne, comme un jeton d'accès.</div>
+<p class="small">GitLab fonctionne de la même façon (jeton ou clé SSH, dans les préférences du compte). Les noms des boutons changent un peu d'un site à l'autre, pas les commandes Git.</p>
+<div data-mini-quiz data-type="qcm" data-ch="c6" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="c7">
+<h2>Travailler en groupe</h2>
+<p class="chapitre-sous-titre">Mettre l'équipe en place, une branche par tâche, les demandes de fusion, les règles qui évitent les drames</p>
+
+<h3 id="c7-1"><span class="sn">7.1</span>Mettre l'équipe en place</h3>
+<ol class="steps">
+  <li>Un membre crée le dépôt (privé) sur GitHub ou GitLab, avec un <code>README.md</code> et un <code>.gitignore</code>.</li>
+  <li>Il invite les autres : sur GitHub, <b>Settings → Collaborators</b> ; sur GitLab, <b>Manage → Members</b> (rôle <i>Developer</i> ou <i>Maintainer</i>).</li>
+  <li>Chaque membre accepte l'invitation, puis <b>clone</b> le dépôt sur son ordinateur.</li>
+  <li>L'équipe se met d'accord sur quelques <b>conventions</b> (section 7.4) avant d'écrire la première ligne de code.</li>
+</ol>
+
+<h3 id="c7-2"><span class="sn">7.2</span>Le cycle de travail : une branche par tâche</h3>
+<p>La méthode la plus courante (le <i>feature branch workflow</i>) : <code>main</code> contient toujours une version qui marche, et chaque tâche se fait sur sa propre branche.</p>
+<pre data-titre="Le cycle d'une tâche"><code><span class="cm"># 1. partir de la dernière version de main</span>
+git switch main
+git pull
+<span class="cm"># 2. une branche pour la tâche, avec un nom parlant</span>
+git switch -c ajout-score
+<span class="cm"># 3. travailler : petits commits</span>
+git add score.py
+git commit -m "Ajoute le calcul du score"
+<span class="cm"># 4. publier la branche</span>
+git push -u origin ajout-score
+<span class="cm"># 5. sur le site : ouvrir une pull request (GitHub) / merge request (GitLab) vers main</span>
+<span class="cm"># 6. relecture par un coéquipier ; corrections = nouveaux commits + git push</span>
+<span class="cm"># 7. fusion dans main (bouton « Merge » sur le site), suppression de la branche</span>
+<span class="cm"># 8. tout le monde met son main à jour</span>
+git switch main
+git pull</code></pre>
+<div class="encadre definition"><span class="encadre-titre">Pull request / merge request</span>Une <b>demande de fusion</b> d'une branche dans <code>main</code>, faite sur le site. Elle montre les modifications, permet aux coéquipiers de <b>commenter</b> et de <b>relire</b> le code (la revue de code), de vérifier que tout marche, puis de <b>fusionner</b> d'un clic. GitHub l'appelle <i>pull request</i> (PR), GitLab <i>merge request</i> (MR) : c'est la même chose.</div>
+<div class="encadre astuce"><span class="encadre-titre">Garder sa branche à jour</span>Si <code>main</code> a beaucoup avancé pendant que tu travailles, intègre-le dans ta branche de temps en temps : <code>git switch ma-branche</code> puis <code>git merge main</code> (après un <code>git pull</code> sur main). Les conflits éventuels sont plus petits, et tu les règles chez toi plutôt qu'au moment de la fusion.</div>
+
+<h3 id="c7-3"><span class="sn">7.3</span>Un conflit en groupe, pas à pas</h3>
+<p>Alice et Bob ont tous deux modifié la fonction <code>afficher_menu()</code> sur <code>main</code>. Alice pousse la première. Quand Bob pousse à son tour :</p>
+<pre data-titre="Chez Bob"><code>git push
+<span class="ad"> ! [rejected]        main -&gt; main (fetch first)</span>
+git pull
+<span class="ad">CONFLICT (content): Merge conflict in menu.py</span>
+<span class="cm"># Bob ouvre menu.py, garde la bonne version, supprime les marqueurs</span>
+git add menu.py
+git commit -m "Fusionne les changements d'Alice dans le menu"
+git push</code></pre>
+<p>Avec une branche par tâche et des demandes de fusion, ce genre de conflit arrive plus rarement, et toujours dans une branche, jamais directement dans <code>main</code>.</p>
+
+<h3 id="c7-4"><span class="sn">7.4</span>Les règles d'une équipe qui marche</h3>
+<div class="tableau commandes"><table>
+<tr><th>Règle</th><th>Pourquoi</th></tr>
+<tr><td><b>Ne pas pousser directement sur <code>main</code></b> (passer par une demande de fusion) ; les sites permettent de « protéger » <code>main</code></td><td><code>main</code> reste une version qui marche, que tout le monde peut récupérer.</td></tr>
+<tr><td><b><code>git pull</code> souvent</b>, et toujours avant de commencer une tâche</td><td>On part de la dernière version ; les conflits restent petits.</td></tr>
+<tr><td><b>Petits commits fréquents</b>, messages clairs, une branche = une tâche</td><td>L'historique se lit facilement, une erreur s'annule sans tout casser.</td></tr>
+<tr><td><b>Se répartir le travail</b> par fichiers ou fonctions</td><td>Deux personnes qui modifient les mêmes lignes en même temps créent des conflits.</td></tr>
+<tr><td><b>Relire</b> le code des autres avant de fusionner</td><td>On repère les bugs tôt, et tout le monde connaît tout le projet.</td></tr>
+<tr><td><b>Jamais de <code>git push --force</code></b> sur une branche partagée</td><td>Il efface du serveur les commits des autres.</td></tr>
+<tr><td><b>Ne pas committer</b> ses réglages personnels ni des secrets (voir le <code>.gitignore</code>)</td><td>Le dépôt reste propre et sûr.</td></tr>
+<tr><td><b>Communiquer</b> : qui fait quoi, ce qui est fini, ce qui bloque</td><td>Git synchronise le code, pas les personnes.</td></tr>
+</table></div>
+<div class="encadre astuce"><span class="encadre-titre">Les tickets (issues)</span>GitHub et GitLab proposent des <b>issues</b> : une fiche par tâche ou par bug, qu'on assigne à quelqu'un et qu'on range dans un tableau (à faire / en cours / fini). En écrivant <code>Closes #12</code> dans la description d'une demande de fusion, l'issue n° 12 se ferme automatiquement à la fusion.</div>
+<div class="encadre retenir"><span class="encadre-titre">À retenir</span>Au début du projet, mettez-vous d'accord sur : le nom des branches (ex. <code>ajout-score</code>, <code>correction-menu</code>), la langue et le style des messages de commit, qui relit quoi, et ce que veut dire « fini » (le code marche, est relu et fusionné). Une bonne coordination fait le succès d'un projet de groupe.</div>
+<div data-mini-quiz data-type="qcm" data-ch="c7" data-n="4"></div>
+</section>
+
+<section class="chapitre" id="memo">
+<h2>Aide-mémoire</h2>
+<p class="chapitre-sous-titre">Toutes les commandes du cours, les erreurs fréquentes et leurs solutions</p>
+<h3 id="memo-commandes">Les commandes essentielles</h3>
+<div class="tableau commandes"><table>
+<tr><th>Je veux…</th><th>Commande</th></tr>
+<tr><td>configurer mon identité (une fois)</td><td><code>git config --global user.name "…"</code> · <code>git config --global user.email "…"</code></td></tr>
+<tr><td>créer un dépôt / copier un dépôt en ligne</td><td><code>git init</code> · <code>git clone &lt;url&gt;</code></td></tr>
+<tr><td>voir l'état / les modifications</td><td><code>git status</code> · <code>git diff</code> · <code>git diff --staged</code></td></tr>
+<tr><td>préparer puis enregistrer</td><td><code>git add &lt;fichier&gt;</code> · <code>git add .</code> · <code>git commit -m "…"</code></td></tr>
+<tr><td>voir l'historique</td><td><code>git log --oneline</code> · <code>git log --oneline --graph --all</code> · <code>git show &lt;hash&gt;</code></td></tr>
+<tr><td>annuler</td><td><code>git restore &lt;fichier&gt;</code> · <code>git restore --staged &lt;fichier&gt;</code> · <code>git commit --amend</code> · <code>git revert &lt;hash&gt;</code></td></tr>
+<tr><td>travailler avec des branches</td><td><code>git branch</code> · <code>git switch -c &lt;nom&gt;</code> · <code>git switch &lt;nom&gt;</code> · <code>git merge &lt;nom&gt;</code> · <code>git branch -d &lt;nom&gt;</code></td></tr>
+<tr><td>mettre de côté du travail en cours</td><td><code>git stash</code> · <code>git stash pop</code></td></tr>
+<tr><td>échanger avec le dépôt distant</td><td><code>git remote -v</code> · <code>git push</code> · <code>git push -u origin &lt;branche&gt;</code> · <code>git pull</code> · <code>git fetch</code></td></tr>
+</table></div>
+<h3 id="memo-erreurs">Messages d'erreur fréquents</h3>
+<div class="tableau commandes"><table>
+<tr><th>Message</th><th>Cause</th><th>Solution</th></tr>
+<tr><td><code>fatal: not a git repository</code></td><td>Tu n'es pas dans le dossier du dépôt.</td><td><code>cd</code> vers le bon dossier (vérifie avec <code>pwd</code>).</td></tr>
+<tr><td><code>Please tell me who you are</code></td><td>Identité non configurée.</td><td><code>git config --global user.name</code> et <code>user.email</code>.</td></tr>
+<tr><td><code>nothing to commit, working tree clean</code></td><td>Aucune modification depuis le dernier commit.</td><td>Rien à faire : tout est enregistré.</td></tr>
+<tr><td><code>no changes added to commit</code></td><td>Tu as modifié des fichiers mais rien n'est dans l'index.</td><td><code>git add</code> d'abord.</td></tr>
+<tr><td><code>! [rejected] … (fetch first)</code></td><td>Le dépôt distant a des commits que tu n'as pas.</td><td><code>git pull</code>, puis <code>git push</code>.</td></tr>
+<tr><td><code>CONFLICT … Merge conflict in …</code></td><td>Les mêmes lignes ont été modifiées des deux côtés.</td><td>Éditer, supprimer les marqueurs, <code>git add</code>, <code>git commit</code>.</td></tr>
+<tr><td><code>You are in 'detached HEAD' state</code></td><td>Tu consultes un ancien commit, hors de toute branche.</td><td><code>git switch main</code> (ou <code>git switch -c &lt;nom&gt;</code> pour garder ce travail).</td></tr>
+<tr><td><code>error: src refspec main does not match any</code></td><td>Aucun commit encore, ou la branche s'appelle autrement (<code>master</code>).</td><td>Faire un premier commit ; vérifier le nom avec <code>git branch</code>.</td></tr>
+<tr><td><code>Your local changes … would be overwritten</code></td><td>Changement de branche ou <code>pull</code> avec du travail non commité.</td><td><code>git commit</code> ou <code>git stash</code>, puis recommencer.</td></tr>
+</table></div>
+</section>
+
+<section class="chapitre quiz" id="quiz">
+<h2>Vocabulaire et vrai ou faux</h2>
+<p class="chapitre-sous-titre">Les cartes : la question est visible, clique pour voir la réponse. Puis un vrai/faux par chapitre.</p>
+<div data-mini-quiz data-type="cartes" data-titre="Cartes de vocabulaire Git"></div>
+<div data-mini-quiz data-type="vf" data-titre="Vrai ou faux ? — onglets par chapitre"></div>
+</section>
+
+<section class="chapitre quiz" id="qcm">
+<h2>QCM final</h2>
+<p class="chapitre-sous-titre">Choisis le nombre de questions et les chapitres ; au moins une question par chapitre coché, réponses mélangées à chaque tirage.</p>
+<div data-qcm></div>
+</section>
+
+<footer class="pied-synthese">Synthèse rédigée pour accompagner les objectifs annoncés pour les cours Projets d'informatique 1 et 2 (bases de Git seul, puis travail en groupe). Les commandes correspondent à Git 2.23 ou plus récent ; les menus de GitHub et GitLab peuvent changer légèrement.</footer>
+</main>
+</body>
+</html>

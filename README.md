@@ -11,6 +11,7 @@ Il marche aussi hors ligne : ouvre simplement `index.html` dans un navigateur.
 | MATH-F-117 · Mathématiques élémentaires | `syntheses/math-f117/` |
 | PHYS-F-105 · La structure de l'Univers | `syntheses/phys-f105/` |
 | ENVI-F-1001 · Sciences de la Terre, environnement & société | `syntheses/envi-f1001/` |
+| Git · Gérer son code, seul et en groupe (hors cours, pour Projets d'informatique 1 et 2) | `syntheses/git/` |
 
 Tout est décrit en détail dans [`docs/specs/SPEC.md`](docs/specs/SPEC.md).
 

@@ -492,6 +492,10 @@ td.f{white-space:normal}
 .keynums>div{padding:10px 12px;border-radius:var(--rayon-petit);background:var(--c-voile);font-size:.85rem;color:var(--texte);line-height:1.35}
 .keynums span{display:block;font-size:1.2rem;font-weight:750;color:var(--c-encre);margin-bottom:2px}
 
+/* Git : sur écran large, une commande ne se coupe pas au milieu dans un tableau
+   (sur téléphone, on la laisse se replier pour ne pas écraser les autres colonnes) */
+@media (min-width:760px){.tableau.commandes td code{white-space:nowrap}}
+
 /* ---------- 11. Quiz ---------- */
 .quiz-bloc{margin:22px 0}
 .question{margin:14px 0;padding:14px 16px;border-radius:var(--rayon-petit);background:var(--surface);border:1px solid var(--bordure);border-left:4px solid var(--c,var(--accent))}
