@@ -21,7 +21,7 @@ BA1 Informatique (ULB) :
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées | 4 | 80 | 16 mini-quiz dédiés (81 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
-| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 257 | mini-quiz tirés de la banque |
+| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
 
 ## 2. Architecture
 
@@ -256,8 +256,9 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
 
 - **INFO-F102** : partie 9 « Interruptions, OS et gestion de la mémoire » (19 et 23 novembre) ; la dernière
   diapo de l'exemple d'interruption affiche R1 = 20 et R2 = 30, inversés (signalé dans la page).
-- **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; le support ne contient que les
-  parties 1 et 2 du chapitre II (signalé) ; le seuil « 10 mg / m3 » de la diapo est lu 10 µg/m³ (signalé) ;
+- **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; les supports couvrent les parties 1 à 3
+  du chapitre II (la partie 3, « Aux sources de l'inflation des objets », vient d'un second PDF reçu en décembre ;
+  la partie 4 manque, c'est signalé) ; le seuil « 10 mg / m3 » de la diapo est lu 10 µg/m³ (signalé) ;
   les valeurs Londres / Delhi sont lues sur un graphique.
 - **MATH-F-117** : renforcement R.4 « Les limites » (M. Leonora) ; coquilles du support signalées (dénominateur
   « 1 + sin x » dans l'exemple de l'Hospital, « 0 · (+∞) » pour x ln x) ; l'exercice e) « x · ln x² » est lu
@@ -272,7 +273,7 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   dans Rp/a = (ΔF/F) tan(πΔt/P) (slide 26 du 6.1) ; acides aminés « à la base de l'ADN » (slide 8 du 6.2) ;
   le cours 8 appelle « amas local » ce que le chapitre 1 nomme Groupe local. Les deux schémas (Voie lactée, courbe de
   rotation) sont redessinés.
-- Les questions ajoutées (ENVI 57, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
