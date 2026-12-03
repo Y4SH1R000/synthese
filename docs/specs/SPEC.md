@@ -20,7 +20,7 @@ BA1 Informatique (ULB) :
 |---|---|---|---|---|
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 281 | 37 cartes |
-| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées | 4 | 80 | 16 mini-quiz dédiés (81 q.) |
+| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées | 5 | 100 | 21 mini-quiz dédiés (106 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
@@ -276,11 +276,17 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   dans Rp/a = (ΔF/F) tan(πΔt/P) (slide 26 du 6.1) ; acides aminés « à la base de l'ADN » (slide 8 du 6.2) ;
   le cours 8 appelle « amas local » ce que le chapitre 1 nomme Groupe local. Les deux schémas (Voie lactée, courbe de
   rotation) sont redessinés.
+- **MATH-F-114, chapitre 5 « Fonctions multivariées »** (décembre 2026, slides annotées) et annotations de Taylor
+  ajoutées au 4.5 (notation O/o, proposition R = o((x − a)ⁿ) et sa preuve). Les exemples et preuves laissés en blanc
+  sur les slides 72 à 102 sont résolus dans des encadrés « Solution rédigée » (type `complement`), à vérifier avec
+  le cours. Signalés dans la page : m et n inversés sur la slide 30 (corrigé par le professeur), « γ₁ » deux fois et
+  t → 0 (slide 65), « u ∈ ℝ² » pour ℝⁿ (slide 82), « droite tangente » pour plan tangent (slide 88), « différentiable
+  en f(a) » pour g(t) (slide 90), « de a » pour « de A » (slide 102).
 - **Git** (décembre 2026) : synthèse rédigée sans support de cours, d'après les deux objectifs annoncés par mail
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 19, MATH-F-114 45 avec les mini-quiz, INFO-F102 36 + 6 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 19, MATH-F-114 90 avec les mini-quiz, INFO-F102 36 + 6 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de

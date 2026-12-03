@@ -3,15 +3,16 @@
 window.SYNTHESE = {
   id: "math-f114",
   code: "MATH-F-114",
-  titre: "Logique, combinatoire, limites, continuité & dérivées",
+  titre: "Logique, combinatoire, limites, dérivées & fonctions multivariées",
   accent: "#c2410c",
   math: false,
-  motsCles: "mathématiques logique combinatoire limites dérivées Taylor Hospital",
+  motsCles: "mathématiques logique combinatoire limites continuité dérivées Taylor Hospital multivariées gradient dérivées partielles",
   chapitres: [
     {"id":"c1","num":"1","titre":"Logique","court":"Logique","couleur":"#4f46e5"},
     {"id":"c2","num":"2","titre":"Combinatoire","court":"Combinatoire","couleur":"#ea580c"},
     {"id":"c3","num":"3","titre":"Limites & continuité","court":"Limites & continuité","couleur":"#0d9488"},
     {"id":"c4","num":"4","titre":"Fonctions dérivables","court":"Dérivées","couleur":"#db2777"},
+    {"id":"c5","num":"5","titre":"Fonctions multivariées","court":"Multivariées","couleur":"#0284c7"},
     {"id":"qcm","num":"?","titre":"QCM final","court":"QCM","couleur":"#334155","type":"quiz"}
   ],
   qcmConfig: {"min":10,"max":50,"defaut":20,"presets":[10,20,30,40,50]},
@@ -95,7 +96,27 @@ window.SYNTHESE = {
     {"ch":"c4","q":"Règle de l'Hospital : l'hypothèse sur g′ est…","bonne":"g′(x) ≠ 0 pour tout x ∈ I \\ {a}","mauvaises":["g′(a) = 0","g′ est constante"],"explication":"Il faut aussi que lim f′/g′ existe (elle peut être infinie).","html":true},
     {"ch":"c4","q":"Le polynôme de Taylor d'ordre 1 de f en a est…","bonne":"la tangente f(a) + f′(a)(x − a)","mauvaises":["la constante f(a)","f′(a) x"],"explication":"C'est la meilleure approximation du premier degré.","html":true},
     {"ch":"c4","q":"T<sub>2</sub> de sin x en 0 ?","bonne":"x","mauvaises":["x − <span class=\"frac\"><span>x²</span><span>2</span></span>","x²"],"explication":"f″(0) = − sin 0 = 0 : le terme de degré 2 est nul, donc T₂ = T₁ = x.","html":true},
-    {"ch":"c4","q":"Le reste de Taylor R<sub>f,a,n</sub>(x) est défini par…","bonne":"f(x) − T<sub>f,a,n</sub>(x)","mauvaises":["T<sub>f,a,n</sub>(x) − f(a)","f<sup>(n+1)</sup>(a)"],"explication":"C'est l'erreur commise en remplaçant f par son polynôme de Taylor.","html":true}
+    {"ch":"c4","q":"Le reste de Taylor R<sub>f,a,n</sub>(x) est défini par…","bonne":"f(x) − T<sub>f,a,n</sub>(x)","mauvaises":["T<sub>f,a,n</sub>(x) − f(a)","f<sup>(n+1)</sup>(a)"],"explication":"C'est l'erreur commise en remplaçant f par son polynôme de Taylor.","html":true},
+    {"ch":"c5","q":"Que sont les composantes de f : ℝ → ℝᵐ ?","bonne":"Les m fonctions réelles fᵢ telles que f(t) = (f₁(t), …, fₘ(t))","mauvaises":["Les m points où f s'annule","Les dérivées successives de f","Les m intervalles du domaine"],"explication":"Toute la régularité de f se lit sur ses composantes.","html":true},
+    {"ch":"c5","q":"Si f(t) = (t³, t − 1, sin t), que vaut f′(t) ?","bonne":"(3t², 1, cos t)","mauvaises":["3t² + 1 + cos t","(t⁴/4, t²/2 − t, −cos t)","(3t, 0, −sin t)"],"explication":"On dérive composante par composante : f′(t) est un vecteur.","html":true},
+    {"ch":"c5","q":"Dans quel espace vit f′(a) pour f : ℝ → ℝᵐ ?","bonne":"ℝᵐ : c'est un vecteur","mauvaises":["ℝ : c'est un nombre","ℝ<sup>m+1</sup>","ℝ<sup>n</sup>"],"explication":"f′(a) = (f₁′(a), …, fₘ′(a)).","html":true},
+    {"ch":"c5","q":"Vitesse numérique de γ(t) = (cos t, sin t) ?","bonne":"1","mauvaises":["√2","t","2π"],"explication":"γ′(t) = (− sin t, cos t), de norme √(sin²t + cos²t) = 1.","html":true},
+    {"ch":"c5","q":"Une re-paramétrisation η = γ ∘ α a la même orientation que γ si…","bonne":"α est croissante","mauvaises":["α est décroissante","α est constante","‖η′‖ = 1"],"explication":"Avec α(t) = −t/2 (décroissante), η parcourt le cercle dans l'autre sens.","html":true},
+    {"ch":"c5","q":"Le graphe de f : ℝ² → ℝ est…","bonne":"une surface de ℝ³ : les solutions de z = f(x, y)","mauvaises":["une courbe de ℝ²","un ensemble de ℝ²","une droite de ℝ³"],"explication":"Γ<sub>f</sub> = {(x, y, f(x, y))}.","html":true},
+    {"ch":"c5","q":"La courbe de niveau k de f : ℝ² → ℝ est…","bonne":"{(x, y) | f(x, y) = k}, un ensemble de ℝ²","mauvaises":["{(x, y, k)} ⊂ ℝ³","le graphe de f coupé par un plan vertical","la dérivée de f en k"],"explication":"Comme les courbes d'altitude d'une carte.","html":true},
+    {"ch":"c5","q":"Les courbes de niveau de f(x, y) = x² + y² sont…","bonne":"des cercles centrés à l'origine","mauvaises":["des droites parallèles","des paraboles","des hyperboles"],"explication":"x² + y² = k : cercle de rayon √k (pour k &gt; 0).","html":true},
+    {"ch":"c5","q":"Un point a est intérieur à A ⊂ ℝⁿ si…","bonne":"il existe δ &gt; 0 tel que B(a, δ) ⊂ A","mauvaises":["pour tout δ &gt; 0, B(a, δ) ∩ A ≠ ∅","a ∈ A","a est sur le bord de A"],"explication":"La seconde condition est celle des points adhérents.","html":true},
+    {"ch":"c5","q":"Le point (1, 0) par rapport au disque ouvert D = {x² + y² &lt; 1} est…","bonne":"adhérent à D mais pas dans D","mauvaises":["intérieur à D","ni adhérent ni intérieur","dans D mais pas adhérent"],"explication":"1² + 0² = 1, pas &lt; 1 ; mais toute boule autour de (1, 0) touche D.","html":true},
+    {"ch":"c5","q":"Pourquoi n'y a-t-il plus de limite « à gauche » ou « à droite » dans ℝⁿ (n &gt; 1) ?","bonne":"On peut approcher a depuis une infinité de directions","mauvaises":["Les fonctions multivariées n'ont pas de limite","La norme est toujours positive","Il n'y a plus de distance entre deux points"],"explication":"D'où l'usage des courbes paramétrées pour approcher a.","html":true},
+    {"ch":"c5","q":"Comment montrer que lim<sub>x→a</sub> f(x) n'existe pas ?","bonne":"Trouver deux courbes passant par a le long desquelles f a des limites différentes","mauvaises":["Trouver une courbe le long de laquelle la limite vaut 0","Montrer que f(a) n'est pas défini","Calculer une seule dérivée partielle"],"explication":"Si la limite existait, elle serait la même sur toutes les courbes.","html":true},
+    {"ch":"c5","q":"f(x, y) = <span class=\"frac\"><span>xy</span><span>x² + y²</span></span> en (0, 0) : le long de (t, t), f tend vers…","bonne":"<span class=\"frac\"><span>1</span><span>2</span></span>","mauvaises":["0","1","+∞"],"explication":"f(t, t) = t²/(2t²) = 1/2, alors que f(t, 0) = 0 : pas de limite.","html":true},
+    {"ch":"c5","q":"Pourquoi le taux d'accroissement <span class=\"frac\"><span>f(x) − f(a)</span><span>x − a</span></span> n'a-t-il plus de sens pour f : ℝⁿ → ℝᵐ (n &gt; 1) ?","bonne":"On ne peut pas diviser par le vecteur x − a","mauvaises":["f(x) − f(a) est toujours nul","x − a est toujours un réel","La limite est infinie"],"explication":"D'où les dérivées directionnelles et la différentiabilité.","html":true},
+    {"ch":"c5","q":"Pour f(x, y, z) = xy + x² + zy, que vaut ∂f/∂x ?","bonne":"y + 2x","mauvaises":["x + z","y","xy + 2x"],"explication":"On dérive en x en traitant y et z comme des constantes.","html":true},
+    {"ch":"c5","q":"Si f est différentiable en a, la dérivée directionnelle <span class=\"frac\"><span>∂f</span><span>∂v</span></span>(a) vaut…","bonne":"∇f(a) · v","mauvaises":["‖∇f(a)‖ + ‖v‖","∇f(a) × ‖v‖²","f(a) · v"],"explication":"Avec v = eᵢ, on retrouve ∇f(a) = (∂f/∂x₁(a), …, ∂f/∂xₙ(a)).","html":true},
+    {"ch":"c5","q":"Quelle implication est vraie ?","bonne":"f différentiable en a ⇒ f continue en a","mauvaises":["toutes les dérivées directionnelles existent ⇒ f différentiable","f continue ⇒ f différentiable","les dérivées partielles existent ⇒ f continue"],"explication":"La réciproque « dérivées directionnelles ⇒ différentiable » est fausse.","html":true},
+    {"ch":"c5","q":"Quelle condition suffit pour que f soit différentiable en a ?","bonne":"Les dérivées partielles existent et sont continues en a","mauvaises":["f est continue en a","f(a) = 0","une dérivée directionnelle existe"],"explication":"Point 3 du théorème sur les relations entre régularités.","html":true},
+    {"ch":"c5","q":"(f ∘ g)′(t) pour g : ℝ → ℝⁿ et f : ℝⁿ → ℝ vaut…","bonne":"∇f(g(t)) · g′(t)","mauvaises":["∇f(t) · g(t)","f′(g′(t))","‖∇f(g(t))‖ ‖g′(t)‖"],"explication":"Ex. g(t) = (t², cos t), f = x² + y³ : 4t³ − 3cos²t sin t.","html":true},
+    {"ch":"c5","q":"Dans quelle direction f grandit-elle le plus vite en a ?","bonne":"Celle de ∇f(a)","mauvaises":["Celle de −∇f(a)","Celle tangente à la courbe de niveau","Celle de l'axe des x"],"explication":"|∂f/∂v(a)| ≤ ‖v‖ ‖∇f(a)‖, avec égalité si v est proportionnel à ∇f(a).","html":true}
   ],
   miniQuiz: {
     "logA": [
@@ -210,6 +231,41 @@ window.SYNTHESE = {
       {"q":"Polynôme de Taylor d'ordre 3 de eˣ en 0 ?","bonne":"1 + x + <span class=\"frac\"><span>x²</span><span>2</span></span> + <span class=\"frac\"><span>x³</span><span>6</span></span>","mauvaises":["1 + x + x² + x³","x + <span class=\"frac\"><span>x²</span><span>2</span></span> + <span class=\"frac\"><span>x³</span><span>6</span></span>"],"explication":"Toutes les dérivées de eˣ valent 1 en 0, divisées par k!.","html":true,"indice":"f<sup>(k)</sup>(0) = 1 pour tout k."},
       {"q":"T<sub>3</sub> de sin x en 0 ?","bonne":"x − <span class=\"frac\"><span>x³</span><span>6</span></span>","mauvaises":["x + <span class=\"frac\"><span>x³</span><span>6</span></span>","1 − <span class=\"frac\"><span>x²</span><span>2</span></span>"],"explication":"f(0) = 0, f′(0) = 1, f″(0) = 0, f‴(0) = −1.","html":true,"indice":"f‴(0) = −1 et 3! = 6."},
       {"q":"Le reste R<sub>f,a,n</sub> vérifie…","bonne":"R(a) = R′(a) = … = R<sup>(n)</sup>(a) = 0","mauvaises":["R(x) = 0 pour tout x","R(a) = f(a)"],"explication":"Les dérivées de f et de T coïncident en a jusqu'à l'ordre n : le reste est « très plat » autour de a.","html":true,"indice":"Compare les dérivées de f et de T en a."}
+    ],
+    "mvA": [
+      {"q":"f : ℝ₀ → ℝ², x ↦ (sin x / x, cos x). lim<sub>x→0</sub> f(x) = ?","bonne":"(1, 1)","mauvaises":["(0, 1)","1","(1, 0)"],"explication":"On calcule la limite de chaque composante : sin x / x → 1 et cos x → 1.","html":true,"indice":"Composante par composante."},
+      {"q":"f : ℝ → ℝᵐ est dérivable en a si…","bonne":"chaque composante fᵢ est dérivable en a","mauvaises":["une composante au moins est dérivable","f est continue en a","m = 1"],"explication":"Et f′(a) = (f₁′(a), …, fₘ′(a)).","html":true,"indice":"Pense aux composantes."},
+      {"q":"γ(t) = (t, t²). Que vaut γ′(t) ?","bonne":"(1, 2t)","mauvaises":["(t, 2t)","1 + 2t","(0, 2)"],"explication":"Sa norme est √(1 + 4t²) : la vitesse augmente avec |t|.","html":true,"indice":"Dérive chaque coordonnée."},
+      {"q":"L'image Im γ d'une courbe paramétrée est-elle son graphe ?","bonne":"Non : Im γ ⊂ ℝᵐ, le graphe {(t, γ(t))} ⊂ ℝ<sup>m+1</sup>","mauvaises":["Oui, c'est la même chose","Oui, si m = 2","Non : l'image est dans ℝ"],"explication":"Mise en garde des slides.","html":true,"indice":"Le graphe contient aussi t."},
+      {"q":"Avec α(t) = −t/2, η(t) = (cos(−t/2), sin(−t/2)) a pour vitesse numérique…","bonne":"<span class=\"frac\"><span>1</span><span>2</span></span>","mauvaises":["1","2","−<span class=\"frac\"><span>1</span><span>2</span></span>"],"explication":"‖η′(t)‖ = 1/2 : même trajectoire, deux fois moins vite, dans l'autre sens.","html":true,"indice":"Dérivée de −t/2."}
+    ],
+    "mvB": [
+      {"q":"Pour f : A ⊂ ℝⁿ → B ⊂ ℝᵐ, le graphe Γ<sub>f</sub> est inclus dans…","bonne":"ℝ<sup>n+m</sup>","mauvaises":["ℝⁿ","ℝᵐ","ℝ<sup>n·m</sup>"],"explication":"Γ<sub>f</sub> = {(x, f(x))} : n coordonnées pour x, m pour f(x).","html":true,"indice":"Compte les coordonnées de (x, f(x))."},
+      {"q":"Une fonction ℝ² → ℝ correspond à…","bonne":"n = 2, m = 1 : son graphe est une surface","mauvaises":["n = 1, m = 2 : son graphe est une courbe","n = m = 2","n = m = 1"],"explication":"La slide 30 inversait m et n ; corrigé au cours.","html":true,"indice":"n = dimension de départ."},
+      {"q":"Qu'est-ce que la trace d'une surface dans un plan ?","bonne":"L'intersection de la surface avec le plan","mauvaises":["La projection de la surface sur le plan","La courbe de niveau 0","Le plan tangent"],"explication":"Ex. : z = x² − y² coupée par des plans verticaux donne des paraboles.","html":true,"indice":"Intersection."},
+      {"q":"Le point (0, 0) est-il intérieur à E = {(x, y) | x + y ≥ 0} ?","bonne":"Non, mais il est adhérent à E","mauvaises":["Oui","Ni intérieur ni adhérent","Oui, et il n'est pas adhérent"],"explication":"Toute boule autour de (0, 0) contient des points avec x + y &lt; 0.","html":true,"indice":"Il est sur la droite y = −x."},
+      {"q":"Un ensemble est ouvert si…","bonne":"il est égal à son intérieur","mauvaises":["il est égal à son adhérence","il contient tous ses points adhérents","il est borné"],"explication":"Fermé : égal à son adhérence.","html":true,"indice":"Ouvert ↔ intérieur."}
+    ],
+    "mvC": [
+      {"q":"Dans la définition de lim<sub>x→a</sub> f(x) = L (f : ℝⁿ → ℝᵐ), ‖x − a‖ est une norme de…","bonne":"ℝⁿ (l'espace de départ)","mauvaises":["ℝᵐ (l'espace d'arrivée)","ℝ","ℝ<sup>n+m</sup>"],"explication":"‖f(x) − L‖, elle, est une norme de ℝᵐ.","html":true,"indice":"x et a sont dans le domaine."},
+      {"q":"Pour lim x³/(x² + y²) = 0 en (0, 0), quel δ choisir pour un ε donné ?","bonne":"δ = ε","mauvaises":["δ = ε²","δ = √ε","δ = 1"],"explication":"|x³/(x² + y²)| ≤ |x| ≤ ‖(x, y)‖ &lt; δ = ε.","html":true,"indice":"Majore par ‖(x, y)‖."},
+      {"q":"Pourquoi <span class=\"frac\"><span>x²</span><span>x² + y²</span></span> ≤ 1 ?","bonne":"Car x² ≤ x² + y²","mauvaises":["Car x ≤ 1","Car y = 0","Car x² + y² &lt; 1"],"explication":"C'est l'étape clé de la majoration annotée au cours.","html":true,"indice":"y² ≥ 0."},
+      {"q":"Si f a une limite L en a et γ(0) = a, alors lim<sub>t→0</sub> f(γ(t)) = …","bonne":"L","mauvaises":["0","f(γ′(0))","on ne peut rien dire"],"explication":"La limite ne dépend pas du chemin.","html":true,"indice":"Corollaire des slides."},
+      {"q":"g(x, y) = x³/(x² + y²) si (x, y) ≠ (0, 0) et g(0, 0) = 0. g est-elle continue en (0, 0) ?","bonne":"Oui, car la limite en (0, 0) vaut 0 = g(0, 0)","mauvaises":["Non, car g n'est pas définie par une seule formule","Non, car la limite vaut 1/2","On ne peut pas savoir"],"explication":"Continue en a : lim f = f(a).","html":true,"indice":"Compare la limite et la valeur."}
+    ],
+    "mvD": [
+      {"q":"<span class=\"frac\"><span>∂f</span><span>∂v</span></span>(a) est la limite de…","bonne":"<span class=\"frac\"><span>f(a + tv) − f(a)</span><span>t</span></span> quand t → 0","mauvaises":["<span class=\"frac\"><span>f(x) − f(a)</span><span>x − a</span></span> quand x → a","<span class=\"frac\"><span>f(a + v) − f(a)</span><span>v</span></span>","f(a) · v"],"explication":"On suit la droite a + tv et on dérive par rapport à t.","html":true,"indice":"On avance de t dans la direction v."},
+      {"q":"Pour f(x, y) = x + 2y, que vaut la dérivée directionnelle dans la direction v = (v₁, v₂) ?","bonne":"v₁ + 2v₂","mauvaises":["1 + 2","v₁v₂","x + 2y"],"explication":"f(a + tv) − f(a) = t(v₁ + 2v₂) ; et ∇f = (1, 2).","html":true,"indice":"Calcule f(a + tv) − f(a)."},
+      {"q":"f : ℝ² → ℝ², (x, y) ↦ (x + y, xy). Que vaut ∂f/∂y ?","bonne":"(1, x)","mauvaises":["(1, y)","x + 1","(0, x)"],"explication":"On dérive chaque composante par rapport à y, x fixé.","html":true,"indice":"Composante par composante."},
+      {"q":"Le gradient ∇f(a) d'une fonction différentiable est…","bonne":"le vecteur des dérivées partielles (∂f/∂x₁(a), …, ∂f/∂xₙ(a))","mauvaises":["la somme des dérivées partielles","la plus grande dérivée partielle","un nombre réel"],"explication":"C'est le vecteur u de la définition de la différentiabilité.","html":true,"indice":"C'est un vecteur de ℝⁿ."},
+      {"q":"Plan tangent au graphe de √(9 − x² − y²) en (1, −2, 2) ?","bonne":"z = −<span class=\"frac\"><span>1</span><span>2</span></span>(x − 1) + (y + 2) + 2","mauvaises":["z = (x − 1) − <span class=\"frac\"><span>1</span><span>2</span></span>(y + 2) + 2","z = 2","z = −x + 2y + 2"],"explication":"∂f/∂x = −x/√(…) = −1/2 et ∂f/∂y = −y/√(…) = 1.","html":true,"indice":"Calcule les deux dérivées partielles en (1, −2)."}
+    ],
+    "mvE": [
+      {"q":"Le gradient de f est, par rapport aux courbes de niveau de f…","bonne":"perpendiculaire","mauvaises":["tangent","parallèle à l'axe des x","sans lien"],"explication":"Le long d'une courbe de niveau, f ∘ g est constante, donc ∇f(g(t)) · g′(t) = 0.","html":true,"indice":"Dérive f(g(t)) = k."},
+      {"q":"Pour f(x, y) = x² + y², ∇f(x, y) = ?","bonne":"(2x, 2y)","mauvaises":["2x + 2y","(x², y²)","(2y, 2x)"],"explication":"Il pointe vers l'extérieur des cercles de niveau.","html":true,"indice":"Dérivées partielles."},
+      {"q":"Parmi les vecteurs v de norme 1, lequel maximise <span class=\"frac\"><span>∂f</span><span>∂v</span></span>(a) ?","bonne":"<span class=\"frac\"><span>∇f(a)</span><span>‖∇f(a)‖</span></span>","mauvaises":["−<span class=\"frac\"><span>∇f(a)</span><span>‖∇f(a)‖</span></span>","un vecteur tangent à la courbe de niveau","e₁"],"explication":"Par Cauchy-Schwarz, |∇f(a) · v| ≤ ‖∇f(a)‖ ‖v‖.","html":true,"indice":"Égalité quand v est proportionnel à ∇f(a)."},
+      {"q":"|∂f/∂v(a)| ≤ ‖v‖ ‖∇f(a)‖ : quand y a-t-il égalité ?","bonne":"Quand v et ∇f(a) sont proportionnels","mauvaises":["Quand v est perpendiculaire à ∇f(a)","Toujours","Jamais"],"explication":"Perpendiculaire donne au contraire 0.","html":true,"indice":"Cauchy-Schwarz."},
+      {"q":"Pour descendre le plus vite (minimiser f), dans quelle direction aller ?","bonne":"−∇f(a)","mauvaises":["∇f(a)","le long de la courbe de niveau","e₂"],"explication":"∇f donne la plus forte montée ; −∇f la plus forte descente.","html":true,"indice":"L'opposé de la plus forte montée."}
     ]
   }
 };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MATH-F-114 · Logique, combinatoire, limites, continuité & dérivées — Synthèse</title>
+<title>MATH-F-114 · Logique, combinatoire, limites, dérivées & fonctions multivariées — Synthèse</title>
 <link rel="stylesheet" href="../../assets/css/synthese.css">
 <script src="data.js"></script>
 <script src="../../assets/js/engine.js"></script>
@@ -13,8 +13,8 @@
 <main id="contenu">
 <header class="intro">
 <span class="code-cours">MATH-F-114 · Synthèse</span>
-<h1>Logique, Combinatoire, Limites, Continuité &amp; Dérivées</h1>
-<p class="lead">Chapitres 1 à 4 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
+<h1>Logique, Combinatoire, Limites, Dérivées &amp; Fonctions multivariées</h1>
+<p class="lead">Chapitres 1 à 5 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
 </header>
 
 <section class="chapitre" id="c1">
@@ -880,7 +880,8 @@
     <span class="big">T<sub>f,a,n</sub>(x) = Σ<sub>k=0</sub><sup>n</sup> <span class="frac"><span>f<sup>(k)</sup>(a)(x − a)<sup>k</sup></span><span>k!</span></span> = f(a) + f′(a)(x − a) + <span class="frac"><span>f″(a)(x − a)²</span><span>2</span></span> + ⋯ + <span class="frac"><span>f<sup>(n)</sup>(a)(x − a)<sup>n</sup></span><span>n!</span></span></span></div>
   <div class="encadre exemple"><span class="encadre-titre">Exemple — eˣ en a = 0</span>
     f<sup>(k)</sup>(x) = eˣ pour tout k ∈ ℕ, donc f<sup>(k)</sup>(0) = 1 et pour n = 3 :
-    <span class="big">T<sub>f,0,3</sub>(x) = 1 + x + <span class="frac"><span>x²</span><span>2</span></span> + <span class="frac"><span>x³</span><span>6</span></span></span></div>
+    <span class="big">T<sub>f,0,3</sub>(x) = 1 + x + <span class="frac"><span>x²</span><span>2</span></span> + <span class="frac"><span>x³</span><span>6</span></span></span>
+    <span class="hand">Ici x = (x − 0), x² = (x − 0)², x³ = (x − 0)³, et 2 = 2!, 6 = 3!.</span></div>
   <div class="encadre propriete"><span class="encadre-titre">Propriété fondamentale</span>
     T<sub>f,a,n</sub> est le <b>seul</b> polynôme P de degré n dont les dérivées en a coïncident avec celles de f jusqu'à l'ordre n :
     P(a) = f(a), P′(a) = f′(a), P″(a) = f″(a), …, P<sup>(n)</sup>(a) = f<sup>(n)</sup>(a).</div>
@@ -888,6 +889,14 @@
     L'erreur commise en approximant f(x) par son polynôme de Taylor d'ordre n est le <b>reste de Taylor</b> d'ordre n de f autour de a :
     <span class="big">R<sub>f,a,n</sub>(x) := f(x) − T<sub>f,a,n</sub>(x)</span>
     Comme les dérivées de f et de T<sub>n</sub> coïncident en a jusqu'à l'ordre n : R<sub>n</sub>(a) = R′<sub>n</sub>(a) = … = R<sub>n</sub><sup>(n)</sup>(a) = 0. Intuitivement, le reste est « <b>très plat</b> » autour de a.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Le reste est négligeable (annoté au cours)</span>
+    <span class="hand">Rappel de la notation de Landau (chapitre 3) : f(x) = O(h(x)) s'il existe r &gt; 0 et C &gt; 0 tels que | <span class="frac"><span>f(x)</span><span>h(x)</span></span> | ≤ C pour tout x ≥ r (« le quotient f/h est borné pour x suffisamment grand »). f(x) = o(h(x)) en a si | <span class="frac"><span>f(x)</span><span>h(x)</span></span> | → 0 lorsque x → a.<br>
+    Exemples : x² = O(x² + 1) ; x = o(x²) et ln x = o(x) en +∞ ; x² = o(x) en 0.<br>
+    Si f est dérivable en a : f(x) − f(a) − f′(a)(x − a) = o(x − a). Or T<sub>f,a,1</sub>(x) = f(a) + f′(a)(x − a) est la tangente : f(x) − T<sub>f,a,1</sub>(x) = o(x − a).<br>
+    <b>Proposition :</b> si f est n fois dérivable, alors f(x) − T<sub>f,a,n</sub>(x) = o((x − a)<sup>n</sup>), c'est-à-dire R<sub>f,a,n</sub>(x) = o((x − a)<sup>n</sup>).<br>
+    <b>Preuve</b> (P = T<sub>f,a,n</sub>) : lim<sub>x→a</sub> <span class="frac"><span>f(x) − P(x)</span><span>(x − a)<sup>n</sup></span></span> est de la forme 0/0. L'Hospital donne lim<sub>x→a</sub> <span class="frac"><span>f′(x) − P′(x)</span><span>n (x − a)<sup>n−1</sup></span></span>, avec P′(x) = f′(a) + f″(a)(x − a) + ⋯ + <span class="frac"><span>f<sup>(n)</sup>(a)(x − a)<sup>n−1</sup></span><span>(n − 1)!</span></span>.
+    On applique (n − 1) fois la règle de l'Hospital et on arrive à lim<sub>x→a</sub> <span class="frac"><span>f<sup>(n−1)</sup>(x) − P<sup>(n−1)</sup>(x)</span><span>n(n − 1)⋯2 (x − a)</span></span> = lim<sub>x→a</sub> <span class="frac"><span>f<sup>(n−1)</sup>(x) − f<sup>(n−1)</sup>(a) − f<sup>(n)</sup>(a)(x − a)</span><span>n! (x − a)</span></span> = 0,
+    car f<sup>(n−1)</sup> est dérivable en a, de dérivée (f<sup>(n−1)</sup>)′ = f<sup>(n)</sup>.</span></div>
   <div class="encadre exemple"><span class="encadre-titre">Exemple — sin x autour de a = 0</span>
     f′(x) = cos x, f″(x) = − sin x, f‴(x) = − cos x, … En 0 : f(0) = 0, f′(0) = 1, f″(0) = 0, f‴(0) = −1, …<br>
     T₀(x) = 0 &nbsp;·&nbsp; T₁(x) = 0 + 1 · x = x &nbsp;·&nbsp; T₂(x) = x (le terme de degré 2 est nul) &nbsp;·&nbsp; T₃(x) = x + (−1) · <span class="frac"><span>x³</span><span>3!</span></span> = <b style="white-space:nowrap">x − <span class="frac"><span>x³</span><span>6</span></span></b></div>
@@ -928,13 +937,240 @@
   <div data-mini-quiz data-type="dedie" data-cle="derE" data-ch="c4" data-titre="Mini-quiz 4.5 · Taylor"></div>
 </section>
 
+<section class="chapitre" id="c5">
+<h2>Chapitre 5 — Fonctions multivariées</h2>
+<p class="chapitre-sous-titre">Des fonctions ℝⁿ → ℝᵐ : courbes paramétrées, graphes et courbes de niveau, limites, dérivées partielles, différentiabilité et gradient.</p>
+<div class="encadre info"><span class="encadre-titre">Note sur les sources</span>
+    Chapitre rédigé à partir des slides annotées du chapitre 5 (105 slides). Les exemples et preuves de la seconde moitié (dérivées directionnelles, différentiabilité, gradient) sont laissés en blanc sur les slides : leurs solutions sont rédigées ici dans des encadrés « Solution rédigée », à vérifier avec le cours.</div>
+<p>Une fonction <b>multivariée</b> f : ℝⁿ → ℝᵐ associe à un n-uple x = (x₁, …, xₙ) un m-uple y = (y₁, …, yₘ) = (f₁(x), …, fₘ(x)). On appelle x et y des <b>vecteurs</b> ou des <b>points</b> de l'espace ℝⁿ ou ℝᵐ. Ces fonctions sont très utilisées en informatique : optimisation à plusieurs paramètres, infographie, apprentissage automatique (minimiser une fonction de perte).</p>
+
+  <h3 id="c5-1"><span class="sn">5.1</span>Un cas particulier : les fonctions ℝ → ℝᵐ</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition — composantes</span>
+    Une fonction f : A ⊂ ℝ → ℝᵐ (souvent A est un intervalle) associe à chaque t un point de ℝᵐ, repéré par m coordonnées :
+    <span class="big">f(t) = (f₁(t), …, fₘ(t))</span>
+    Les fᵢ : ℝ → ℝ sont les <b>composantes</b> (ou coordonnées) de f ; on écrit f = (f₁, …, fₘ). <span class="hand">(f(a))ᵢ = fᵢ(a).</span></div>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">Exemples</span>
+      f : [0, 1] → ℝ⁴ : x ↦ (1, x, x², x³) dépend d'une variable réelle et est à valeur vectorielle.<br>
+      f : ℝ → ℝ² : t ↦ (cos t, sin t) a pour composantes f₁ = cos et f₂ = sin.</div>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Toutes les propriétés de régularité (limites, continuité, dérivabilité) d'une fonction ℝ → ℝᵐ se déduisent de celles de ses <b>composantes</b>.</div>
+  </div>
+  <h4 id="c5-1a">Limites, continuité, dérivabilité</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définitions</span>
+    Soit f : I ⊂ ℝ → ℝᵐ, a ∈ I et L = (L₁, …, Lₘ) ∈ ℝᵐ.<br>
+    • <b>Limite</b> : lim<sub>x→a</sub> f(x) = L si, pour tout 1 ≤ i ≤ m, lim<sub>x→a</sub> fᵢ(x) = Lᵢ.<br>
+    • <b>Continuité</b> : f est continue en a si lim<sub>x→a</sub> f(x) = f(a) ; continue si elle l'est en chaque point.<br>
+    • <b>Dérivabilité</b> : f est dérivable en a si chaque fᵢ l'est, et alors <span class="big">f′(a) = (f₁′(a), …, fₘ′(a)) = lim<sub>x→a</sub> <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span></span></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span>
+    Dans « lim<sub>x→a</sub> f(x) = L » se cachent m limites réelles : sache dans quel espace tu travailles. Et f′(a) est un élément de ℝᵐ : c'est un <b>vecteur</b>. <span class="hand">Dans le quotient, f(x) − f(a) ∈ ℝᵐ et x − a ∈ ℝ : on multiplie un vecteur y par un réel α composante par composante, αy = (αy₁, …, αyₘ).</span></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples du cours</span>
+    • f : ℝ₀ → ℝ² : x ↦ (<span class="frac"><span>sin x</span><span>x</span></span>, cos x) : lim<sub>x→0</sub> f(x) = (1, 1).<br>
+    • f : ℝ → ℝ³ : t ↦ (t³, t − 1, sin t) est continue (ses composantes le sont) et dérivable : f′(t) = (3t², 1, cos t).<br>
+    <small>Les règles de calcul des limites, les limites à gauche et à droite… se transposent composante par composante.</small></div>
+
+  <h3 id="c5-2"><span class="sn">5.2</span>Courbes paramétrées</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition — courbe paramétrée</span>
+    Une <b>courbe paramétrée</b> de ℝᵐ est une application dérivable γ : I ⊂ ℝ → ℝᵐ définie sur un intervalle I. Elle modélise la <b>trajectoire d'un mobile</b> au cours du temps : sur une droite (m = 1), dans un plan (m = 2), dans l'espace (m = 3). <span class="hand">Im γ = { γ(t) | t ∈ I } ⊂ ℝᵐ, avec γ(t) = (γ₁(t), …, γₘ(t)).</span></div>
+  <div class="tableau"><table>
+    <tr><th>Courbe</th><th>Image (trajectoire)</th><th>γ′(t)</th><th>‖γ′(t)‖</th></tr>
+    <tr><td>γ(t) = (t, t), t ∈ [−1, 1]</td><td>segment de la droite y = x</td><td>(1, 1)</td><td>√2</td></tr>
+    <tr><td>γ(t) = (t, t²), t ∈ [−1, 1]</td><td>arc de parabole</td><td>(1, 2t)</td><td>√(1 + 4t²)</td></tr>
+    <tr><td>γ(t) = (cos t, sin t), t ∈ [0, 3π/2]</td><td>trois quarts du cercle unité</td><td>(− sin t, cos t)</td><td>1</td></tr>
+    <tr><td>γ(t) = (cos t, sin t, <span class="frac"><span>t</span><span>2π</span></span>), t ∈ [0, 4π]</td><td>hélice qui monte de 1 à chaque tour <span class="hand">(γ(2π) = (1, 0, 1))</span></td><td>(− sin t, cos t, <span class="frac"><span>1</span><span>2π</span></span>)</td><td>√(1 + <span class="frac"><span>1</span><span>4π²</span></span>)</td></tr>
+  </table></div>
+  <div class="encadre attention"><span class="encadre-titre">Mise en garde</span>
+    L'ensemble image <b>n'est pas le graphe</b> de la fonction. <span class="hand">Le graphe de f : ℝ → ℝ est G = {(x, f(x)), x ∈ ℝ} ⊂ ℝ² ; le graphe de γ : ℝ → ℝᵐ est G = {(t, γ₁(t), …, γₘ(t)) | t ∈ ℝ} ⊂ ℝ<sup>m+1</sup>, alors que l'image Im γ est dans ℝᵐ.</span></div>
+  <h4 id="c5-2a">Vecteur vitesse</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span>
+    • Le <b>vecteur vitesse</b> (ou vecteur tangent) de γ à l'instant t est γ′(t).<br>
+    • Sa norme ‖γ′(t)‖ est la <b>vitesse numérique</b> à l'instant t. <span class="hand">Pour y ∈ ℝᵐ, ‖y‖ = √(y₁² + y₂² + ⋯ + yₘ²) : la norme euclidienne.</span><br>
+    • T(t) = <span class="frac"><span>γ′(t)</span><span>‖γ′(t)‖</span></span> est le <b>vecteur tangent unitaire</b> : sa norme vaut toujours 1.</div>
+  <h4 id="c5-2b">Re-paramétrage</h4>
+  <p>Une même trajectoire peut être parcourue dans un sens ou dans l'autre, ou à des vitesses différentes : c'est un changement de paramétrage.</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition — re-paramétrisation</span>
+    Soit γ : I → ℝᵐ une courbe paramétrée et α : J → I une <b>bijection dérivable</b> (J intervalle ouvert de ℝ). La courbe η = γ ∘ α : J → ℝᵐ, t ↦ γ(α(t)), est une <b>re-paramétrisation</b> de γ <span class="hand">(Im γ = Im η)</span>. γ et η ont la <b>même orientation</b> si α est <b>croissante</b>.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple du cours</span>
+    γ(t) = (cos t, sin t) sur [0, 3π/2] <span class="hand">(‖γ′(t)‖ = 1)</span> et la bijection α : [−3π, 0] → [0, 3π/2], t ↦ −t/2. Alors η(t) = (cos(−t/2), sin(−t/2)),
+    η′(t) = (<span class="frac"><span>sin(−t/2)</span><span>2</span></span>, − <span class="frac"><span>cos(−t/2)</span><span>2</span></span>) et ‖η′(t)‖ = <span class="frac"><span>1</span><span>2</span></span> : même trajectoire, parcourue deux fois moins vite et, comme α est décroissante, dans l'autre sens.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="mvA" data-ch="c5" data-titre="Mini-quiz 5.1–5.2 · Fonctions ℝ → ℝᵐ et courbes"></div>
+
+  <h3 id="c5-3"><span class="sn">5.3</span>Graphes, traces et courbes de niveau</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition — graphe</span>
+    Le <b>graphe</b> de f : A → B est Γ<sub>f</sub> = { (x, f(x)) ∈ A × B }. Si A, B ⊂ ℝ, Γ<sub>f</sub> ⊂ ℝ² <span class="hand">(vu en secondaire)</span> ; si A ⊂ ℝⁿ et B ⊂ ℝᵐ, Γ<sub>f</sub> ⊂ ℝ<sup>n+m</sup> <span class="hand">= {(x₁, …, xₙ, f₁(x), …, fₘ(x)) | x ∈ ℝⁿ}</span>.</div>
+  <p>Il faudrait « dessiner » dans ℝ<sup>n+m</sup>, ce qu'on ne peut en général pas faire. Trois cas sont dessinables :</p>
+  <div class="tableau"><table>
+    <tr><th>Cas</th><th>Fonctions</th><th>Graphe</th></tr>
+    <tr><td>n = m = 1</td><td>ℝ → ℝ</td><td>une courbe du plan (bien connu)</td></tr>
+    <tr><td>n = 1, m = 2</td><td>ℝ → ℝ², ex. t ↦ (cos t, sin t)</td><td>une courbe dans l'espace (un axe pour t, deux pour l'image)</td></tr>
+    <tr><td>n = 2, m = 1</td><td>ℝ² → ℝ</td><td>une surface dans l'espace</td></tr>
+  </table></div>
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans tes slides</span>La slide 30 écrit les cas 2 et 3 avec m et n inversés ; le professeur l'a corrigé au cours : ℝ → ℝ², c'est n = 1 et m = 2 ; ℝ² → ℝ, c'est n = 2 et m = 1 (avec f : A ⊂ ℝⁿ → B ⊂ ℝᵐ).</div>
+  <div class="encadre definition"><span class="encadre-titre">Graphe d'une fonction ℝ² → ℝ</span>
+    Pour f : dom f ⊂ ℝ² → ℝ, Γ<sub>f</sub> = { (x, y, f(x, y)) | (x, y) ∈ dom f } : l'ensemble des solutions dans ℝ³ de l'équation <b>z = f(x, y)</b>. Exemples du cours : le plan z = x + y, le paraboloïde z = x² + y², la demi-sphère z = √(r² − x² − y²), la « vague » z = sin(x² + y²)/(x² + y²).</div>
+  <div class="grid2">
+    <div class="encadre definition"><span class="encadre-titre">Trace</span>La <b>trace</b> d'une surface dans un plan de l'espace est l'intersection de la surface avec ce plan. Ex. : la selle z = x² − y² coupée par des plans verticaux donne des paraboles.</div>
+    <div class="encadre definition"><span class="encadre-titre">Courbe de niveau</span>La <b>courbe de niveau k</b> de f : dom f ⊂ ℝ² → ℝ est l'ensemble des points « d'altitude k » : { (x, y) ∈ dom f | f(x, y) = k } <span class="hand">⊂ ℝ² (alors que Γ<sub>f</sub> ⊂ ℝ³)</span>. Comme les courbes de niveau d'une carte topographique.</div>
+  </div>
+<svg viewBox="0 0 600 310" class="tree" role="img" aria-label="Courbes de niveau de f(x, y) = x² + y² : des cercles ; le gradient est perpendiculaire aux cercles et pointe vers les valeurs croissantes" style="max-width:640px;display:block;margin:12px auto">
+ <defs><marker id="mv-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--p-red-600)"/></marker></defs>
+ <line x1="30" y1="155" x2="320" y2="155" stroke-width="1" style="stroke:var(--p-slate-400)"/>
+ <line x1="175" y1="300" x2="175" y2="10" stroke-width="1" style="stroke:var(--p-slate-400)"/>
+ <circle cx="175" cy="155" r="40" fill="none" stroke-width="2.2" style="stroke:var(--p-sky-600)"/>
+ <circle cx="175" cy="155" r="80" fill="none" stroke-width="2.2" style="stroke:var(--p-sky-600)"/>
+ <circle cx="175" cy="155" r="120" fill="none" stroke-width="2.2" style="stroke:var(--p-sky-600)"/>
+ <text x="210" y="149" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--p-sky-800)">k = 1</text>
+ <text x="250" y="149" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--p-sky-800)">k = 4</text>
+ <text x="290" y="149" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--p-sky-800)">k = 9</text>
+ <line x1="240.5" y1="109.1" x2="268.4" y2="89.6" stroke-width="2.4" marker-end="url(#mv-fl)" style="stroke:var(--p-red-600)"/>
+ <line x1="109.5" y1="109.1" x2="81.6" y2="89.6" stroke-width="2.4" marker-end="url(#mv-fl)" style="stroke:var(--p-red-600)"/>
+ <line x1="147.6" y1="230.2" x2="136.0" y2="262.1" stroke-width="2.4" marker-end="url(#mv-fl)" style="stroke:var(--p-red-600)"/>
+ <line x1="236.3" y1="206.4" x2="262.3" y2="228.3" stroke-width="2.4" marker-end="url(#mv-fl)" style="stroke:var(--p-red-600)"/>
+ <line x1="257.7" y1="133.7" x2="223.3" y2="84.5" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--p-slate-600)"/>
+ <circle cx="240.5" cy="109.1" r="3.5" style="fill:var(--p-red-600)"/>
+ <text x="345" y="60" font-size="14" font-weight="700" style="fill:var(--p-slate-900)">f(x, y) = x² + y²</text>
+ <line x1="345" y1="88" x2="375" y2="88" stroke-width="2.2" style="stroke:var(--p-sky-600)"/>
+ <text x="385" y="92" font-size="12.5" style="fill:var(--p-slate-800)">courbes de niveau f = k :</text>
+ <text x="385" y="108" font-size="12.5" style="fill:var(--p-slate-800)">des cercles de rayon √k</text>
+ <line x1="345" y1="136" x2="375" y2="136" stroke-width="2.4" marker-end="url(#mv-fl)" style="stroke:var(--p-red-600)"/>
+ <text x="385" y="140" font-size="12.5" style="fill:var(--p-slate-800)">∇f(x, y) = (2x, 2y) :</text>
+ <text x="385" y="156" font-size="12.5" style="fill:var(--p-slate-800)">perpendiculaire aux cercles,</text>
+ <text x="385" y="172" font-size="12.5" style="fill:var(--p-slate-800)">vers les valeurs croissantes</text>
+ <line x1="345" y1="200" x2="375" y2="200" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--p-slate-600)"/>
+ <text x="385" y="204" font-size="12.5" style="fill:var(--p-slate-800)">tangente à la courbe de niveau</text>
+</svg>
+
+  <h3 id="c5-4"><span class="sn">5.4</span>Intérieur et adhérence dans ℝⁿ</h3>
+  <div class="encadre definition"><span class="encadre-titre">Boule ouverte</span>
+    La notion d'<b>intervalle</b> n'a pas de sens dans ℝⁿ. Dans ℝ, les points à distance au plus δ de a forment ]a − δ, a + δ[ <span class="hand">= {x ∈ ℝ | |x − a| &lt; δ}</span>. Dans ℝⁿ, ils forment la <b>boule ouverte</b> de centre a et de rayon δ :
+    <span class="big">B(a, δ) := { x ∈ ℝⁿ | ‖x − a‖ &lt; δ }</span></div>
+  <div class="grid2">
+    <div class="encadre definition"><span class="encadre-titre">Intérieur</span>Soit A ⊂ ℝⁿ. Un point a est <b>intérieur</b> à A s'il existe δ &gt; 0 tel que B(a, δ) ⊂ A. On note Int A l'ensemble des points intérieurs. A est <b>ouvert</b> s'il est égal à son intérieur.</div>
+    <div class="encadre definition"><span class="encadre-titre">Adhérence</span>Un point a ∈ ℝⁿ est <b>adhérent</b> à A si pour tout δ &gt; 0, il existe x ∈ A tel que ‖a − x‖ &lt; δ, c'est-à-dire B(a, δ) ∩ A ≠ ∅. A est <b>fermé</b> s'il est égal à son adhérence.</div>
+  </div>
+  <div class="encadre annotation"><span class="encadre-titre">Résumé annoté au cours</span>
+    <span class="hand">a intérieur à A : ∃δ &gt; 0 tel que B(a, δ) ⊂ A. &nbsp; a adhérent à A : ∀δ &gt; 0, B(a, δ) ∩ A ≠ ∅ (il existe x ∈ A ∩ B(a, δ)). Un point du bord est adhérent sans être intérieur.</span></div>
+  <div class="tableau"><table>
+    <tr><th>Ensemble</th><th>Points intérieurs</th><th>Points adhérents</th></tr>
+    <tr><td>D = {(x, y) | x² + y² &lt; 1} <span class="hand">(√(x² + y²) &lt; √1 : le disque unité ouvert)</span></td><td>(0, 0) est intérieur</td><td>(1, 0) est adhérent à D mais pas dans D <span class="hand">(1² + 0² = 1, pas &lt; 1)</span></td></tr>
+    <tr><td>E = {(x, y) | x + y ≥ 0} <span class="hand">(y ≥ −x : un demi-plan)</span></td><td>(1, 1) est intérieur ; (0, 0) ne l'est pas (sur la frontière)</td><td>(0, 0) est adhérent ; (−1, 0) ne l'est pas</td></tr>
+  </table></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="mvB" data-ch="c5" data-titre="Mini-quiz 5.3–5.4 · Graphes, niveaux, intérieur, adhérence"></div>
+
+  <h3 id="c5-5"><span class="sn">5.5</span>Limites et continuité des fonctions multivariées</h3>
+  <div class="encadre definition"><span class="encadre-titre">Définition — limite multivariée</span>
+    Soit f : A ⊂ ℝⁿ → ℝᵐ, a ∈ Adh A et L ∈ ℝᵐ. La limite de f en a est L si
+    <span class="big">(∀ε &gt; 0)(∃δ &gt; 0)(∀x ∈ A) ( (x ≠ a et ‖x − a‖ &lt; δ) ⇒ ‖f(x) − L‖ &lt; ε )</span>
+    On écrit lim<sub>x→a</sub> f(x) = L. C'est la définition ε-δ du chapitre 3, où la <b>norme</b> remplace la valeur absolue. Si la limite existe, elle est <b>unique</b>.</div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span>
+    Les deux normes vivent dans des espaces différents : ‖x − a‖ dans ℝⁿ (au départ), ‖f(x) − L‖ dans ℝᵐ (à l'arrivée). Et il n'y a <b>plus de limites « à gauche » ou « à droite »</b> quand n &gt; 1 : on peut approcher a depuis une infinité de directions.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : x³ / (x² + y²) tend vers 0 en (0, 0)</span>
+    <span class="hand">Soit ε &gt; 0. Je cherche δ tel que ‖(x, y) − (0, 0)‖ &lt; δ ⇒ ‖f(x, y) − 0‖ &lt; ε, c'est-à-dire x² + y² &lt; δ² ⇒ | <span class="frac"><span>x³</span><span>x² + y²</span></span> | &lt; ε.<br>
+    Or | <span class="frac"><span>x³</span><span>x² + y²</span></span> | = |x| · <span class="frac"><span>x²</span><span>x² + y²</span></span> ≤ |x| ≤ √(x² + y²) = ‖(x, y)‖, car <span class="frac"><span>x²</span><span>x² + y²</span></span> ≤ 1.<br>
+    Je choisis δ = ε, car alors | <span class="frac"><span>x³</span><span>x² + y²</span></span> | ≤ ‖(x, y)‖ &lt; δ = ε.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Règles de calcul</span>
+    Si lim<sub>x→a</sub> f(x) et lim<sub>x→a</sub> g(x) existent : la limite d'une somme, d'un produit (et d'un quotient si lim g ≠ 0) est la somme, le produit (le quotient) des limites. <b>Composition :</b> si lim<sub>x→a</sub> f(x) = L et lim<sub>t→L</sub> g(t) existe, alors lim<sub>x→a</sub> g(f(x)) = lim<sub>t→L</sub> g(t).</div>
+  <div class="encadre definition"><span class="encadre-titre">Continuité</span>
+    f : A ⊂ ℝⁿ → ℝᵐ est <b>continue en a</b> si lim<sub>x→a</sub> f(x) = f(a), et continue si elle l'est en tout point de son domaine. Sommes, différences, produits, quotients (dénominateur non nul) et composées de fonctions continues sont continus : toute fonction donnée par une formule en fonctions élémentaires (polynômes, racines, fonctions trigonométriques, logarithmes, exponentielles) est continue sur son domaine.<br>
+    Exemples : (x, y) ↦ x est continue sur ℝ² ; g(x, y) = x³/(x² + y²) si (x, y) ≠ (0, 0), et g(0, 0) = 0, est continue (grâce à la limite ci-dessus).</div>
+  <h4 id="c5-5a">Montrer qu'une limite n'existe pas</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Corollaire — limites le long d'une courbe</span>
+    Si f admet la limite L en a, alors pour toute courbe paramétrée γ avec γ(0) = a : lim<sub>t→0</sub> f(γ(t)) = L. Si la limite existe, elle a <b>la même valeur quelle que soit la façon</b> de s'approcher de a.<br>
+    Donc, pour montrer que f <b>n'a pas</b> de limite en a (et n'y est donc pas continue), il suffit de trouver <b>deux courbes</b> γ₁, γ₂ avec γ₁(t₀) = γ₂(t₀) = a et lim<sub>t→t₀</sub> f(γ₁(t)) ≠ lim<sub>t→t₀</sub> f(γ₂(t)) : deux « façons de se rapprocher de a » qui donnent des limites différentes.</div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — xy / (x² + y²) n'a pas de limite en (0, 0)</span>
+    Le long de l'axe des x, γ₁(t) = (t, 0) : f(t, 0) = 0, donc la limite vaut 0.<br>
+    Le long de la diagonale, γ₂(t) = (t, t) : f(t, t) = <span class="frac"><span>t²</span><span>2t²</span></span> = <span class="frac"><span>1</span><span>2</span></span>, donc la limite vaut 1/2.<br>
+    Deux limites différentes : lim<sub>(x,y)→(0,0)</sub> f(x, y) n'existe pas, et f n'est pas continue en (0, 0). Le graphe des slides montre ces deux droites sur la surface.</div>
+  <p class="small">La slide 65 nomme les deux courbes « γ₁ » et écrit une des limites avec t → 0 au lieu de t → t₀ : il faut lire γ₁ et γ₂, et t → t₀ dans les deux.</p>
+
+  <div data-mini-quiz data-type="dedie" data-cle="mvC" data-ch="c5" data-titre="Mini-quiz 5.5 · Limites multivariées"></div>
+
+  <h3 id="c5-6"><span class="sn">5.6</span>Dérivées directionnelles et partielles</h3>
+  <div class="encadre attention"><span class="encadre-titre">Plus de taux d'accroissement</span>
+    Pour f : A ⊂ ℝⁿ → ℝᵐ, le quotient <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> n'a plus de sens : x − a ∈ ℝⁿ et <b>on ne peut pas diviser par un vecteur</b>. Deux pistes : fixer une <b>direction</b> (dérivées directionnelles), ou généraliser la droite tangente en <b>plan tangent</b> (différentiabilité, section 5.7).</div>
+  <div class="encadre definition"><span class="encadre-titre">Définition — dérivée directionnelle</span>
+    Soit f : A ⊂ ℝⁿ → ℝᵐ, a ∈ Int A (les points intérieurs sont ceux où la notion de dérivée a du sens) et v ∈ ℝⁿ. La <b>dérivée directionnelle</b> de f en a dans la direction v, si elle existe, est l'élément de ℝᵐ
+    <span class="big"><span class="frac"><span>∂f</span><span>∂v</span></span>(a) := lim<sub>t→0</sub> <span class="frac"><span>f(a + tv) − f(a)</span><span>t</span></span></span>
+    On la note aussi ∂<sub>v</sub>f(a).</div>
+  <div class="encadre definition"><span class="encadre-titre">Dérivées partielles</span>
+    Le cas où v est un vecteur de base eᵢ = (0, …, 0, 1, 0, …, 0) donne la <b>i-ème dérivée partielle</b> :
+    <span class="big"><span class="frac"><span>∂f</span><span>∂xᵢ</span></span>(a) = lim<sub>t→0</sub> <span class="frac"><span>f(a₁, …, aᵢ + t, …, aₙ) − f(a)</span><span>t</span></span></span>
+    notée aussi ∂ᵢf(a), ou <span class="frac"><span>∂f</span><span>∂x</span></span>(a), <span class="frac"><span>∂f</span><span>∂y</span></span>(a) quand les variables s'appellent x, y.</div>
+  <div class="encadre astuce"><span class="encadre-titre">Comment calculer une dérivée partielle</span>Pour dériver par rapport à xᵢ, on considère <b>toutes les autres variables comme des constantes</b> et on dérive comme d'habitude par rapport à xᵢ.</div>
+  <div class="encadre complement"><span class="encadre-titre">Solutions rédigées — exemples des slides 72 et 75</span>
+    • f(x, y) = x + 2y, a = (a₁, a₂), v = (v₁, v₂) : f(a + tv) − f(a) = tv₁ + 2tv₂, donc <span class="frac"><span>∂f</span><span>∂v</span></span>(a) = v₁ + 2v₂, pour toute direction et en tout point.<br>
+    • f(x, y, z) = xy + x² + zy : <span class="frac"><span>∂f</span><span>∂x</span></span> = y + 2x, <span class="frac"><span>∂f</span><span>∂y</span></span> = x + z, <span class="frac"><span>∂f</span><span>∂z</span></span> = y.<br>
+    • f : ℝ² → ℝ² : (x, y) ↦ (x + y, xy) : <span class="frac"><span>∂f</span><span>∂x</span></span> = (1, y) et <span class="frac"><span>∂f</span><span>∂y</span></span> = (1, x), des vecteurs de ℝ².</div>
+  <p><b>Interprétation géométrique</b> : <span class="frac"><span>∂f</span><span>∂v</span></span>(a) est la pente de la courbe obtenue en coupant le graphe par le plan vertical qui passe par a dans la direction v (une trace) ; les dérivées partielles sont les pentes dans les directions des axes.</p>
+
+  <h3 id="c5-7"><span class="sn">5.7</span>Différentiabilité et gradient</h3>
+  <p class="small">Dans cette section, m = 1 : on traite les fonctions ℝⁿ → ℝ. Le cas ℝⁿ → ℝᵐ demande les applications linéaires et les matrices.</p>
+  <p><b>Rappel (ℝ → ℝ)</b> : la tangente en a a pour équation y = f′(a)(x − a) + f(a), et f′(a) = lim <span class="frac"><span>f(x) − f(a)</span><span>x − a</span></span> équivaut à lim<sub>x→a</sub> <span class="frac"><span>f(x) − f(a) − f′(a)(x − a)</span><span>x − a</span></span> = 0. Pour f : ℝ² → ℝ, le graphe est une surface ; si f est assez « gentille », toutes ses droites tangentes en (a, f(a)) forment un <b>plan tangent</b> z = α(x − a₁) + β(y − a₂) + f(a) = (α, β) · (x − a₁, y − a₂) + f(a).</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition — différentiable, gradient</span>
+    Soit f : A ⊂ ℝⁿ → ℝ et a intérieur à A. f est <b>différentiable en a</b> s'il existe un vecteur u ∈ ℝⁿ tel que
+    <span class="big">lim<sub>x→a</sub> <span class="frac"><span>f(x) − f(a) − u · (x − a)</span><span>‖x − a‖</span></span> = 0</span>
+    (ici x et a sont des vecteurs de ℝⁿ). Ce vecteur u est la <b>différentielle</b> ou le <b>gradient</b> de f en a, noté <b>∇f(a)</b>. Le plan tangent au graphe en (a, f(a)) est alors z = ∇f(a) · (x − a) + f(a).</div>
+  <p class="small">La slide 82 écrit « u ∈ ℝ² » : pour f définie sur ℝⁿ, il faut lire u ∈ ℝⁿ.</p>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — dérivées directionnelles et gradient</span>
+    Si f est différentiable en a (intérieur à A) et v ∈ ℝⁿ, alors
+    <span class="big"><span class="frac"><span>∂f</span><span>∂v</span></span>(a) = ∇f(a) · v</span>
+    En prenant v = eᵢ : <b>∇f(a) = ( <span class="frac"><span>∂f</span><span>∂x₁</span></span>(a), …, <span class="frac"><span>∂f</span><span>∂xₙ</span></span>(a) )</b> ∈ ℝⁿ : le gradient est le vecteur des dérivées partielles.</div>
+  <div class="encadre complement"><span class="encadre-titre">Preuve rédigée (laissée en blanc sur la slide 84)</span>
+    On applique la définition avec x = a + tv : <span class="frac"><span>f(a + tv) − f(a) − t ∇f(a) · v</span><span>|t| ‖v‖</span></span> → 0 quand t → 0. En multipliant par ‖v‖ (et le signe de t), <span class="frac"><span>f(a + tv) − f(a)</span><span>t</span></span> − ∇f(a) · v → 0, d'où <span class="frac"><span>∂f</span><span>∂v</span></span>(a) = ∇f(a) · v (pour v ≠ 0 ; si v = 0, les deux membres valent 0).</div>
+  <div class="encadre complement"><span class="encadre-titre">Solutions rédigées — exemples des slides 87 et 88</span>
+    • f(x, y) = x + 2y : f(x) − f(a) − (1, 2) · (x − a) = 0 exactement, donc f est différentiable sur ℝ² avec ∇f = (1, 2) = (<span class="frac"><span>∂f</span><span>∂x</span></span>, <span class="frac"><span>∂f</span><span>∂y</span></span>) ; on retrouve <span class="frac"><span>∂f</span><span>∂v</span></span> = v₁ + 2v₂.<br>
+    • f(x, y) = √(9 − x² − y²) en (1, −2) : f(1, −2) = √(9 − 1 − 4) = 2 ; <span class="frac"><span>∂f</span><span>∂x</span></span> = <span class="frac"><span>−x</span><span>√(9 − x² − y²)</span></span> = −<span class="frac"><span>1</span><span>2</span></span> et <span class="frac"><span>∂f</span><span>∂y</span></span> = <span class="frac"><span>−y</span><span>√(9 − x² − y²)</span></span> = 1. Plan tangent en (1, −2, 2) : <b>z = −<span class="frac"><span>1</span><span>2</span></span>(x − 1) + (y + 2) + 2</b>, soit z = −<span class="frac"><span>x</span><span>2</span></span> + y + <span class="frac"><span>9</span><span>2</span></span>.<br>
+    <small>La slide 88 parle de « droite tangente » : pour une surface, c'est un plan tangent.</small></div>
+  <h4 id="c5-7a">Dérivée d'une composée</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — règle de dérivation des fonctions composées</span>
+    Soient g : I ⊂ ℝ → ℝⁿ dérivable en t et f : ℝⁿ → ℝ différentiable en g(t). Alors f ∘ g : I → ℝ est dérivable en t et
+    <span class="big">(f ∘ g)′(t) = Σ<sub>i=1</sub><sup>n</sup> <span class="frac"><span>∂f</span><span>∂xᵢ</span></span>(g(t)) · gᵢ′(t) = ∇f(g(t)) · g′(t)</span>
+    <small>La slide 90 écrit « différentiable en f(a) » : il faut lire en g(t).</small></div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — exemple de la slide 91</span>
+    g(t) = (t², cos t), f(x, y) = x² + y³. ∇f(x, y) = (2x, 3y²), donc ∇f(g(t)) = (2t², 3cos²t) et g′(t) = (2t, − sin t).
+    (f ∘ g)′(t) = 2t² · 2t + 3cos²t · (− sin t) = <b>4t³ − 3 cos²t sin t</b>. Vérification directe : (f ∘ g)(t) = t⁴ + cos³t, dont la dérivée est bien 4t³ − 3cos²t sin t.</div>
+  <h4 id="c5-7b">Relations entre les propriétés de régularité</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème</span>
+    Soit f : A ⊂ ℝⁿ → ℝ et a intérieur à A.<br>
+    1. Si f est <b>différentiable</b> en a, alors f est <b>continue</b> en a.<br>
+    2. Si f est différentiable en a, alors <b>toutes</b> les dérivées directionnelles <span class="frac"><span>∂f</span><span>∂v</span></span>(a) existent.<br>
+    3. Si toutes les dérivées partielles x ↦ <span class="frac"><span>∂f</span><span>∂xᵢ</span></span>(x) existent et sont <b>continues en a</b>, alors f est différentiable en a.</div>
+  <div class="encadre attention"><span class="encadre-titre">La réciproque de 2 est fausse</span>
+    Une fonction peut être dérivable dans toutes les directions en a sans être différentiable en a : géométriquement, ses droites tangentes en (a, f(a)) ne forment pas un plan (exemple dans le syllabus).</div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — exemple de la slide 95</span>
+    f(x, y) = √(9 − x² − y²) a pour dérivées partielles −x/√(9 − x² − y²) et −y/√(9 − x² − y²), qui existent et sont continues là où 9 − x² − y² &gt; 0. Par le point 3, f est différentiable en tout point intérieur de son domaine, c'est-à-dire sur le disque ouvert x² + y² &lt; 9.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="mvD" data-ch="c5" data-titre="Mini-quiz 5.6–5.7 · Dérivées partielles et différentiabilité"></div>
+
+  <h3 id="c5-8"><span class="sn">5.8</span>Gradient et plus grande pente</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — gradient et courbes de niveau</span>
+    Si f : A ⊂ ℝⁿ → ℝ est différentiable sur son domaine, le gradient de f est <b>perpendiculaire aux courbes de niveau</b> de f.</div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple du cours</span>
+    g(t) = (cos t, sin t) et f(x, y) = x² + y². Alors f ∘ g(t) = cos²t + sin²t = 1 : {g(t) | t ∈ [0, 2π]} est une courbe de niveau de f, et (f ∘ g)′ = 0.
+    g′(t) = (− sin t, cos t) et ∇f(x, y) = (2x, 2y), donc ∇f(g(t)) = (2 cos t, 2 sin t) et
+    g′(t) · ∇f(g(t)) = −2 sin t cos t + 2 sin t cos t = 0 : ∇f(g(t)) et g′(t) sont <b>perpendiculaires</b>.</div>
+  <div class="encadre complement"><span class="encadre-titre">Pourquoi c'est vrai en général</span>Si g parcourt une courbe de niveau, f(g(t)) = k est constante, donc 0 = (f ∘ g)′(t) = ∇f(g(t)) · g′(t) par la règle de dérivation des composées : le gradient est orthogonal au vecteur tangent de la courbe de niveau.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Proposition — direction de plus grande variation</span>
+    Soit f : A ⊆ ℝⁿ → ℝ différentiable en a, intérieur à A. Pour tout v ∈ ℝⁿ :
+    <span class="big">| <span class="frac"><span>∂f</span><span>∂v</span></span>(a) | ≤ ‖v‖ ‖∇f(a)‖</span>
+    avec égalité seulement si v et ∇f(a) sont proportionnels. Parmi les vecteurs de norme 1, <span class="frac"><span>∇f(a)</span><span>‖∇f(a)‖</span></span> est celui qui maximise <span class="frac"><span>∂f</span><span>∂v</span></span>(a).</div>
+  <div class="encadre complement"><span class="encadre-titre">Preuve rédigée (laissée en blanc sur la slide 102)</span>
+    <span class="frac"><span>∂f</span><span>∂v</span></span>(a) = ∇f(a) · v et, par l'inégalité de Cauchy-Schwarz, |∇f(a) · v| ≤ ‖∇f(a)‖ ‖v‖, avec égalité exactement quand les deux vecteurs sont proportionnels.</div>
+  <div class="encadre retenir"><span class="encadre-titre">À retenir</span>
+    <b>∇f(a) indique la direction dans laquelle f grandit le plus rapidement</b>, et il est perpendiculaire aux courbes de niveau. C'est le principe de la descente de gradient en apprentissage automatique : pour minimiser une fonction de perte, on avance dans la direction −∇f.</div>
+  <p class="small">La slide 102 écrit « a un point intérieur de a » : il faut lire « de A ».</p>
+
+  <div data-mini-quiz data-type="dedie" data-cle="mvE" data-ch="c5" data-titre="Mini-quiz 5.8 · Gradient"></div>
+</section>
+
 <section class="chapitre quiz" id="qcm">
 <h2>QCM final</h2>
-<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 80 (20 par chapitre), avec au moins une question par chapitre coché.</p>
+<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 100 (20 par chapitre), avec au moins une question par chapitre coché.</p>
 <div data-qcm></div>
 </section>
 
-<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire), 3 (Limites et continuité) et 4 (Fonctions dérivables) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
+<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire), 3 (Limites et continuité), 4 (Fonctions dérivables) et 5 (Fonctions multivariées) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
 </main>
 </body>
 </html>
