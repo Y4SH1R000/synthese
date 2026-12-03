@@ -796,12 +796,127 @@ print(out)                <span class="c"># 338350</span></pre>
   </div>
 </div>
 
+<div class="topic"><h3 id="cR-5" data-court="Dénombrement, binôme, Pascal"><span class="sn">R.5</span>Dénombrement, binôme de Newton et triangle de Pascal</h3>
+  <p>La définition classique de la probabilité d'un événement est le rapport entre le nombre de cas <b>favorables</b> et le nombre de cas <b>possibles</b>. Le <b>dénombrement</b> (l'analyse combinatoire) étudie comment <b>compter</b> les groupements qu'on peut faire à partir d'ensembles finis, surtout quand ils sont trop nombreux pour être listés.</p>
+  <div class="encadre info"><span class="encadre-titre">Un rappel du secondaire</span><p>Ce renforcement revoit le dénombrement « à la manière du secondaire », avec les notations \(C_n^p\), \(A_n^p\)… Ton cours de combinatoire (chapitre 2 de MATH-F-114) le présente autrement, mais les résultats sont les mêmes : considère-le comme un rappel des notions et des modes de calcul.</p></div>
+
+  <div class="sub"><h4>Les trois questions à se poser</h4>
+  <ol>
+    <li>Prend-on <b>tous</b> les \(n\) objets, ou seulement \(p\) d'entre eux (\(p\le n\)) ?</li>
+    <li>L'<b>ordre</b> a-t-il de l'importance ?</li>
+    <li>Peut-on <b>répéter</b> un même élément ?</li>
+  </ol>
+  <div class="grid2">
+    <div class="encadre exemple"><span class="encadre-titre">3 médecins de garde parmi 10</span><p>On ne prend qu'une partie (3 sur 10) ; l'ordre n'a pas d'importance (la garde A, B, C est la même que B, C, A) ; pas de répétition (pas de garde A, B, A). C'est une <b>combinaison</b>.</p></div>
+    <div class="encadre exemple"><span class="encadre-titre">Codes de 6 chiffres distincts avec 2, 3, 4, 5, 6, 7</span><p>On prend tous les chiffres ; l'ordre est important (267453 ≠ 654723) ; pas de répétition. C'est une <b>permutation</b>.</p></div>
+  </div>
+  </div>
+
+  <div class="sub"><h4>La factorielle</h4>
+  <div class="encadre definition"><span class="encadre-titre">Définition</span><p>Pour tout naturel \(n\), la <b>factorielle</b> de \(n\), notée \(n!\), est définie par
+  \[\begin{aligned}0!&=1\\ n!&=n\cdot(n-1)\cdot(n-2)\cdots3\cdot2\cdot1\quad(n\neq0)\end{aligned}\]
+  Pour tout naturel \(n\) non nul : <b>\(n!=n\cdot(n-1)!\)</b>. Exemples : \(3!=3\cdot2\cdot1=6\) ; \(10!=3\,628\,800\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exercices corrigés</span><ul>
+    <li><b>Simplifier</b> :
+    \[\begin{aligned}\frac{84!}{83!}&=\frac{84\cdot83!}{83!}=84\\[4pt] \frac{(n-3)!}{n-3}&=\frac{(n-3)(n-4)!}{n-3}=(n-4)!\\[4pt] \frac{(n+2)!}{n+2}&=(n+1)!\\[4pt] \frac{(n+1)!}{(n-1)!}&=\frac{(n+1)\,n\,(n-1)!}{(n-1)!}=n(n+1)\end{aligned}\]</li>
+    <li><b>Forme polynomiale</b> : une expression polynomiale ne contient aucune factorielle, il faut donc les éliminer (et faire disparaître \(n!\) du dénominateur). Avec \((n+2)!=(n+2)(n+1)\,n!\) et \((n+1)!=(n+1)\,n!\) :
+    \[\begin{aligned}\frac{(n+2)!-(n+1)!}{n!}&=(n+2)(n+1)-(n+1)\\&=n^2+2n+1\\&=(n+1)^2\end{aligned}\]</li>
+    <li><b>Équation</b> : \(\frac{(n+2)!}{(n-1)!}=210\) \(\iff(n+2)(n+1)\,n=210\) \(\iff n^3+3n^2+2n=210\). La solution doit être un naturel ; par essais : \(n=3\) donne 60, \(n=4\) donne 120, \(n=5\) donne \(125+75+10=210\). Donc \(S=\{5\}\).</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>Les quatre formules</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Situation</th><th>Formule</th></tr>
+    <tr><td><b>Permutation</b><br>tous les \(n\) objets ; l'ordre compte ; sans répétition</td><td class="formule">\(P_n=n!\)</td></tr>
+    <tr><td><b>Arrangement sans répétition</b><br>\(p\) parmi \(n\) ; l'ordre compte ; sans répétition</td><td class="formule">\(A_n^p=\frac{n!}{(n-p)!}\)</td></tr>
+    <tr><td><b>Arrangement avec répétition</b><br>\(p\) parmi \(n\) ; l'ordre compte ; répétition permise</td><td class="formule">\(B_n^p=n^p\)</td></tr>
+    <tr><td><b>Combinaison</b><br>\(p\) parmi \(n\) ; l'ordre ne compte pas ; sans répétition</td><td class="formule">\(C_n^p=\frac{n!}{p!\,(n-p)!}\)</td></tr>
+  </table></div>
+  <div class="encadre definition"><span class="encadre-titre">Coefficient binomial</span><p>Le nombre de combinaisons \(C_n^p=\frac{n!}{p!\,(n-p)!}\) s'appelle le <b>coefficient binomial</b>, aussi noté \(\binom np\). Choisir \(p\) objets parmi \(n\) sans tenir compte de l'ordre.</p></div>
+  <div class="encadre astuce"><span class="encadre-titre">Le lien entre les formules</span><p>\(A_n^p=C_n^p\cdot p!\) : un arrangement, c'est une combinaison dont on range ensuite les \(p\) objets de toutes les façons possibles. Et une permutation est un arrangement de tous les objets : \(A_n^n=\frac{n!}{0!}=n!=P_n\).</p></div>
+  </div>
+
+  <div class="sub"><h4>Exercices par méthode (corrigés)</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Exercice et méthode</th><th>Calcul</th></tr>
+    <tr><td>2 délégués parmi 5 étudiants A, B, C, D, E<br><i>combinaison</i></td><td class="formule">\(C_5^2=\frac{5!}{2!\,3!}\) \(=10\) (AB = BA : chaque paire une seule fois)</td></tr>
+    <tr><td>Tirages du Loto : 6 boules parmi 42, sans remise<br><i>combinaison</i></td><td class="formule">\(C_{42}^6=5\,245\,786\) tirages, soit environ 100 881 ans à raison d'un tirage par semaine</td></tr>
+    <tr><td>7 joueurs de tennis : nombre de matches de simple<br><i>combinaison</i></td><td class="formule">\(C_7^2=\frac{7!}{2!\,5!}\) \(=21\)</td></tr>
+    <tr><td>Comité de 5 parmi 25 dames et 15 messieurs<br><i>combinaison</i></td><td class="formule">\(C_{40}^5=658\,008\)</td></tr>
+    <tr><td>… avec exactement 3 dames<br><i>produit de combinaisons</i></td><td class="formule">\(C_{25}^3\cdot C_{15}^2\) \(=2300\cdot105\) \(=241\,500\)</td></tr>
+    <tr><td>Comité de 7 parmi 12 républicains, 11 démocrates, 8 indépendants<br><i>combinaison</i></td><td class="formule">\(C_{31}^7=2\,629\,575\)</td></tr>
+    <tr><td>… avec exactement 2 R, 3 D et 2 I<br><i>produit de combinaisons</i></td><td class="formule">\(C_{12}^2\cdot C_{11}^3\cdot C_8^2\) \(=66\cdot165\cdot28\) \(=304\,920\)</td></tr>
+    <tr><td>Anagrammes du mot « bac »<br><i>permutation</i></td><td class="formule">\(3!=6\) (abc, acb, bac, bca, cab, cba)</td></tr>
+    <tr><td>Classer 5 candidats à un concours<br><i>permutation</i></td><td class="formule">\(5!=120\)</td></tr>
+    <tr><td>Nombres de 3 chiffres différents avec les chiffres de 1 à 4<br><i>arrangement sans répétition</i></td><td class="formule">\(A_4^3=\frac{4!}{1!}\) \(=24\)</td></tr>
+    <tr><td>Podiums possibles avec 10 voitures de F1<br><i>arrangement sans répétition</i></td><td class="formule">\(A_{10}^3=10\cdot9\cdot8\) \(=720\)</td></tr>
+    <tr><td>Mots de 2 lettres avec A, B, C (lettres réutilisables)<br><i>arrangement avec répétition</i></td><td class="formule">\(B_3^2=3^2=9\)</td></tr>
+    <tr><td>Codes de 4 chiffres avec les chiffres de 1 à 7<br><i>arrangement avec répétition</i></td><td class="formule">\(B_7^4=7^4=2401\)</td></tr>
+  </table></div>
+  <p class="small">Le support s'arrête au produit \(C_{12}^2\cdot C_{11}^3\cdot C_8^2\) ; la valeur 304 920 est calculée ici.</p>
+  </div>
+
+  <div class="sub"><h4>Exercices récapitulatifs (corrigés)</h4>
+  <p>Ici, c'est à toi de choisir la bonne méthode selon la situation.</p>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Situation</th><th>Réponse</th></tr>
+    <tr><td>Élire parmi 5 personnes un président, une secrétaire et un trésorier (charges non cumulables)</td><td class="formule">\(A_5^3=\frac{5!}{2!}\) \(=60\)</td></tr>
+    <tr><td>Élire parmi 5 personnes une délégation de 3</td><td class="formule">\(C_5^3=10\)</td></tr>
+    <tr><td>Nombres de 4 chiffres impairs distincts</td><td class="formule">\(A_5^4=\frac{5!}{1!}\) \(=120\) (5 chiffres impairs : 1, 3, 5, 7, 9)</td></tr>
+    <tr><td>Coffre-fort à 3 anneaux portant chacun les 26 lettres</td><td class="formule">\(B_{26}^3=26^3\) \(=17\,576\)</td></tr>
+    <tr><td>S'habiller avec 6 T-shirts, 5 chemises, 3 jupes, 6 jeans, 5 paires de chaussures</td><td class="formule">\((6+5)\cdot(3+6)\cdot5\) \(=11\cdot9\cdot5\) \(=495\)</td></tr>
+    <tr><td>Lancer un dé à six faces 3 fois</td><td class="formule">\(6^3=216\)</td></tr>
+    <tr><td>Plaques : 3 lettres puis 3 chiffres ; et celles qui commencent par ABC</td><td class="formule">\(26^3\cdot10^3\) \(=17\,576\,000\)<br>\(1\cdot1\cdot1\cdot10^3\) \(=1000\)</td></tr>
+    <tr><td>Aligner 6 militaires ; et seulement 3 à la fois</td><td class="formule">\(6!=720\)<br>\(6\cdot5\cdot4=120\)</td></tr>
+    <tr><td>7 voitures de F1 : arrivées possibles ; podiums</td><td class="formule">\(7!=5040\)<br>\(7\cdot6\cdot5=210\)</td></tr>
+    <tr><td>5 garçons et 4 filles sur un banc de 9 places</td><td class="formule">\(9!=362\,880\)</td></tr>
+    <tr><td>6 personnes dans une barque de 4 places à bâbord et 4 à tribord</td><td class="formule">\(A_8^6=\frac{8!}{2!}\) \(=20\,160\) (on « alloue » 8 sièges à 6 personnes)</td></tr>
+    <tr><td>Anagrammes de « ATROCE » ; de « COMMENCEMENT »</td><td class="formule">\(6!=720\)<br>\(3\,326\,400\)</td></tr>
+    <tr><td>Équipes de 5 parmi 8 joueurs de basket (pas de poste attitré)</td><td class="formule">\(C_8^5=56\)</td></tr>
+    <tr><td>Cabinet de 5 parmi 6 hommes et 4 femmes ; avec une personne imposée ; avec une majorité de femmes</td><td class="formule">\(C_{10}^5=252\)<br>\(1\cdot C_9^4=126\)<br>\(C_4^4\cdot C_6^1+C_4^3\cdot C_6^2\) \(=6+60=66\)</td></tr>
+    <tr><td>6 pièces (3 bonnes, 3 défectueuses) : échantillons de 3 ; avec 3 bonnes ; avec au moins une bonne</td><td class="formule">\(C_6^3=20\)<br>\(1\)<br>\(C_3^1C_3^2+C_3^2C_3^1+1\) \(=9+9+1=19\)</td></tr>
+  </table></div>
+  <div class="encadre astuce"><span class="encadre-titre">Des anagrammes avec des lettres répétées</span><p>« COMMENCEMENT » a 12 lettres, dont C (2 fois), M (3 fois), E (3 fois) et N (2 fois). Échanger deux lettres identiques ne donne pas un nouveau mot : on divise \(12!\) par les permutations des lettres répétées, \(\frac{12!}{2!\,3!\,3!\,2!}=3\,326\,400\), le résultat du correctif.</p></div>
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans ton support</span><ul>
+    <li><b>Cabinet avec une majorité de femmes</b> : le correctif écrit \(1\times6+C_4^3\times C_6^2=6+120=126\). Or \(C_4^3\times C_6^2=4\times15=60\) : le total est <b>66</b>.</li>
+    <li><b>Au moins une pièce bonne</b> : le correctif annonce 20, mais \(9+9+1=19\). Seul l'échantillon des 3 pièces défectueuses ne contient aucune bonne pièce : \(20-1=19\).</li>
+    <li><b>4 chiffres impairs distincts</b> : le correctif écrit \(P_5=5!\). C'est un arrangement de 4 chiffres parmi 5, \(A_5^4=\frac{5!}{1!}\) : même valeur (120), car \((5-4)!=1\).</li>
+    <li><b>Binôme</b> : le développement de \((3x-1)^3\) se termine par « \(+1\) » dans le correctif ; le dernier terme vaut \(C_3^3(-1)^3=-1\).</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>Le binôme de Newton</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Formule du binôme de Newton</span><p>Pour tous \(a,b\in\mathbb R\) et \(n\in\mathbb N\) :
+  \[(a+b)^n=\sum_{p=0}^{n}C_n^p\,a^{n-p}\,b^p=\sum_{p=0}^{n}\binom np\,a^{n-p}\,b^p\]
+  La puissance \(n\) du binôme \(a+b\) s'écrit comme une somme de termes plus simples, chacun pondéré par un coefficient binomial.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li>\((a+b)^2=C_2^0a^2b^0+C_2^1a^1b^1+C_2^2a^0b^2\) \(=a^2+2ab+b^2\), avec \(C_2^0=\frac{2!}{0!\,2!}=1\), \(C_2^1=\frac{2!}{1!\,1!}=2\), \(C_2^2=1\).</li>
+    <li>\((3x-1)^3=C_3^0(3x)^3+C_3^1(3x)^2(-1)\) \({}+C_3^2(3x)(-1)^2+C_3^3(-1)^3\) \(=27x^3-27x^2+9x-1\).</li>
+    <li>\((x+y)^3=x^3+3x^2y+3xy^2+y^3\).</li>
+    <li>\((2x-3)^4=(2x)^4+4(2x)^3(-3)\) \({}+6(2x)^2(-3)^2+4(2x)(-3)^3\) \({}+(-3)^4\) \(=16x^4-96x^3+216x^2-216x+81\).</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exercice : observer avant de développer</span><p>Résoudre dans \(\mathbb R\) : \((x+1)^4-5(x+1)^2+4=0\). Les deux binômes sont identiques et l'un est le carré de l'autre : plutôt que de développer, on pose \(t=(x+1)^2\).
+  \[t^2-5t+4=0,\qquad\Delta=25-16=9\]
+  \[t=\frac{5-3}2=1\ \text{ ou }\ t=\frac{5+3}2=4\]
+  \((x+1)^2=4\iff x+1=\pm2\iff x=1\) ou \(x=-3\) ; \((x+1)^2=1\iff x+1=\pm1\iff x=0\) ou \(x=-2\). Donc \(S=\{-3;-2;0;1\}\).</p></div>
+  </div>
+
+  <div class="sub"><h4>Le triangle de Pascal</h4>
+  <p>On commence par un « 1 » en haut (ligne 0), puis deux « 1 » en dessous (ligne 1). Ensuite, <b>chaque nombre intérieur est la somme des deux nombres situés juste au-dessus</b> : ligne 2, \(1+1=2\) ; ligne 3, \(1+2=3\) et \(2+1=3\) donnent 1, 3, 3, 1 ; ligne 4, \(1+3=4\) donne le deuxième nombre.</p>
+  <div class="pascal"><div class="prow"><span class="pc pe">1</span><span class="pn">n = 0</span></div><div class="prow"><span class="pc pe">1</span><span class="pc pe">1</span><span class="pn">n = 1</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">2</span><span class="pc pe">1</span><span class="pn">n = 2</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">3</span><span class="pc">3</span><span class="pc pe">1</span><span class="pn">n = 3</span></div><div class="prow"><span class="pc pe">1</span><span class="pc">4</span><span class="pc">6</span><span class="pc">4</span><span class="pc pe">1</span><span class="pn">n = 4</span></div></div>
+  <div class="encadre propriete"><span class="encadre-titre">Lien avec le binôme</span><p>La ligne \(n\) du triangle donne les coefficients de \((1+x)^n\) (et de \((a+b)^n\)) :
+  \[\begin{aligned}(1+x)^2&=1+2x+x^2\\(1+x)^3&=1+3x+3x^2+x^3\\(1+x)^4&=1+4x+6x^2+4x^3+x^4\end{aligned}\]
+  Ce sont les coefficients binomiaux \(C_n^0,C_n^1,\dots,C_n^n\) : la règle de construction s'écrit \(C_n^p=C_{n-1}^{p-1}+C_{n-1}^p\).</p></div>
+  </div>
+</div>
+
 <div data-mini-quiz data-type="qcm" data-ch="cR" data-n="4"></div>
 </section>
 
 <section class="chapitre quiz" id="qcm">
 <h2>QCM d'entraînement</h2>
-<p class="chapitre-sous-titre">Banque de <b>219 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
+<p class="chapitre-sous-titre">Banque de <b>236 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
 <div data-qcm></div>
 </section>
 

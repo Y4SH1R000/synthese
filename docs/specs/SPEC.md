@@ -21,7 +21,7 @@ BA1 Informatique (ULB) :
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 281 | 37 cartes |
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées | 5 | 100 | 21 mini-quiz dédiés (106 q.) |
-| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 219 | mini-quiz tirés de la banque, 28 pages d'exercices |
+| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 236 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
 | `git` | Git : gérer son code, seul et en groupe | 7 (+ mémo) | 57 | 14 Vrai/Faux, 14 cartes |
@@ -265,7 +265,11 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   les valeurs Londres / Delhi sont lues sur un graphique.
 - **MATH-F-117** : renforcement R.4 « Les limites » (M. Leonora) ; coquilles du support signalées (dénominateur
   « 1 + sin x » dans l'exemple de l'Hospital, « 0 · (+∞) » pour x ln x) ; l'exercice e) « x · ln x² » est lu
-  x · (ln x)², comme dans la solution du support.
+  x · (ln x)², comme dans la solution du support. Renforcement R.5 « Dénombrement, binôme de Newton et triangle de
+  Pascal » (M. Leonora, décembre 2026) ; erreurs du correctif signalées dans la page (cabinet à majorité de femmes :
+  126 pour 66 ; « au moins une pièce bonne » : 20 pour 19 ; P₅ pour A₅⁴, même valeur ; « + 1 » final de (3x − 1)³) ;
+  le total 66 · 165 · 28 du comité est calculé ici, le support ne le donne pas. Règle CSS ajoutée en section 10 :
+  `.tableau td.formule` (dans une colonne de formules, MathJax ne rétrécit pas la formule sur téléphone).
 - **MATH-F-114** : chapitre 4 « Fonctions dérivables » (slides annotées) ; « I \ {c} » de la slide 26 est lu
   I \ {a} (signalé) ; les deux schémas (accroissements finis, Taylor de sin) sont redessinés ; la phrase sur
   la vitesse du yoyo interprète le graphique de la slide 12.
@@ -286,7 +290,7 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 19, MATH-F-114 90 avec les mini-quiz, INFO-F102 36 + 6 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 36, MATH-F-114 90 avec les mini-quiz, INFO-F102 36 + 6 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de

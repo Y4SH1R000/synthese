@@ -496,6 +496,10 @@ td.f{white-space:normal}
    (sur téléphone, on la laisse se replier pour ne pas écraser les autres colonnes) */
 @media (min-width:760px){.tableau.commandes td code{white-space:nowrap}}
 
+/* MATH-F-117 : dans une colonne de formules, MathJax ne rétrécit pas la formule pour la caser
+   (les autres colonnes se replient ; au besoin, le tableau défile horizontalement) */
+.tableau td.formule mjx-container>svg{max-width:none}
+
 /* ---------- 11. Quiz ---------- */
 .quiz-bloc{margin:22px 0}
 .question{margin:14px 0;padding:14px 16px;border-radius:var(--rayon-petit);background:var(--surface);border:1px solid var(--bordure);border-left:4px solid var(--c,var(--accent))}
