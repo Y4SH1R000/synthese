@@ -898,8 +898,8 @@
 
 <section class="chapitre" id="c9">
 <h2>Interruptions, système d'exploitation et gestion de la mémoire</h2>
-<p class="chapitre-meta">Partie 9 · cours du 19/11 et du 23/11 · leçon 14 (le mécanisme d'interruption)</p>
-<p class="lead">Jusqu'ici, le CPU exécutait <span class="hl">un seul programme</span>, du début à la fin. En vrai, il doit aussi réagir aux <span class="hl">périphériques</span> (clavier, disque…), partager la machine entre <span class="hl">plusieurs programmes</span> et les empêcher de se gêner. Trois outils pour ça : les <span class="hl">interruptions</span>, le <span class="hl">système d'exploitation</span> et la <span class="hl">gestion de la mémoire</span> (relocation, puis pagination).</p>
+<p class="chapitre-meta">Partie 9 · cours du 19/11, du 23/11 et du 26/11 · leçon 14 (le mécanisme d'interruption)</p>
+<p class="lead">Jusqu'ici, le CPU exécutait <span class="hl">un seul programme</span>, du début à la fin. En vrai, il doit aussi réagir aux <span class="hl">périphériques</span> (clavier, disque…), partager la machine entre <span class="hl">plusieurs programmes</span> et les empêcher de se gêner. Trois outils pour ça : les <span class="hl">interruptions</span>, le <span class="hl">système d'exploitation</span> et la <span class="hl">gestion de la mémoire</span> (relocation, pagination, puis pagination à la demande). On termine par la <span class="hl">gestion des processus</span>.</p>
 
     <h3 id="c9-interruption" data-court="Le mécanisme d'interruption"><span class="sn">9.1</span>Le mécanisme d'interruption</h3>
     <div class="encadre definition"><span class="encadre-titre">Définition</span>Le <strong>mécanisme d'interruption</strong> permet d'interrompre <strong>temporairement</strong> un programme machine en cours d'exécution, pour faire exécuter par le CPU un <strong>autre programme</strong> — le <strong>gestionnaire d'interruption</strong> (<em>handler</em>) — afin de gérer un <strong>événement</strong>.</div>
@@ -1150,6 +1150,126 @@
       <li>il <strong>remplit la table des pages</strong> ;</li>
       <li>il <strong>transmet cette table à la MMU</strong>.</li>
     </ul>
+
+    <h3 id="c9-demande" data-court="Pagination à la demande"><span class="sn">9.12</span>La pagination à la demande : swap et défaut de page</h3>
+    <div class="encadre exemple"><span class="encadre-titre">Refaisons un exemple</span>ℓ = 3 ; le programme a deux pages, P₀ (a.v. 0–2) et P₁ (a.v. 3–5), et sa table des pages est 0 → 2, 1 → 0 : P₁ est dans le PF 0 (a.r. 0–2), P₀ dans le PF 2 (a.r. 6–8). Traduisons l'a.v. 4 :
+      <ol class="steps">
+        <li>N° de page : a.v. ÷ ℓ = 4 ÷ 3 = <strong>1</strong>, donc TDP(1) = PF <strong>0</strong>.</li>
+        <li>Décalage : Δ = a.v. mod ℓ = 4 mod 3 = <strong>1</strong>.</li>
+        <li>Adresse de début du PF : n° de PF × ℓ = 0 × 3 = <strong>0</strong>.</li>
+        <li>a.r. = 0 + 1 = <strong>1</strong>.</li>
+      </ol></div>
+    <p>À tout moment, on n'a besoin, pour chaque programme, que d'<strong>une seule instruction</strong> (celle qu'on exécute) et de <strong>ses données</strong>. On n'a donc jamais besoin de toutes les pages de tous les programmes en permanence.</p>
+    <div class="encadre definition"><span class="encadre-titre">Pagination à la demande</span>On ne charge en mémoire primaire que les <strong>pages nécessaires</strong>. La <strong>mémoire secondaire</strong> sert de stockage temporaire pour les autres pages : c'est le <strong>swap</strong> sous Linux, le <strong>fichier d'échange</strong> sous Windows.</div>
+    <p>Pour savoir où se trouve chaque page, on ajoute à la table des pages un <strong>bit de présence</strong> : 1 si la page est en mémoire primaire, 0 sinon. Exemple avec ℓ = 3 : la mémoire primaire est <strong>pleine</strong>, et la page R₀ du programme R est restée en mémoire secondaire.</p>
+    <div class="tableau"><table>
+      <tr><th>Emplacement</th><th class="c">Avant</th><th class="c">Après le swap</th></tr>
+      <tr><td>PF 0 (a.r. 0–2)</td><td class="c" style="background:var(--p-blue-100)">P₁</td><td class="c" style="background:var(--p-blue-100)">P₁</td></tr>
+      <tr><td>PF 1 (a.r. 3–5)</td><td class="c" style="background:var(--p-red-100)">Q₀</td><td class="c" style="background:var(--p-red-100)">Q₀</td></tr>
+      <tr class="mark"><td>PF 2 (a.r. 6–8)</td><td class="c" style="background:var(--p-blue-100)">P₀</td><td class="c" style="background:var(--p-teal-100)">R₀</td></tr>
+      <tr><td>PF 3 (a.r. 9–11)</td><td class="c" style="background:var(--p-blue-100)">P₂</td><td class="c" style="background:var(--p-blue-100)">P₂</td></tr>
+      <tr><td>PF 4 (a.r. 12–14)</td><td class="c" style="background:var(--p-teal-100)">R₁</td><td class="c" style="background:var(--p-teal-100)">R₁</td></tr>
+      <tr class="mark"><td>Mémoire secondaire</td><td class="c" style="background:var(--p-teal-100)">R₀</td><td class="c" style="background:var(--p-blue-100)">P₀</td></tr>
+    </table></div>
+    <p>On veut accéder à l'<strong>a.v. 2 de R</strong> : elle est dans la page R₀, qui <strong>n'est pas en mémoire</strong>, et il n'y a <strong>plus de PF libre</strong>.</p>
+    <ol class="steps">
+      <li>On choisit une <strong>« victime »</strong> qu'on va sauver sur la mémoire secondaire pour faire de la place (exemple : P₀) : c'est le <strong>swap out</strong>.</li>
+      <li>On charge R₀ à sa place : c'est le <strong>swap in</strong>.</li>
+    </ol>
+    <p>Les tables des pages (chaque case donne le <strong>n° de PF · bit de présence</strong>) :</p>
+    <div class="tableau"><table>
+      <tr><th>Table des pages</th><th class="c">Avant</th><th class="c">Après</th></tr>
+      <tr><td>P, page 0</td><td class="c">2 · 1</td><td class="c"><strong>2 · 0</strong> (P₀ est en mémoire secondaire)</td></tr>
+      <tr><td>P, page 1</td><td class="c">0 · 1</td><td class="c">0 · 1</td></tr>
+      <tr><td>P, page 2</td><td class="c">3 · 1</td><td class="c">3 · 1</td></tr>
+      <tr><td>Q, page 0</td><td class="c">1 · 1</td><td class="c">1 · 1</td></tr>
+      <tr><td>R, page 0</td><td class="c">? · 0</td><td class="c"><strong>2 · 1</strong></td></tr>
+      <tr><td>R, page 1</td><td class="c">4 · 1</td><td class="c">4 · 1</td></tr>
+    </table></div>
+    <h4>Oui, mais comment ?</h4>
+    <ol class="steps">
+      <li><strong>Qui détecte que la page n'est pas en mémoire ?</strong> La <strong>MMU</strong>, pendant le calcul d'adresse (le bit de présence vaut 0).</li>
+      <li><strong>Que fait la MMU ?</strong> Elle fait appel à l'OS pour faire le swap : elle fait une <strong>demande d'interruption</strong>, le <strong>défaut de page</strong> (<em>page fault</em>).</li>
+      <li><strong>Que fait le gestionnaire (de l'OS) ?</strong> Il <strong>choisit une victime</strong> (par exemple la page la moins utilisée), fait le <strong>swap out</strong> (pour sauver les données calculées par le programme), puis le <strong>swap in</strong>, et <strong>met à jour la table des pages</strong>.</li>
+      <li><strong>Le programme peut continuer…</strong></li>
+    </ol>
+    <div class="encadre retenir"><span class="encadre-titre">À retenir</span>Un défaut de page est une <strong>interruption</strong> déclenchée par la MMU : on retrouve le mécanisme du 9.1, cette fois au service de la gestion de la mémoire.</div>
+
+    <h3 id="c9-securite" data-court="La pagination, un mécanisme de sécurité"><span class="sn">9.13</span>La pagination, un mécanisme de sécurité</h3>
+    <p>Un programme <strong>ne peut pas accéder aux pages d'un autre</strong>. Exemple avec ℓ = 3 : la mémoire contient P₁ dans le PF 0 (a.r. 0–2), R₀ dans le PF 1 (a.r. 3–5) et P₀ dans le PF 2 (a.r. 6–8).</p>
+    <div class="tableau"><table>
+      <tr><th>Cadre de page</th><th class="c">Contenu</th></tr>
+      <tr><td>PF 0 (a.r. 0–2)</td><td class="c" style="background:var(--p-blue-100)">P₁</td></tr>
+      <tr><td>PF 1 (a.r. 3–5)</td><td class="c" style="background:var(--p-teal-100)">R₀</td></tr>
+      <tr><td>PF 2 (a.r. 6–8)</td><td class="c" style="background:var(--p-blue-100)">P₀</td></tr>
+    </table></div>
+    <p>Toutes les adresses de P passent par la MMU, qui les traduit avec <strong>la table des pages de P</strong> : ses a.v. 0–2 deviennent les a.r. 6–8, ses a.v. 3–5 les a.r. 0–2 (l'a.v. 4 devient l'a.r. 1).</p>
+    <div class="encadre attention"><span class="encadre-titre">Attention</span>Le programme P <strong>ne peut pas accéder aux a.r. 3, 4 et 5</strong> : aucune de ses adresses virtuelles n'y mène, car la table des pages de P ne contient pas le PF 1.</div>
+
+    <h3 id="c9-i486" data-court="La pagination sur l'Intel 486"><span class="sn">9.14</span>La pagination sur l'Intel 486</h3>
+    <p>Le 486 utilise une pagination <strong>à deux niveaux</strong> (<em>two level paging scheme</em>). L'adresse virtuelle (<em>linear address</em>) de 32 bits est découpée en trois champs :</p>
+    <div class="tableau"><table>
+      <tr><th>Champ</th><th>Bits</th><th>Rôle</th></tr>
+      <tr><td><strong>Directory</strong></td><td>31–22 (10&nbsp;bits)</td><td>une entrée du <strong>répertoire</strong></td></tr>
+      <tr><td><strong>Table</strong></td><td>21–12 (10&nbsp;bits)</td><td>une entrée de la <strong>table des pages</strong></td></tr>
+      <tr><td><strong>Offset</strong></td><td>11–0 (12&nbsp;bits)</td><td>le <strong>décalage</strong> dans la page</td></tr>
+    </table></div>
+    <ol class="steps">
+      <li>Le registre de contrôle <strong>CR3</strong> (<em>root</em>) donne l'adresse du <strong>répertoire</strong> (<em>directory</em>).</li>
+      <li>Le champ Directory choisit une entrée du répertoire, qui donne l'adresse d'une <strong>table des pages</strong>.</li>
+      <li>Le champ Table choisit une entrée de cette table, qui donne le <strong>cadre de page</strong>.</li>
+      <li>On ajoute l'Offset : on obtient l'<strong>adresse réelle</strong> dans la mémoire.</li>
+    </ol>
+    <p class="small">Avec un décalage sur 12 bits, une page fait 2¹² = 4&nbsp;096 octets : on retrouve le choix ℓ = 2ʰ du 9.11.</p>
+
+    <h3 id="c9-processus" data-court="La gestion des processus"><span class="sn">9.15</span>La gestion des processus</h3>
+    <div class="encadre definition"><span class="encadre-titre">Processus</span>Un <strong>processus</strong> est un <strong>programme en cours d'exécution</strong>. Sur un OS moderne, on peut avoir plusieurs processus en même temps (<strong>multitâche</strong>).</div>
+    <div class="grid2">
+      <div class="card" style="--k:#2563eb"><h5>Programme</h5><p>Le traitement de texte.</p></div>
+      <div class="card" style="--k:#65a30d"><h5>Processus</h5><p>Le traitement de texte <strong>avec un document ouvert</strong>.</p></div>
+    </div>
+    <div class="encadre formule">Processus = programme (« le code ») + contexte d'exécution (« où on en est dans le code »)</div>
+    <p>Le <strong>contexte</strong> comprend : les <strong>pages de mémoire</strong>, la <strong>valeur de PC</strong>, le <strong>statut</strong>, le <strong>contenu des registres</strong>…</p>
+    <h4>Le cycle de vie des processus</h4>
+    <figure>
+      <svg viewBox="0 0 760 320" role="img" aria-label="Cycle de vie d'un processus : création, actif, terminaison, bloqué, en attente ; ordonnancement d'en attente vers actif, préemption d'actif vers en attente" font-size="13">
+        <defs><marker id="c9cv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <path d="M6 52H38" stroke-width="2" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <rect x="40" y="30" width="140" height="44" rx="8" stroke-width="2" style="fill:var(--p-slate-100);stroke:var(--p-slate-400)"/>
+        <text x="110" y="57" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--p-slate-800)">Création</text>
+        <path d="M180 52H318" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <rect x="320" y="30" width="140" height="44" rx="8" stroke-width="2.5" style="fill:var(--p-lime-50);stroke:var(--p-lime-600)"/>
+        <text x="390" y="57" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--p-lime-800)">Actif</text>
+        <path d="M460 52H588" stroke-width="2" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <rect x="590" y="30" width="150" height="44" rx="8" stroke-width="2" style="fill:var(--p-slate-100);stroke:var(--p-slate-400)"/>
+        <text x="665" y="57" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--p-slate-800)">Terminaison</text>
+        <rect x="120" y="220" width="140" height="44" rx="8" stroke-width="2" style="fill:var(--p-red-50);stroke:var(--p-red-500)"/>
+        <text x="190" y="247" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--p-red-700)">Bloqué</text>
+        <rect x="500" y="220" width="160" height="44" rx="8" stroke-width="2" style="fill:var(--p-amber-50);stroke:var(--p-amber-500)"/>
+        <text x="580" y="247" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--p-amber-800)">En attente</text>
+        <path d="M345 74C260 110 200 150 192 218" fill="none" stroke-width="2" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <path d="M215 264C300 312 460 312 556 266" fill="none" stroke-width="2" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <path d="M530 220C470 190 420 140 402 78" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <path d="M455 74C540 100 590 150 600 218" fill="none" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#c9cv)" style="stroke:var(--p-slate-500)"/>
+        <text x="370" y="150" text-anchor="middle" font-weight="700" style="fill:var(--p-slate-800)">Ordonnancement</text>
+        <text x="604" y="128" font-weight="700" style="fill:var(--p-slate-800)">Préemption /</text>
+        <text x="604" y="146" font-weight="700" style="fill:var(--p-slate-800)">rendre la main</text>
+      </svg>
+      <figcaption>Le cycle de vie d'un processus, d'après le schéma du cours</figcaption>
+    </figure>
+    <div class="tableau"><table>
+      <tr><th>État</th><th>Ce qui se passe</th></tr>
+      <tr><td><strong>Création</strong></td><td>Chargement du programme en mémoire et initialisation des tables de l'OS : c'est un <strong>appel système</strong>.</td></tr>
+      <tr><td><strong>Actif</strong></td><td>Le processus s'exécute sur le CPU.</td></tr>
+      <tr><td><strong>Bloqué</strong></td><td>Le processus attend une ressource (par exemple la mémoire secondaire).</td></tr>
+      <tr><td><strong>En attente</strong></td><td>Le processus attend le CPU.</td></tr>
+    </table></div>
+    <div class="encadre definition"><span class="encadre-titre">Partage du temps CPU</span>On a un mécanisme de <strong>partage du temps CPU</strong> (<em>time sharing</em>) : l'OS choisit quel processus devient actif. C'est le rôle de l'<strong>ordonnanceur</strong>.</div>
+    <p><strong>D'actif à en attente</strong>, deux possibilités :</p>
+    <div class="grid2">
+      <div class="card" style="--k:#0ea5e9"><h5>Coopératif</h5><p>C'est le processus qui <strong>décide de s'arrêter</strong>, en faisant un <strong>appel système</strong>.</p></div>
+      <div class="card" style="--k:#f97316"><h5>Préemptif</h5><p>Les processus sont <strong>forcés de s'arrêter</strong> grâce à une <strong>horloge</strong> qui déclenche des <strong>interruptions régulières</strong>.</p></div>
+    </div>
 </section>
 
 <section class="chapitre" id="revision">
@@ -1185,6 +1305,9 @@
       <li>Relocation : <strong>a.r. = a.v. + décalage</strong>, mais les programmes qui se terminent laissent des trous : <strong>fragmentation</strong>.</li>
       <li>Pagination : pages et cadres de page de même taille ℓ ; <strong>a.r. = desc(α ÷ ℓ) × ℓ + α mod ℓ</strong> ; la <strong>MMU</strong> traduit avec la <strong>table des pages</strong> (une par programme).</li>
       <li>ℓ = 2ʰ : la MMU remplace les n − h bits de poids fort (n° de page) par le n° de PF, sans calcul.</li>
+      <li>Pagination <strong>à la demande</strong> : seules les pages nécessaires sont en mémoire ; <strong>bit de présence</strong> à 0 → la MMU déclenche un <strong>défaut de page</strong> (interruption) → l'OS choisit une victime, <strong>swap out</strong>, <strong>swap in</strong>, met à jour la TDP.</li>
+      <li>Pagination = <strong>sécurité</strong> : un programme ne peut pas atteindre les pages d'un autre (i486 : pagination à 2 niveaux, CR3 → répertoire → table → PF + offset de 12 bits).</li>
+      <li><strong>Processus</strong> = programme + contexte (pages, PC, statut, registres) ; états : création, actif, bloqué, en attente, terminaison ; l'<strong>ordonnanceur</strong> choisit l'actif ; arrêt <strong>coopératif</strong> (appel système) ou <strong>préemptif</strong> (horloge et interruptions).</li>
     </ol>
 
     <h3 id="revision-pieges"><span class="sn">10.3</span>Les pièges classiques</h3>

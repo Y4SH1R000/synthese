@@ -19,7 +19,7 @@ BA1 Informatique (ULB) :
 | Dossier | Cours | Chapitres | QCM | Autres quiz |
 |---|---|---|---|---|
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
-| `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 281 | 37 cartes |
+| `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 301 | 41 cartes |
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées | 5 | 100 | 21 mini-quiz dédiés (106 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 236 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
@@ -257,7 +257,8 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
 
 **Ajouts à partir des nouveaux PDF du cours** (novembre 2026, pages d'origine dans `sources/nouveaux/`) :
 
-- **INFO-F102** : partie 9 « Interruptions, OS et gestion de la mémoire » (19 et 23 novembre) ; la dernière
+- **INFO-F102** : partie 9 « Interruptions, OS et gestion de la mémoire » (19, 23 et 26 novembre ; le 26 : pagination à la demande,
+  swap et défaut de page, sécurité, pagination de l'i486, gestion des processus, d'après des notes manuscrites) ; la dernière
   diapo de l'exemple d'interruption affiche R1 = 20 et R2 = 30, inversés (signalé dans la page).
 - **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; les supports couvrent les parties 1 à 3
   du chapitre II (la partie 3, « Aux sources de l'inflation des objets », vient d'un second PDF reçu en décembre ;
@@ -290,7 +291,7 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 36, MATH-F-114 90 avec les mini-quiz, INFO-F102 36 + 6 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 36, MATH-F-114 90 avec les mini-quiz, INFO-F102 56 + 10 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
