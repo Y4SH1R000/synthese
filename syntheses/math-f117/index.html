@@ -911,12 +911,193 @@ print(out)                <span class="c"># 338350</span></pre>
   </div>
 </div>
 
+<div class="topic"><h3 id="cR-6" data-court="Matrices et systèmes linéaires"><span class="sn">R.6</span>Calcul matriciel et systèmes d'équations linéaires</h3>
+  <p>Une <b>matrice</b> est un tableau rectangulaire d'éléments (nombres, symboles ou expressions) organisés en <b>lignes</b> et en <b>colonnes</b>. Les matrices permettent d'écrire et de résoudre les <b>systèmes d'équations linéaires</b> de façon compacte : substitution, méthode de Gauss, règle de Cramer.</p>
+
+  <div class="sub"><h4>Matrices : vocabulaire</h4>
+  <div class="encadre definition"><span class="encadre-titre">Matrice de taille m × n</span><p>Une matrice de taille \(m\times n\) a \(m\) lignes et \(n\) colonnes. L'élément situé à la \(i\)-ème ligne et à la \(j\)-ème colonne se note \(a_{ij}\) :
+  \[A=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{pmatrix}\]
+  Exemple : \(M=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}\) est de taille \(2\times3\), et \(m_{23}=6\).</p></div>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Cas particulier</th><th>Définition</th></tr>
+    <tr><td><b>Matrice ligne</b></td><td>une seule ligne (\(1\times n\))</td></tr>
+    <tr><td><b>Matrice colonne</b></td><td>une seule colonne (\(m\times1\))</td></tr>
+    <tr><td><b>Matrice carrée</b></td><td>autant de lignes que de colonnes (\(n\times n\))</td></tr>
+    <tr><td><b>Matrice nulle</b></td><td>tous les éléments valent 0</td></tr>
+    <tr><td><b>Matrice identité</b> \(I_n\)</td><td>matrice carrée dont tous les \(a_{ii}\) valent 1 et les autres 0</td></tr>
+    <tr><td><b>Matrice diagonale</b></td><td>matrice carrée dont tous les éléments hors de la diagonale sont nuls</td></tr>
+  </table></div>
+  </div>
+
+  <div class="sub"><h4>Opérations sur les matrices</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Opération</th><th>Formule</th></tr>
+    <tr><td><b>Addition, soustraction</b> : terme à terme, <b>seulement</b> si A et B ont le même nombre de lignes et le même nombre de colonnes</td><td class="formule">\((A+B)_{ij}=a_{ij}+b_{ij}\)</td></tr>
+    <tr><td><b>Multiplication par un scalaire</b> : le réel \(k\) multiplie chaque élément</td><td class="formule">\((kA)_{ij}=k\cdot a_{ij}\)</td></tr>
+    <tr><td><b>Opposée</b> \(-A\) : chaque \(a_{ij}\) est remplacé par \(-a_{ij}\)</td><td class="formule">\((-A)_{ij}=-a_{ij}\)</td></tr>
+    <tr><td><b>Produit</b> : A de taille \(m\times p\), B de taille \(p\times n\), \(C=A\times B\) de taille \(m\times n\)</td><td class="formule">\(c_{ij}=\sum_{k=1}^{p}a_{ik}\,b_{kj}\)</td></tr>
+    <tr><td><b>Transposée</b> \(A^T\) : on échange lignes et colonnes</td><td class="formule">\((A^T)_{ij}=a_{ji}\)</td></tr>
+    <tr><td><b>Inverse</b> \(A^{-1}\) : seulement si A est carrée et inversible</td><td class="formule">\(A\cdot A^{-1}=A^{-1}\cdot A=I_n\)</td></tr>
+  </table></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemples</span><ul>
+    <li><b>Addition</b> : \(\begin{pmatrix}1&3&-2\\4&0&5\end{pmatrix}+\begin{pmatrix}2&-1&4\\-3&7&1\end{pmatrix}=\begin{pmatrix}3&2&2\\1&7&6\end{pmatrix}\).</li>
+    <li><b>Scalaire</b> : \(5\cdot\begin{pmatrix}1&-2&3\\0&4&-1\end{pmatrix}=\begin{pmatrix}5&-10&15\\0&20&-5\end{pmatrix}\).</li>
+    <li><b>Produit</b> : \(\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}\times\begin{pmatrix}7&8\\9&10\\11&12\end{pmatrix}=\begin{pmatrix}58&64\\139&154\end{pmatrix}\), avec par exemple \(c_{11}=1\cdot7+2\cdot9+3\cdot11=58\) et \(c_{12}=1\cdot8+2\cdot10+3\cdot12=64\).</li>
+  </ul></div>
+  <div class="encadre attention"><span class="encadre-titre">Le produit A × B</span><p>Il n'existe que si le <b>nombre de colonnes de A</b> est égal au <b>nombre de lignes de B</b> : chaque \(c_{ij}\) combine la ligne \(i\) de A et la colonne \(j\) de B.</p></div>
+  </div>
+
+  <div class="sub"><h4>La transposée</h4>
+  <p>\(A=\begin{pmatrix}1&4&-2\\3&0&5\end{pmatrix}\) donne \(A^T=\begin{pmatrix}1&3\\4&0\\-2&5\end{pmatrix}\) : la première ligne de A devient la première colonne de \(A^T\).</p>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés de la transposition</span><ul>
+    <li>\((A^T)^T=A\) : transposer deux fois remet les éléments dans l'ordre initial ;</li>
+    <li>\((kA)^T=k\,A^T\) pour tout scalaire \(k\) ;</li>
+    <li>\((A+B)^T=A^T+B^T\) ;</li>
+    <li>\((AB)^T=B^T A^T\) (l'ordre s'inverse), et pour trois matrices \((ABC)^T=C^T B^T A^T\).</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Illustration de (AB)ᵀ = BᵀAᵀ</span><p>Avec \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\) et \(B=\begin{pmatrix}0&5\\6&7\end{pmatrix}\) : \(AB=\begin{pmatrix}12&19\\24&43\end{pmatrix}\), donc \((AB)^T=\begin{pmatrix}12&24\\19&43\end{pmatrix}\).<br>
+  De l'autre côté, \(B^T=\begin{pmatrix}0&6\\5&7\end{pmatrix}\), \(A^T=\begin{pmatrix}1&3\\2&4\end{pmatrix}\) et \(B^TA^T=\begin{pmatrix}0\cdot1+6\cdot2&0\cdot3+6\cdot4\\5\cdot1+7\cdot2&5\cdot3+7\cdot4\end{pmatrix}\) \(=\begin{pmatrix}12&24\\19&43\end{pmatrix}\).</p></div>
+  </div>
+
+  <div class="sub"><h4>Propriétés du calcul matriciel</h4>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Propriété</th><th>Formules</th></tr>
+    <tr><td><b>Associativité</b></td><td class="formule">\(\ell(kA)=(\ell k)A\)<br>\(ABC=A(BC)\) \(=(AB)C\)</td></tr>
+    <tr><td><b>Distributivité</b> (tailles compatibles : A de taille \(m\times p\), B et C de taille \(p\times n\) pour la 2ᵉ)</td><td class="formule">\(k(A+B)=kA+kB\)<br>\(A(B+C)=AB+AC\)<br>\((A+B)C=AC+BC\)</td></tr>
+    <tr><td><b>Non-commutativité</b> : en général, permuter les matrices d'un produit ne donne pas le même résultat</td><td class="formule">\(AB\neq BA\)</td></tr>
+  </table></div>
+  <div class="encadre exemple"><span class="encadre-titre">AB ≠ BA</span><p>Avec \(A=\begin{pmatrix}1&2\\3&5\end{pmatrix}\) et \(B=\begin{pmatrix}4&6\\7&8\end{pmatrix}\) : \(AB=\begin{pmatrix}1\cdot4+2\cdot7&1\cdot6+2\cdot8\\3\cdot4+5\cdot7&3\cdot6+5\cdot8\end{pmatrix}=\begin{pmatrix}18&22\\47&58\end{pmatrix}\)<br>
+  mais \(BA=\begin{pmatrix}4\cdot1+6\cdot3&4\cdot2+6\cdot5\\7\cdot1+8\cdot3&7\cdot2+8\cdot5\end{pmatrix}=\begin{pmatrix}22&38\\31&54\end{pmatrix}\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">A(B + C) = AB + AC</span><p>\(A=\begin{pmatrix}1&2&0\\-1&3&4\end{pmatrix}\), \(B=\begin{pmatrix}5&1\\2&0\\-1&3\end{pmatrix}\), \(C=\begin{pmatrix}1&-2\\0&4\\3&2\end{pmatrix}\), donc \(B+C=\begin{pmatrix}6&-1\\2&4\\2&5\end{pmatrix}\).
+  Les éléments de \(A(B+C)\) : \(c_{11}=1\cdot6+2\cdot2+0\cdot2=10\) ; \(c_{12}=1\cdot(-1)+2\cdot4+0\cdot5=7\) ; \(c_{21}=-1\cdot6+3\cdot2+4\cdot2=8\) ; \(c_{22}=-1\cdot(-1)+3\cdot4+4\cdot5=33\), donc
+  \[A(B+C)=\begin{pmatrix}10&7\\8&33\end{pmatrix}\]
+  \(AB=\begin{pmatrix}9&1\\-3&11\end{pmatrix}\) et \(AC=\begin{pmatrix}1&6\\11&22\end{pmatrix}\), donc \(AB+AC=\begin{pmatrix}10&7\\8&33\end{pmatrix}\) : les deux résultats coïncident.</p></div>
+  </div>
+
+  <div class="sub"><h4>Le déterminant</h4>
+  <p>Le déterminant n'existe que pour une matrice <b>carrée</b>. Il sert notamment à :</p>
+  <ul>
+    <li><b>tester l'inversibilité</b> : une matrice est inversible si et seulement si son déterminant est non nul ;</li>
+    <li><b>résoudre les systèmes linéaires</b> : la règle de Cramer exprime chaque inconnue comme un quotient de déterminants.</li>
+  </ul>
+  <div class="encadre propriete"><span class="encadre-titre">Matrices 2 × 2 et 3 × 3</span><p>
+  \[\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc\]
+  \[\begin{aligned}\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}&=a(ei-fh)\\&\quad-b(di-fg)\\&\quad+c(dh-eg)\end{aligned}\]
+  Exemple : \(\det\begin{pmatrix}3&5\\2&7\end{pmatrix}=3\cdot7-5\cdot2=21-10=11\).</p></div>
+  <div class="encadre definition"><span class="encadre-titre">Mineur et cofacteur</span><p>Le <b>mineur</b> de l'élément \(a_{ij}\) d'une matrice carrée A est le déterminant obtenu en <b>supprimant la ligne \(i\) et la colonne \(j\)</b>. Le <b>cofacteur</b> de \(a_{ij}\) est ce mineur multiplié par \((-1)^{i+j}\).<br>
+  Le déterminant de A est la <b>somme des produits de chaque élément d'une même rangée (ligne ou colonne) par son cofacteur</b>. Il est unique : il ne dépend pas de la rangée choisie.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple : A = (4 2 3 ; 2 1 4 ; 5 3 2)</span><p>\(A=\begin{pmatrix}4&2&3\\2&1&4\\5&3&2\end{pmatrix}\).</p><ul>
+    <li>Mineur de \(a_{22}=1\) : \(\begin{vmatrix}4&3\\5&2\end{vmatrix}=4\cdot2-5\cdot3=-7\) ; cofacteur \((-1)^{2+2}\cdot(-7)=-7\).</li>
+    <li>Mineur de \(a_{23}=4\) : \(\begin{vmatrix}4&2\\5&3\end{vmatrix}=4\cdot3-5\cdot2=2\) ; cofacteur \((-1)^{2+3}\cdot2=-2\).</li>
+    <li><b>Par la 3ᵉ ligne</b> (5 3 2), signes \(+\,-\,+\) : \(\det A=5(2\cdot4-3\cdot1)\) \({}-3(4\cdot4-3\cdot2)\) \({}+2(4\cdot1-2\cdot2)\) \(=25-30+0=-5\).</li>
+    <li><b>Par la 2ᵉ colonne</b> (2 1 3), signes \(-\,+\,-\) : \(\det A=-2(2\cdot2-4\cdot5)\) \({}+1(4\cdot2-3\cdot5)\) \({}-3(4\cdot4-3\cdot2)\) \(=32-7-30=-5\).</li>
+  </ul></div>
+  <div class="encadre astuce"><span class="encadre-titre">Les signes des cofacteurs</span><p>\((-1)^{i+j}\) dessine un damier qui commence par \(+\) en haut à gauche :
+  \[\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}\]</p></div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés des déterminants</span><p>Soit A une matrice carrée.</p><ul>
+    <li>Permuter deux lignes (ou deux colonnes) donne une matrice B telle que \(|B|=-|A|\).</li>
+    <li>Multiplier tous les éléments d'une ligne (ou colonne) par un même réel \(r\) donne B telle que \(|B|=r\,|A|\).</li>
+    <li>\(|A|=0\) si tous les éléments d'une ligne (ou colonne) sont nuls ; si deux lignes (ou colonnes) sont proportionnelles (ou identiques : coefficient 1) ; si une ligne (ou colonne) est une combinaison linéaire des autres.</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>Résoudre un système par substitution</h4>
+  <p>On <b>isole</b> une inconnue dans une équation et on la <b>remplace</b> par son expression dans les autres.</p>
+  <div class="encadre exemple"><span class="encadre-titre">Deux équations, deux inconnues</span><p>\(\begin{cases}3x+2y=16\\5x-y=9\end{cases}\)</p><ol>
+    <li>On isole \(y\) dans la 2ᵉ équation : \(y=5x-9\).</li>
+    <li>On remplace dans la 1ʳᵉ : \(3x+2(5x-9)=16\) \(\iff13x-18=16\) \(\iff x=\frac{34}{13}\).</li>
+    <li>On calcule \(y=5x-9=\frac{170}{13}-\frac{117}{13}=\frac{53}{13}\).</li>
+  </ol><p class="small">Le support s'arrête à \(y=5x-9\) ; la valeur \(\frac{53}{13}\) est calculée ici.</p></div>
+  <div class="encadre definition"><span class="encadre-titre">m équations linéaires à n inconnues</span><p>Les coefficients \(a_{ij}\) sont réels :
+  \[(S)\quad\begin{cases}a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1\\a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2\\\quad\vdots\\a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m\end{cases}\]
+  En abrégé : \(\displaystyle b_i=\sum_{j=1}^{n}a_{ij}\,x_j\) pour \(i=1,\dots,m\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Trois systèmes, trois issues</span><ul>
+    <li>\[\begin{cases}2x_1+x_2-3x_3=12\\-x_1+3x_2+5x_3=1\\3x_1-x_2+5x_3=-11\end{cases}\]On isole \(x_3=\frac{-11+x_2-3x_1}{5}\) dans la 3ᵉ, on remplace dans les deux autres : \(19x_1+2x_2+33=60\) et \(-4x_1+4x_2-11=1\). La 2ᵉ donne \(x_2=3+x_1\), puis \(21x_1=21\) : <b>solution unique</b> \(S=\{(1;4;-2)\}\).</li>
+    <li>\[\begin{cases}2x_1-5x_2-3x_3=4\\6x_1+4x_2+6x_3=-10\\4x_1+9x_2+9x_3=12\end{cases}\]On isole \(x_1=2+\frac52x_2+\frac32x_3\) dans la 1ʳᵉ et on remplace : \(19x_2+15x_3=-22\) et \(19x_2+15x_3=4\). Les deux équations ne peuvent pas être vraies en même temps : <b>aucune solution</b>, \(S=\varnothing\).</li>
+    <li>\[\begin{cases}x_1+2x_2-5x_3=2\\2x_1-3x_2+4x_3=4\\4x_1+x_2-6x_3=8\end{cases}\]On isole \(x_1=2-2x_2+5x_3\) : les deux autres équations deviennent toutes les deux \(-7x_2+14x_3=0\), donc \(x_2=2x_3\) et \(x_1=2+x_3\). Le choix de \(x_3\) est libre : <b>infinité de solutions</b>, \(S=\{(2+x_3;\,2x_3;\,x_3)\}\).</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>La méthode de Gauss</h4>
+  <p>On combine les équations (on ajoute des multiples positifs ou négatifs d'une équation à une autre) pour faire disparaître des inconnues. Les calculs se font sur la <b>matrice augmentée</b> : la matrice des coefficients, suivie (après un trait vertical) de la colonne des termes indépendants.</p>
+  <div class="encadre definition"><span class="encadre-titre">Systèmes équivalents</span><p>Des systèmes <b>équivalents</b> ont le même ensemble de solutions. On passe d'un système à un système équivalent :</p><ul>
+    <li>en multipliant les deux membres d'une équation par un même réel <b>non nul</b> ;</li>
+    <li>en ajoutant à une équation un multiple d'une autre équation (une combinaison linéaire des autres équations) ;</li>
+    <li>en supprimant une équation équivalente à une autre équation du système ;</li>
+    <li>en permutant deux équations.</li>
+  </ul></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple pas à pas</span><p>\(\begin{cases}x_1+2x_2+x_3=1\\-2x_1+3x_2-x_3=-7\\x_1+4x_2-2x_3=-7\end{cases}\) a pour matrice augmentée \(\left(\begin{array}{ccc|c}1&2&1&1\\-2&3&-1&-7\\1&4&-2&-7\end{array}\right)\).</p><ol>
+    <li>On élimine \(x_1\) : \(L_2\leftarrow L_2+2L_1\) et \(L_3\leftarrow L_3-L_1\) donnent \(\left(\begin{array}{ccc|c}1&2&1&1\\0&7&1&-5\\0&2&-3&-8\end{array}\right)\).</li>
+    <li>On élimine \(x_2\) : \(L_3\leftarrow L_3-\frac27L_2\) donne \(\left(\begin{array}{ccc|c}1&2&1&1\\0&7&1&-5\\0&0&-\frac{23}{7}&-\frac{46}{7}\end{array}\right)\).</li>
+    <li>On divise pour obtenir des 1 : \(L_2\leftarrow\frac17L_2\), \(L_3\leftarrow-\frac{7}{23}L_3\) : \(\left(\begin{array}{ccc|c}1&2&1&1\\0&1&\frac17&-\frac57\\0&0&1&2\end{array}\right)\). C'est une <b>matrice échelonnée</b>.</li>
+    <li>On remonte : \(x_3=2\), puis \(x_2+\frac27=-\frac57\), donc \(x_2=-1\), puis \(x_1-2+2=1\), donc \(x_1=1\).</li>
+  </ol></div>
+  <div class="encadre definition"><span class="encadre-titre">Matrice échelonnée, pivots</span><p>Une <b>matrice échelonnée</b> a des zéros sous sa diagonale, et le premier élément non nul de chaque ligne (non nulle) vaut 1 : c'est le <b>« 1 directeur »</b>. On l'obtient en éliminant les éléments des lignes du dessous, colonne par colonne, en commençant par la première.<br>
+  Le <b>pivot</b> sert à éliminer les éléments situés en dessous, dans la même colonne. Le premier pivot est le premier élément non nul de la première ligne. Si un pivot vaut 0, on permute sa ligne avec une ligne du dessous qui a un élément non nul dans cette colonne ; s'il n'y en a pas, on passe à la colonne suivante.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Jusqu'à la matrice échelonnée réduite</span><p>On continue en faisant apparaître des zéros <b>au-dessus</b> des pivots : \(L_1\leftarrow L_1-L_3\), puis \(L_2\leftarrow L_2-\frac17L_3\), puis \(L_1\leftarrow L_1-2L_2\) :
+  \[\left(\begin{array}{ccc|c}1&0&0&1\\0&1&0&-1\\0&0&1&2\end{array}\right)\]
+  C'est la <b>matrice échelonnée réduite</b> : chaque colonne qui contient un 1 directeur a des zéros partout ailleurs (ici, la partie gauche est diagonale). On lit directement \(x_1=1\), \(x_2=-1\), \(x_3=2\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exercices corrigés</span><ul>
+    <li>\[\begin{cases}x_1+2x_2-2x_3=2\\2x_1+4x_2-3x_3=5\\5x_1+10x_2-8x_3=12\end{cases}\]\(L_2-2L_1\), \(L_3-5L_1\), \(L_3-2L_2\), puis \(L_1+2L_2\) donnent \(x_1+2x_2=4\), \(x_3=1\) et une ligne nulle. \(x_3\) est unique, mais \(x_1\) et \(x_2\) sont seulement liés par \(x_1+2x_2=4\) : <b>infinité de solutions</b>.</li>
+    <li>\[\begin{cases}3x+2y+z=5\\x+y-z=0\\4x-y+5z=3\end{cases}\]On <b>permute</b> les deux premières lignes pour avoir un pivot 1 tout de suite. \(L_2-3L_1\), \(L_3-4L_1\), \(L_3-5L_2\) donnent \(-11z=-22\) ; on obtient \(x+3z=5\), \(y-4z=-5\), \(z=2\), donc \(S=\{(-1;3;2)\}\).</li>
+    <li>\[\begin{cases}x+y+z=1\\2x-y+3z=-1\\-4x+5y-7z=4\end{cases}\]\(L_2-2L_1\), \(L_3+4L_1\), puis \(L_3+3L_2\) donnent la ligne \((0\;0\;0\mid-1)\), c'est-à-dire \(0x+0y+0z=-1\) : <b>impossible</b>, \(S=\varnothing\).</li>
+    <li>\[\begin{cases}3x+y-z=-5\\x+2y+4z=19\\-x-y+3z=11\end{cases}\]\(L_2+L_3\), \(3L_3+L_1\), \(L_1/3\), puis \(L_3+2L_2\) donnent \(22z=88\) : \(z=4\), puis \(y+7\cdot4=30\), \(y=2\), et \(x+\frac23-\frac43=-\frac53\), \(x=-1\). \(S=\{(-1;2;4)\}\).</li>
+  </ul></div>
+  </div>
+
+  <div class="sub"><h4>La règle de Cramer</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Système de Cramer</span><p>Un <b>système de Cramer</b> a autant d'équations que d'inconnues, et le déterminant de sa matrice des coefficients A est <b>non nul</b> (on le vérifie d'abord : si \(\det A=0\), la méthode ne s'applique pas). L'unique valeur de chaque inconnue est
+  \[x_i=\frac{|A_i|}{|A|}\]
+  où \(A_i\) est la matrice A dans laquelle on a remplacé la \(i\)-ème colonne par la colonne des termes indépendants.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Exemple</span><p>\(\begin{cases}3x-2y+4z=10\\2x+3y-6z=8\\4x-5y+2z=7\end{cases}\) \(\iff\begin{pmatrix}3&-2&4\\2&3&-6\\4&-5&2\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}10\\8\\7\end{pmatrix}\)</p><ol>
+    <li>\(\det A=3(6-30)\) \({}+2(4+24)\) \({}+4(-10-12)\) \(=-72+56-88\) \(=-104\neq0\) : la règle de Cramer s'applique.</li>
+    <li>\(x=\frac{|A_1|}{|A|}=\frac{-368}{-104}=\frac{46}{13}\), avec \(A_1=\begin{pmatrix}10&-2&4\\8&3&-6\\7&-5&2\end{pmatrix}\).</li>
+    <li>\(y=\frac{|A_2|}{|A|}=\frac{-178}{-104}=\frac{89}{52}\), avec \(A_2=\begin{pmatrix}3&10&4\\2&8&-6\\4&7&2\end{pmatrix}\).</li>
+    <li>\(z=\frac{|A_3|}{|A|}=\frac{-73}{-104}=\frac{73}{104}\), avec \(A_3=\begin{pmatrix}3&-2&10\\2&3&8\\4&-5&7\end{pmatrix}\).</li>
+  </ol><p>\(S=\left\{\left(\frac{46}{13};\frac{89}{52};\frac{73}{104}\right)\right\}\).</p></div>
+  </div>
+
+  <div class="sub"><h4>Discuter un système selon des paramètres</h4>
+  <p>Pour quelles valeurs de \(h\) et \(k\) le système \(\begin{cases}2x+hy=8\\x+3y=k\end{cases}\) admet-il aucune, une seule ou une infinité de solutions ? Un système de 2 équations à 2 inconnues revient à étudier <b>deux droites</b> : \(a_1x+b_1y=c_1\) et \(a_2x+b_2y=c_2\).</p>
+  <div class="tableau"><table style="--c:#c8930a">
+    <tr><th>Cas</th><th>Condition et application</th></tr>
+    <tr><td><b>Aucune solution</b> : droites parallèles et distinctes</td><td>Mêmes pentes, \(\frac{a_1}{b_1}=\frac{a_2}{b_2}\), mais ordonnées à l'origine différentes, \(\frac{c_1}{b_1}\neq\frac{c_2}{b_2}\).<br>Ici \(\frac2h=\frac13\) et \(\frac8h\neq\frac k3\) : <b>\(h=6\) et \(k\neq4\)</b>.</td></tr>
+    <tr><td><b>Une seule solution</b> : un point d'intersection</td><td>\(x=k-3y\) donne \(2(k-3y)+hy=8\), soit \(y=\frac{8-2k}{h-6}\).<br>Il faut <b>\(h\neq6\)</b>, sans contrainte sur \(k\).</td></tr>
+    <tr><td><b>Infinité de solutions</b> : la même droite</td><td>Les deux équations sont proportionnelles : \(\frac21=\frac h3=\frac8k\).<br>Donc <b>\(h=6\) et \(k=4\)</b>.</td></tr>
+  </table></div>
+  </div>
+
+  <div class="sub"><h4>L'inverse d'une matrice</h4>
+  <div class="encadre propriete"><span class="encadre-titre">Inverse par la comatrice</span><p>Si \(\det A\neq0\) :
+  \[A^{-1}=\frac{1}{\det A}\,\operatorname{com}(A)^T\]
+  où la <b>comatrice</b> \(\operatorname{com}(A)\) est la matrice des cofacteurs de A.</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Matrice 2 × 2</span><p>\(A=\begin{pmatrix}2&1\\3&4\end{pmatrix}\) : \(\det A=2\cdot4-3\cdot1=5\neq0\). Les cofacteurs sont \(c_{11}=4\), \(c_{12}=-3\), \(c_{21}=-1\), \(c_{22}=2\), donc
+  \[\operatorname{com}(A)=\begin{pmatrix}4&-3\\-1&2\end{pmatrix}\]
+  \[A^{-1}=\frac15\begin{pmatrix}4&-1\\-3&2\end{pmatrix}=\begin{pmatrix}\frac45&-\frac15\\-\frac35&\frac25\end{pmatrix}\]
+  Vérification : \(A\,A^{-1}=\begin{pmatrix}2\cdot\frac45-\frac35&-\frac25+\frac25\\\frac{12}{5}-\frac{12}{5}&-\frac35+\frac85\end{pmatrix}\) \(=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I\).</p></div>
+  <div class="encadre exemple"><span class="encadre-titre">Matrice 3 × 3</span><p>\(A=\begin{pmatrix}1&2&1\\0&1&3\\2&-1&1\end{pmatrix}\) : \(\det A=1(1+3)\) \({}-2(0-6)\) \({}+1(0-2)\) \(=4+12-2=14\neq0\).
+  \[\operatorname{com}(A)=\begin{pmatrix}4&6&-2\\-3&-1&5\\5&-3&1\end{pmatrix}\]
+  \[\operatorname{com}(A)^T=\begin{pmatrix}4&-3&5\\6&-1&-3\\-2&5&1\end{pmatrix}\]
+  \[A^{-1}=\frac1{14}\begin{pmatrix}4&-3&5\\6&-1&-3\\-2&5&1\end{pmatrix}\]
+  \[A^{-1}=\begin{pmatrix}\frac27&-\frac3{14}&\frac5{14}\\\frac37&-\frac1{14}&-\frac3{14}\\-\frac17&\frac5{14}&\frac1{14}\end{pmatrix}\]
+  Par exemple \(c_{12}=-(0\cdot1-3\cdot2)=6\) et \(c_{23}=-(1\cdot(-1)-2\cdot2)=5\).</p></div>
+  </div>
+
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans ton support</span><ul>
+    <li><b>Distributivité</b> : le support donne \(A(B+C)=\begin{pmatrix}10&7\\8&27\end{pmatrix}\), \(AB=\begin{pmatrix}7&7\\5&14\end{pmatrix}\), \(AC=\begin{pmatrix}1&6\\11&10\end{pmatrix}\) et \(AB+AC=\begin{pmatrix}8&13\\16&24\end{pmatrix}\), puis conclut que « les deux résultats coïncident », ce qui n'est pas le cas. Recalculés : \(-1\cdot(-1)+3\cdot4+4\cdot5=33\), et \(A(B+C)=AB+AC=\begin{pmatrix}10&7\\8&33\end{pmatrix}\).</li>
+    <li><b>Déterminant par la 2ᵉ colonne</b> : la correction manuscrite applique les signes \(+\,-\,+\) au lieu de \(-\,+\,-\) (elle écrit \(-32\), \(+7\), \(+30\), dont la somme vaut \(+5\)) et annonce \(-5\). Avec les bons signes : \(32-7-30=-5\).</li>
+    <li><b>Système sans solution</b> : la 3ᵉ équation est imprimée « \(4+9x_2+9x_3=12\) » ; la correction la traite comme \(4x_1+9x_2+9x_3=12\). Elle utilise aussi \(10\) au lieu de \(-10\) dans la 2ᵉ équation et écrit \(19x_2+15x_3=12\) au lieu de \(4\). La conclusion \(S=\varnothing\) ne change pas.</li>
+    <li><b>Écriture abrégée</b> : le support écrit \(b_i=\sum_{i=1}^{n}a_{ij}x_j\), \(i=1,\dots,s\) ; la somme porte sur \(j\), et \(i\) va de 1 à \(m\).</li>
+    <li><b>Paramètres h et k</b> : la condition « \(c_1\neq c_2\) » de la correction se lit \(\frac{c_1}{b_1}\neq\frac{c_2}{b_2}\), comme dans son application (\(\frac8h\neq\frac k3\)).</li>
+  </ul></div>
+</div>
+
 <div data-mini-quiz data-type="qcm" data-ch="cR" data-n="4"></div>
 </section>
 
 <section class="chapitre quiz" id="qcm">
 <h2>QCM d'entraînement</h2>
-<p class="chapitre-sous-titre">Banque de <b>236 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
+<p class="chapitre-sous-titre">Banque de <b>254 questions</b>. Choisis les chapitres et le nombre de questions (minimum 10) : il y aura toujours au moins une question par chapitre sélectionné, le reste est tiré au hasard. Le renforcement est <b>optionnel</b> (décoché par défaut).</p>
 <div data-qcm></div>
 </section>
 

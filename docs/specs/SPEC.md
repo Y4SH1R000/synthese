@@ -21,7 +21,7 @@ BA1 Informatique (ULB) :
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 301 | 41 cartes |
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées | 5 | 100 | 21 mini-quiz dédiés (106 q.) |
-| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 236 | mini-quiz tirés de la banque, 28 pages d'exercices |
+| `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 254 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
 | `git` | Git : gérer son code, seul et en groupe | 7 (+ mémo) | 57 | 14 Vrai/Faux, 14 cartes |
@@ -271,6 +271,10 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   126 pour 66 ; « au moins une pièce bonne » : 20 pour 19 ; P₅ pour A₅⁴, même valeur ; « + 1 » final de (3x − 1)³) ;
   le total 66 · 165 · 28 du comité est calculé ici, le support ne le donne pas. Règle CSS ajoutée en section 10 :
   `.tableau td.formule` (dans une colonne de formules, MathJax ne rétrécit pas la formule sur téléphone).
+  Renforcement R.6 « Calcul matriciel et systèmes d'équations linéaires » (M. Leonora, décembre 2026) : erreurs signalées
+  dans la page (exemple de distributivité faux : 27 pour 33, AB et AC mal calculés ; signes du développement par la
+  2ᵉ colonne ; système sans solution où « 4 + 9x₂ … » est lu 4x₁ et où la correction utilise 10 pour −10 ; indices de
+  l'écriture abrégée ; condition « c₁ ≠ c₂ » lue c₁/b₁ ≠ c₂/b₂). La valeur y = 53/13 de la substitution est calculée ici.
 - **MATH-F-114** : chapitre 4 « Fonctions dérivables » (slides annotées) ; « I \ {c} » de la slide 26 est lu
   I \ {a} (signalé) ; les deux schémas (accroissements finis, Taylor de sin) sont redessinés ; la phrase sur
   la vitesse du yoyo interprète le graphique de la slide 12.
@@ -291,7 +295,7 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 36, MATH-F-114 90 avec les mini-quiz, INFO-F102 56 + 10 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 54, MATH-F-114 90 avec les mini-quiz, INFO-F102 56 + 10 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
