@@ -3,16 +3,17 @@
 window.SYNTHESE = {
   id: "math-f114",
   code: "MATH-F-114",
-  titre: "Logique, combinatoire, limites, dérivées & fonctions multivariées",
+  titre: "Logique, combinatoire, limites, dérivées, fonctions multivariées & intégrales",
   accent: "#c2410c",
   math: false,
-  motsCles: "mathématiques logique combinatoire limites continuité dérivées Taylor Hospital multivariées gradient dérivées partielles",
+  motsCles: "mathématiques logique combinatoire limites continuité dérivées Taylor Hospital multivariées gradient dérivées partielles intégrales Riemann primitive Fubini",
   chapitres: [
     {"id":"c1","num":"1","titre":"Logique","court":"Logique","couleur":"#4f46e5"},
     {"id":"c2","num":"2","titre":"Combinatoire","court":"Combinatoire","couleur":"#ea580c"},
     {"id":"c3","num":"3","titre":"Limites & continuité","court":"Limites & continuité","couleur":"#0d9488"},
     {"id":"c4","num":"4","titre":"Fonctions dérivables","court":"Dérivées","couleur":"#db2777"},
     {"id":"c5","num":"5","titre":"Fonctions multivariées","court":"Multivariées","couleur":"#0284c7"},
+    {"id":"c6","num":"6","titre":"Intégrales définies","court":"Intégrales","couleur":"#7c3aed"},
     {"id":"qcm","num":"?","titre":"QCM final","court":"QCM","couleur":"#334155","type":"quiz"}
   ],
   qcmConfig: {"min":10,"max":50,"defaut":20,"presets":[10,20,30,40,50]},
@@ -116,7 +117,27 @@ window.SYNTHESE = {
     {"ch":"c5","q":"Quelle implication est vraie ?","bonne":"f différentiable en a ⇒ f continue en a","mauvaises":["toutes les dérivées directionnelles existent ⇒ f différentiable","f continue ⇒ f différentiable","les dérivées partielles existent ⇒ f continue"],"explication":"La réciproque « dérivées directionnelles ⇒ différentiable » est fausse.","html":true},
     {"ch":"c5","q":"Quelle condition suffit pour que f soit différentiable en a ?","bonne":"Les dérivées partielles existent et sont continues en a","mauvaises":["f est continue en a","f(a) = 0","une dérivée directionnelle existe"],"explication":"Point 3 du théorème sur les relations entre régularités.","html":true},
     {"ch":"c5","q":"(f ∘ g)′(t) pour g : ℝ → ℝⁿ et f : ℝⁿ → ℝ vaut…","bonne":"∇f(g(t)) · g′(t)","mauvaises":["∇f(t) · g(t)","f′(g′(t))","‖∇f(g(t))‖ ‖g′(t)‖"],"explication":"Ex. g(t) = (t², cos t), f = x² + y³ : 4t³ − 3cos²t sin t.","html":true},
-    {"ch":"c5","q":"Dans quelle direction f grandit-elle le plus vite en a ?","bonne":"Celle de ∇f(a)","mauvaises":["Celle de −∇f(a)","Celle tangente à la courbe de niveau","Celle de l'axe des x"],"explication":"|∂f/∂v(a)| ≤ ‖v‖ ‖∇f(a)‖, avec égalité si v est proportionnel à ∇f(a).","html":true}
+    {"ch":"c5","q":"Dans quelle direction f grandit-elle le plus vite en a ?","bonne":"Celle de ∇f(a)","mauvaises":["Celle de −∇f(a)","Celle tangente à la courbe de niveau","Celle de l'axe des x"],"explication":"|∂f/∂v(a)| ≤ ‖v‖ ‖∇f(a)‖, avec égalité si v est proportionnel à ∇f(a).","html":true},
+    {"ch":"c6","q":"Le TFA (2e version) dit que, pour f continue et F une primitive de f…","bonne":"∫ de a à b de f(t) dt = F(b) − F(a)","mauvaises":["∫ de a à b de f(t) dt = F(a) − F(b)","∫ de a à b de f(t) dt = F′(b) − F′(a)","F(b) = F(a)"],"explication":"On note aussi [F(t)] de a à b."},
+    {"ch":"c6","q":"Pourquoi une primitive n'est-elle unique qu'à une constante près ?","bonne":"Parce que (F + C)′ = F′ pour toute constante C","mauvaises":["Parce que l'intégrale est une aire","Parce que f est continue","Parce que F(a) = 0"],"explication":"La dérivée d'une constante est nulle."},
+    {"ch":"c6","q":"Dans la preuve « TFA 1 ⇒ TFA 2 », on pose G(x) = F(x) − ∫ de a à x de f. Que vaut G′ ?","bonne":"0, donc G est constante","mauvaises":["f","F","2f"],"explication":"G′ = f − f = 0, puis G(a) = G(b)."},
+    {"ch":"c6","q":"Une partition de [a, b] est…","bonne":"un ensemble {x₀, …, xₙ} avec a = x₀ < x₁ < … < xₙ = b","mauvaises":["une primitive de f","un rectangle sous la courbe","un ensemble de valeurs de f"],"explication":"Elle découpe [a, b] en morceaux (une subdivision)."},
+    {"ch":"c6","q":"Pour toute partition P de [a, b], on a…","bonne":"I_P(f) ≤ ∫ de a à b de f ≤ S_P(f)","mauvaises":["S_P(f) ≤ ∫ de a à b de f ≤ I_P(f)","I_P(f) = S_P(f)","I_P(f) ≥ S_P(f)"],"explication":"Rectangles inférieurs sous la courbe, supérieurs au-dessus."},
+    {"ch":"c6","q":"Critère de Riemann : f bornée est intégrable si et seulement si…","bonne":"pour tout ε > 0, il existe une partition P telle que S_P(f) − I_P(f) < ε","mauvaises":["f est continue","S_P(f) = I_P(f) pour toute partition P","f est positive"],"explication":"On peut rendre l'écart entre aires supérieure et inférieure aussi petit qu'on veut."},
+    {"ch":"c6","q":"Pour f(x) = x sur [0, 1] et la partition en n morceaux égaux, S_P(f) − I_P(f) vaut…","bonne":"1/n","mauvaises":["1/2","n","0"],"explication":"I = (n − 1)/(2n) et S = (n + 1)/(2n)."},
+    {"ch":"c6","q":"Toute fonction continue sur [a, b] est…","bonne":"intégrable","mauvaises":["dérivable","positive","non intégrable"],"explication":"Résultat admis au cours."},
+    {"ch":"c6","q":"∫ de a à b de f = ∫ de a à c de f + ∫ de c à b de f, pour c ∈ ]a, b[, s'appelle…","bonne":"la relation de Chasles","mauvaises":["la linéarité","le critère de Riemann","le théorème de Fubini"],"explication":"On découpe l'intervalle en deux."},
+    {"ch":"c6","q":"Si f(x) ≤ g(x) sur [a, b], alors…","bonne":"∫ de a à b de f ≤ ∫ de a à b de g","mauvaises":["∫ de a à b de f ≥ ∫ de a à b de g","f = g","∫ de a à b de f = 0"],"explication":"C'est la croissance de l'intégrale."},
+    {"ch":"c6","q":"f paire sur [−a, a] : ∫ de −a à a de f = …","bonne":"2 ∫ de 0 à a de f","mauvaises":["0","∫ de 0 à a de f","−2 ∫ de 0 à a de f"],"explication":"f(−x) = f(x) : les deux moitiés ont la même aire."},
+    {"ch":"c6","q":"Dans la preuve du TFA, quelle propriété de f permet de rendre |f(t) − f(c)| < ε ?","bonne":"la continuité de f en c","mauvaises":["la dérivabilité de f","la parité de f","le fait que f soit bornée"],"explication":"Pour |t − c| < δ, on a |f(t) − f(c)| < ε."},
+    {"ch":"c6","q":"Dans ∫ de 0 à 2 de t e^(−t²) dt, quelle substitution utilise le cours ?","bonne":"x = t², dx = 2t dt","mauvaises":["x = e^(−t)","x = 2t","x = −t"],"explication":"On fait apparaître g′(t) = 2t."},
+    {"ch":"c6","q":"∫ de 0 à 2 de t e^(−t²) dt vaut…","bonne":"(1 − e^(−4))/2","mauvaises":["1 − e^(−4)","e^(−4)/2","2"],"explication":"½ [−e^(−x)] de 0 à 4."},
+    {"ch":"c6","q":"∫ de 0 à 1 de 1/x dx…","bonne":"diverge (vers +∞)","mauvaises":["converge vers 1","converge vers 2","vaut ln 2"],"explication":"−ln u → +∞ quand u → 0⁺."},
+    {"ch":"c6","q":"∫ de 1 à +∞ de e^(−x) dx vaut…","bonne":"1/e","mauvaises":["e","1","+∞"],"explication":"[−e^(−x)] de 1 à b = e^(−1) − e^(−b) → 1/e."},
+    {"ch":"c6","q":"Une intégrale impropre converge quand…","bonne":"la limite qui la définit existe et est réelle (finie)","mauvaises":["la fonction est bornée","la limite vaut +∞","le domaine est borné"],"explication":"Sinon, on dit qu'elle diverge."},
+    {"ch":"c6","q":"Pourquoi définit-on la longueur d'une courbe par ∫ ‖γ′(t)‖ dt ?","bonne":"C'est la limite des longueurs de lignes brisées qui relient des points de plus en plus proches de la courbe","mauvaises":["C'est la distance entre les deux extrémités","C'est l'aire sous la courbe","C'est la norme de γ(b)"],"explication":"‖γ(i/n) − γ((i − 1)/n)‖ / (1/n) → ‖γ′(t)‖."},
+    {"ch":"c6","q":"Un pavé de ℝⁿ est…","bonne":"un produit cartésien d'intervalles fermés [a₁, b₁] × … × [aₙ, bₙ]","mauvaises":["une boule de rayon 1","un domaine quelconque","une partition de [a, b]"],"explication":"Pour n = 2, c'est un rectangle."},
+    {"ch":"c6","q":"∬ de (x + y) sur le triangle 0 ≤ y ≤ x ≤ 1 vaut…","bonne":"1/2","mauvaises":["1","1/3","3/2"],"explication":"∫₀¹ [xy + y²/2] de 0 à x dx = ∫₀¹ 3x²/2 dx = 1/2."}
   ],
   miniQuiz: {
     "logA": [
@@ -266,6 +287,34 @@ window.SYNTHESE = {
       {"q":"Parmi les vecteurs v de norme 1, lequel maximise <span class=\"frac\"><span>∂f</span><span>∂v</span></span>(a) ?","bonne":"<span class=\"frac\"><span>∇f(a)</span><span>‖∇f(a)‖</span></span>","mauvaises":["−<span class=\"frac\"><span>∇f(a)</span><span>‖∇f(a)‖</span></span>","un vecteur tangent à la courbe de niveau","e₁"],"explication":"Par Cauchy-Schwarz, |∇f(a) · v| ≤ ‖∇f(a)‖ ‖v‖.","html":true,"indice":"Égalité quand v est proportionnel à ∇f(a)."},
       {"q":"|∂f/∂v(a)| ≤ ‖v‖ ‖∇f(a)‖ : quand y a-t-il égalité ?","bonne":"Quand v et ∇f(a) sont proportionnels","mauvaises":["Quand v est perpendiculaire à ∇f(a)","Toujours","Jamais"],"explication":"Perpendiculaire donne au contraire 0.","html":true,"indice":"Cauchy-Schwarz."},
       {"q":"Pour descendre le plus vite (minimiser f), dans quelle direction aller ?","bonne":"−∇f(a)","mauvaises":["∇f(a)","le long de la courbe de niveau","e₂"],"explication":"∇f donne la plus forte montée ; −∇f la plus forte descente.","html":true,"indice":"L'opposé de la plus forte montée."}
+    ],
+    "intA": [
+      {"q":"Que représente ∫ de a à b de f(t) dt (avec a &lt; b) ?","bonne":"l'aire orientée entre le graphe de f, l'axe des x et les droites x = a, x = b","mauvaises":["l'aire totale, toujours positive","la pente moyenne de f sur [a, b]","la longueur du graphe de f"],"explication":"Les aires sous l'axe des x sont <b>soustraites</b> : c'est une aire algébrique.","html":true,"indice":"Que se passe-t-il quand f est négative ?"},
+      {"q":"∫ de b à a de f(t) dt vaut…","bonne":"−∫ de a à b de f(t) dt","mauvaises":["∫ de a à b de f(t) dt","0","|∫ de a à b de f(t) dt|"],"explication":"On étend la définition en posant ∫<sub>b</sub><sup>a</sup> = −∫<sub>a</sub><sup>b</sup>.","html":true,"indice":"Inverser les bornes change…"},
+      {"q":"TFA (1re version) : si f est continue et F(x) = ∫ de a à x de f(t) dt, alors…","bonne":"F est dérivable et F′ = f","mauvaises":["F est continue mais pas dérivable","F′ = F","F(b) = 0"],"explication":"L'intégrale « fonction de sa borne supérieure » est une primitive de f.","html":true,"indice":"Dérive l'aire par rapport à sa borne."},
+      {"q":"Aire sous f(t) = −t² + 1 entre −1 et 1 ?","bonne":"4/3","mauvaises":["2/3","2","0"],"explication":"[−t³/3 + t] de −1 à 1 = (2/3) − (−2/3) = 4/3.","html":true,"indice":"Primitive : −t³/3 + t."},
+      {"q":"Une voiture roule à v(t) = 100t km/h. Distance parcourue après 3 h ?","bonne":"450 km","mauvaises":["300 km","900 km","150 km"],"explication":"x(t) = 50t², une primitive de v : x(3) = 450.","html":true,"indice":"Aire sous v entre 0 et 3."}
+    ],
+    "intB": [
+      {"q":"I<sub>P</sub>(f) utilise, sur chaque morceau [xᵢ₋₁, xᵢ], la hauteur…","bonne":"hᵢ = inf de f sur ce morceau","mauvaises":["Hᵢ = sup de f sur ce morceau","f(xᵢ)","la moyenne de f"],"explication":"I<sub>P</sub> : rectangles <b>inférieurs</b> ; S<sub>P</sub> : rectangles supérieurs (sup).","html":true,"indice":"« I » comme inférieur."},
+      {"q":"Si on raffine une partition (P₁ ⊆ P₂), alors…","bonne":"I<sub>P</sub> augmente (ou reste égale) et S<sub>P</sub> diminue (ou reste égale)","mauvaises":["les deux augmentent","les deux diminuent","rien ne change"],"explication":"Lemme des partitions emboîtées : l'encadrement se resserre.","html":true,"indice":"Plus de rectangles, meilleur encadrement."},
+      {"q":"f est intégrable au sens de Riemann si…","bonne":"𝓘(f) = 𝓢(f)","mauvaises":["𝓘(f) ≤ 𝓢(f)","f est dérivable","f est positive"],"explication":"𝓘 = sup des aires inférieures, 𝓢 = inf des aires supérieures ; on a toujours 𝓘 ≤ 𝓢.","html":true,"indice":"Quand l'encadrement se referme."},
+      {"q":"La fonction de Dirichlet (1 sur ℚ, 0 sinon) sur [0, 1]…","bonne":"n'est pas intégrable : I<sub>P</sub> = 0 et S<sub>P</sub> = 1 pour toute partition","mauvaises":["est intégrable, d'intégrale 0","est intégrable, d'intégrale 1","est continue"],"explication":"Chaque morceau contient des rationnels et des irrationnels.","html":true,"indice":"Que valent hᵢ et Hᵢ ?"},
+      {"q":"f impaire sur [−a, a] : ∫ de −a à a de f(x) dx = ?","bonne":"0","mauvaises":["2∫ de 0 à a de f(x) dx","∫ de 0 à a de f(x) dx","on ne peut pas savoir"],"explication":"Les aires de part et d'autre de 0 se compensent.","html":true,"indice":"f(−x) = −f(x)."}
+    ],
+    "intC": [
+      {"q":"Intégration par parties : ∫ de a à b de f g′ = …","bonne":"[fg] de a à b − ∫ de a à b de f′g","mauvaises":["[fg] de a à b + ∫ de a à b de f′g","f(b)g(b) − f(a)g(a)","∫ de a à b de f′g′"],"explication":"Elle vient de (fg)′ = f′g + fg′ et du TFA.","html":true,"indice":"Dérivée d'un produit."},
+      {"q":"∫ de 0 à 1 de x eˣ dx vaut…","bonne":"1","mauvaises":["e","e − 1","0"],"explication":"[x eˣ] de 0 à 1 − ∫ eˣ = e − (e − 1) = 1.","html":true,"indice":"Parties avec f(x) = x."},
+      {"q":"Substitution x = t² dans ∫ de 0 à 2 de t e^(−t²) dt : les nouvelles bornes sont…","bonne":"0 et 4","mauvaises":["0 et 2","0 et √2","1 et 4"],"explication":"t = 0 → x = 0 ; t = 2 → x = 4.","html":true,"indice":"Calcule x = t² aux bornes."},
+      {"q":"∫ de 0 à 1 de 1/√x dx…","bonne":"converge vers 2","mauvaises":["diverge","converge vers 1","vaut 0"],"explication":"[2√x] de u à 1 = 2 − 2√u → 2 quand u → 0⁺.","html":true,"indice":"Primitive : 2√x."},
+      {"q":"∫ de 1 à +∞ de 1/x dx…","bonne":"diverge","mauvaises":["converge vers 1","converge vers 1/e","vaut 0"],"explication":"ln b → +∞ quand b → +∞.","html":true,"indice":"Primitive : ln x."}
+    ],
+    "intD": [
+      {"q":"La longueur de γ : [a, b] → ℝᵐ est…","bonne":"∫ de a à b de ‖γ′(t)‖ dt","mauvaises":["∫ de a à b de γ(t) dt","‖γ(b) − γ(a)‖","∫ de a à b de γ′(t) dt"],"explication":"On intègre la norme du vecteur vitesse.","html":true,"indice":"Vitesse × temps."},
+      {"q":"Longueur de t ↦ (cos t, sin t) pour t ∈ [0, 3π/2] ?","bonne":"3π/2","mauvaises":["2π","π","1"],"explication":"‖γ′(t)‖ = √(sin²t + cos²t) = 1.","html":true,"indice":"Que vaut ‖γ′(t)‖ ?"},
+      {"q":"∬ de (x² + y) sur [0, 1] × [0, 2] vaut…","bonne":"8/3","mauvaises":["2","4/3","3"],"explication":"∫₀² (1/3 + y) dy = 2/3 + 2.","html":true,"indice":"Intègre d'abord en x."},
+      {"q":"Le théorème de Fubini dit que, pour f continue sur un rectangle…","bonne":"l'ordre d'intégration ne change pas le résultat","mauvaises":["on doit toujours intégrer d'abord en x","l'intégrale double est nulle","f est différentiable"],"explication":"∫(∫ f dy) dx = ∫(∫ f dx) dy.","html":true,"indice":"Peut-on permuter ?"},
+      {"q":"D = { 0 ≤ x ≤ 1, 0 ≤ y ≤ x } est…","bonne":"verticalement simple, avec g₁(x) = 0 et g₂(x) = x","mauvaises":["un rectangle","ni verticalement ni horizontalement simple","verticalement simple, avec g₁(x) = x et g₂(x) = 1"],"explication":"y est compris entre deux fonctions continues de x.","html":true,"indice":"Écris les bornes de y en fonction de x."}
     ]
   }
 };

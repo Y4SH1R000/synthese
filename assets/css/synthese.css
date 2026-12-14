@@ -500,6 +500,10 @@ td.f{white-space:normal}
    (les autres colonnes se replient ; au besoin, le tableau défile horizontalement) */
 .tableau td.formule mjx-container>svg{max-width:none}
 
+/* MATH-F-114 : signe ∫ agrandi et bornes d'intégrale ou de somme, un peu plus hautes que les indices de A et C */
+.integ{font-size:1.4em;line-height:1;vertical-align:-.16em;font-weight:400;margin-right:1px}
+.indices.borne{vertical-align:-.28em}
+
 /* ---------- 11. Quiz ---------- */
 .quiz-bloc{margin:22px 0}
 .question{margin:14px 0;padding:14px 16px;border-radius:var(--rayon-petit);background:var(--surface);border:1px solid var(--bordure);border-left:4px solid var(--c,var(--accent))}

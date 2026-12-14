@@ -20,7 +20,7 @@ BA1 Informatique (ULB) :
 |---|---|---|---|---|
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 301 | 41 cartes |
-| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées | 5 | 100 | 21 mini-quiz dédiés (106 q.) |
+| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées, intégrales | 6 | 120 | 25 mini-quiz dédiés (126 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 254 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
@@ -90,7 +90,7 @@ window.SYNTHESE = {
 - Le QCM ne propose que les chapitres qui ont au moins une question.
 - **Texte des questions** : le HTML est échappé, puis `` `code` `` → `<code>`, ` ```bloc``` ` → bloc de code,
   `\(…\)` passe tel quel (MathJax si `math: true`). Avec `html: true`, le texte est inséré **tel quel**
-  (MATH-F-114 : `.binom`, `.frac`, `<sup>`/`<sub>`).
+  (MATH-F-114 : `.binom`, `.frac`, `<sup>`/`<sub>`, `.integ` + `.indices.borne` pour ∫ et Σ avec bornes).
 - La bonne réponse est toujours dans `bonne` : l'ordre des options est mélangé à l'affichage (Fisher-Yates).
 
 ## 4. Contenu HTML d'une synthèse (`syntheses/<id>/index.html`)
@@ -291,11 +291,19 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   le cours. Signalés dans la page : m et n inversés sur la slide 30 (corrigé par le professeur), « γ₁ » deux fois et
   t → 0 (slide 65), « u ∈ ℝ² » pour ℝⁿ (slide 82), « droite tangente » pour plan tangent (slide 88), « différentiable
   en f(a) » pour g(t) (slide 90), « de a » pour « de A » (slide 102).
+- **MATH-F-114, chapitre 6 « Intégrales définies »** (décembre 2026, slides annotées) : TFA, intégrale de Riemann,
+  propriétés, techniques, intégrales impropres, longueur d'une courbe, intégrales multiples ; schéma des aires inférieure
+  et supérieure redessiné. Deux exemples laissés en blanc (Fubini, triangle) et trois calculs inachevés (x eˣ, t e^(−t²),
+  ∬ (x² + y) dA) sont terminés dans des encadrés « Solution rédigée ». Signalés dans la page : « primitive de F »
+  (slide 4), base [xᵢ, xᵢ₊₁] (slide 22), « f : [0, 1] → x » (slide 31), t e^(−x²) corrigé à la main (slide 45),
+  γ arrivant dans ℝ au lieu de ℝ² (slide 56), « Int D₁ ∩ Int D₂ ≠ ∅ » à lire = ∅ (slide 72). Le PDF « Fonctions
+  multivariées » renvoyé en même temps est identique à celui du chapitre 5 : rien à ajouter. Règles CSS ajoutées en
+  section 10 : `.integ` (signe ∫ agrandi) et `.indices.borne` (bornes d'intégrale et de somme).
 - **Git** (décembre 2026) : synthèse rédigée sans support de cours, d'après les deux objectifs annoncés par mail
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 54, MATH-F-114 90 avec les mini-quiz, INFO-F102 56 + 10 cartes,
+- Les questions ajoutées (ENVI 68, MATH-F-117 54, MATH-F-114 130 avec les mini-quiz, INFO-F102 56 + 10 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de

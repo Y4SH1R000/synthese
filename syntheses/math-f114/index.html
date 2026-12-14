@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MATH-F-114 · Logique, combinatoire, limites, dérivées & fonctions multivariées — Synthèse</title>
+<title>MATH-F-114 · Logique, combinatoire, limites, dérivées, fonctions multivariées &amp; intégrales — Synthèse</title>
 <link rel="stylesheet" href="../../assets/css/synthese.css">
 <script src="data.js"></script>
 <script src="../../assets/js/engine.js"></script>
@@ -13,8 +13,8 @@
 <main id="contenu">
 <header class="intro">
 <span class="code-cours">MATH-F-114 · Synthèse</span>
-<h1>Logique, Combinatoire, Limites, Dérivées &amp; Fonctions multivariées</h1>
-<p class="lead">Chapitres 1 à 5 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
+<h1>Logique, Combinatoire, Limites, Dérivées, Fonctions multivariées &amp; Intégrales</h1>
+<p class="lead">Chapitres 1 à 6 du cours, à partir des slides annotées et du syllabus. Un mini-quiz (replié par défaut) termine chaque partie, et le QCM final se configure à ta guise.</p>
 </header>
 
 <section class="chapitre" id="c1">
@@ -1164,13 +1164,278 @@
   <div data-mini-quiz data-type="dedie" data-cle="mvE" data-ch="c5" data-titre="Mini-quiz 5.8 · Gradient"></div>
 </section>
 
+<section class="chapitre" id="c6">
+<h2>Chapitre 6 — Intégrales définies</h2>
+<p class="chapitre-sous-titre">L'aire sous une courbe : théorème fondamental de l'analyse, intégrale de Riemann, techniques de calcul, intégrales impropres, longueur d'une courbe et intégrales multiples.</p>
+<div class="encadre info"><span class="encadre-titre">Note sur les sources</span>
+    Chapitre rédigé à partir des slides annotées du chapitre 6 (73 slides). Les annotations manuscrites sont reprises dans les encadrés violets. Deux exemples sont laissés en blanc sur les slides (Fubini, intégrale sur un triangle) et trois calculs s'arrêtent avant la fin : ils sont terminés ici dans des encadrés « Solution rédigée », à vérifier avec le cours.</div>
+
+  <h3 id="c6-1"><span class="sn">6.1</span>Introduction : l'aire sous une courbe</h3>
+  <div class="encadre definition"><span class="encadre-titre">Rappel — intégrale indéfinie</span>
+    Soit f : D → ℝ avec D ⊆ ℝ. F est une <b>primitive</b> (ou <b>intégrale indéfinie</b>) de f si F est dérivable et F′ = f. La primitive de f, unique à l'addition d'une constante près, se note ∫ f(x) dx. Ce chapitre porte sur les intégrales <b>définies</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — pourquoi « à une constante près »</span>
+    <span class="hand">Si F est une primitive (F′(x) = f(x) pour tout x), alors pour tout C ∈ ℝ : (F(x) + C)′ = F′(x) + 0 = f(x) pour tout x.</span></div>
+  <h4 id="c6-1a">Trois exemples introductifs</h4>
+  <div class="tableau"><table>
+    <tr><th>Vitesse v(t)</th><th>Distance parcourue x(t)</th></tr>
+    <tr><td>v(t) = 100 : vitesse constante de 100 km/h pendant 3 heures</td><td><b>x(t) = 100t</b><br>0 → 0 ; 0,5 → 50 ; 1 → 100 ; 2 → 200 ; 3 → 300 (t en h, x en km)</td></tr>
+    <tr><td>v(t) = 100t : la voiture roule de plus en plus vite ; sa vitesse moyenne sur [0, t] vaut ½ · 100t = 50t</td><td><b>x(t) = 50t · t = 50t²</b><br>0 → 0 ; 0,5 → 12,5 ; 1 → 50 ; 2 → 200 ; 3 → 450</td></tr>
+  </table></div>
+  <p>Dans les deux cas, la distance parcourue entre 0 et t est l'<b>aire sous le graphe de la vitesse</b> entre 0 et t, et x est une primitive de v. Troisième exemple : pour f(t) = −t + 1, l'aire orientée entre 0 et t vaut F(t) = −½t² + t. Elle augmente tant que f est positive (jusqu'à t = 1), puis diminue quand f devient négative, et s'annule en t = 2, quand les aires au-dessus et en dessous de l'axe se compensent.</p>
+  <div class="encadre definition"><span class="encadre-titre">Définition informelle — intégrale définie</span>
+    Soit f : [a, b] → ℝ. On note <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt l'<b>aire orientée</b> (ou <b>aire algébrique</b>) comprise entre le graphe de f, l'axe des x et les droites x = a et x = b : on <b>additionne</b> les aires au-dessus de l'axe des x et on <b>soustrait</b> celles en dessous. Cette définition sous-entend a &lt; b ; on l'étend en posant
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>b</sub></span> f(t) dt = −<span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span><span class="hand">∫ ↔ S : le signe intégrale est un S allongé, comme « somme ».</span></div>
+  <div class="encadre attention"><span class="encadre-titre">Attention</span>
+    « L'aire sous une courbe » paraît intuitive, mais cache des difficultés : comment calculer l'aire exacte sous une parabole ? La section 6.3 donne un sens rigoureux à cette notion.</div>
+
+  <h3 id="c6-2"><span class="sn">6.2</span>Le théorème fondamental de l'analyse</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème fondamental de l'analyse (TFA), première version</span>
+    Soit f : [a, b] → ℝ continue. On définit F : [a, b] → ℝ par
+    <span class="big">F(x) = <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>a</sub></span> f(t) dt</span>
+    Alors F est dérivable et <b>F′ = f</b>.</div>
+  <div class="encadre propriete"><span class="encadre-titre">TFA, deuxième version</span>
+    Soit f : [a, b] → ℝ continue et F une primitive de f. Alors
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt = F(b) − F(a)</span>
+    Notation : on écrit parfois [F(t)]<span class="indices borne"><sup>b</sup><sub>a</sub></span> pour F(b) − F(a).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée : la version 1 implique la version 2</span>
+    <span class="hand">Soit f continue et F une primitive. On pose G(x) = F(x) − <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>a</sub></span> f(t) dt.<br>
+    G′(x) = F′(x) − (<span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>a</sub></span> f(t) dt)′ = f(x) − f(x) = 0 (F est une primitive de f ; la dérivée de l'intégrale vient du TFA 1).<br>
+    Donc G est constante et G(a) = G(b). Or G(a) = F(a) − <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>a</sub></span> f(t) dt = F(a) − 0 (aire nulle) et G(b) = F(b) − <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt (l'intégrale définie).<br>
+    Donc F(a) = F(b) − <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt, c'est-à-dire <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt = F(b) − F(a).</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : une aire sous une parabole</span>
+    Calculons l'aire sous le graphe de f(t) = −t² + 1 entre −1 et 1.<br>
+    <span class="hand">Une primitive : F(t) = −<span class="frac"><span>t³</span><span>3</span></span> + t. Par le TFA 2 :<br>
+    <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>−1</sub></span> f(t) dt = [−<span class="frac"><span>t³</span><span>3</span></span> + t]<span class="indices borne"><sup>1</sup><sub>t=−1</sub></span> = −<span class="frac"><span>1</span><span>3</span></span> + 1 − (−<span class="frac"><span>(−1)³</span><span>3</span></span> + (−1)) = −<span class="frac"><span>1</span><span>3</span></span> + 1 − <span class="frac"><span>1</span><span>3</span></span> + 1 = 2 − <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>4</span><span>3</span></span>.</span></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="intA" data-ch="c6" data-titre="Mini-quiz 6.1–6.2 · Aire orientée et TFA"></div>
+
+  <h3 id="c6-3"><span class="sn">6.3</span>Définition formelle : l'intégrale de Riemann</h3>
+  <p><b>Idée :</b> pour définir une aire compliquée, on la découpe en régions dont l'aire est facile à calculer : des <b>rectangles</b>.</p>
+  <div class="encadre definition"><span class="encadre-titre">Partition d'un intervalle</span>
+    Une <b>partition</b> (<span class="hand">une subdivision</span>) de [a, b] ⊆ ℝ est un ensemble de réels {x₀, …, xₙ} tels que x₀ = a &lt; x₁ &lt; ⋯ &lt; xₙ = b.<br>
+    Exemple : {−1 ; −0,4 ; 0,8 ; 1} est une partition de [−1, 1], qui découpe [−1, 1] = [−1 ; −0,4] ∪ [−0,4 ; 0,8] ∪ [0,8 ; 1].</div>
+  <div class="encadre definition"><span class="encadre-titre">Aires inférieure et supérieure</span>
+    On suppose f <b>bornée</b> <span class="hand">(Im f = { f(x) | x ∈ [a, b] } ⊂ ℝ est borné)</span>. Soit P = {x₀, …, xₙ} une partition de [a, b]. Sur chaque morceau [xᵢ₋₁, xᵢ], on prend
+    <span class="big">hᵢ = inf { f(x) | x ∈ [xᵢ₋₁, xᵢ] } &nbsp;et&nbsp; Hᵢ = sup { f(x) | x ∈ [xᵢ₋₁, xᵢ] }</span>
+    les hauteurs des rectangles inférieurs et supérieurs. Les <b>aires inférieure et supérieure associées à P</b> sont les sommes de ces rectangles :
+    <span class="big">I<sub>P</sub>(f) = Σ<span class="indices borne"><sup>n</sup><sub>i=1</sub></span> hᵢ · (xᵢ − xᵢ₋₁) &nbsp;&nbsp; S<sub>P</sub>(f) = Σ<span class="indices borne"><sup>n</sup><sub>i=1</sub></span> Hᵢ · (xᵢ − xᵢ₋₁)</span>
+    <span class="hand">Ce sont des sommes finies, pour UNE subdivision P de [a, b].</span></div>
+  <svg viewBox="0 0 640 270" class="tree" role="img" aria-label="Aire inférieure : rectangles sous la courbe ; aire supérieure : rectangles qui dépassent la courbe ; l’intégrale est comprise entre les deux" style="max-width:680px;display:block;margin:12px auto">
+ <rect x="30.0" y="160.4" width="65.0" height="19.6" stroke-width="1.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/>
+ <rect x="95.0" y="152.2" width="65.0" height="27.8" stroke-width="1.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/>
+ <rect x="160.0" y="127.7" width="65.0" height="52.3" stroke-width="1.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/>
+ <rect x="225.0" y="86.8" width="65.0" height="93.2" stroke-width="1.5" style="fill:var(--p-sky-100);stroke:var(--p-sky-500)"/>
+ <polyline points="30.0,160.4 32.6,160.4 35.2,160.3 37.8,160.3 40.4,160.2 43.0,160.1 45.6,159.9 48.2,159.7 50.8,159.5 53.4,159.3 56.0,159.1 58.6,158.8 61.2,158.5 63.8,158.2 66.4,157.8 69.0,157.4 71.6,157.0 74.2,156.6 76.8,156.1 79.4,155.7 82.0,155.2 84.6,154.6 87.2,154.1 89.8,153.5 92.4,152.9 95.0,152.2 97.6,151.5 100.2,150.9 102.8,150.1 105.4,149.4 108.0,148.6 110.6,147.8 113.2,147.0 115.8,146.1 118.4,145.3 121.0,144.4 123.6,143.4 126.2,142.5 128.8,141.5 131.4,140.5 134.0,139.5 136.6,138.4 139.2,137.3 141.8,136.2 144.4,135.1 147.0,133.9 149.6,132.7 152.2,131.5 154.8,130.3 157.4,129.0 160.0,127.7 162.6,126.4 165.2,125.0 167.8,123.7 170.4,122.3 173.0,120.8 175.6,119.4 178.2,117.9 180.8,116.4 183.4,114.9 186.0,113.3 188.6,111.7 191.2,110.1 193.8,108.5 196.4,106.8 199.0,105.1 201.6,103.4 204.2,101.7 206.8,99.9 209.4,98.1 212.0,96.3 214.6,94.5 217.2,92.6 219.8,90.7 222.4,88.8 225.0,86.8 227.6,84.9 230.2,82.9 232.8,80.8 235.4,78.8 238.0,76.7 240.6,74.6 243.2,72.5 245.8,70.3 248.4,68.1 251.0,65.9 253.6,63.7 256.2,61.4 258.8,59.1 261.4,56.8 264.0,54.5 266.6,52.1 269.2,49.7 271.8,47.3 274.4,44.8 277.0,42.4 279.6,39.9 282.2,37.3 284.8,34.8 287.4,32.2 290.0,29.6" fill="none" stroke-width="2.6" style="stroke:var(--p-slate-800)"/>
+ <line x1="22" y1="180" x2="304" y2="180" stroke-width="1.3" style="stroke:var(--p-slate-500)"/>
+ <line x1="30" y1="186" x2="30" y2="2" stroke-width="1.3" style="stroke:var(--p-slate-500)"/>
+ <text x="30.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">a = x₀</text>
+ <text x="95.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₁</text>
+ <text x="160.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₂</text>
+ <text x="225.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₃</text>
+ <text x="290.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₄ = b</text>
+ <text x="160.0" y="222" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-slate-900)">I<tspan baseline-shift="sub" font-size="10">P</tspan>(f) : rectangles de hauteur hᵢ = inf</text>
+ <rect x="350.0" y="152.2" width="65.0" height="27.8" stroke-width="1.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+ <rect x="415.0" y="127.7" width="65.0" height="52.3" stroke-width="1.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+ <rect x="480.0" y="86.8" width="65.0" height="93.2" stroke-width="1.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+ <rect x="545.0" y="29.6" width="65.0" height="150.4" stroke-width="1.5" style="fill:var(--p-orange-100);stroke:var(--p-orange-500)"/>
+ <polyline points="350.0,160.4 352.6,160.4 355.2,160.3 357.8,160.3 360.4,160.2 363.0,160.1 365.6,159.9 368.2,159.7 370.8,159.5 373.4,159.3 376.0,159.1 378.6,158.8 381.2,158.5 383.8,158.2 386.4,157.8 389.0,157.4 391.6,157.0 394.2,156.6 396.8,156.1 399.4,155.7 402.0,155.2 404.6,154.6 407.2,154.1 409.8,153.5 412.4,152.9 415.0,152.2 417.6,151.5 420.2,150.9 422.8,150.1 425.4,149.4 428.0,148.6 430.6,147.8 433.2,147.0 435.8,146.1 438.4,145.3 441.0,144.4 443.6,143.4 446.2,142.5 448.8,141.5 451.4,140.5 454.0,139.5 456.6,138.4 459.2,137.3 461.8,136.2 464.4,135.1 467.0,133.9 469.6,132.7 472.2,131.5 474.8,130.3 477.4,129.0 480.0,127.7 482.6,126.4 485.2,125.0 487.8,123.7 490.4,122.3 493.0,120.8 495.6,119.4 498.2,117.9 500.8,116.4 503.4,114.9 506.0,113.3 508.6,111.7 511.2,110.1 513.8,108.5 516.4,106.8 519.0,105.1 521.6,103.4 524.2,101.7 526.8,99.9 529.4,98.1 532.0,96.3 534.6,94.5 537.2,92.6 539.8,90.7 542.4,88.8 545.0,86.8 547.6,84.9 550.2,82.9 552.8,80.8 555.4,78.8 558.0,76.7 560.6,74.6 563.2,72.5 565.8,70.3 568.4,68.1 571.0,65.9 573.6,63.7 576.2,61.4 578.8,59.1 581.4,56.8 584.0,54.5 586.6,52.1 589.2,49.7 591.8,47.3 594.4,44.8 597.0,42.4 599.6,39.9 602.2,37.3 604.8,34.8 607.4,32.2 610.0,29.6" fill="none" stroke-width="2.6" style="stroke:var(--p-slate-800)"/>
+ <line x1="342" y1="180" x2="624" y2="180" stroke-width="1.3" style="stroke:var(--p-slate-500)"/>
+ <line x1="350" y1="186" x2="350" y2="2" stroke-width="1.3" style="stroke:var(--p-slate-500)"/>
+ <text x="350.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">a = x₀</text>
+ <text x="415.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₁</text>
+ <text x="480.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₂</text>
+ <text x="545.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₃</text>
+ <text x="610.0" y="198" text-anchor="middle" font-size="12" style="fill:var(--p-slate-700)">x₄ = b</text>
+ <text x="480.0" y="222" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-slate-900)">S<tspan baseline-shift="sub" font-size="10">P</tspan>(f) : rectangles de hauteur Hᵢ = sup</text>
+</svg>
+  <p>On a I<sub>P</sub>(f) ≤ <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx ≤ S<sub>P</sub>(f) : ce sont des approximations inférieure et supérieure de l'aire. Plus la partition est fine, plus l'encadrement est serré ; les slides donnent par exemple I<sub>P</sub> = 0,593 et S<sub>P</sub> = 1,852, puis 1,063 et 1,562, puis 1,203 et 1,453, puis 1,27 et 1,395.</p>
+  <div class="encadre propriete"><span class="encadre-titre">Lemme — partitions emboîtées</span>
+    Soient P₁, P₂ deux partitions de [a, b] telles que P₁ ⊆ P₂ (P₂ est plus fine). Alors I<sub>P₁</sub>(f) ≤ I<sub>P₂</sub>(f) et S<sub>P₁</sub>(f) ≥ S<sub>P₂</sub>(f).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Idée de la preuve (annotée)</span>
+    <span class="hand">Supposons que P₂ n'a qu'un point de plus, y : P₁ = {x₀, …, xᵢ₋₁, xᵢ, …, xₙ} et P₂ = {x₀, …, xᵢ₋₁, y, xᵢ, …, xₙ}. Seul le rectangle sur [xᵢ₋₁, xᵢ] change :<br>
+    I<sub>P₂</sub>(f) − I<sub>P₁</sub>(f) = h<sub>y</sub>(y − xᵢ₋₁) + h′<sub>y</sub>(xᵢ − y) − hᵢ(xᵢ − xᵢ₋₁),<br>
+    avec h<sub>y</sub> = inf { f(x) | x ∈ [xᵢ₋₁, y] } ≥ hᵢ car [xᵢ₋₁, y] ⊂ [xᵢ₋₁, xᵢ], et de même h′<sub>y</sub> = inf { f(x) | x ∈ [y, xᵢ] } ≥ hᵢ.<br>
+    Donc I<sub>P₂</sub>(f) − I<sub>P₁</sub>(f) ≥ hᵢ(y − xᵢ₋₁) + hᵢ(xᵢ − y) − hᵢ(xᵢ − xᵢ₋₁) = 0.</span></div>
+  <div class="encadre definition"><span class="encadre-titre">Intégrale de Riemann</span>
+    Soit f : [a, b] → ℝ (bornée). Les intégrales définies <b>inférieure</b> et <b>supérieure</b> sont
+    <span class="big">𝓘(f) = sup { I<sub>P</sub>(f) | P partition de [a, b] } &nbsp;&nbsp; 𝓢(f) = inf { S<sub>P</sub>(f) | P partition de [a, b] }</span>
+    <span class="hand">Comme I<sub>P</sub>(f) ≤ S<sub>P</sub>(f) pour tout P, on a 𝓘(f) ≤ 𝓢(f).</span><br>
+    f est <b>intégrable au sens de Riemann</b> sur [a, b] si 𝓘(f) = 𝓢(f). On définit alors <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx = 𝓘(f) = 𝓢(f)</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Critère de Riemann</span>
+    Soit f : [a, b] → ℝ bornée. f est intégrable <b>si et seulement si</b>, pour tout ε &gt; 0, il existe une partition P<sub>ε</sub> de [a, b] telle que S<sub>P<sub>ε</sub></sub>(f) − I<sub>P<sub>ε</sub></sub>(f) &lt; ε.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée du critère</span>
+    <span class="hand">« ⇒ » Supposons f bornée et intégrable : 𝓘(f) = 𝓢(f) = D. Soit ε &gt; 0. Il existe P₁ telle que S<sub>P₁</sub>(f) &lt; D + <span class="frac"><span>ε</span><span>2</span></span> (D est un inf) et P₂ telle que I<sub>P₂</sub>(f) &gt; D − <span class="frac"><span>ε</span><span>2</span></span> (D est un sup). P = P₁ ∪ P₂ est plus fine que les deux ; d'après le lemme, S<sub>P</sub>(f) ≤ S<sub>P₁</sub>(f) &lt; D + <span class="frac"><span>ε</span><span>2</span></span> et I<sub>P</sub>(f) ≥ I<sub>P₂</sub>(f) &gt; D − <span class="frac"><span>ε</span><span>2</span></span>. Donc S<sub>P</sub>(f) − I<sub>P</sub>(f) &lt; <span class="frac"><span>ε</span><span>2</span></span> + <span class="frac"><span>ε</span><span>2</span></span> = ε.<br>
+    « ⇐ » Supposons que pour tout ε &gt; 0 il existe P<sub>ε</sub> avec S<sub>P<sub>ε</sub></sub>(f) − I<sub>P<sub>ε</sub></sub>(f) &lt; ε, et par l'absurde que f n'est PAS intégrable : 𝓘(f) &lt; 𝓢(f). Prenons ε = 𝓢(f) − 𝓘(f) &gt; 0. Comme 𝓢(f) ≤ S<sub>P<sub>ε</sub></sub>(f) et I<sub>P<sub>ε</sub></sub>(f) ≤ 𝓘(f), on obtient ε = 𝓢(f) − 𝓘(f) ≤ S<sub>P<sub>ε</sub></sub>(f) − I<sub>P<sub>ε</sub></sub>(f) &lt; ε, donc ε &lt; ε : impossible.</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : la fonction identité est intégrable</span>
+    La fonction f : [0, 1] → ℝ : x ↦ x est intégrable.<br>
+    <span class="hand">On prend Pₙ = {0, <span class="frac"><span>1</span><span>n</span></span>, <span class="frac"><span>2</span><span>n</span></span>, …, <span class="frac"><span>n − 1</span><span>n</span></span>, 1}. Comme f est croissante, hᵢ = inf { x | x ∈ [<span class="frac"><span>i − 1</span><span>n</span></span>, <span class="frac"><span>i</span><span>n</span></span>] } = <span class="frac"><span>i − 1</span><span>n</span></span> et Hᵢ = <span class="frac"><span>i</span><span>n</span></span>.<br>
+    I<sub>Pₙ</sub>(f) = Σ<span class="indices borne"><sup>n</sup><sub>i=1</sub></span> <span class="frac"><span>i − 1</span><span>n</span></span> · <span class="frac"><span>1</span><span>n</span></span> = <span class="frac"><span>1</span><span>n²</span></span> (0 + 1 + ⋯ + (n − 1)) = <span class="frac"><span>1</span><span>n²</span></span> · <span class="frac"><span>(n − 1)n</span><span>2</span></span> = <span class="frac"><span>n − 1</span><span>2n</span></span>, et de même S<sub>Pₙ</sub>(f) = <span class="frac"><span>n + 1</span><span>2n</span></span>.<br>
+    Donc S<sub>Pₙ</sub>(f) − I<sub>Pₙ</sub>(f) = <span class="frac"><span>1</span><span>n</span></span>. Soit ε &gt; 0 : on choisit un entier n assez grand (n &gt; <span class="frac"><span>1</span><span>ε</span></span>) et le critère de Riemann conclut.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Continue implique intégrable <span class="hand">(admis)</span></span>
+    Si f : [a, b] → ℝ est continue, alors f est intégrable. Sont donc intégrables sur tout intervalle fermé de leur domaine : les polynômes et quotients de polynômes, les exponentielles, les fonctions trigonométriques, les réciproques de toutes ces fonctions, et toute expression qui les combine.</div>
+  <div class="encadre attention"><span class="encadre-titre">Toutes les fonctions ne sont pas intégrables !</span>
+    Il existe des classes entières de fonctions non intégrables, pour lesquelles « l'aire sous la courbe » n'a pas de sens : des fonctions assez farfelues, avec une infinité de discontinuités. L'exemple type est la <b>fonction de Dirichlet</b> : f(x) = 1 si x ∈ ℚ, 0 sinon.
+    <span class="hand">Sur chaque morceau, il y a des rationnels et des irrationnels : hᵢ = 0 et Hᵢ = 1 pour tout i. Pour toute partition P de [0, 1] : I<sub>P</sub>(f) = 0 et S<sub>P</sub>(f) = 1. On n'aura jamais 𝓘(f) = 𝓢(f).</span></div>
+
+  <h3 id="c6-4"><span class="sn">6.4</span>Propriétés de l'intégrale définie</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Linéarité et relation de Chasles <span class="hand">(admis)</span></span>
+    Soient f, g : [a, b] → ℝ intégrables.<br>
+    1. <b>Linéarité</b> : pour tous c₁, c₂ ∈ ℝ, c₁f + c₂g est intégrable et <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> (c₁f(x) + c₂g(x)) dx = c₁<span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx + c₂<span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> g(x) dx.<br>
+    2. <b>Chasles</b> : pour tout c ∈ ]a, b[, f est intégrable sur [a, c] et sur [c, b], et <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx = <span class="integ">∫</span><span class="indices borne"><sup>c</sup><sub>a</sub></span> f(x) dx + <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>c</sub></span> f(x) dx.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt = inf<sub>P</sub> S<sub>P</sub>(f). Comme pour les dérivées, (c₁f + c₂g)′ = c₁f′ + c₂g′. Pour Chasles, ]a, b[ = ]a, c[ ∪ [c, b[.<br>
+    Remarque : avec <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>b</sub></span> f(x) dx = −<span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx, on a <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> + <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>b</sub></span> = <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>a</sub></span> = 0.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Croissance et valeur absolue</span>
+    Soient f, g : [a, b] → ℝ intégrables.<br>
+    1. <b>Croissance</b> : si f(x) ≤ g(x) pour tout x ∈ [a, b], alors <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx ≤ <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> g(x) dx.<br>
+    2. Si |f| est intégrable sur [a, b] : | <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx | ≤ <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> |f(x)| dx.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — l'idée du point 2</span>
+    <span class="hand">Pour une partition P : | I<sub>P</sub>(f) | = | Σ hᵢ(xᵢ − xᵢ₋₁) | ≤ Σ |hᵢ| (xᵢ − xᵢ₋₁), car xᵢ₋₁ &lt; xᵢ.</span></div>
+  <div class="encadre propriete"><span class="encadre-titre">Fonctions paires et impaires</span>
+    Soit f : [−a, a] → ℝ intégrable.<br>
+    1. Si f est <b>impaire</b> (f(−x) = −f(x)) : <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>−a</sub></span> f(x) dx = 0.<br>
+    2. Si f est <b>paire</b> (f(−x) = f(x)) : <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>−a</sub></span> f(x) dx = 2<span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>0</sub></span> f(x) dx.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand"><span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>−a</sub></span> = <span class="integ">∫</span><span class="indices borne"><sup>0</sup><sub>−a</sub></span> + <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>0</sub></span>. Avec y = −x (dx = −dy) : <span class="integ">∫</span><span class="indices borne"><sup>0</sup><sub>−a</sub></span> f(x) dx = <span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>0</sub></span> f(−y) dy.<br>
+    Si f est impaire, f(−y) = −f(y) : <span class="integ">∫</span><span class="indices borne"><sup>0</sup><sub>−a</sub></span> f(x) dx = −<span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>0</sub></span> f(y) dy, et la somme est nulle (les deux aires se compensent).<br>
+    Si f est paire, f(−y) = f(y) : les deux morceaux sont égaux, d'où 2<span class="integ">∫</span><span class="indices borne"><sup>a</sup><sub>0</sub></span> f(x) dx.</span></div>
+
+  <h3 id="c6-5"><span class="sn">6.5</span>Preuve du théorème fondamental de l'analyse</h3>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée du TFA (version 1)</span>
+    <span class="hand">Soit f continue sur [a, b] et F(x) = <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>a</sub></span> f(t) dt pour tout x ∈ [a, b]. On veut montrer que pour tout c ∈ ]a, b[, F′(c) existe et vaut f(c), c'est-à-dire lim<sub>x→c</sub> <span class="frac"><span>F(x) − F(c)</span><span>x − c</span></span> = f(c).<br>
+    | <span class="frac"><span>F(x) − F(c)</span><span>x − c</span></span> − f(c) | = | <span class="frac"><span>F(x) − F(c) − f(c)(x − c)</span><span>x − c</span></span> |. Or F(x) − F(c) = <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>c</sub></span> f(t) dt (Chasles) et f(c)(x − c) = <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>c</sub></span> f(c) dt (f(c) est une constante). Donc<br>
+    | <span class="frac"><span>F(x) − F(c)</span><span>x − c</span></span> − f(c) | = <span class="frac"><span>| <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>c</sub></span> (f(t) − f(c)) dt |</span><span>|x − c|</span></span> ≤ <span class="frac"><span>| <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>c</sub></span> |f(t) − f(c)| dt |</span><span>|x − c|</span></span>.<br>
+    Soit ε &gt; 0. f est continue en c : il existe δ &gt; 0 tel que |x − c| &lt; δ ⇒ |f(x) − f(c)| &lt; ε. Si |x − c| &lt; δ, tout t entre c et x vérifie aussi |t − c| &lt; δ, donc |f(t) − f(c)| &lt; ε, et<br>
+    | <span class="frac"><span>F(x) − F(c)</span><span>x − c</span></span> − f(c) | ≤ <span class="frac"><span>| <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>c</sub></span> ε dt |</span><span>|x − c|</span></span> = <span class="frac"><span>ε |x − c|</span><span>|x − c|</span></span> = ε.</span></div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="intB" data-ch="c6" data-titre="Mini-quiz 6.3–6.5 · Riemann et propriétés"></div>
+
+  <h3 id="c6-6"><span class="sn">6.6</span>Intégrales définies et techniques d'intégration</h3>
+  <div class="encadre propriete"><span class="encadre-titre">Intégration par parties</span>
+    Soient f, g : [a, b] → ℝ dérivables, de dérivées continues. Alors
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x)g′(x) dx = [f(x)g(x)]<span class="indices borne"><sup>b</sup><sub>a</sub></span> − <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f′(x)g(x) dx</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> (f(x)g(x))′ dx = <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f′(x)g(x) dx + <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x)g′(x) dx (dérivée d'un produit), et par le TFA 2, <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> (f(x)g(x))′ dx = [f(x)g(x)]<span class="indices borne"><sup>b</sup><sub>a</sub></span>. On isole <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x)g′(x) dx.</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : une intégration par parties</span>
+    Calculons <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> x eˣ dx.<br>
+    <span class="hand">f(x) = x ⇒ f′(x) = 1 ; g′(x) = eˣ ⇒ g(x) = eˣ.<br>
+    <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> x eˣ dx = [x eˣ]<span class="indices borne"><sup>1</sup><sub>0</sub></span> − <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> 1 · eˣ dx = …</span></div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — fin du calcul</span>
+    [x eˣ]<span class="indices borne"><sup>1</sup><sub>0</sub></span> = e − 0 = e et <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> eˣ dx = [eˣ]<span class="indices borne"><sup>1</sup><sub>0</sub></span> = e − 1, donc <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> x eˣ dx = e − (e − 1) = <b>1</b>.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Intégration par substitution</span>
+    Soit f continue et g dérivable de dérivée continue, avec g(α) = a et g(β) = b. Alors
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx = <span class="integ">∫</span><span class="indices borne"><sup>β</sup><sub>α</sub></span> f(g(t)) g′(t) dt</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">Rappel : (f ∘ g)′(x) = f′(g(x)) g′(x). Soit F(x) = <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>a</sub></span> f(t) dt : par le TFA, F est dérivable et F′ = f. Soit G(t) = (F ∘ g)(t) : G′(t) = F′(g(t)) · g′(t) = f(g(t)) · g′(t). Donc<br>
+    <span class="integ">∫</span><span class="indices borne"><sup>β</sup><sub>α</sub></span> f(g(t)) g′(t) dt = <span class="integ">∫</span><span class="indices borne"><sup>β</sup><sub>α</sub></span> G′(t) dt = G(β) − G(α) = F(g(β)) − F(g(α)) = F(b) − F(a) = <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(t) dt.</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : une substitution</span>
+    Calculons <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> t e<sup>−t²</sup> dt.<br>
+    <span class="hand">On pose g(t) = t² et f(x) = e<sup>−x</sup> : f ∘ g(t) = e<sup>−t²</sup> et g′(t) = 2t (x = t², dx = 2t dt).<br>
+    <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> t e<sup>−t²</sup> dt = <span class="frac"><span>1</span><span>2</span></span> <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> 2t e<sup>−t²</sup> dt = <span class="frac"><span>1</span><span>2</span></span> <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> g′(t) f(g(t)) dt = <span class="frac"><span>1</span><span>2</span></span> <span class="integ">∫</span><span class="indices borne"><sup>4</sup><sub>0</sub></span> f(x) dx = <span class="frac"><span>1</span><span>2</span></span> <span class="integ">∫</span><span class="indices borne"><sup>4</sup><sub>0</sub></span> e<sup>−x</sup> dx = <span class="frac"><span>1</span><span>2</span></span> [−e<sup>−x</sup>]<span class="indices borne"><sup>4</sup><sub>x=0</sub></span> = …</span></div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — fin du calcul</span>
+    <span class="frac"><span>1</span><span>2</span></span> [−e<sup>−x</sup>]<span class="indices borne"><sup>4</sup><sub>0</sub></span> = <span class="frac"><span>1</span><span>2</span></span> (−e<sup>−4</sup> + e⁰) = <span class="frac"><span>1 − e<sup>−4</sup></span><span>2</span></span> ≈ 0,491. Les bornes changent : t = 0 donne x = 0, et t = 2 donne x = 4.</div>
+
+  <h3 id="c6-7"><span class="sn">6.7</span>Intégrales impropres</h3>
+  <p>Jusqu'ici, f était définie sur un intervalle fermé borné [a, b]. On étend l'intégrale à d'autres types d'intervalles.</p>
+  <div class="encadre definition"><span class="encadre-titre">Sur un domaine borné</span>
+    Soit f : [a, b[ → ℝ continue. Si la limite lim<sub>u→b⁻</sub> <span class="integ">∫</span><span class="indices borne"><sup>u</sup><sub>a</sub></span> f(x) dx existe, on la note <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx. Si cette limite est <b>réelle</b>, on dit que l'intégrale <b>converge</b>. Pour f : ]a, b] → ℝ continue, on définit de même <span class="hand">lim<sub>u→a⁺</sub> <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>u</sub></span> f(x) dx</span>.</div>
+  <div class="encadre definition"><span class="encadre-titre">Sur un domaine non borné</span>
+    Soit f : [a, ∞[ → ℝ continue et bornée. Si la limite lim<sub>b→∞</sub> <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx existe, on la note <span class="integ">∫</span><span class="indices borne"><sup>∞</sup><sub>a</sub></span> f(x) dx ; si elle est finie, l'intégrale converge. On définit de même <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>−∞</sub></span> f(x) dx pour f : ]−∞, b] → ℝ, et pour f : ℝ → ℝ :
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>∞</sup><sub>−∞</sub></span> f(x) dx := <span class="integ">∫</span><span class="indices borne"><sup>0</sup><sub>−∞</sub></span> f(x) dx + <span class="integ">∫</span><span class="indices borne"><sup>∞</sup><sub>0</sub></span> f(x) dx</span></div>
+  <div class="tableau"><table>
+    <tr><th>Exemple</th><th>Calcul annoté</th><th>Conclusion</th></tr>
+    <tr><td>f : ]0, 1] → ℝ : x ↦ <span class="frac"><span>1</span><span>x</span></span></td><td class="hand"><span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>u</sub></span> <span class="frac"><span>1</span><span>x</span></span> dx = [ln x]<span class="indices borne"><sup>1</sup><sub>u</sub></span> = ln 1 − ln u = −ln u → +∞ quand u → 0⁺</td><td>diverge</td></tr>
+    <tr><td>f : ]0, 1] → ℝ : x ↦ <span class="frac"><span>1</span><span>√x</span></span></td><td class="hand">(√x)′ = <span class="frac"><span>1</span><span>2√x</span></span> ; <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>u</sub></span> <span class="frac"><span>1</span><span>√x</span></span> dx = [2√x]<span class="indices borne"><sup>1</sup><sub>u</sub></span> = 2 − 2√u → 2 quand u → 0⁺</td><td>converge vers 2</td></tr>
+    <tr><td>f : [1, +∞[ → ℝ : x ↦ <span class="frac"><span>1</span><span>x</span></span></td><td class="hand"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>1</sub></span> <span class="frac"><span>1</span><span>x</span></span> dx = [ln x]<span class="indices borne"><sup>b</sup><sub>1</sub></span> = ln b → +∞ quand b → +∞</td><td>diverge</td></tr>
+    <tr><td>f : [1, +∞[ → ℝ : x ↦ e<sup>−x</sup></td><td class="hand"><span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>1</sub></span> e<sup>−x</sup> dx = [−e<sup>−x</sup>]<span class="indices borne"><sup>b</sup><sub>1</sub></span> = −e<sup>−b</sup> + e<sup>−1</sup> → <span class="frac"><span>1</span><span>e</span></span> quand b → +∞</td><td>converge vers <span class="frac"><span>1</span><span>e</span></span></td></tr>
+  </table></div>
+  <div class="encadre retenir"><span class="encadre-titre">À retenir</span>
+    Une aire peut être finie même quand le domaine ou la fonction ne sont pas bornés : <span class="frac"><span>1</span><span>√x</span></span> « monte » vers l'infini en 0 mais son aire vaut 2, alors que celle de <span class="frac"><span>1</span><span>x</span></span> est infinie ; e<sup>−x</sup> décroît assez vite pour que son aire sur [1, +∞[ soit finie, mais pas <span class="frac"><span>1</span><span>x</span></span>.</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="intC" data-ch="c6" data-titre="Mini-quiz 6.6–6.7 · Techniques et intégrales impropres"></div>
+
+  <h3 id="c6-8"><span class="sn">6.8</span>Longueur d'une courbe paramétrée</h3>
+  <p>Si γ : [a, b] → ℝᵐ est une courbe paramétrée <span class="hand">(γ dérivable, Im γ = { γ(t) | t ∈ [a, b] } ⊂ ℝᵐ)</span>, sa trajectoire est une courbe de ℝᵐ : un objet de dimension 1, dont on peut définir la longueur.</p>
+  <div class="encadre definition"><span class="encadre-titre">Longueur d'une courbe</span>
+    Si γ : [a, b] → ℝᵐ est une courbe paramétrée, sa <b>longueur</b> est
+    <span class="big">L(γ) = <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> ‖γ′(t)‖ dt</span>
+    <span class="hand">avec γ(t) = (γ₁(t), …, γₘ(t)) et γ′(t) = (γ₁′(t), …, γₘ′(t)).</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : trois quarts de cercle</span>
+    <span class="hand">γ : [0, <span class="frac"><span>3π</span><span>2</span></span>] → ℝ² : t ↦ (cos t, sin t), donc γ′(t) = (−sin t, cos t) et<br>
+    L(γ) = <span class="integ">∫</span><span class="indices borne"><sup>3π/2</sup><sub>0</sub></span> √((−sin t)² + (cos t)²) dt = <span class="integ">∫</span><span class="indices borne"><sup>3π/2</sup><sub>0</sub></span> 1 dt = <span class="frac"><span>3π</span><span>2</span></span> − 0 = <span class="frac"><span>3π</span><span>2</span></span>.</span></div>
+  <div class="encadre complement"><span class="encadre-titre">Pourquoi cette définition ?</span>
+    Prenons a = 0 et b = 1 et la partition {0, <span class="frac"><span>1</span><span>n</span></span>, <span class="frac"><span>2</span><span>n</span></span>, …, <span class="frac"><span>n − 1</span><span>n</span></span>, 1}. On approche la courbe par la ligne brisée qui relie γ(0), γ(<span class="frac"><span>1</span><span>n</span></span>), …, γ(1) : sa longueur vaut
+    <span class="big">Σ<span class="indices borne"><sup>n</sup><sub>i=1</sub></span> ‖ γ(<span class="frac"><span>i</span><span>n</span></span>) − γ(<span class="frac"><span>i − 1</span><span>n</span></span>) ‖ = <span class="frac"><span>1</span><span>n</span></span> Σ<span class="indices borne"><sup>n</sup><sub>i=1</sub></span> ‖ <span class="frac"><span>γ(i/n) − γ((i − 1)/n)</span><span>1/n</span></span> ‖</span>
+    <span class="hand">Quand n → +∞, <span class="frac"><span>i</span><span>n</span></span> → t et le quotient tend vers ‖γ′(t)‖ : la somme devient l'intégrale de ‖γ′(t)‖. Plus il y a de points, plus la ligne brisée colle à la courbe.</span></div>
+
+  <h3 id="c6-9"><span class="sn">6.9</span>Intégrales multivariées</h3>
+  <p>L'intégration en plusieurs dimensions généralise l'<b>aire sous une courbe</b> en <b>volume sous une surface</b> (en dimension 2), ou plus généralement en « hypervolume » sous le graphe d'une fonction <span class="hand">f : ℝⁿ → ℝ</span>. La difficulté nouvelle vient des <b>domaines d'intégration</b> D : ce ne sont plus de simples intervalles, mais des régions délimitées par des courbes ou des surfaces, de formes arbitraires.</p>
+  <div class="encadre definition"><span class="encadre-titre">Pavés</span>
+    Un <b>pavé</b> (ou n-pavé) de ℝⁿ est un produit cartésien d'intervalles fermés : R = [a₁, b₁] × [a₂, b₂] × ⋯ × [aₙ, bₙ] ⊂ ℝⁿ. Pour n = 2, un pavé [a, b] × [c, d] s'appelle un <b>rectangle</b>.</div>
+  <h4 id="c6-9a">Intégrale double sur un rectangle</h4>
+  <p>Soit f : [a, b] × [c, d] → ℝ : (x, y) ↦ f(x, y). Pour tout y ∈ [c, d] <span class="hand">(« y est fixé »)</span>, x ↦ f(x, y) est une fonction d'une variable sur [a, b]. Si toutes ces fonctions sont intégrables, <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x, y) dx est un réel <span class="hand">qui dépend de y</span> : on obtient une fonction y ↦ <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x, y) dx. Si elle est intégrable sur [c, d], on peut calculer</p>
+  <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>d</sup><sub>c</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x, y) dx ) dy</span>
+  <div class="encadre definition"><span class="encadre-titre">Intégrale sur un pavé</span>
+    Soit R ⊂ ℝⁿ un pavé et f : R → ℝ. On définit l'<b>intégrale multiple</b> de f sur R par récurrence sur la dimension :<br>
+    • si n = 1, R = [a, b] et ∫<sub>R</sub> f = <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> f(x) dx ;<br>
+    • si n ≥ 2, on écrit R = R′ × [aₙ, bₙ], où R′ est un (n − 1)-pavé, et ∫<sub>R</sub> f dV := <span class="integ">∫</span><span class="indices borne"><sup>bₙ</sup><sub>aₙ</sub></span> ( ∫<sub>R′</sub> f(x₁, …, xₙ₋₁, xₙ) dV<sub>n−1</sub> ) dxₙ,<br>
+    pourvu que toutes ces intégrales itérées existent. On dit alors que f est <b>intégrable sur R</b>.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Exemple annoté : une intégrale double sur un rectangle</span>
+    Calculons ∬<sub>R</sub> (x² + y) dA, avec R = [0, 1] × [0, 2].<br>
+    <span class="hand">∬<sub>R</sub> (x² + y) dA = <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> (x² + y) dx ) dy : l'intégrale intérieure est une fonction de la variable x (y fixé), le résultat une fonction de y.<br>
+    = <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> [<span class="frac"><span>x³</span><span>3</span></span> + xy]<span class="indices borne"><sup>1</sup><sub>x=0</sub></span> dy = <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> (<span class="frac"><span>1³</span><span>3</span></span> + 1 · y − <span class="frac"><span>0³</span><span>3</span></span> − 0 · y) dy = <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> (<span class="frac"><span>1</span><span>3</span></span> + y) dy<br>
+    = [<span class="frac"><span>y</span><span>3</span></span> + <span class="frac"><span>y²</span><span>2</span></span>]<span class="indices borne"><sup>2</sup><sub>y=0</sub></span> = <span class="frac"><span>2</span><span>3</span></span> + <span class="frac"><span>4</span><span>2</span></span> − 0 − 0 = …</span></div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — fin du calcul</span>
+    <span class="frac"><span>2</span><span>3</span></span> + 2 = <b><span class="frac"><span>8</span><span>3</span></span></b>.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Théorème de Fubini</span>
+    La définition fixe un ordre d'intégration (celui des indices des variables), mais cet ordre n'a en fait <b>aucune importance</b>. Soit R = [a₁, b₁] × [a₂, b₂] ⊂ ℝ² et f : R → ℝ continue. Alors
+    <span class="big"><span class="integ">∫</span><span class="indices borne"><sup>b₁</sup><sub>a₁</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>b₂</sup><sub>a₂</sub></span> f(x, y) dy ) dx = <span class="integ">∫</span><span class="indices borne"><sup>b₂</sup><sub>a₂</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>b₁</sup><sub>a₁</sub></span> f(x, y) dx ) dy</span>
+    Plus généralement, pour R ⊂ ℝⁿ et f continue, on peut permuter l'ordre d'intégration sans changer la valeur de l'intégrale.</div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — Fubini sur notre exemple</span>
+    On intègre d'abord en y : <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>2</sup><sub>0</sub></span> (x² + y) dy ) dx = <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> [x²y + <span class="frac"><span>y²</span><span>2</span></span>]<span class="indices borne"><sup>2</sup><sub>y=0</sub></span> dx = <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> (2x² + 2) dx = [<span class="frac"><span>2x³</span><span>3</span></span> + 2x]<span class="indices borne"><sup>1</sup><sub>0</sub></span> = <span class="frac"><span>2</span><span>3</span></span> + 2 = <span class="frac"><span>8</span><span>3</span></span>. On retrouve bien le même résultat.</div>
+  <h4 id="c6-9b">Intégrale sur un domaine quelconque</h4>
+  <div class="encadre definition"><span class="encadre-titre">Domaine borné quelconque</span>
+    Soit D ⊂ ℝⁿ contenu dans un pavé R, et f : D → ℝ. On prolonge f par 0 : f̃ : R → ℝ, f̃(x) = f(x) si x ∈ D, et f̃(x) = 0 si x ∈ R \ D. L'intégrale de f sur D est
+    <span class="big">∫<sub>D</sub> f dV := ∫<sub>R</sub> f̃(x) dV</span>
+    pourvu que cette intégrale existe ; f est alors <b>intégrable sur D</b>. Cette définition ne dépend pas du pavé choisi.</div>
+  <div class="encadre definition"><span class="encadre-titre">Régions simples de ℝ²</span>
+    Un domaine D ⊂ ℝ² est<br>
+    • <b>verticalement simple</b> s'il s'écrit D = { (x, y) ∈ ℝ² | a ≤ x ≤ b, g₁(x) ≤ y ≤ g₂(x) }, avec g₁, g₂ : [a, b] → ℝ continues ;<br>
+    • <b>horizontalement simple</b> s'il s'écrit D = { (x, y) ∈ ℝ² | c ≤ y ≤ d, h₁(y) ≤ x ≤ h₂(y) }, avec h₁, h₂ : [c, d] → ℝ continues.<br>
+    Exemple : { (x, y) ∈ ℝ² | 1 ≤ x ≤ 5, sin(3x) ≤ y ≤ (x − 3)² + 2 } est verticalement simple. La définition s'étend à ℝⁿ.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Intégrale double sur un domaine simple</span>
+    Soit D ⊂ ℝ² borné et f intégrable sur D.<br>
+    • Si D est verticalement simple : ∬<sub>D</sub> f(x, y) dA = <span class="integ">∫</span><span class="indices borne"><sup>b</sup><sub>a</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>g₂(x)</sup><sub>g₁(x)</sub></span> f(x, y) dy ) dx.<br>
+    • Si D est horizontalement simple : ∬<sub>D</sub> f(x, y) dA = <span class="integ">∫</span><span class="indices borne"><sup>d</sup><sub>c</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>h₂(y)</sup><sub>h₁(y)</sub></span> f(x, y) dx ) dy.</div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — une intégrale sur un triangle</span>
+    D est le triangle de sommets (0, 0), (1, 0) et (1, 1) : D = { (x, y) | 0 ≤ x ≤ 1, 0 ≤ y ≤ x }, verticalement simple avec g₁(x) = 0 et g₂(x) = x.<br>
+    ∬<sub>D</sub> (x + y) dA = <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> ( <span class="integ">∫</span><span class="indices borne"><sup>x</sup><sub>0</sub></span> (x + y) dy ) dx = <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> [xy + <span class="frac"><span>y²</span><span>2</span></span>]<span class="indices borne"><sup>x</sup><sub>y=0</sub></span> dx = <span class="integ">∫</span><span class="indices borne"><sup>1</sup><sub>0</sub></span> <span class="frac"><span>3x²</span><span>2</span></span> dx = [<span class="frac"><span>x³</span><span>2</span></span>]<span class="indices borne"><sup>1</sup><sub>0</sub></span> = <b><span class="frac"><span>1</span><span>2</span></span></b>.</div>
+  <div class="encadre propriete"><span class="encadre-titre">Propriétés de l'intégrale multiple</span>
+    Soient D ⊂ ℝⁿ un domaine borné et f, g : D → ℝ intégrables.<br>
+    1. Linéarité : ∫<sub>D</sub> (c₁f(x) + c₂g(x)) dV = c₁∫<sub>D</sub> f(x) dV + c₂∫<sub>D</sub> g(x) dV pour tous c₁, c₂ ∈ ℝ.<br>
+    2. Si D = D₁ ∪ D₂ et Int D₁ ∩ Int D₂ = ∅ : ∫<sub>D</sub> f(x) dV = ∫<sub>D₁</sub> f(x) dV + ∫<sub>D₂</sub> f(x) dV.<br>
+    3. Si f(x) ≤ g(x) pour tout x ∈ D : ∫<sub>D</sub> f(x) dV ≤ ∫<sub>D</sub> g(x) dV.<br>
+    4. Si |f| est intégrable sur D : | ∫<sub>D</sub> f(x) dV | ≤ ∫<sub>D</sub> |f(x)| dV.</div>
+
+  <div class="encadre attention"><span class="encadre-titre">Vérifie dans tes slides</span>
+    • Slide 4 : « F est une primitive […] de F » : il faut lire « de f ».<br>
+    • Slide 22 : les rectangles sont dits « de base [xᵢ, xᵢ₊₁] » alors que hᵢ et Hᵢ sont pris sur [xᵢ₋₁, xᵢ] : il faut lire [xᵢ₋₁, xᵢ].<br>
+    • Slide 31 : « f : [0, 1] → x » se lit f : [0, 1] → ℝ : x ↦ x.<br>
+    • Slide 45 : l'énoncé imprimé « t e<sup>−x²</sup> dt » est corrigé à la main en t e<sup>−t²</sup> dt.<br>
+    • Slide 56 : γ : [0, <span class="frac"><span>3π</span><span>2</span></span>] → ℝ : t ↦ (cos t, sin t) arrive dans ℝ², pas dans ℝ.<br>
+    • Slide 72 : la condition « Int D₁ ∩ Int D₂ ≠ ∅ » doit se lire <b>= ∅</b> : on additionne les intégrales sur deux morceaux qui ne se chevauchent pas (seuls leurs bords peuvent se toucher).</div>
+
+  <div data-mini-quiz data-type="dedie" data-cle="intD" data-ch="c6" data-titre="Mini-quiz 6.8–6.9 · Longueur de courbe et intégrales multiples"></div>
+</section>
+
 <section class="chapitre quiz" id="qcm">
 <h2>QCM final</h2>
-<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 100 (20 par chapitre), avec au moins une question par chapitre coché.</p>
+<p class="chapitre-sous-titre">Choisis le nombre de questions (10 à 50) et les chapitres. Les questions sont tirées au hasard parmi 120 (20 par chapitre), avec au moins une question par chapitre coché.</p>
 <div data-qcm></div>
 </section>
 
-<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire), 3 (Limites et continuité), 4 (Fonctions dérivables) et 5 (Fonctions multivariées) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
+<footer class="pied-synthese">Synthèse réalisée à partir des slides annotées des chapitres 1 (Logique), 2 (Combinatoire), 3 (Limites et continuité), 4 (Fonctions dérivables), 5 (Fonctions multivariées) et 6 (Intégrales définies) et du syllabus MATH-F-114. Les encadrés violets reprennent tes annotations manuscrites du cours.</footer>
 </main>
 </body>
 </html>
