@@ -411,7 +411,7 @@
 <h2>Chapitre 3 — Limites et continuité</h2>
 <p class="chapitre-sous-titre">Décrire rigoureusement le comportement d'une fonction près d'un point, qu'elle y soit définie ou non, puis caractériser les fonctions « sans saut ».</p>
 <div class="encadre attention"><span class="encadre-titre">Note sur les sources</span>
-    Tes slides sont annotées jusqu'au théorème des bornes atteintes (slide 73). La fin de la partie Continuité (fonctions élémentaires, sin x/x, théorème de l'intervalle, réciproques) est complétée avec le <b>syllabus</b> (section 3.3).</div>
+    Tes slides sont annotées jusqu'au théorème des bornes atteintes (slide 73). La fin de la partie Continuité (fonctions élémentaires, sin x/x, théorème de l'intervalle, réciproques) est complétée avec le <b>syllabus</b> (section 3.3). Les dernières annotations de la version annotée reçue en décembre (valeur absolue, distance, borne supérieure, adhérence, √x, Landau, continuité) sont ajoutées dans les encadrés violets.</div>
 
   <h3 id="c3-1"><span class="sn">3.1</span>Préliminaires sur les nombres réels</h3>
 
@@ -435,11 +435,15 @@
   <div class="encadre propriete"><span class="encadre-titre">Propriétés (pour tous x, y ∈ ℝ)</span>
     1. |x| = |−x| &nbsp;&nbsp; 2. <b>|x| &lt; y ⇔ −y &lt; x &lt; y</b> &nbsp;&nbsp; 3. |x| ≥ 0 et (|x| = 0 ⇔ x = 0)<br>
     4. <b>|x + y| ≤ |x| + |y|</b> <span class="pill p-gr">inégalité triangulaire</span> &nbsp;&nbsp; 5. |x − y| ≥ ||x| − |y|| &nbsp;&nbsp; 6. |xy| = |x|·|y|</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée du point 2</span>
+    <span class="hand">|x| &lt; y ⇔ (x &lt; y si x ≥ 0 ; −x &lt; y si x &lt; 0) ⇔ −y &lt; x &lt; y.</span></div>
   <div class="encadre annotation"><span class="encadre-titre">Preuve annotée du point 5</span>
     <span class="hand">|x| = |y + (x − y)| ≤ |y| + |x − y| (inégalité triangulaire), donc |x| − |y| ≤ |x − y|. Idem : |y| ≤ |x| + |x − y|, donc |y| − |x| ≤ |x − y|. Comme a &lt; b et −a &lt; b ⇒ |a| &lt; b, on obtient ||x| − |y|| ≤ |x − y|.</span></div>
   <div class="encadre definition"><span class="encadre-titre">Définition — distance</span>
     La distance entre x et y est <b>|x − y|</b>. Pour δ &gt; 0 :
     <span class="big">|x − y| &lt; δ ⇔ x ∈ ]y − δ, y + δ[ ⇔ y − δ &lt; x &lt; y + δ</span></div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">−δ &lt; x − y &lt; δ ⇒ y − δ &lt; x &lt; y + δ, et de même −δ &lt; y − x &lt; δ ⇒ x − δ &lt; y &lt; x + δ : x est à moins de δ de y exactement quand y est à moins de δ de x.</span></div>
 
   <h4 id="c3-1c">Minorants, majorants, supremum, infimum</h4>
   <div class="encadre definition"><span class="encadre-titre">Définitions</span>
@@ -451,6 +455,8 @@
     ℝ₀⁺ est minoré par −2, minoré par 0. ℝ⁻ = ]−∞, 0] est majoré par 1, majoré par 0 (∀y ∈ ℝ⁻, y ≤ 0).</span></div>
   <div class="encadre propriete"><span class="encadre-titre">Théorème — propriété de la borne supérieure</span>
     Si E ⊂ ℝ est majoré, il possède un <b>plus petit majorant</b> : le <b>supremum</b> sup E. Si E est minoré, il possède un <b>plus grand minorant</b> : l'<b>infimum</b> inf E.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — admis</span>
+    <span class="hand">Si E ⊂ ℝ est majoré, l'ensemble de tous ses majorants E<sub>M</sub> = { x ∈ ℝ | ∀y ∈ E, y ≤ x } est non vide. Le théorème (admis) signifie que E<sub>M</sub> possède un minimum : ∃M ∈ E<sub>M</sub>, ∀y ∈ E<sub>M</sub>, y ≥ M. Ce M est noté sup E.</span></div>
   <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — l'ensemble des majorants</span>
     <span class="hand">E = ]−3, 1[ ∪ ]3, 10] : ensemble des majorants E_M = [10, +∞[, ensemble des minorants E_m = ]−∞, −3]. sup E = min E_M = 10, inf E = max E_m = −3.</span><br>
     Remarque : inf E = −3 <b>n'appartient pas</b> à E. Le sup et l'inf ne sont pas forcément dans l'ensemble.</div>
@@ -479,8 +485,15 @@
     <tr><td class="f">ℕ</td><td>ℕ</td><td>∅</td><td>non</td><td><b>oui</b></td></tr>
     <tr><td class="f">{1}</td><td>{1}</td><td>∅</td><td>non</td><td><b>oui</b></td></tr>
   </table></div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — lire le tableau</span>
+    <span class="hand">p est adhérent à A si ∀δ &gt; 0, ∃a ∈ A, a ∈ ]p − δ, p + δ[, c'est-à-dire ]p − δ, p + δ[ ∩ A ≠ ∅. Ex. : Adh(ℝ⁺) = ℝ⁺.<br>
+    Pour ]0, 1] : 0 est adhérent car ]0 − ε, 0 + ε[ ∩ ]0, 1] ≠ ∅ (il contient ε/2) ; 1 n'est pas intérieur car aucun voisinage ]1 − ε, 1 + ε[ n'est inclus dans ]0, 1]. Adh {1} = {1} et Int {1} = ∅ ; ℕ = {0, 1, 2, …}.</span></div>
   <div class="encadre attention"><span class="encadre-titre">« Un ensemble n'est pas une porte »</span>
     Ouvert et fermé <b>ne sont pas contraires</b> : ℝ est à la fois ouvert et fermé (rare), et ]0, 1] n'est ni l'un ni l'autre (fréquent !).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — imagine ces ensembles</span>
+    <span class="hand">E = ]0, 4[ ; E = [0, <span class="frac"><span>1</span><span>1000</span></span>] ; E = {0} ∪ {π} ∪ ]10, +∞[ ; E = ℚ ∩ ]1, 3[.</span></div>
+  <div class="encadre complement"><span class="encadre-titre">Solution rédigée — ouverts ou fermés ?</span>
+    ]0, 4[ est ouvert, pas fermé (0 et 4 sont adhérents mais n'y sont pas). [0, 1/1000] est fermé, pas ouvert (0 n'est pas intérieur). {0} ∪ {π} ∪ ]10, +∞[ n'est ni ouvert (0 n'est pas intérieur) ni fermé (10 est adhérent mais n'y est pas). ℚ ∩ ]1, 3[ n'est ni ouvert (son intérieur est vide) ni fermé (son adhérence est [1, 3]).</div>
 
   <div data-mini-quiz data-type="dedie" data-cle="limA" data-ch="c3" data-titre="Mini-quiz 3.1 · Nombres réels"></div>
 
@@ -531,6 +544,9 @@
     <div class="encadre exemple"><span class="encadre-titre">lim<sub>x→a</sub> x = a</span>On veut |x − a| &lt; δ ⇒ |x − a| &lt; ε : on prend simplement <b>δ = ε</b>.</div>
     <div class="encadre exemple"><span class="encadre-titre">lim<sub>x→0</sub> √x = 0</span>On prend <b>δ = ε²</b> : |x| &lt; ε² ⇒ √x &lt; ε. Pour ε = 10⁻², δ = 10⁻⁴ suffit.</div>
   </div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours — rédaction pour √x</span>
+    <span class="hand">Brouillon : je cherche δ tel que |x| &lt; δ ⇒ |√x| &lt; ε, c'est-à-dire |x| &lt; ε². Rédaction : soit ε &gt; 0, je choisis δ = <span class="frac"><span>ε²</span><span>10</span></span> ; alors pour tout x ∈ ℝ⁺ tel que |x| &lt; δ : |√x| &lt; <span class="frac"><span>ε</span><span>√10</span></span> &lt; ε. Donc lim<sub>x→0</sub> √x = 0.</span>
+    <small>Tout δ ≤ ε² convient : le slide prend δ = ε², la correction manuscrite δ = ε²/10.</small></div>
   <div class="encadre attention"><span class="encadre-titre">Pourquoi x ≠ a ?</span>
     La limite ne regarde <b>pas</b> la valeur en a. Ex. : f(x) = 0 si x ≠ 0 et f(0) = 1. On a lim<sub>x→0</sub> f(x) = 0 même si f(0) = 1.</div>
 
@@ -573,7 +589,7 @@
     Comme −1 ≤ sin(1/x) ≤ 1, on a <b>−x² ≤ x² sin(1/x) ≤ x²</b>. Les deux bornes tendent vers 0, donc lim<sub>x→0</sub> x² sin(1/x) = 0.<br>
     Cas particulier : si |f(x)| ≤ g(x) et g → 0, alors f → 0.</div>
   <div class="encadre astuce"><span class="encadre-titre">Sandwich infini</span>
-    Si f ≤ g et f → +∞, alors g → +∞ (pas besoin de h). Ex. : 2ˣ = (1+1)ˣ ≥ <span class="binom"><span class="bi"><span>x</span><span>1</span></span></span> = x (binôme de Newton) et x → +∞, donc 2ˣ → +∞.</div>
+    Si f ≤ g et f → +∞, alors g → +∞ (pas besoin de h). Ex. : 2ˣ = (1+1)ˣ ≥ <span class="binom"><span class="bi"><span>x</span><span>1</span></span></span> = x (binôme de Newton) et x → +∞, donc 2ˣ → +∞.<br><small>(Le slide commence le développement par deux termes <span class="binom"><span class="bi"><span>x</span><span>1</span></span></span> : le premier est <span class="binom"><span class="bi"><span>x</span><span>0</span></span></span> = 1, ce qui ne change pas l'inégalité.)</small></div>
 
   <div data-mini-quiz data-type="dedie" data-cle="limB" data-ch="c3" data-titre="Mini-quiz 3.2 (a) · Définition de limite"></div>
 
@@ -640,6 +656,8 @@
     f est un <b>O(g)</b> quand x → +∞ s'il existe r ∈ ℝ et c &gt; 0 tels que pour tout x &gt; r :
     <span class="big">|f(x)| ≤ c · |g(x)|</span>
     Autrement dit, <b>f/g reste borné</b> : l'ordre de grandeur de f est inférieur ou égal à celui de g.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">On écrit souvent « f(x) = O(g(x)) », mais ce n'est pas un vrai symbole « = » : on lit « f est un O(g) ».</span></div>
   <div class="encadre definition"><span class="encadre-titre">Petit o</span>
     f est un <b>o(g)</b> quand x → a si <span class="big">lim<sub>x→a</sub> <span class="frac"><span>f(x)</span><span>g(x)</span></span> = 0</span> (a peut valoir ±∞). Information <b>plus forte</b> que O : o(g) ⇒ O(g).</div>
   <div class="encadre annotation"><span class="encadre-titre">Résumé annoté au cours</span>
@@ -647,9 +665,12 @@
   <div class="encadre propriete"><span class="encadre-titre">Caractérisation par les limites</span>
     Si lim<sub>x→∞</sub> |f/g| existe dans ℝ, alors f est O(g). Si elle est infinie, f n'est <b>pas</b> O(g).<br>
     Conséquence : <b>A·xⁿ est O(xᵏ) ⇔ n ≤ k</b> (car |Axⁿ|/|xᵏ| = |A|·xⁿ⁻ᵏ tend vers 0 ou |A| si n ≤ k, vers +∞ si n &gt; k).</div>
+  <div class="encadre annotation"><span class="encadre-titre">Preuve annotée</span>
+    <span class="hand">Si la limite L existe dans ℝ : ∀ε &gt; 0, ∃N &gt; 0, ∀x &gt; N, | |f(x)/g(x)| − |L| | &lt; ε, donc |f(x)/g(x)| ≤ ε + |L| : on prend c = ε + |L| et r = N.<br>
+    Si la limite est infinie : ∀M &gt; 0, ∃N &gt; 0, ∀x &gt; N, |f(x)/g(x)| &gt; M, soit |f(x)| &gt; M|g(x)| : aucun c &gt; 0 ne convient.</span></div>
   <div class="grid2">
     <div class="encadre exemple"><span class="encadre-titre">Exemples grand O (x → +∞)</span>
-      10x est O(x) &nbsp;·&nbsp; x est O(10x)<br>sin(x) + x² est O(x²)<br>x est O(x²) mais x² n'est <b>pas</b> O(x)</div>
+      10x est O(x) <span class="hand">(10x/x = 10 pour tout x &gt; 0 : c = 10, r = 0)</span> &nbsp;·&nbsp; x est O(10x)<br>sin(x) + x² est O(x²)<br>x est O(x²) mais x² n'est <b>pas</b> O(x)</div>
     <div class="encadre exemple"><span class="encadre-titre">Exemples petit o</span>
       10x n'est jamais o(x)<br>x² est o(x³) quand x → ∞ (mais x³ n'est pas o(x²))<br>x³ est o(x²) quand <b>x → 0</b> (mais x² n'est pas o(x³))</div>
   </div>
@@ -662,6 +683,8 @@
   <div class="encadre definition"><span class="encadre-titre">Définition</span>
     f : A → B est <b>continue en a ∈ A</b> si <span class="big">lim<sub>x→a</sub> f(x) = f(a)</span>
     Sinon, f est <b>discontinue</b> en a. f est <b>continue</b> si elle l'est en chaque point de son domaine. Intuition : on trace le graphe sans lever le crayon.</div>
+  <div class="encadre annotation"><span class="encadre-titre">Annoté au cours</span>
+    <span class="hand">La continuité en a est une notion <b>locale</b> (pas globale) : elle ne regarde f qu'autour de a. Ex. : pour tout a ∈ ℝ₀, lim<sub>x→a</sub> <span class="frac"><span>1</span><span>x</span></span> = <span class="frac"><span>1</span><span>a</span></span>, donc x ↦ 1/x est continue sur ℝ₀.</span></div>
   <div class="grid2">
     <div class="encadre exemple"><span class="encadre-titre">Continues</span>x ↦ x · tout polynôme P(x) · x ↦ 1/x sur ℝ₀ (continue sur son domaine !) · sin, cos, eˣ</div>
     <div class="encadre exemple"><span class="encadre-titre">Discontinue</span>⌊x⌋ est discontinue en chaque <b>entier</b> a ∈ ℤ, et continue en tout a ∈ ℝ \ ℤ.</div>

@@ -299,6 +299,11 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   γ arrivant dans ℝ au lieu de ℝ² (slide 56), « Int D₁ ∩ Int D₂ ≠ ∅ » à lire = ∅ (slide 72). Le PDF « Fonctions
   multivariées » renvoyé en même temps est identique à celui du chapitre 5 : rien à ajouter. Règles CSS ajoutées en
   section 10 : `.integ` (signe ∫ agrandi) et `.indices.borne` (bornes d'intégrale et de somme).
+- **MATH-F-114, chapitre 3** (décembre 2026) : la version annotée des slides « Limites et continuité » ne diffère
+  presque pas de celle déjà utilisée ; ajout des annotations qui manquaient (preuve du point 2 de la valeur absolue,
+  distance, borne supérieure admise, lecture du tableau adhérence / intérieur, ensembles « à imaginer » avec une
+  solution rédigée, δ = ε²/10 pour √x, « = » de O(g), preuve de la caractérisation de Landau, continuité locale).
+  Coquille signalée : le développement du binôme de la slide 42 commence par (x 1) au lieu de (x 0).
 - **Git** (décembre 2026) : synthèse rédigée sans support de cours, d'après les deux objectifs annoncés par mail
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
