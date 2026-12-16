@@ -23,7 +23,7 @@ BA1 Informatique (ULB) :
 | `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées, intégrales | 6 | 120 | 25 mini-quiz dédiés (126 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 254 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
-| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 268 | mini-quiz tirés de la banque |
+| `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 292 | mini-quiz tirés de la banque |
 | `git` | Git : gérer son code, seul et en groupe | 7 (+ mémo) | 57 | 14 Vrai/Faux, 14 cartes |
 
 ## 2. Architecture
@@ -260,9 +260,11 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
 - **INFO-F102** : partie 9 « Interruptions, OS et gestion de la mémoire » (19, 23 et 26 novembre ; le 26 : pagination à la demande,
   swap et défaut de page, sécurité, pagination de l'i486, gestion des processus, d'après des notes manuscrites) ; la dernière
   diapo de l'exemple d'interruption affiche R1 = 20 et R2 = 30, inversés (signalé dans la page).
-- **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; les supports couvrent les parties 1 à 3
-  du chapitre II (la partie 3, « Aux sources de l'inflation des objets », vient d'un second PDF reçu en décembre ;
-  la partie 4 manque, c'est signalé) ; le seuil « 10 mg / m3 » de la diapo est lu 10 µg/m³ (signalé) ;
+- **ENVI-F-1001** : chapitres S·I et S·II de J.-M. Decroly dans la Partie B ; les slides complètes du chapitre II (58 slides,
+  décembre 2026) couvrent les parties 1 à 4 ; la partie 5 (« régimes de production post-capitalistes ») n'est que dans le
+  plan, c'est signalé. Signalés aussi : louches interdites « au XIXᵉ » pour XXᵉ (slide 42), « la population fait du mal »
+  pour la pollution (slide 46), téléphones × 6 à compter depuis 2011 (slides 15-16), citation sans auteur (slide 48) ; la
+  ligne « moins de 5 ans » du tableau des quatre appareils est une somme calculée ici ; le seuil « 10 mg / m3 » de la diapo est lu 10 µg/m³ (signalé) ;
   les valeurs Londres / Delhi sont lues sur un graphique.
 - **MATH-F-117** : renforcement R.4 « Les limites » (M. Leonora) ; coquilles du support signalées (dénominateur
   « 1 + sin x » dans l'exemple de l'Hospital, « 0 · (+∞) » pour x ln x) ; l'exercice e) « x · ln x² » est lu
@@ -308,7 +310,7 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 68, MATH-F-117 54, MATH-F-114 130 avec les mini-quiz, INFO-F102 56 + 10 cartes,
+- Les questions ajoutées (ENVI 92, MATH-F-117 54, MATH-F-114 130 avec les mini-quiz, INFO-F102 56 + 10 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
