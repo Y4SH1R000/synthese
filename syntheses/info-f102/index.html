@@ -898,8 +898,8 @@
 
 <section class="chapitre" id="c9">
 <h2>Interruptions, système d'exploitation et gestion de la mémoire</h2>
-<p class="chapitre-meta">Partie 9 · cours du 19/11, du 23/11 et du 26/11 · leçon 14 (le mécanisme d'interruption)</p>
-<p class="lead">Jusqu'ici, le CPU exécutait <span class="hl">un seul programme</span>, du début à la fin. En vrai, il doit aussi réagir aux <span class="hl">périphériques</span> (clavier, disque…), partager la machine entre <span class="hl">plusieurs programmes</span> et les empêcher de se gêner. Trois outils pour ça : les <span class="hl">interruptions</span>, le <span class="hl">système d'exploitation</span> et la <span class="hl">gestion de la mémoire</span> (relocation, pagination, puis pagination à la demande). On termine par la <span class="hl">gestion des processus</span>.</p>
+<p class="chapitre-meta">Partie 9 · cours du 19/11, du 23/11, du 26/11 et du 7/12 · leçon 14 (le mécanisme d'interruption)</p>
+<p class="lead">Jusqu'ici, le CPU exécutait <span class="hl">un seul programme</span>, du début à la fin. En vrai, il doit aussi réagir aux <span class="hl">périphériques</span> (clavier, disque…), partager la machine entre <span class="hl">plusieurs programmes</span> et les empêcher de se gêner. Trois outils pour ça : les <span class="hl">interruptions</span>, le <span class="hl">système d'exploitation</span> et la <span class="hl">gestion de la mémoire</span> (relocation, pagination, puis pagination à la demande). Viennent ensuite la <span class="hl">gestion des processus</span> et celle de la <span class="hl">mémoire secondaire</span> (fichiers, blocs, FAT16).</p>
 
     <h3 id="c9-interruption" data-court="Le mécanisme d'interruption"><span class="sn">9.1</span>Le mécanisme d'interruption</h3>
     <div class="encadre definition"><span class="encadre-titre">Définition</span>Le <strong>mécanisme d'interruption</strong> permet d'interrompre <strong>temporairement</strong> un programme machine en cours d'exécution, pour faire exécuter par le CPU un <strong>autre programme</strong> — le <strong>gestionnaire d'interruption</strong> (<em>handler</em>) — afin de gérer un <strong>événement</strong>.</div>
@@ -1057,11 +1057,11 @@
 
     <h3 id="c9-roles" data-court="Les rôles de l'OS"><span class="sn">9.7</span>Les rôles de l'OS</h3>
     <div class="grid2">
-      <div class="card" style="--k:#14b8a6"><h5>Mémoire primaire</h5><p>Gestion de la mémoire primaire (voir 9.8 à 9.11).</p></div>
-      <div class="card" style="--k:#f97316"><h5>Processus</h5><p>Gestion des <strong>processus</strong> : les programmes qui s'exécutent.</p></div>
+      <div class="card" style="--k:#14b8a6"><h5>Mémoire primaire</h5><p>Gestion de la mémoire primaire (voir 9.8 à 9.14).</p></div>
+      <div class="card" style="--k:#f97316"><h5>Processus</h5><p>Gestion des <strong>processus</strong> : les programmes qui s'exécutent (voir 9.15).</p></div>
       <div class="card" style="--k:#a855f7"><h5>Périphériques</h5><p>Gestion des périphériques.</p></div>
       <div class="card" style="--k:#ec4899"><h5>Utilisateurs</h5><p>Gestion des utilisateurs.</p></div>
-      <div class="card" style="--k:#0ea5e9"><h5>Mémoire secondaire</h5><p>Gestion de la mémoire secondaire (fichiers, dossiers).</p></div>
+      <div class="card" style="--k:#0ea5e9"><h5>Mémoire secondaire</h5><p>Gestion de la mémoire secondaire (fichiers, dossiers ; voir 9.16 à 9.18).</p></div>
       <div class="card" style="--k:#6366f1"><h5>Interface</h5><p>Gestion de l'interface utilisateur : graphique (<strong>GUI</strong>) ou en ligne de commande (<strong>CLI</strong>).</p></div>
     </div>
     <div class="encadre attention"><span class="encadre-titre">Temps réel</span>Dans un système <strong>temps réel</strong>, chaque tâche est associée à un <strong>délai</strong> que l'OS doit respecter. C'est une théorie spécialisée.</div>
@@ -1270,6 +1270,224 @@
       <div class="card" style="--k:#0ea5e9"><h5>Coopératif</h5><p>C'est le processus qui <strong>décide de s'arrêter</strong>, en faisant un <strong>appel système</strong>.</p></div>
       <div class="card" style="--k:#f97316"><h5>Préemptif</h5><p>Les processus sont <strong>forcés de s'arrêter</strong> grâce à une <strong>horloge</strong> qui déclenche des <strong>interruptions régulières</strong>.</p></div>
     </div>
+    <h4>L'ordonnanceur (<em>scheduler</em>)</h4>
+    <p>Dans un système en <strong>partage de temps</strong>, les processus sont mis en attente de façon régulière. Le composant essentiel est alors l'<strong>ordonnanceur</strong> : il décide quel processus « reçoit » le CPU. Deux stratégies vues au cours :</p>
+    <div class="grid2">
+      <div class="card" style="--k:#2563eb"><h5>Round-robin</h5><p><strong>Chacun à son tour</strong>, pour <strong>le même temps</strong>.</p></div>
+      <div class="card" style="--k:#dc2626"><h5>Temps réel</h5><p>On cherche à <strong>respecter des échéances</strong> (voir 9.7).</p></div>
+    </div>
+
+    <h3 id="c9-fichiers" data-court="Mémoire secondaire : les fichiers"><span class="sn">9.16</span>La gestion de la mémoire secondaire : ce que voit l'utilisateur</h3>
+    <p>La <strong>mémoire secondaire</strong> est une mémoire <strong>à long terme</strong>, de <strong>grande capacité</strong> (≈ 1 To), mais <strong>relativement lente</strong>. L'OS la présente à l'utilisateur sous une forme simple, la <strong>structure logique</strong> :</p>
+    <div class="tableau"><table>
+      <tr><th>Élément</th><th>Rôle</th></tr>
+      <tr><td><strong>Fichier</strong></td><td>La <strong>brique de base</strong> : il contient les données. Il a un <strong>nom</strong> et une <strong>extension</strong> (la fin du nom, qui indique son type, par exemple <code>.doc</code>).</td></tr>
+      <tr><td><strong>Dossier</strong>, ou répertoire (<em>directory</em>)</td><td>Un <strong>conteneur</strong> pour des fichiers ou d'autres répertoires.</td></tr>
+      <tr><td><strong>Volume</strong></td><td>Le conteneur de <strong>plus haut niveau</strong> (sous Windows : <code>C:</code>, <code>D:</code>).</td></tr>
+    </table></div>
+    <p>Les dossiers et les fichiers forment une <strong>arborescence</strong>, qui part de la <strong>racine</strong> (<code>/</code>) :</p>
+    <figure>
+      <svg viewBox="0 0 540 286" role="img" aria-label="Arborescence : la racine / contient usr, bin et home ; home contient aturing, qui contient helloworld.cpp et coucoulemonde.py" style="max-width:620px;margin:0 auto">
+        <defs><marker id="c9ln" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-500)"/></marker></defs>
+        <path d="M250 37L80 71" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M250 37L222 71" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M80 97L46 135" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M80 97L116 135" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M222 97L176 135" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M222 97L222 135" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M222 97L268 135" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M46 161L46 209" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M402 161L462 209" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M250 37L402 71" fill="none" stroke-width="3.5" style="stroke:var(--p-red-500)"/>
+        <path d="M402 97L402 135" fill="none" stroke-width="3.5" style="stroke:var(--p-red-500)"/>
+        <path d="M402 161L318 209" fill="none" stroke-width="3.5" style="stroke:var(--p-red-500)"/>
+        <path d="M66 222C150 222 240 214 264 164" fill="none" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#c9ln)" style="stroke:var(--p-slate-500)"/>
+        <rect x="233.0" y="11" width="34" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="250" y="28.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">/</text>
+        <text x="276" y="28" text-anchor="start" font-size="13" font-weight="700" style="fill:var(--p-red-600)">racine</text>
+        <rect x="55.0" y="71" width="50" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="80" y="88.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">usr</text>
+        <rect x="197.0" y="71" width="50" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="222" y="88.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">bin</text>
+        <rect x="373.0" y="71" width="58" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="402" y="88.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">home</text>
+        <rect x="23.0" y="135" width="46" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="46" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">bin</text>
+        <rect x="93.0" y="135" width="46" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="116" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">lib</text>
+        <rect x="159.0" y="135" width="34" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="176" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">rm</text>
+        <rect x="205.0" y="135" width="34" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="222" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">cp</text>
+        <rect x="251.0" y="135" width="34" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="268" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">ls</text>
+        <rect x="363.0" y="135" width="78" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/><text x="402" y="152.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">aturing</text>
+        <rect x="28.0" y="209" width="36" height="26" rx="3" stroke-width="1.5" stroke-dasharray="4 3" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="46" y="226.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">ls</text>
+        <rect x="257.0" y="209" width="122" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="318" y="226.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">helloworld.cpp</text>
+        <rect x="393.0" y="209" width="138" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="462" y="226.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">coucoulemonde.py</text>
+        <rect x="20" y="262" width="22" height="14" rx="7" stroke-width="1.5" style="fill:var(--p-cyan-100);stroke:var(--p-cyan-500)"/>
+        <text x="48" y="274" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--p-slate-800)">dossier</text>
+        <rect x="120" y="262" width="22" height="14" rx="2" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/>
+        <text x="148" y="274" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--p-slate-800)">fichier</text>
+        <path d="M212 269H240" fill="none" stroke-width="3.5" style="stroke:var(--p-red-500)"/>
+        <text x="247" y="274" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--p-slate-800)">chemin jusqu’à helloworld.cpp</text>
+      </svg>
+      <figcaption>Une arborescence de dossiers et de fichiers (la flèche en pointillés : <code>/usr/bin/ls</code> renvoie vers <code>/bin/ls</code>)</figcaption>
+    </figure>
+    <p>Le <strong>nom complet</strong> d'un fichier se lit en suivant les branches depuis la racine :</p>
+    <div class="tableau"><table>
+      <tr><td class="c"><code>/home/aturing/</code></td><td class="c"><code>helloworld</code></td><td class="c"><code>.cpp</code></td></tr>
+      <tr><td class="c">chemin</td><td class="c">nom</td><td class="c">extension</td></tr>
+    </table></div>
+    <div class="encadre retenir"><span class="encadre-titre">Un fichier a donc…</span>un <strong>nom</strong>, une <strong>extension</strong>, un <strong>chemin</strong> (<em>path</em>), des <strong>permissions</strong> (lire / écrire / exécuter), un <strong>propriétaire</strong>, une <strong>taille</strong>…</div>
+
+    <h3 id="c9-blocs" data-court="Mémoire secondaire : les blocs"><span class="sn">9.17</span>La structure physique : des blocs</h3>
+    <p>En réalité, la mémoire secondaire ne connaît ni fichiers ni dossiers : c'est un ensemble de <strong>cases</strong>, les <strong>blocs</strong>, de <strong>taille fixe</strong>, qui ont chacune une <strong>adresse</strong>. Un fichier est donc découpé en morceaux de la taille d'un bloc, et chaque morceau va dans un bloc.</p>
+    <figure>
+      <svg viewBox="0 0 532 256" role="img" aria-label="Les trois morceaux de 4 Kio du fichier sont rangés dans les blocs 10, 8 et 17 de la mémoire secondaire" style="max-width:620px;margin:0 auto">
+        <defs><marker id="c9bl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-slate-600)"/></marker></defs>
+        <text x="130" y="18" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-red-700)">Mémoire secondaire (physique)</text>
+        <text x="410" y="18" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-red-700)">Un fichier (logique)</text>
+        <rect x="10" y="30" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="53" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">0</text>
+        <rect x="58" y="30" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="82.0" y="53" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">1</text>
+        <rect x="106" y="30" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="53" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">2</text>
+        <rect x="154" y="30" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="178.0" y="53" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">3</text>
+        <rect x="202" y="30" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="53" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">4</text>
+        <rect x="10" y="66" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="89" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">5</text>
+        <rect x="58" y="66" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="82.0" y="89" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">6</text>
+        <rect x="106" y="66" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="89" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">7</text>
+        <rect x="154" y="66" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-lime-200);stroke:var(--p-slate-400)"/><text x="178.0" y="89" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-900)">8</text>
+        <rect x="202" y="66" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="89" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">9</text>
+        <rect x="10" y="102" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="125" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">A</text>
+        <rect x="58" y="102" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="82.0" y="125" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">B</text>
+        <rect x="106" y="102" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="125" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">C</text>
+        <rect x="154" y="102" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="178.0" y="125" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">D</text>
+        <rect x="202" y="102" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="125" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">E</text>
+        <rect x="10" y="138" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="161" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">F</text>
+        <rect x="58" y="138" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-yellow-200);stroke:var(--p-slate-400)"/><text x="82.0" y="161" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-900)">10</text>
+        <rect x="106" y="138" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="161" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">11</text>
+        <rect x="154" y="138" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="178.0" y="161" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">12</text>
+        <rect x="202" y="138" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="161" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">13</text>
+        <rect x="10" y="174" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="197" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">14</text>
+        <rect x="58" y="174" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="82.0" y="197" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">15</text>
+        <rect x="106" y="174" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="197" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">16</text>
+        <rect x="154" y="174" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-fuchsia-200);stroke:var(--p-slate-400)"/><text x="178.0" y="197" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-900)">17</text>
+        <rect x="202" y="174" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="197" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">18</text>
+        <rect x="10" y="210" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="34.0" y="233" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">19</text>
+        <rect x="58" y="210" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="82.0" y="233" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">1A</text>
+        <rect x="106" y="210" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="130.0" y="233" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">1B</text>
+        <rect x="154" y="210" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="178.0" y="233" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">1C</text>
+        <rect x="202" y="210" width="48" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/><text x="226.0" y="233" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-500)">1D</text>
+        <rect x="300" y="80" width="74" height="40" rx="0" stroke-width="1.5" style="fill:var(--p-yellow-200);stroke:var(--p-slate-500)"/><text x="337" y="105" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--p-slate-600)">· · ·</text><text x="337" y="72" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--p-slate-600)">4 Kio</text><text x="337" y="138" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--p-slate-800)">bloc 10</text>
+        <rect x="374" y="80" width="74" height="40" rx="0" stroke-width="1.5" style="fill:var(--p-lime-200);stroke:var(--p-slate-500)"/><text x="411" y="105" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--p-slate-600)">· · ·</text><text x="411" y="72" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--p-slate-600)">4 Kio</text><text x="411" y="138" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--p-slate-800)">bloc 8</text>
+        <rect x="448" y="80" width="74" height="40" rx="0" stroke-width="1.5" style="fill:var(--p-fuchsia-200);stroke:var(--p-slate-500)"/><text x="485" y="105" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--p-red-700)">x</text><text x="485" y="72" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--p-slate-600)">4 Kio</text><text x="485" y="138" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--p-slate-800)">bloc 17</text>
+        <path d="M485 146C485 262 300 262 197 206" fill="none" stroke-width="2" marker-end="url(#c9bl)" style="stroke:var(--p-slate-600)"/>
+      </svg>
+      <figcaption>Exemple du cours : blocs de 4 Kio. La donnée x, dans le 3<sup>e</sup> morceau du fichier, se trouve en réalité dans le bloc 17 (adresses en hexadécimal)</figcaption>
+    </figure>
+    <p>Les blocs d'un fichier ne sont <strong>pas forcément côte à côte, ni dans l'ordre</strong> (ici 10, puis 8, puis 17). Pour s'y retrouver, on utilise des <strong>tables</strong> :</p>
+    <ul>
+      <li>une <strong>table des blocs</strong>, pour savoir <strong>quels blocs sont libres</strong> ;</li>
+      <li>pour chaque fichier, une <strong>table d'allocation</strong>, pour <strong>retrouver ses blocs</strong>.</li>
+    </ul>
+    <div class="encadre astuce"><span class="encadre-titre">Le lien avec la pagination</span>C'est la même idée qu'au 9.10 : on découpe en morceaux de taille fixe, on les range n'importe où, et une table fait le lien entre ce qu'on voit (logique) et l'endroit réel (physique).</div>
+
+    <h3 id="c9-fat" data-court="FAT16"><span class="sn">9.18</span>Un exemple de système de fichiers : FAT16</h3>
+    <p><strong>FAT16</strong> est le système de fichiers de <strong>MS-DOS</strong> (1981). Son vocabulaire : un bloc s'appelle un <strong><em>cluster</em></strong>, et l'adresse d'un cluster tient sur <strong>16 bits</strong>, soit <strong>4 chiffres hexadécimaux</strong>. Au début du disque, une seule <strong>table d'allocation</strong> joue les deux rôles du 9.17.</p>
+    <figure>
+      <svg viewBox="0 0 532 238" role="img" aria-label="Disque FAT16 : la racine est dans le cluster 2, DOS dans le cluster 5, HELLO.CPP dans les clusters 3, c puis a, EDIT.COM dans les clusters 6 puis 9" style="max-width:620px;margin:0 auto">
+        <defs><marker id="c9fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-red-600)"/></marker><marker id="c9fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--p-teal-600)"/></marker></defs>
+        <rect x="8" y="10" width="300" height="38" rx="0" stroke-width="1.5" style="fill:var(--p-slate-200);stroke:var(--p-slate-400)"/><text x="158" y="34" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--p-slate-800)">Table d’allocation (FAT)</text>
+        <rect x="8" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="58" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="108" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-slate-400)"/>
+        <rect x="158" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-red-100);stroke:var(--p-slate-400)"/>
+        <rect x="208" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="258" y="48" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-indigo-100);stroke:var(--p-slate-400)"/>
+        <rect x="8" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-teal-100);stroke:var(--p-slate-400)"/>
+        <rect x="58" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="108" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="158" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-teal-100);stroke:var(--p-slate-400)"/>
+        <rect x="208" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-red-100);stroke:var(--p-slate-400)"/>
+        <rect x="258" y="84" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="8" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-red-100);stroke:var(--p-slate-400)"/>
+        <rect x="58" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="108" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="158" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="208" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="258" y="120" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="8" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="58" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="108" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="158" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="208" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="258" y="156" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="8" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="58" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="108" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="158" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="208" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <rect x="258" y="192" width="50" height="36" rx="0" stroke-width="1.5" style="fill:var(--p-slate-50);stroke:var(--p-slate-400)"/>
+        <path d="M177.0 74.0Q140 140 47.0 144.0" fill="none" stroke-width="2.5" marker-end="url(#c9fa)" style="stroke:var(--p-red-600)"/>
+        <path d="M37.0 150.0Q190 182 241.0 110.0" fill="none" stroke-width="2.5" marker-end="url(#c9fa)" style="stroke:var(--p-red-600)"/>
+        <path d="M35.0 112.0Q110 114 175.0 112.0" fill="none" stroke-width="2.5" marker-end="url(#c9fb)" style="stroke:var(--p-teal-600)"/><text x="21" y="64" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">0</text><text x="71" y="64" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">1</text><text x="121" y="64" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-yellow-100)">2</text><text x="171" y="64" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-red-100)">3</text><text x="221" y="64" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">4</text><text x="271" y="64" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-indigo-100)">5</text><text x="21" y="100" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-teal-100)">6</text><text x="71" y="100" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">7</text><text x="121" y="100" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">8</text><text x="171" y="100" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-teal-100)">9</text><text x="221" y="100" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-red-100)">a</text><text x="271" y="100" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">b</text><text x="21" y="136" text-anchor="middle" font-size="13" font-weight="800" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-900);stroke:var(--p-red-100)">c</text><text x="71" y="136" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">d</text><text x="121" y="136" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">e</text><text x="171" y="136" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">f</text><text x="221" y="136" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">10</text><text x="271" y="136" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">11</text><text x="21" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">12</text><text x="71" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">13</text><text x="121" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">14</text><text x="171" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">15</text><text x="221" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">16</text><text x="271" y="172" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">17</text><text x="21" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">18</text><text x="71" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">19</text><text x="121" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">1a</text><text x="171" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">1b</text><text x="221" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">1c</text><text x="271" y="208" text-anchor="middle" font-size="13" font-weight="500" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" stroke-width="4" paint-order="stroke" style="fill:var(--p-slate-500);stroke:var(--p-slate-50)">1d</text>
+        <path d="M428 52L374 94" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M434 52L474 94" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <path d="M368 122V152" fill="none" stroke-width="1.5" style="stroke:var(--p-slate-400)"/>
+        <rect x="414" y="26" width="34" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-yellow-100);stroke:var(--p-yellow-500)"/><text x="431" y="44" text-anchor="middle" font-size="13" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">\</text>
+        <rect x="340" y="96" width="56" height="26" rx="13" stroke-width="1.5" style="fill:var(--p-indigo-100);stroke:var(--p-indigo-500)"/><text x="368" y="113.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">DOS</text>
+        <rect x="424" y="96" width="98" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-red-100);stroke:var(--p-red-500)"/><text x="473" y="113.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">HELLO.CPP</text>
+        <rect x="324" y="154" width="90" height="26" rx="3" stroke-width="1.5" style="fill:var(--p-teal-100);stroke:var(--p-teal-500)"/><text x="369" y="171.5" text-anchor="middle" font-size="12.5" font-weight="600" font-family="ui-monospace,'Cascadia Mono',Consolas,monospace" style="fill:var(--p-slate-800)">EDIT.COM</text>
+      </svg>
+      <figcaption>Le disque et l’arborescence de l’exemple : HELLO.CPP occupe les clusters 3 → c → a, EDIT.COM les clusters 6 → 9</figcaption>
+    </figure>
+    <div class="grid2">
+      <div>
+        <p><strong>La table d'allocation des clusters</strong> (une case par cluster) :</p>
+        <div class="tableau"><table>
+          <tr><th class="c">N°</th><th class="c">Case</th><th>À qui est le cluster ?</th></tr>
+          <tr><td class="c"><code>2</code></td><td class="c" style="background:var(--p-yellow-100)"><code>ffff</code></td><td>racine <code>\</code></td></tr>
+          <tr><td class="c"><code>3</code></td><td class="c" style="background:var(--p-red-100)"><code>c</code></td><td><code>HELLO.CPP</code>, 1<sup>er</sup> cluster</td></tr>
+          <tr><td class="c"><code>4</code></td><td class="c"><code>0</code></td><td>libre</td></tr>
+          <tr><td class="c"><code>5</code></td><td class="c" style="background:var(--p-indigo-100)"><code>ffff</code></td><td>répertoire <code>DOS</code></td></tr>
+          <tr><td class="c"><code>6</code></td><td class="c" style="background:var(--p-teal-100)"><code>9</code></td><td><code>EDIT.COM</code>, 1<sup>er</sup> cluster</td></tr>
+          <tr><td class="c"><code>7</code></td><td class="c"><code>0</code></td><td>libre</td></tr>
+          <tr><td class="c"><code>8</code></td><td class="c"><code>0</code></td><td>libre</td></tr>
+          <tr><td class="c"><code>9</code></td><td class="c" style="background:var(--p-teal-100)"><code>ffff</code></td><td><code>EDIT.COM</code>, fin</td></tr>
+          <tr><td class="c"><code>a</code></td><td class="c" style="background:var(--p-red-100)"><code>ffff</code></td><td><code>HELLO.CPP</code>, fin</td></tr>
+          <tr><td class="c"><code>b</code></td><td class="c"><code>0</code></td><td>libre</td></tr>
+          <tr><td class="c"><code>c</code></td><td class="c" style="background:var(--p-red-100)"><code>a</code></td><td><code>HELLO.CPP</code>, suite</td></tr>
+        </table></div>
+      </div>
+      <div>
+        <p><strong>Un répertoire est lui-même une table</strong>, rangée dans un cluster. Le <strong>contenu du cluster 2</strong>, la racine :</p>
+        <div class="tableau"><table>
+          <tr><th>Nom</th><th>Infos</th><th class="c">1<sup>er</sup><br>cluster</th></tr>
+          <tr><td style="background:var(--p-red-100)"><code>HELLO.CPP</code></td><td>Fichier, créé en…</td><td class="c"><code>3</code></td></tr>
+          <tr><td style="background:var(--p-indigo-100)"><code>DOS</code></td><td>Répertoire…</td><td class="c"><code>5</code></td></tr>
+        </table></div>
+        <p>Le <strong>contenu du cluster 5</strong>, le répertoire <code>DOS</code> :</p>
+        <div class="tableau"><table>
+          <tr><th>Nom</th><th>Infos</th><th class="c">1<sup>er</sup><br>cluster</th></tr>
+          <tr><td style="background:var(--p-teal-100)"><code>EDIT.COM</code></td><td>Fichier, créé en…</td><td class="c"><code>6</code></td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="encadre definition"><span class="encadre-titre">Lire une case de la table</span><strong><code>0</code></strong> : le cluster est <strong>libre</strong>. <strong><code>ffff</code></strong> : c'est la <strong>fin</strong> du fichier. Toute autre valeur : le numéro du <strong>cluster suivant</strong> du fichier.</div>
+    <div class="encadre exemple"><span class="encadre-titre">Exemple : retrouver un fichier</span>
+      <ul>
+        <li><code>\HELLO.CPP</code> : la racine (cluster 2) dit que le 1<sup>er</sup> cluster est le <strong>3</strong>. Case <code>3</code> = <code>c</code>, case <code>c</code> = <code>a</code>, case <code>a</code> = <code>ffff</code> : ses données sont dans les clusters <strong>3 → c → a</strong>.</li>
+        <li><code>\DOS\EDIT.COM</code> : la racine envoie au cluster 5 (<code>DOS</code>), qui dit que le 1<sup>er</sup> cluster est le <strong>6</strong>. Case <code>6</code> = <code>9</code>, case <code>9</code> = <code>ffff</code> : clusters <strong>6 → 9</strong>.</li>
+      </ul></div>
+
+    <h4>Ajouter, supprimer, déplacer</h4>
+    <p><strong>Ajouter un cluster à la fin d'un fichier</strong>, par exemple à <code>HELLO.CPP</code> :</p>
+    <ol class="steps">
+      <li>On cherche un <strong>cluster libre</strong> (case à 0) : par exemple le <strong>8</strong>.</li>
+      <li>On <strong>remplace le marqueur de fin</strong> : la case <code>a</code> passe de <code>ffff</code> à <code>8</code>, et la case <code>8</code> passe de <code>0</code> à <code>ffff</code>. Le fichier occupe maintenant 3 → c → a → 8.</li>
+    </ol>
+    <p><strong>Supprimer un fichier</strong> : on efface sa <strong>ligne</strong> dans la table du répertoire, et ses clusters (3, c et a) sont marqués <strong>libres</strong> dans la table d'allocation.</p>
+    <p><strong>Déplacer un fichier</strong>, par exemple <code>HELLO.CPP</code> de la racine vers <code>DOS</code> : sa <strong>ligne</strong> passe de la table de la racine (cluster 2) à celle de <code>DOS</code> (cluster 5). La table d'allocation ne change pas.</p>
+    <p>Les cases de la table d'allocation qui changent, en repartant chaque fois du tableau de départ (ajout du cluster 8, suppression ou déplacement de <code>HELLO.CPP</code>) :</p>
+    <div class="tableau"><table>
+      <tr><th class="c">Case</th><th class="c">Départ</th><th class="c">Ajout</th><th class="c">Suppr.</th><th class="c">Dépl.</th></tr>
+      <tr><td class="c"><code>3</code></td><td class="c"><code>c</code></td><td class="c"><code>c</code></td><td class="c"><strong><code>0</code></strong></td><td class="c"><code>c</code></td></tr>
+      <tr><td class="c"><code>8</code></td><td class="c"><code>0</code></td><td class="c"><strong><code>ffff</code></strong></td><td class="c"><code>0</code></td><td class="c"><code>0</code></td></tr>
+      <tr><td class="c"><code>a</code></td><td class="c"><code>ffff</code></td><td class="c"><strong><code>8</code></strong></td><td class="c"><strong><code>0</code></strong></td><td class="c"><code>ffff</code></td></tr>
+      <tr><td class="c"><code>c</code></td><td class="c"><code>a</code></td><td class="c"><code>a</code></td><td class="c"><strong><code>0</code></strong></td><td class="c"><code>a</code></td></tr>
+    </table></div>
+    <div class="encadre attention"><span class="encadre-titre">On ne touche pas aux données !</span>Supprimer ou déplacer un fichier ne modifie que les <strong>tables</strong>. Les données restent dans leurs clusters : après une suppression, elles y sont encore tant qu'un autre fichier n'a pas réutilisé ces clusters.</div>
 </section>
 
 <section class="chapitre" id="revision">
@@ -1307,7 +1525,9 @@
       <li>ℓ = 2ʰ : la MMU remplace les n − h bits de poids fort (n° de page) par le n° de PF, sans calcul.</li>
       <li>Pagination <strong>à la demande</strong> : seules les pages nécessaires sont en mémoire ; <strong>bit de présence</strong> à 0 → la MMU déclenche un <strong>défaut de page</strong> (interruption) → l'OS choisit une victime, <strong>swap out</strong>, <strong>swap in</strong>, met à jour la TDP.</li>
       <li>Pagination = <strong>sécurité</strong> : un programme ne peut pas atteindre les pages d'un autre (i486 : pagination à 2 niveaux, CR3 → répertoire → table → PF + offset de 12 bits).</li>
-      <li><strong>Processus</strong> = programme + contexte (pages, PC, statut, registres) ; états : création, actif, bloqué, en attente, terminaison ; l'<strong>ordonnanceur</strong> choisit l'actif ; arrêt <strong>coopératif</strong> (appel système) ou <strong>préemptif</strong> (horloge et interruptions).</li>
+      <li><strong>Processus</strong> = programme + contexte (pages, PC, statut, registres) ; états : création, actif, bloqué, en attente, terminaison ; l'<strong>ordonnanceur</strong> choisit l'actif ; arrêt <strong>coopératif</strong> (appel système) ou <strong>préemptif</strong> (horloge et interruptions) ; stratégies : <strong>round-robin</strong> (chacun son tour, même temps) ou <strong>temps réel</strong> (échéances).</li>
+      <li>Mémoire secondaire, <strong>vue logique</strong> : fichiers, dossiers, volumes ; nom complet = chemin + nom + extension. <strong>Vue physique</strong> : des blocs de taille fixe avec une adresse ; des tables disent quels blocs sont libres et où sont ceux de chaque fichier.</li>
+      <li><strong>FAT16</strong> : bloc = cluster, adresse sur 16 bits ; case de la table = cluster suivant, <code>ffff</code> = fin, <code>0</code> = libre. Un répertoire est une table (nom, infos, 1<sup>er</sup> cluster) ; supprimer ou déplacer un fichier ne change que les <strong>tables</strong>.</li>
     </ol>
 
     <h3 id="revision-pieges"><span class="sn">10.3</span>Les pièges classiques</h3>
@@ -1335,6 +1555,8 @@
       <tr><td>Un logiciel accède directement au disque</td><td>Non : il fait un <strong>appel système</strong> à l'OS.</td></tr>
       <tr><td>Le CPU manipule des adresses réelles</td><td>Non : uniquement des <strong>adresses virtuelles</strong> (la MMU traduit).</td></tr>
       <tr><td>La MMU remplit la table des pages</td><td>Non : c'est l'<strong>OS</strong>, au chargement ; la MMU <strong>traduit</strong>.</td></tr>
+      <tr><td>Les blocs d'un fichier se suivent sur le disque</td><td>Non : ils peuvent être <strong>éparpillés</strong> ; la table d'allocation donne leur ordre.</td></tr>
+      <tr><td>Supprimer un fichier efface ses données</td><td>Non : on efface sa <strong>ligne</strong> dans la table du répertoire et ses clusters deviennent <strong>libres</strong>.</td></tr>
     </table></div>
     <p>Pour aller plus loin : exercices corrigés du syllabus §2.8 (bases, négatifs, flottants), §4.5 (tables de vérité, Logisim) et §5.5 (micro-instructions), §6.5 (langage x86).</p>
 </section>
