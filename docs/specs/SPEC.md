@@ -20,7 +20,7 @@ BA1 Informatique (ULB) :
 |---|---|---|---|---|
 | `info-f101` | INFO-F101 Programmation (Python) | 11 | 200 | 65 Vrai/Faux |
 | `info-f102` | INFO-F102 Fonctionnement des ordinateurs | 10 parties | 322 | 46 cartes |
-| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées, intégrales | 6 | 120 | 25 mini-quiz dédiés (126 q.) |
+| `math-f114` | MATH-F-114 Logique, combinatoire, limites, dérivées, multivariées, intégrales | 6 | 136 | 25 mini-quiz dédiés (129 q.) |
 | `math-f117` | MATH-F-117 Mathématiques élémentaires | 7 + ★ | 254 | mini-quiz tirés de la banque, 28 pages d'exercices |
 | `phys-f105` | PHYS-F-105 La structure de l'Univers | 8 (+ ★, mémo, labo) | 168 | 52 Vrai/Faux, 8 calculateurs |
 | `envi-f1001` | ENVI-F-1001 Sciences de la Terre, environnement | 10 | 292 | mini-quiz tirés de la banque |
@@ -307,11 +307,22 @@ Repris des specs d'origine ; **le texte des synthèses n'a pas été changé** s
   distance, borne supérieure admise, lecture du tableau adhérence / intérieur, ensembles « à imaginer » avec une
   solution rédigée, δ = ε²/10 pour √x, « = » de O(g), preuve de la caractérisation de Landau, continuité locale).
   Coquille signalée : le développement du binôme de la slide 42 commence par (x 1) au lieu de (x 0).
+- **MATH-F-114, slides annotées complètes et syllabus** (décembre 2026) : les PDF « Limites », « Dérivées », « Multivariées » et
+  « Intégrales » renvoyés sont identiques à ceux déjà intégrés. Logique : lettres grecques, racine carrée, tables de vérité
+  manuscrites des autres équivalences, ∃!. Combinatoire, annotée cette fois jusqu'à la slide 52 : rappel sur les ensembles
+  (nouvelle section 2.0), règle du quotient sur l'exemple des 3 amis, 𝒫(Ω), preuve de l'inclusion-exclusion, formule du crible,
+  applications au codage (271 codes) et aux probabilités (anniversaires, N = 29), preuve du binôme terminée dans un encadré
+  « Solution rédigée ». Syllabus : conditions nécessaire et suffisante, table de vérité compacte, exemples de la mousse et du
+  parapluie, énigme des cinq maisons, dérivée de la réciproque (Prop. 4.14), étude de x/(x² + 1) avec une esquisse dessinée ici,
+  rappels de géométrie de ℝⁿ. Signalés dans la page : « √9 = 3 » dans la définition (slide 11 et syllabus), « f(x₁) ≠ x₂ »
+  (slide 8 de combinatoire), en-tête (B ∨ ¬A) de la table manuscrite. Calculé ou interprété ici : réponse de l'énigme (en lisant
+  « à gauche » comme « juste à gauche », sinon plusieurs solutions), P ≈ 0,68, raison probable du ⚠ à côté des glaces.
+  La page charge `python-highlight.js` (`python: true`) pour le code de la factorielle (slide 26).
 - **Git** (décembre 2026) : synthèse rédigée sans support de cours, d'après les deux objectifs annoncés par mail
   (bases de Git seul pour Projets d'informatique 1, travail en groupe pour Projet d'informatique 2). Commandes de
   Git 2.23+ (`switch`, `restore`) ; les menus de GitHub et GitLab cités peuvent changer. Règle CSS ajoutée en
   section 10 : `.tableau.commandes` (pas de coupure des commandes dans les tableaux, sur écran large).
-- Les questions ajoutées (ENVI 92, MATH-F-117 54, MATH-F-114 130 avec les mini-quiz, INFO-F102 77 + 15 cartes,
+- Les questions ajoutées (ENVI 92, MATH-F-117 54, MATH-F-114 149 avec les mini-quiz, INFO-F102 77 + 15 cartes,
   PHYS-F-105 87 + 21 Vrai/Faux, Git 57 + 14 Vrai/Faux + 14 cartes) n'ont pas été relues par une seconde personne.
 
 **Textes d'interface adaptés** (pas du contenu de cours) : introductions des zones de quiz d'INFO-F102 et de
